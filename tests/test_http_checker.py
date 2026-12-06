@@ -503,8 +503,39 @@ async def test_youtube_live_video_extracts_title_and_author_via_oembed() -> None
     assert result.state == "ok"
     assert result.status == "200"
     assert result.page_title == "Creeping Forget me not"
-    assert result.page_h1 == "Botany"
+    assert result.page_h1 is None
     assert result.page_snippet == "Creeping Forget me not by Botany"
+
+
+@pytest.mark.parametrize("code", [429, 503])
+@respx.mock
+async def test_youtube_oembed_transient_status_is_not_cacheable(code: int) -> None:
+    video_url = "https://www.youtube.com/watch?v=NE1m-oDf7ks"
+    respx.get(video_url).mock(return_value=html("<html></html>"))
+    respx.get("https://www.youtube.com/oembed").mock(
+        return_value=httpx.Response(code, text="Retry later")
+    )
+
+    result = await check(respx.routes[0], url=video_url)
+
+    assert result.state == "blocked"
+    assert result.status == str(code)
+    assert result.cacheable is False
+
+
+@respx.mock
+async def test_youtube_oembed_timeout_is_not_cacheable() -> None:
+    video_url = "https://www.youtube.com/watch?v=NE1m-oDf7ks"
+    respx.get(video_url).mock(return_value=html("<html></html>"))
+    respx.get("https://www.youtube.com/oembed").mock(
+        side_effect=httpx.ReadTimeout("timed out")
+    )
+
+    result = await check(respx.routes[0], url=video_url)
+
+    assert result.state == "blocked"
+    assert result.status == "timeout"
+    assert result.cacheable is False
 
 
 @respx.mock

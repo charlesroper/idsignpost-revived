@@ -202,8 +202,14 @@ class HTTPChecker:
                 params={"url": url, "format": "json"},
                 headers=PLAIN_HEADERS,
             )
-        except (httpx.HTTPError, httpx.InvalidURL):
-            return result
+        except (httpx.HTTPError, httpx.InvalidURL) as exc:
+            transient = self._from_exception(exc)
+            return CheckResult(
+                status=transient.status,
+                state=transient.state,
+                resolved_url=result.resolved_url,
+                cacheable=False,
+            )
 
         if response.status_code in BROKEN_CODES or response.status_code == 400:
             return CheckResult(
@@ -211,6 +217,13 @@ class HTTPChecker:
                 state="broken",
                 resolved_url=result.resolved_url,
                 cacheable=True,
+            )
+        if response.status_code in TRANSIENT_CODES or response.status_code >= 500:
+            return CheckResult(
+                status=str(response.status_code),
+                state="blocked",
+                resolved_url=result.resolved_url,
+                cacheable=False,
             )
         if response.status_code != 200:
             return result
@@ -229,14 +242,12 @@ class HTTPChecker:
             if isinstance(title, str) and title.strip()
             else result.page_title
         )
-        page_h1 = (
-            author.strip()
-            if isinstance(author, str) and author.strip()
-            else result.page_h1
+        snippet_author = (
+            author.strip() if isinstance(author, str) and author.strip() else None
         )
         snippet = (
-            f"{page_title} by {page_h1}"
-            if page_title and page_h1
+            f"{page_title} by {snippet_author}"
+            if page_title and snippet_author
             else page_title or result.page_snippet
         )
         return CheckResult(
@@ -245,7 +256,7 @@ class HTTPChecker:
             resolved_url=result.resolved_url,
             is_suspicious_redirect=result.is_suspicious_redirect,
             page_title=page_title,
-            page_h1=page_h1,
+            page_h1=result.page_h1,
             page_snippet=snippet,
             cacheable=result.cacheable,
         )
