@@ -4054,11 +4054,8 @@
 - Web link status: 404
 - Web link state: broken
 - Wayback link: [https://web.archive.org/web/20221006041258/https://www.ecosapien.org/](<https://web.archive.org/web/20221006041258/https://www.ecosapien.org/>)
-- Alternative link: [https://www.youtube.com/watch?v=m-t21-72-8k](<https://www.youtube.com/watch?v=m-t21-72-8k>)
-- Alternative probability: 1.00
-- Alternative reasoning: This is the original YouTube video titled 'British Amphibians' by EcoSapien, which serves as the identification guide described.
-- Alternative note: confirmed: The candidate link is a YouTube video by David Bodenham that matches the description of a guide to identifying the seven British amphibian species.
-- Verified at: 2026-11-24T06:00:25.708076+00:00
+- Alternative note: rejected: link returned 404
+- Verified at: 2026-12-06T14:31:59.333252+00:00
 
 ## guide-british-bats.html
 
