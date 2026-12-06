@@ -182,7 +182,7 @@ def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:
     sql = "\n".join(_duckdb_extraswaps(unquote(part)) for part in queries)
     assert (
         "https://raw.githubusercontent.com/charlesroper/"
-        "FSCLegacy-fscbiodiversity.uk-idsignpost/main/idsignpost.parquet"
+        "idsignpost-revived/main/idsignpost.parquet"
     ) in sql
 
 

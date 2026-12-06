@@ -4,6 +4,14 @@ Preserves and maintains the Field Studies Council catalog of British and Irish w
 
 ## Language
 
+**Biodiversity ID Signpost**:
+The rescued Field Studies Council catalog of British and Irish wildlife identification resources and its exported datasets.
+_Avoid_: ID Signpost Revived (for the catalog itself)
+
+**ID Resource Signpost *Revived***:
+The public web directory interface used to search, filter, and browse the **Biodiversity ID Signpost** catalog.
+_Avoid_: Biodiversity ID Signpost (for the web directory UI)
+
 **Catalog Entry**:
 A single biodiversity identification resource in the catalog, carrying descriptive metadata, an optional primary web link, and verification state.
 _Avoid_: Record, item, resource row

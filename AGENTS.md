@@ -19,5 +19,5 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 ## Git and project conventions
 
 - **Commit policy:** Read and follow `docs/agents/commit-policy.md` for every commit, and pass the pre-commit quality gate (`ruff`, `ty`, `pytest`) beforehand. Keep commits atomic.
-- **Issue tracker & labels:** `charlesroper/FSCLegacy-fscbiodiversity.uk-idsignpost` via `gh`. See `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
+- **Issue tracker & labels:** `charlesroper/idsignpost-revived` via `gh`. See `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
 - **Domain glossary:** Single-context glossary in `GLOSSARY.md` (`docs/adr/` when ADRs exist). See `docs/agents/domain.md`.

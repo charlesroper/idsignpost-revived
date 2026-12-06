@@ -237,8 +237,8 @@
         <li><a class="govuk-link" href="idsignpost.csv" download>Download CSV</a></li>
         <li><a class="govuk-link" href="idsignpost.parquet" download>Download Parquet</a></li>
         <li><a class="govuk-link" href="idsignpost.db" download>Download SQLite database</a></li>
-        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2FFSCLegacy%20fscbiodiversity.uk%20idsignpost%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-best_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link" target="_blank" rel="noopener noreferrer">Query the data with DuckDB</a></li>
-        <li><a class="govuk-link" href="https://github.com/charlesroper/FSCLegacy-fscbiodiversity.uk-idsignpost" target="_blank" rel="noopener noreferrer">View the source on GitHub</a></li>
+        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-best_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link" target="_blank" rel="noopener noreferrer">Query the data with DuckDB</a></li>
+        <li><a class="govuk-link" href="https://github.com/charlesroper/idsignpost-revived" target="_blank" rel="noopener noreferrer">View the source on GitHub</a></li>
       </ul>
     </div>
   </footer>

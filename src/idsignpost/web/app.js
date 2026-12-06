@@ -19,7 +19,7 @@ import { THEME_KEY, effectiveTheme, nextOverride } from "./theme.js";
 const DATA_URLS = [
   "./idsignpost.json",
   "../../../idsignpost.json",
-  "https://raw.githubusercontent.com/charlesroper/FSCLegacy-fscbiodiversity.uk-idsignpost/main/idsignpost.json",
+  "https://raw.githubusercontent.com/charlesroper/idsignpost-revived/main/idsignpost.json",
 ];
 const FILTERS_KEY = "idsignpost-filters";
 const MOBILE_QUERY = "(max-width: 960px)";
