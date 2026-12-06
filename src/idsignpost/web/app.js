@@ -438,7 +438,7 @@ async function loadCatalogue() {
   let lastError = null;
   for (const url of DATA_URLS) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, url.startsWith(".") ? { cache: "no-cache" } : undefined);
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
       return await response.json();
     } catch (error) {

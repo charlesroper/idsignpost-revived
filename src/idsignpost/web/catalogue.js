@@ -55,7 +55,11 @@ export function primaryLink(entry) {
     return { url: entry.web_link, label: "Open resource" };
   }
   if (key === "alternative" && isHttpUrl(entry.alternative_link)) {
-    return { url: entry.alternative_link, label: "Open alternative" };
+    const host = hostOf(entry.alternative_link).replace(/^www\./, "");
+    return {
+      url: entry.alternative_link,
+      label: host ? `Open alternative (${host})` : "Open alternative",
+    };
   }
   return null;
 }

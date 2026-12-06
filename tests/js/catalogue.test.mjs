@@ -88,8 +88,12 @@ test("primaryLink labels the original and alternative links", () => {
   assert.deepEqual(primaryLink(live), { url: "https://example.org/guide", label: "Open resource" });
   assert.deepEqual(primaryLink(alternative), {
     url: "https://example.org/new",
-    label: "Open alternative",
+    label: "Open alternative (example.org)",
   });
+  assert.equal(
+    primaryLink(entry({ web_link_state: "broken", alternative_link: "https://www.youtube.com/watch?v=ws5eroy40bU" })).label,
+    "Open alternative (youtube.com)",
+  );
   assert.equal(primaryLink(unverified).label, "Open resource");
   assert.equal(primaryLink(broken), null);
   assert.equal(primaryLink(noLink), null);
