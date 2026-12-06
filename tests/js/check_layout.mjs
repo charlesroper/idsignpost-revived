@@ -88,6 +88,13 @@ function startStaticServer() {
   });
 }
 
+async function waitForCatalogue(page) {
+  await page.waitForFunction(
+    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
+    { timeout: 10000 },
+  );
+}
+
 async function checkViewport(browser, baseUrl, viewport, isMobile) {
   const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
   const page = await context.newPage();
@@ -95,10 +102,7 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
   page.on("pageerror", (err) => pageErrors.push(err.message));
 
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(
-    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
-    { timeout: 10000 },
-  );
+  await waitForCatalogue(page);
 
   const metrics = await page.evaluate(() => {
     const doc = document.documentElement;
@@ -234,9 +238,19 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     `Details toggle target < 44px (${cardMetrics.toggleHeight})`,
   );
   assert.ok(
-    cardMetrics.toggleTop >= cardMetrics.actionsBottom - 1,
-    `Details toggle (${cardMetrics.toggleTop}) should sit on its own line below actions (${cardMetrics.actionsBottom})`,
+    cardMetrics.toggleTop - cardMetrics.actionsBottom >= 10,
+    `Details toggle too close to actions (${cardMetrics.toggleTop - cardMetrics.actionsBottom}px)`,
   );
+  for (let i = 1; i < cardMetrics.actionLinks.length; i += 1) {
+    const prev = cardMetrics.actionLinks[i - 1];
+    const curr = cardMetrics.actionLinks[i];
+    if (curr.top >= prev.bottom - 1) {
+      assert.ok(
+        curr.top - prev.bottom >= 10,
+        `Wrapped action links too close vertically (${curr.top - prev.bottom}px)`,
+      );
+    }
+  }
   for (const linkRect of cardMetrics.actionLinks) {
     assert.ok(linkRect.height >= 44, `Action link target < 44px (${linkRect.height})`);
     assert.ok(
@@ -302,6 +316,29 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     );
   }
 
+  const fontFamilies = await page.evaluate(() => {
+    const pick = (selector) => {
+      const node = document.querySelector(selector);
+      return node ? getComputedStyle(node).fontFamily : null;
+    };
+    return {
+      body: pick("body"),
+      actionLink: pick(".entry-actions__link"),
+      detailsSummary: pick(".row-details summary"),
+      footerLink: pick(".footer-links a"),
+      paginationLink: pick(".govuk-pagination__link"),
+      skipLink: pick(".govuk-skip-link"),
+      insetText: pick(".govuk-inset-text"),
+    };
+  });
+  for (const [key, family] of Object.entries(fontFamilies)) {
+    if (family === null) continue;
+    assert.ok(
+      family.includes("Alegreya Sans"),
+      `Expected Alegreya Sans on ${key}, got ${family}`,
+    );
+  }
+
   if (isMobile) {
     await page.click("#filter-toggle");
     assert.equal(await page.getAttribute("#filter-toggle", "aria-expanded"), "true");
@@ -318,17 +355,11 @@ async function checkReloadScroll(browser, baseUrl) {
   });
   const page = await context.newPage();
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(
-    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
-    { timeout: 10000 },
-  );
+  await waitForCatalogue(page);
   await page.evaluate(() => window.scrollTo(0, 1500));
   await page.waitForTimeout(100);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(
-    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
-    { timeout: 10000 },
-  );
+  await waitForCatalogue(page);
   await page.waitForTimeout(200);
   const { scrollY, maxScroll } = await page.evaluate(() => ({
     scrollY: Math.round(window.scrollY),

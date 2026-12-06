@@ -84,22 +84,13 @@
   button,
   select,
   textarea,
-  .govuk-body,
-  .govuk-body-l,
-  .govuk-body-m,
-  .govuk-body-s,
-  .govuk-body-xs,
-  .govuk-label,
-  .govuk-heading-xl,
-  .govuk-heading-l,
-  .govuk-heading-m,
-  .govuk-heading-s,
-  .govuk-table,
-  .govuk-pagination,
-  .govuk-hint,
-  .govuk-details,
-  .govuk-fieldset__legend {
+  a,
+  [class^="govuk-"],
+  [class*=" govuk-"] {
     font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
     color: var(--text);
   }
 
@@ -636,7 +627,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 20px;
+    gap: 10px 20px;
     margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid var(--border);
@@ -661,7 +652,7 @@
   }
 
   .row-details {
-    margin-top: 8px;
+    margin-top: 10px;
     margin-bottom: 0;
   }
 

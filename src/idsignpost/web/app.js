@@ -35,7 +35,7 @@ function make(tag, className, content) {
   return node;
 }
 
-function externalLink(url, label, guideTitle) {
+function labelledLink(url, label, guideTitle) {
   const link = make("a", "govuk-link");
   link.href = url;
   if (guideTitle) {
@@ -102,7 +102,7 @@ function detailRow(list, label, value) {
 }
 
 function detailUrlValue(url) {
-  return isHttpUrl(url) ? externalLink(url, url) : url;
+  return isHttpUrl(url) ? labelledLink(url, url) : url;
 }
 
 function detailsListFor(entry, key) {
@@ -166,12 +166,12 @@ function buildEntryCard(entry) {
   const actions = make("div", "entry-actions");
   const link = primaryLink(entry);
   if (link) {
-    const guideLink = externalLink(link.url, link.label, entry.title);
+    const guideLink = labelledLink(link.url, link.label, entry.title);
     guideLink.classList.add("entry-actions__link");
     actions.append(guideLink);
   }
   if (isHttpUrl(entry.wayback_link)) {
-    const archiveLink = externalLink(
+    const archiveLink = labelledLink(
       entry.wayback_link,
       "Open Internet Archive snapshot",
       entry.title,
