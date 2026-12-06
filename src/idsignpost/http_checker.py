@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup, Tag
@@ -51,6 +51,9 @@ GENERIC_HUBS = frozenset(
 LOGIN_PHRASES = ("login", "signin", "register", "subscribe", "consent", "cookie")
 AUTH_HOSTS = ("accounts.google.com", "login.microsoftonline.com")
 AUTH_PATH_PREFIXES = ("/v3/signin", "/servicelogin", "/login", "/signin")
+YOUTUBE_HOSTS = ("youtube.com", "youtu.be")
+YOUTUBE_OEMBED_URL = "https://www.youtube.com/oembed"
+YOUTUBE_VIDEO_PREFIXES = ("/shorts/", "/live/", "/embed/")
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,7 +179,7 @@ class HTTPChecker:
             suspicious = _has_soft_404(f"{page_title or ''} {page_h1 or ''}")
         else:
             suspicious = False
-        return CheckResult(
+        result = CheckResult(
             status=str(code),
             state=state,
             resolved_url=resolved_url,
@@ -185,6 +188,66 @@ class HTTPChecker:
             page_h1=page_h1,
             page_snippet=page_snippet,
             cacheable=cacheable,
+        )
+        target_url = resolved_url or url
+        if result.state == "ok" and is_youtube_video_url(target_url):
+            return await self._check_youtube(target_url, result)
+        return result
+
+    async def _check_youtube(self, url: str, result: CheckResult) -> CheckResult:
+        """Verify YouTube video availability and extract title via oEmbed."""
+        try:
+            response = await self.client.get(
+                YOUTUBE_OEMBED_URL,
+                params={"url": url, "format": "json"},
+                headers=PLAIN_HEADERS,
+            )
+        except (httpx.HTTPError, httpx.InvalidURL):
+            return result
+
+        if response.status_code in BROKEN_CODES or response.status_code == 400:
+            return CheckResult(
+                status="404",
+                state="broken",
+                resolved_url=result.resolved_url,
+                cacheable=True,
+            )
+        if response.status_code != 200:
+            return result
+
+        try:
+            payload = response.json()
+        except ValueError:
+            return result
+        if not isinstance(payload, dict):
+            return result
+
+        title = payload.get("title")
+        author = payload.get("author_name")
+        page_title = (
+            title.strip()
+            if isinstance(title, str) and title.strip()
+            else result.page_title
+        )
+        page_h1 = (
+            author.strip()
+            if isinstance(author, str) and author.strip()
+            else result.page_h1
+        )
+        snippet = (
+            f"{page_title} by {page_h1}"
+            if page_title and page_h1
+            else page_title or result.page_snippet
+        )
+        return CheckResult(
+            status=result.status,
+            state=result.state,
+            resolved_url=result.resolved_url,
+            is_suspicious_redirect=result.is_suspicious_redirect,
+            page_title=page_title,
+            page_h1=page_h1,
+            page_snippet=snippet,
+            cacheable=result.cacheable,
         )
 
     def _from_exception(self, exc: httpx.HTTPError | httpx.InvalidURL) -> CheckResult:
@@ -225,6 +288,22 @@ class HTTPChecker:
             if size >= MAX_HTML_BYTES:
                 break
         return b"".join(chunks)[:MAX_HTML_BYTES]
+
+
+def is_youtube_video_url(url: str) -> bool:
+    """Return True when a URL points to a YouTube video page or shortlink."""
+    if not host_matches(url, YOUTUBE_HOSTS):
+        return False
+    parsed = urlsplit(url)
+    path = parsed.path or "/"
+    if host_matches(url, ("youtu.be",)):
+        return len(path.strip("/")) > 0
+    if path == "/watch":
+        return bool(parse_qs(parsed.query).get("v"))
+    return any(
+        path.startswith(prefix) and len(path) > len(prefix)
+        for prefix in YOUTUBE_VIDEO_PREFIXES
+    )
 
 
 def _matches_auth_host(url: str) -> bool:

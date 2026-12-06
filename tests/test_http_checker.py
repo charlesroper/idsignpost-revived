@@ -16,6 +16,7 @@ from idsignpost.http_checker import (
     is_auth_wall_redirect,
     is_auth_wall_url,
     is_explicit_soft_404,
+    is_youtube_video_url,
     parse_page,
 )
 
@@ -448,3 +449,86 @@ def test_is_explicit_soft_404(
     title: str | None, h1: str | None, expected: bool
 ) -> None:
     assert is_explicit_soft_404(title, h1) is expected
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://www.youtube.com/watch?v=m-t21-72-8k", True),
+        ("https://m.youtube.com/watch?v=NE1m-oDf7ks", True),
+        ("https://youtu.be/bcUrBmZ-DS4", True),
+        ("https://www.youtube.com/shorts/abc123", True),
+        ("https://www.youtube.com/live/abc123", True),
+        ("https://www.youtube.com/embed/abc123", True),
+        ("https://www.youtube.com/watch", False),
+        ("https://www.youtube.com/watch?v=", False),
+        ("https://www.youtube.com/@EcoSapien", False),
+        ("https://www.youtube.com/", False),
+        ("https://youtu.be/", False),
+        ("https://example.org/watch?v=123", False),
+    ],
+)
+def test_is_youtube_video_url(url: str, expected: bool) -> None:
+    assert is_youtube_video_url(url) is expected
+
+
+@respx.mock
+async def test_youtube_unavailable_video_is_marked_broken() -> None:
+    video_url = "https://www.youtube.com/watch?v=m-t21-72-8k"
+    respx.get(video_url).mock(return_value=html("<html></html>"))
+    respx.get("https://www.youtube.com/oembed").mock(
+        return_value=httpx.Response(404, text="Not Found")
+    )
+
+    result = await check(respx.routes[0], url=video_url)
+
+    assert result.state == "broken"
+    assert result.status == "404"
+    assert result.cacheable is True
+
+
+@respx.mock
+async def test_youtube_live_video_extracts_title_and_author_via_oembed() -> None:
+    video_url = "https://www.youtube.com/watch?v=NE1m-oDf7ks"
+    respx.get(video_url).mock(return_value=html("<html></html>"))
+    respx.get("https://www.youtube.com/oembed").mock(
+        return_value=httpx.Response(
+            200,
+            json={"title": "Creeping Forget me not", "author_name": "Botany"},
+        )
+    )
+
+    result = await check(respx.routes[0], url=video_url)
+
+    assert result.state == "ok"
+    assert result.status == "200"
+    assert result.page_title == "Creeping Forget me not"
+    assert result.page_h1 == "Botany"
+    assert result.page_snippet == "Creeping Forget me not by Botany"
+
+
+@respx.mock
+async def test_youtube_oembed_401_keeps_ok_status() -> None:
+    video_url = "https://www.youtube.com/watch?v=embed-disabled"
+    respx.get(video_url).mock(return_value=html("<html></html>"))
+    respx.get("https://www.youtube.com/oembed").mock(
+        return_value=httpx.Response(401, text="Unauthorized")
+    )
+
+    result = await check(respx.routes[0], url=video_url)
+
+    assert result.state == "ok"
+    assert result.status == "200"
+
+
+@respx.mock
+async def test_youtube_channel_url_skips_oembed() -> None:
+    channel_url = "https://www.youtube.com/@EcoSapien"
+    respx.get(channel_url).mock(
+        return_value=html("<html><title>EcoSapien - YouTube</title></html>")
+    )
+
+    result = await check(respx.routes[0], url=channel_url)
+
+    assert result.state == "ok"
+    assert result.page_title == "EcoSapien - YouTube"
