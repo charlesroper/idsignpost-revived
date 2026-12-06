@@ -38,10 +38,8 @@ function make(tag, className, content) {
 function externalLink(url, label, guideTitle) {
   const link = make("a", "govuk-link");
   link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
   if (guideTitle) {
-    link.append(label, make("span", "govuk-visually-hidden", `: ${guideTitle} (opens in a new tab)`));
+    link.append(label, make("span", "govuk-visually-hidden", `: ${guideTitle}`));
   } else {
     link.textContent = label;
   }
@@ -107,7 +105,7 @@ function detailUrlValue(url) {
   return isHttpUrl(url) ? externalLink(url, url) : url;
 }
 
-function detailsFor(entry, key) {
+function detailsListFor(entry, key) {
   const list = make("dl", "details-list");
   detailRow(list, "Description", entry.description);
   detailRow(list, "Keywords", entry.keywords);
@@ -122,72 +120,74 @@ function detailsFor(entry, key) {
     detailRow(list, "More links", detailUrlValue(extra));
   }
   if (entry.verified_at) detailRow(list, "Last checked", formatDate(entry.verified_at));
-  if (!list.childNodes.length) return null;
+  return list.childNodes.length ? list : null;
+}
 
+function buildDetails(detailsList, guideTitle) {
   const details = make("details", "govuk-details row-details");
   const summary = make("summary", "govuk-details__summary");
-  summary.append(make("span", "govuk-details__summary-text", "Details"));
-  const body = make("div", "govuk-details__text");
-  body.append(list);
+  const summaryText = make("span", "govuk-details__summary-text", "Show resource details");
+  summaryText.append(make("span", "govuk-visually-hidden", `: ${guideTitle}`));
+  summary.append(summaryText);
+  const body = make("div", "govuk-details__text row-details__body");
+  body.append(detailsList);
   details.append(summary, body);
   return details;
 }
 
-function cell(tag, label, className) {
-  const node = make(
-    tag,
-    `${tag === "th" ? "govuk-table__header" : "govuk-table__cell"} ${className ?? ""}`.trim(),
-  );
-  node.dataset.label = label;
-  if (tag === "th") node.scope = "row";
-  return node;
+function metaItem(label, value) {
+  const item = make("div", "entry-meta__item");
+  item.append(make("dt", "entry-meta__term", label));
+  const definition = make("dd", "entry-meta__value");
+  if (value instanceof Node) definition.append(value);
+  else definition.textContent = value;
+  item.append(definition);
+  return item;
 }
 
-function valueBox(...children) {
-  const box = make("div", "cell-value");
-  box.append(...children);
-  return box;
-}
-
-function buildRow(entry) {
+function buildEntryCard(entry) {
   const key = classify(entry);
-  const row = make("tr", "govuk-table__row");
+  const card = make("li", "entry-card");
 
-  const guide = cell("th", "Guide", "cell--guide");
-  const guideBox = valueBox(make("strong", "guide-title", entry.title));
+  const header = make("div", "entry-card__header");
+  header.append(make("h2", "entry-card__title", entry.title));
+
+  const content = make("div", "entry-card__content");
+  const meta = make("dl", "entry-meta");
+  const formats = (entry.available_as ?? []).join(", ");
+  meta.append(
+    metaItem("Authors", entry.authors || "Not stated"),
+    metaItem("Format", formats || "Not stated"),
+    metaItem("Cost", entry.is_free ? "Free" : "Paid"),
+    metaItem("Status", statusTag(key)),
+  );
+  content.append(meta);
+
+  const actions = make("div", "entry-actions");
   const link = primaryLink(entry);
   if (link) {
-    const action = make("div", "guide-action");
-    action.append(externalLink(link.url, link.label, entry.title));
-    guideBox.append(action);
+    const guideLink = externalLink(link.url, link.label, entry.title);
+    guideLink.classList.add("entry-actions__link");
+    actions.append(guideLink);
   }
-  const details = detailsFor(entry, key);
-  if (details) guideBox.append(details);
-  guide.append(guideBox);
+  if (isHttpUrl(entry.wayback_link)) {
+    const archiveLink = externalLink(
+      entry.wayback_link,
+      "Open Internet Archive snapshot",
+      entry.title,
+    );
+    archiveLink.classList.add("entry-actions__link");
+    actions.append(archiveLink);
+  } else {
+    actions.append(make("span", "entry-actions__muted muted", "Not archived"));
+  }
+  content.append(actions);
 
-  const authors = cell("td", "Authors");
-  authors.append(valueBox(entry.authors || "Not stated"));
+  const detailsList = detailsListFor(entry, key);
+  if (detailsList) content.append(buildDetails(detailsList, entry.title));
 
-  const format = cell("td", "Format and cost");
-  const formatBox = valueBox(make("span", "cost", entry.is_free ? "Free" : "Paid"));
-  const offered = (entry.available_as ?? []).join(", ");
-  if (offered) formatBox.append(make("br"), make("span", "formats", offered));
-  format.append(formatBox);
-
-  const status = cell("td", "Status");
-  status.append(valueBox(statusTag(key)));
-
-  const archive = cell("td", "Archive");
-  archive.append(
-    valueBox(
-      isHttpUrl(entry.wayback_link)
-        ? externalLink(entry.wayback_link, "Wayback archive", entry.title)
-        : make("span", "muted", "Not archived"),
-    ),
-  );
-
-  row.append(guide, authors, format, status, archive);
-  return row;
+  card.append(header, content);
+  return card;
 }
 
 function chipDefinitions() {
@@ -288,11 +288,11 @@ function render() {
   renderChips();
 
   const empty = paging.total === 0;
-  document.getElementById("results-table").hidden = empty;
+  document.getElementById("results-list").hidden = empty;
   document.getElementById("empty-state").hidden = !empty;
   document.getElementById("export-button").hidden = empty;
   document.getElementById("results-count").textContent = countText(paging);
-  document.getElementById("table-body").replaceChildren(...paging.items.map(buildRow));
+  document.getElementById("results-list").replaceChildren(...paging.items.map(buildEntryCard));
   renderPagination(paging);
 }
 
@@ -453,7 +453,7 @@ function showError(error) {
     `Could not load the catalogue (${error.message}). Check your connection, then reload the page.`;
   document.getElementById("error-summary").hidden = false;
   document.getElementById("results-count").textContent = "No guides loaded";
-  document.getElementById("results-table").hidden = true;
+  document.getElementById("results-list").hidden = true;
 }
 
 async function start() {

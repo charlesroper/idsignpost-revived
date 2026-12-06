@@ -33,7 +33,7 @@
         </svg>
         <span>
           <span class="brand__title">ID Resource Signpost <em>Revived</em></span>
-          <span class="brand__subtitle">Catalogue of UK biological identification resources</span>
+          <span class="brand__subtitle">Archive catalogue of UK biological identification resources</span>
         </span>
       </a>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Toggle light or dark mode">
@@ -180,21 +180,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
-            <table class="govuk-table results-table" id="results-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Identification guides that match your filters</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Guide</th>
-                  <th scope="col" class="govuk-table__header">Authors</th>
-                  <th scope="col" class="govuk-table__header">Format and cost</th>
-                  <th scope="col" class="govuk-table__header">Status</th>
-                  <th scope="col" class="govuk-table__header">Archive</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body" id="table-body"></tbody>
-            </table>
-          </div>
+          <ul class="results-list" id="results-list" aria-label="Identification guides that match your filters"></ul>
 
           <div id="empty-state" class="govuk-inset-text" hidden>
             <h2 class="govuk-heading-m">No guides match your filters</h2>
@@ -237,8 +223,8 @@
         <li><a class="govuk-link" href="idsignpost.csv" download>Download CSV</a></li>
         <li><a class="govuk-link" href="idsignpost.parquet" download>Download Parquet</a></li>
         <li><a class="govuk-link" href="idsignpost.db" download>Download SQLite database</a></li>
-        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-best_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link" target="_blank" rel="noopener noreferrer">Query the data with DuckDB</a></li>
-        <li><a class="govuk-link" href="https://github.com/charlesroper/idsignpost-revived" target="_blank" rel="noopener noreferrer">View the source on GitHub</a></li>
+        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-best_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link">Query the data with DuckDB</a></li>
+        <li><a class="govuk-link" href="https://github.com/charlesroper/idsignpost-revived">View the source on GitHub</a></li>
       </ul>
     </div>
   </footer>

@@ -16,8 +16,8 @@ node tests/js/check_layout.mjs
 - Zero horizontal overflow (`scrollWidth <= innerWidth`)
 - Non-overlapping header title and top-right `#theme-toggle` (`>= 44x44`)
 - Two-state theme switching (`data-theme` attribute and background contrast change)
-- Touch-target separation between primary guide links and `.row-details summary`
-- Full-width mobile **Details** body and mobile filter disclosure toggle
+- Touch-target separation (`>= 44px` tap targets) on action links and `.row-details summary`
+- Full-width **Details** panel inside `.entry-card` and mobile filter disclosure toggle
 
 ## Browser resolution order
 

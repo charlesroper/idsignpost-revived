@@ -104,6 +104,8 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     const doc = document.documentElement;
     const header = document.querySelector(".site-header").getBoundingClientRect();
     const title = document.querySelector(".brand__title").getBoundingClientRect();
+    const titleNode = document.querySelector(".brand__title");
+    const titleLineHeight = parseFloat(getComputedStyle(titleNode).lineHeight);
     const toggle = document.getElementById("theme-toggle").getBoundingClientRect();
     return {
       scrollWidth: doc.scrollWidth,
@@ -111,6 +113,8 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       headerTop: header.top,
       headerRight: header.right,
       titleRight: title.right,
+      titleHeight: title.height,
+      titleLineHeight,
       toggleTop: toggle.top,
       toggleLeft: toggle.left,
       toggleRight: toggle.right,
@@ -130,6 +134,10 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     metrics.toggleLeft >= metrics.titleRight - 2 || metrics.toggleRight <= metrics.headerRight,
     "Theme toggle collides with title",
   );
+  assert.ok(
+    metrics.titleHeight <= metrics.titleLineHeight * 1.4,
+    `Brand title wrapped onto multiple lines (height ${metrics.titleHeight} > 1.4 * ${metrics.titleLineHeight})`,
+  );
 
   // Check two-state theme toggle updates DOM and contrast surface colour cleanly
   const initialBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -143,10 +151,12 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
   assert.notEqual(toggled.bg, initialBg, "Theme toggle did not change body backgroundColor");
   await page.click("#theme-toggle");
 
-  // Expand first Details disclosure & measure touch spacing, focus contrast, and card width
-  const firstRow = page.locator("#table-body tr").first();
-  await firstRow.locator(".row-details summary").click();
-  const focusSummaryBg = await firstRow.locator(".row-details summary").evaluate((el) => {
+  // Expand first Details disclosure & measure touch spacing, focus contrast, card span, and font size
+  const firstCard = page.locator("#results-list .entry-card").first();
+  const detailsToggle = firstCard.locator(".row-details summary");
+  await detailsToggle.click();
+  assert.equal(await firstCard.locator(".row-details").getAttribute("open"), "");
+  const focusSummaryBg = await detailsToggle.evaluate((el) => {
     el.focus();
     return getComputedStyle(el).backgroundColor;
   });
@@ -166,41 +176,168 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     `Current pagination item li background should be transparent, got ${paginationBg}`,
   );
 
-  const detailMetrics = await firstRow.evaluate((row) => {
-    const link = row.querySelector(".guide-action a")?.getBoundingClientRect();
-    const summary = row.querySelector(".row-details summary").getBoundingClientRect();
-    const detailsText = row.querySelector(".row-details .govuk-details__text").getBoundingClientRect();
-    const card = row.getBoundingClientRect();
+  const cardMetrics = await firstCard.evaluate((card) => {
+    const cardRect = card.getBoundingClientRect();
+    const titleRect = card.querySelector(".entry-card__title").getBoundingClientRect();
+    const actionsRect = card.querySelector(".entry-actions").getBoundingClientRect();
+    const metaRects = [...card.querySelectorAll(".entry-meta__item")].map((item) =>
+      item.getBoundingClientRect(),
+    );
+    const actionLinks = [...card.querySelectorAll(".entry-actions a")].map((link) =>
+      link.getBoundingClientRect(),
+    );
+    const toggle = card.querySelector(".row-details summary");
+    const toggleRect = toggle.getBoundingClientRect();
+    const detailsBody = card.querySelector(".row-details__body");
+    const detailsRect = detailsBody.getBoundingClientRect();
+    const metaValue = card.querySelector(".entry-meta__value");
+    const dd = card.querySelector(".details-list dd");
     return {
-      linkBottom: link?.bottom ?? null,
-      linkHeight: link?.height ?? null,
-      summaryTop: summary.top,
-      summaryHeight: summary.height,
-      detailsWidth: detailsText.width,
-      cardWidth: card.width,
+      cardLeft: cardRect.left,
+      cardRight: cardRect.right,
+      cardWidth: cardRect.width,
+      titleWidth: titleRect.width,
+      actionsBottom: actionsRect.bottom,
+      metaTops: metaRects.map((rect) => rect.top),
+      metaRightMax: Math.max(...metaRects.map((rect) => rect.right)),
+      actionLinks,
+      toggleHeight: toggleRect.height,
+      toggleTop: toggleRect.top,
+      detailsTop: detailsRect.top,
+      detailsWidth: detailsRect.width,
+      metaFontSize: getComputedStyle(metaValue).fontSize,
+      toggleFontSize: getComputedStyle(toggle).fontSize,
+      detailsFontSize: getComputedStyle(dd).fontSize,
     };
   });
 
-  if (detailMetrics.linkBottom !== null) {
+  assert.equal(
+    cardMetrics.toggleFontSize,
+    cardMetrics.metaFontSize,
+    `Details toggle font size ${cardMetrics.toggleFontSize} != meta ${cardMetrics.metaFontSize}`,
+  );
+  assert.equal(
+    cardMetrics.detailsFontSize,
+    cardMetrics.metaFontSize,
+    `Details body font size ${cardMetrics.detailsFontSize} != meta ${cardMetrics.metaFontSize}`,
+  );
+  assert.ok(
+    cardMetrics.metaRightMax <= cardMetrics.cardRight + 1,
+    `Card metadata overflowed card (${cardMetrics.metaRightMax} > ${cardMetrics.cardRight})`,
+  );
+  assert.ok(
+    cardMetrics.titleWidth >= cardMetrics.cardWidth * 0.8,
+    `Card title did not span card width (${cardMetrics.titleWidth} vs ${cardMetrics.cardWidth})`,
+  );
+  assert.ok(
+    cardMetrics.toggleHeight >= 44,
+    `Details toggle target < 44px (${cardMetrics.toggleHeight})`,
+  );
+  assert.ok(
+    cardMetrics.toggleTop >= cardMetrics.actionsBottom - 1,
+    `Details toggle (${cardMetrics.toggleTop}) should sit on its own line below actions (${cardMetrics.actionsBottom})`,
+  );
+  for (const linkRect of cardMetrics.actionLinks) {
+    assert.ok(linkRect.height >= 44, `Action link target < 44px (${linkRect.height})`);
     assert.ok(
-      detailMetrics.summaryTop - detailMetrics.linkBottom >= 10,
-      `Details too close to link (${detailMetrics.summaryTop - detailMetrics.linkBottom}px)`,
+      linkRect.right <= cardMetrics.cardRight + 1,
+      `Action link overflowed card (${linkRect.right} > ${cardMetrics.cardRight})`,
     );
   }
-  if (isMobile) {
-    assert.ok(detailMetrics.summaryHeight >= 44, `Mobile summary target < 44px (${detailMetrics.summaryHeight})`);
-    if (detailMetrics.linkHeight !== null) {
-      assert.ok(detailMetrics.linkHeight >= 44, `Mobile guide link target < 44px (${detailMetrics.linkHeight})`);
-    }
-    assert.ok(
-      detailMetrics.detailsWidth >= detailMetrics.cardWidth * 0.78,
-      `Mobile details too narrow (${detailMetrics.detailsWidth} vs card ${detailMetrics.cardWidth})`,
+  const blankTargetCount = await page.evaluate(
+    () => document.querySelectorAll('a[target="_blank"]').length,
+  );
+  assert.equal(blankTargetCount, 0, 'External links should open in the same tab (no target="_blank")');
+  assert.ok(
+    cardMetrics.detailsTop > cardMetrics.toggleTop,
+    `Expanded details (${cardMetrics.detailsTop}) should appear below toggle (${cardMetrics.toggleTop})`,
+  );
+  assert.ok(
+    cardMetrics.detailsWidth >= cardMetrics.cardWidth * 0.78,
+    `Details body too narrow (${cardMetrics.detailsWidth} vs card ${cardMetrics.cardWidth})`,
+  );
+  if (!isMobile) {
+    const distinctTops = new Set(cardMetrics.metaTops.map((top) => Math.round(top)));
+    assert.equal(
+      distinctTops.size,
+      1,
+      `Desktop metadata columns should align on one row, got tops: ${[...distinctTops]}`,
     );
+  }
+
+  const fontSizes = await page.evaluate(() => {
+    const px = (selector) => {
+      const node = document.querySelector(selector);
+      return node ? parseFloat(getComputedStyle(node).fontSize) : null;
+    };
+    return {
+      body: px("#results-count"),
+      searchInput: px("#search-input"),
+      sortSelect: px("#sort-select"),
+      checkboxLabel: px(".govuk-checkboxes__label"),
+      metaValue: px(".entry-meta__value"),
+      cardTitle: px(".entry-card__title"),
+      actionLink: px(".entry-actions__link"),
+      hint: px(".govuk-hint"),
+      metaTerm: px(".entry-meta__term"),
+      statusTag: px(".status-tag"),
+      subtitle: px(".brand__subtitle"),
+      footerAbout: px(".footer-about"),
+    };
+  });
+  assert.ok(
+    fontSizes.cardTitle !== null && fontSizes.cardTitle >= 24,
+    `Card title font size ${fontSizes.cardTitle}px is below 24px GOV.UK medium heading scale`,
+  );
+  for (const key of ["body", "searchInput", "sortSelect", "checkboxLabel", "metaValue", "actionLink"]) {
+    assert.ok(
+      fontSizes[key] !== null && fontSizes[key] >= 19,
+      `Primary font size ${key}=${fontSizes[key]}px is below 19px GOV.UK minimum`,
+    );
+  }
+  for (const key of ["hint", "metaTerm", "statusTag", "subtitle", "footerAbout"]) {
+    assert.ok(
+      fontSizes[key] !== null && fontSizes[key] >= 16,
+      `Secondary font size ${key}=${fontSizes[key]}px is below 16px floor`,
+    );
+  }
+
+  if (isMobile) {
     await page.click("#filter-toggle");
     assert.equal(await page.getAttribute("#filter-toggle", "aria-expanded"), "true");
     assert.ok(await page.locator("#filter-panel").isVisible(), "Mobile filter panel did not open");
   }
 
+  await context.close();
+}
+
+async function checkReloadScroll(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 720 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(
+    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
+    { timeout: 10000 },
+  );
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(100);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(
+    () => (document.getElementById("results-count")?.textContent || "").includes("Showing 1 to 25"),
+    { timeout: 10000 },
+  );
+  await page.waitForTimeout(200);
+  const { scrollY, maxScroll } = await page.evaluate(() => ({
+    scrollY: Math.round(window.scrollY),
+    maxScroll: document.documentElement.scrollHeight - window.innerHeight,
+  }));
+  assert.ok(
+    scrollY < maxScroll - 1000,
+    `Reload jumped to bottom of page (scrollY=${scrollY}, maxScroll=${maxScroll})`,
+  );
   await context.close();
 }
 
@@ -220,7 +357,9 @@ async function main() {
   try {
     await checkViewport(browser, baseUrl, { width: 390, height: 844 }, true);
     await checkViewport(browser, baseUrl, { width: 768, height: 1024 }, true);
+    await checkViewport(browser, baseUrl, { width: 980, height: 800 }, false);
     await checkViewport(browser, baseUrl, { width: 1280, height: 800 }, false);
+    await checkReloadScroll(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {
     await browser.close();

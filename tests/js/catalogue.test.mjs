@@ -85,12 +85,12 @@ test("every entry in the real catalogue has exactly one state", () => {
 });
 
 test("primaryLink labels the original and alternative links", () => {
-  assert.deepEqual(primaryLink(live), { url: "https://example.org/guide", label: "Open guide" });
+  assert.deepEqual(primaryLink(live), { url: "https://example.org/guide", label: "Open resource" });
   assert.deepEqual(primaryLink(alternative), {
     url: "https://example.org/new",
     label: "Open alternative",
   });
-  assert.equal(primaryLink(unverified).label, "Open guide");
+  assert.equal(primaryLink(unverified).label, "Open resource");
   assert.equal(primaryLink(broken), null);
   assert.equal(primaryLink(noLink), null);
 });

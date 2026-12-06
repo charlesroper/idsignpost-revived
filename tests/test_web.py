@@ -81,6 +81,18 @@ def test_stylesheet_never_uses_important() -> None:
     assert "!important" not in _read("styles.css")
 
 
+def test_stylesheet_enforces_accessible_font_size_floor() -> None:
+    css = _read("styles.css")
+    for value, unit in re.findall(r"font-size:\s*([0-9.]+)(rem|px)\b", css):
+        size = float(value)
+        if unit == "rem":
+            assert size >= 1.0, f"font-size {size}rem is below 1rem (16px) floor"
+        else:
+            assert size >= 16.0, f"font-size {size}px is below 16px floor"
+    for value in re.findall(r"font-size:\s*clamp\(\s*([0-9.]+)rem", css):
+        assert float(value) >= 1.0, f"clamp min {value}rem is below 1rem floor"
+
+
 def test_theme_script_runs_before_any_stylesheet_to_avoid_a_flash() -> None:
     html = _read("index.html")
     script = html.index("localStorage")
@@ -159,10 +171,9 @@ def test_script_builds_markup_with_the_dom_not_innerhtml() -> None:
     assert "innerHTML" not in _read("app.js")
 
 
-def test_external_links_open_with_noopener_noreferrer() -> None:
-    script = _read("app.js")
-    assert 'target = "_blank"' in script
-    assert "noopener noreferrer" in script
+def test_external_links_open_in_same_tab() -> None:
+    assert 'target = "_blank"' not in _read("app.js")
+    assert 'target="_blank"' not in _read("index.html")
 
 
 def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:

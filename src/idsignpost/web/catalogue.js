@@ -52,7 +52,7 @@ export function isHttpUrl(value) {
 export function primaryLink(entry) {
   const key = classify(entry);
   if ((key === "live" || key === "unverified") && isHttpUrl(entry.web_link)) {
-    return { url: entry.web_link, label: "Open guide" };
+    return { url: entry.web_link, label: "Open resource" };
   }
   if (key === "alternative" && isHttpUrl(entry.alternative_link)) {
     return { url: entry.alternative_link, label: "Open alternative" };
