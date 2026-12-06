@@ -4054,8 +4054,11 @@
 - Web link status: 404
 - Web link state: broken
 - Wayback link: [https://web.archive.org/web/20221006041258/https://www.ecosapien.org/](<https://web.archive.org/web/20221006041258/https://www.ecosapien.org/>)
-- Alternative note: rejected: link returned 404
-- Verified at: 2026-12-06T14:31:59.333252+00:00
+- Alternative link: [https://www.youtube.com/watch?v=ws5eroy40bU](<https://www.youtube.com/watch?v=ws5eroy40bU>)
+- Alternative probability: 1.00
+- Alternative reasoning: This URL is explicitly identified as the direct link to the original video content by David Bodenham.
+- Alternative note: confirmed: The candidate link is a video by EcoSapien titled British Amphibians, which aligns with the description of David Bodenham's video guide on identifying British amphibian species.
+- Verified at: 2026-12-06T15:06:58.921957+00:00
 
 ## guide-british-bats.html
 

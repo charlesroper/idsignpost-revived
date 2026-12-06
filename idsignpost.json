@@ -6493,11 +6493,11 @@
     "web_link_state": "broken",
     "web_link_resolved": null,
     "wayback_link": "https://web.archive.org/web/20221006041258/https://www.ecosapien.org/",
-    "alternative_link": null,
-    "alternative_probability": null,
-    "alternative_reasoning": null,
-    "alternative_note": "rejected: link returned 404",
-    "verified_at": "2026-12-06T14:31:59.333252+00:00"
+    "alternative_link": "https://www.youtube.com/watch?v=ws5eroy40bU",
+    "alternative_probability": 1.0,
+    "alternative_reasoning": "This URL is explicitly identified as the direct link to the original video content by David Bodenham.",
+    "alternative_note": "confirmed: The candidate link is a video by EcoSapien titled British Amphibians, which aligns with the description of David Bodenham's video guide on identifying British amphibian species.",
+    "verified_at": "2026-12-06T15:06:58.921957+00:00"
   },
   {
     "id": "guide-british-bats",
