@@ -111,10 +111,13 @@ function detailsFor(entry, key) {
   const list = make("dl", "details-list");
   detailRow(list, "Description", entry.description);
   detailRow(list, "Keywords", entry.keywords);
-  if (key === "alternative" || key === "broken") {
-    detailRow(list, "Original link", detailUrlValue(entry.web_link));
+  if (key === "alternative") {
+    detailRow(list, "Alternative URL", entry.alternative_link);
+    detailRow(list, "Why this alternative", entry.alternative_reasoning);
   }
-  if (key === "alternative") detailRow(list, "Why this alternative", entry.alternative_reasoning);
+  if (key === "alternative" || key === "broken") {
+    detailRow(list, "Original URL", entry.web_link);
+  }
   for (const extra of entry.additional_web_links ?? []) {
     detailRow(list, "More links", detailUrlValue(extra));
   }
