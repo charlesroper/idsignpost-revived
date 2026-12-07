@@ -150,9 +150,18 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     theme: document.documentElement.getAttribute("data-theme"),
     pressed: document.getElementById("theme-toggle").getAttribute("aria-pressed"),
     bg: getComputedStyle(document.body).backgroundColor,
+    bodyColor: getComputedStyle(document.body).color,
+    countColor: getComputedStyle(document.getElementById("results-count")).color,
   }));
   assert.ok(toggled.theme === "dark" || toggled.theme === "light");
   assert.notEqual(toggled.bg, initialBg, "Theme toggle did not change body backgroundColor");
+  if (toggled.theme === "dark") {
+    assert.equal(
+      toggled.countColor,
+      toggled.bodyColor,
+      `Dark-mode .govuk-body text kept default colour ${toggled.countColor} instead of ${toggled.bodyColor}`,
+    );
+  }
   await page.click("#theme-toggle");
 
   // Expand first Details disclosure & measure touch spacing, focus contrast, card span, and font size

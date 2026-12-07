@@ -88,9 +88,6 @@
   [class^="govuk-"],
   [class*=" govuk-"] {
     font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-
-  body {
     color: var(--text);
   }
 
