@@ -372,6 +372,35 @@ async function checkReloadScroll(browser, baseUrl) {
   await context.close();
 }
 
+async function checkAlternativeDetails(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}?status=alternative`, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  const firstCard = page.locator("#results-list .entry-card").first();
+  await firstCard.locator(".row-details summary").click();
+  const detailRows = await firstCard.evaluate((card) =>
+    [...card.querySelectorAll(".details-list dt")].map((dt) => {
+      const dd = dt.nextElementSibling;
+      const anchor = dd ? dd.querySelector("a.govuk-link") : null;
+      return {
+        label: dt.textContent.trim(),
+        href: anchor ? anchor.getAttribute("href") : null,
+      };
+    }),
+  );
+  const origIndex = detailRows.findIndex((r) => r.label === "Original URL");
+  const altIndex = detailRows.findIndex((r) => r.label === "Alternative URL");
+  assert.ok(origIndex !== -1 && altIndex !== -1, "Missing Original URL or Alternative URL row");
+  assert.ok(origIndex < altIndex, `Original URL (${origIndex}) must precede Alternative URL (${altIndex})`);
+  assert.ok(detailRows[origIndex].href?.startsWith("http"), "Original URL must be a clickable link");
+  assert.ok(detailRows[altIndex].href?.startsWith("http"), "Alternative URL must be a clickable link");
+  await context.close();
+}
+
 async function main() {
   const executablePath = findChromiumExecutable();
   if (!executablePath) {
@@ -391,6 +420,7 @@ async function main() {
     await checkViewport(browser, baseUrl, { width: 980, height: 800 }, false);
     await checkViewport(browser, baseUrl, { width: 1280, height: 800 }, false);
     await checkReloadScroll(browser, baseUrl);
+    await checkAlternativeDetails(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {
     await browser.close();

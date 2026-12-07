@@ -21,15 +21,23 @@ An unverified replacement URL (paired with a probability score and reasoning) pr
 _Avoid_: Unconfirmed alternative, raw suggestion
 
 **Alternative**:
-A replacement URL for a broken Catalog Entry that has passed policy and liveness checks (and confirmation, unless confirmation failed transiently).
+A replacement URL for a broken **Catalog Entry** that has passed policy and liveness checks (and confirmation, unless confirmation failed transiently).
 _Avoid_: Replacement link, fallback URL, candidate
+
+**Alternative Reason**:
+A plain-English explanation shown to visitors alongside an **Alternative**, describing what the replacement page offers and how it relates to the broken original link.
+_Avoid_: Alternative note, confirmation note, pre-resolved note
+
+**Alternative Note**:
+An internal verification outcome summary recording whether a **Candidate** or search was confirmed, rejected, ignored, or pruned during verification.
+_Avoid_: Alternative reason, visitor explanation
 
 **URL Tier**:
 The shared cache tier keyed by normalized URL that stores network facts (HTTP status, link state, redirect target, page metadata, and Wayback snapshot) across all Catalog Entries referencing that URL.
 _Avoid_: Link cache, HTTP cache
 
 **Entry Tier**:
-The cache tier keyed by normalized resource title and normalized URL that stores model judgments (redirect match verdict, Alternative, and evaluation note) across Catalog Entries sharing that title and URL.
+The cache tier keyed by normalized resource title and normalized URL that stores model judgments (redirect match verdict, **Alternative**, **Alternative Reason**, and **Alternative Note**) across **Catalog Entries** sharing that title and URL.
 _Avoid_: Verdict cache, record cache
 
 **Transient Failure**:

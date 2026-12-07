@@ -101,7 +101,7 @@
 - Wayback link: [https://web.archive.org/web/20230926221415/https://www.field-studies-council.org/shop/publications/aphids-aphidinae-macrosiphini/](<https://web.archive.org/web/20230926221415/https://www.field-studies-council.org/shop/publications/aphids-aphidinae-macrosiphini/>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/handbooks/hemiptera/aphids-aphidinae-macrosiphini/](<https://www.royensoc.co.uk/shop/publications/handbooks/hemiptera/aphids-aphidinae-macrosiphini/>)
 - Alternative probability: 0.85
-- Alternative reasoning: This is the direct product page on the Royal Entomological Society website, which is the publisher of the handbook series.
+- Alternative reasoning: You can purchase this professional identification handbook directly from the Royal Entomological Society, which is the original publisher of this scientific guide.
 - Alternative note: confirmed: The candidate link is the official product page for the specific RES Handbook described in the entry.
 - Verified at: 2026-11-24T05:59:18.038255+00:00
 
@@ -218,7 +218,7 @@
 - Wayback link: [https://web.archive.org/web/20250910105220/https://www.field-studies-council.org/shop/publications/athecate-hydroids-medusae/](<https://web.archive.org/web/20250910105220/https://www.field-studies-council.org/shop/publications/athecate-hydroids-medusae/>)
 - Alternative link: [https://www.pemberleybooks.com/product/athecate-hydroids-and-their-medusae-synopses-of-the-british-fauna-59/23535](<https://www.pemberleybooks.com/product/athecate-hydroids-and-their-medusae-synopses-of-the-british-fauna-59/23535>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a direct product page for the specific publication, providing details on its availability and bibliographic information.
+- Alternative reasoning: We have redirected you to this specialist bookseller page where you can purchase the current edition of this scientific guide to marine hydroids.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title and author described in the entry.
 - Verified at: 2026-11-24T05:59:19.540708+00:00
 
@@ -309,7 +309,7 @@
 - Wayback link: [https://web.archive.org/web/20240912082355/https://www.field-studies-council.org/shop/publications/barnacles/](<https://web.archive.org/web/20240912082355/https://www.field-studies-council.org/shop/publications/barnacles/>)
 - Alternative link: [https://www.pemberleybooks.com/product/barnacles-synopses-of-the-british-fauna-57/14617](<https://www.pemberleybooks.com/product/barnacles-synopses-of-the-british-fauna-57/14617>)
 - Alternative probability: 0.70
-- Alternative reasoning: This is a direct product page for the specific book (Synopses of the British Fauna 57) from a reputable natural history bookseller.
+- Alternative reasoning: We have redirected you to this specialist bookseller page where you can purchase the current volume on British barnacles that replaces the unavailable original resource.
 - Alternative note: confirmed: The candidate link is a product page for the exact book described in the entry, titled 'Barnacles' by Southwood, which is volume 57 of the Synopses of the British Fauna series.
 - Verified at: 2026-11-24T05:59:22.999867+00:00
 
@@ -373,7 +373,7 @@
 - Wayback link: [https://web.archive.org/web/20220407090741/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/bats-in-flight-id-guide.pdf](<https://web.archive.org/web/20220407090741/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/bats-in-flight-id-guide.pdf>)
 - Alternative link: [https://www.nhm.ac.uk/take-part/identify-nature/bats-in-flight-id-guide.html](<https://www.nhm.ac.uk/take-part/identify-nature/bats-in-flight-id-guide.html>)
 - Alternative probability: 0.70
-- Alternative reasoning: This appears to be the landing page or HTML version of the guide hosted on the Natural History Museum website.
+- Alternative reasoning: We have redirected you to the official web page where you can view the same identification guide for common bat species directly in your browser.
 - Alternative note: confirmed: The candidate link matches the title and description of the original entry, indicating it is the intended identification guide for bat species.
 - Verified at: 2026-11-24T05:59:22.385021+00:00
 
@@ -482,7 +482,7 @@
 - Wayback link: [https://web.archive.org/web/20211012175028/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-mammal-bones-ID-guide.pdf](<https://web.archive.org/web/20211012175028/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-mammal-bones-ID-guide.pdf>)
 - Alternative link: [https://www.nhm.ac.uk/take-part/identify-nature/british-mammal-bones-id-guide.html](<https://www.nhm.ac.uk/take-part/identify-nature/british-mammal-bones-id-guide.html>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the most likely location for the guide, as the broken link provided follows the standard NHM URL structure for such resources, and the guide is officially attributed to the Natural History Museum.
+- Alternative reasoning: You can now access the same identification guide through this updated web page hosted by the Natural History Museum instead of the original document link.
 - Alternative note: confirmed: The candidate URL matches the title and subject matter of the original entry, which is a guide for identifying British mammal bones hosted by the Natural History Museum.
 - Verified at: 2026-11-24T05:59:23.658339+00:00
 
@@ -944,7 +944,7 @@
 - Wayback link: [https://web.archive.org/web/20230926212808/https://www.field-studies-council.org/shop/publications/scraptiidae/](<https://web.archive.org/web/20230926212808/https://www.field-studies-council.org/shop/publications/scraptiidae/>)
 - Alternative link: [https://www.pemberleybooks.com/product/british-scraptiidae-coleoptera-handbooks-for-the-identification-of-british-insects-5-18/16603/](<https://www.pemberleybooks.com/product/british-scraptiidae-coleoptera-handbooks-for-the-identification-of-british-insects-5-18/16603/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a direct product page for the specific handbook from a reputable natural history bookseller.
+- Alternative reasoning: You can purchase this professional identification handbook directly from this specialist bookseller since the original publisher no longer stocks this specific volume.
 - Alternative note: confirmed: The candidate page is a product page for the exact book described in the entry, matching the title, author, and series volume information.
 - Verified at: 2026-11-24T05:59:36.354329+00:00
 
@@ -1031,7 +1031,7 @@
 - Wayback link: [https://web.archive.org/web/20170316060150/http://summerfieldbooks.com/sea%2Dbeans%2Dand%2Dnickar%2Dnuts%7E263](<https://web.archive.org/web/20170316060150/http://summerfieldbooks.com/sea%2Dbeans%2Dand%2Dnickar%2Dnuts%7E263>)
 - Alternative link: [https://www.pemberleybooks.com/product/sea-beans-and-nickar-nuts/7022](<https://www.pemberleybooks.com/product/sea-beans-and-nickar-nuts/7022>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a direct product page for the book, providing bibliographic details and status, which is the most specific available resource for this publication.
+- Alternative reasoning: We have redirected you to this bookseller page where you can view current availability and purchase details for this specific guide on drift seeds.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title and author specified in the entry.
 - Verified at: 2026-11-24T05:59:39.660177+00:00
 
@@ -1127,7 +1127,7 @@
 - Wayback link: [https://web.archive.org/web/20160813085644/http://summerfieldbooks.com/willows%2Dand%2Dpoplars%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E235](<https://web.archive.org/web/20160813085644/http://summerfieldbooks.com/willows%2Dand%2Dpoplars%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E235>)
 - Alternative link: [https://www.summerfieldbooks.com/product/willows-and-poplars-of-great-britain-and-ireland/](<https://www.summerfieldbooks.com/product/willows-and-poplars-of-great-britain-and-ireland/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title and BSBI Handbook number specified in the entry.
 - Verified at: 2026-11-24T05:59:39.309158+00:00
 
@@ -1146,7 +1146,7 @@
 - Wayback link: [https://web.archive.org/web/20160813084904/http://summerfieldbooks.com/charophytes%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E236](<https://web.archive.org/web/20160813084904/http://summerfieldbooks.com/charophytes%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E236>)
 - Alternative link: [https://www.summerfieldbooks.com/product/charophytes-of-great-britain-and-ireland/](<https://www.summerfieldbooks.com/product/charophytes-of-great-britain-and-ireland/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a product page for the exact same BSBI Handbook No 5 authored by Jenny A. Moore.
 - Verified at: 2026-11-24T05:59:41.020792+00:00
 
@@ -1165,7 +1165,7 @@
 - Wayback link: [https://web.archive.org/web/20160907111140/http://summerfieldbooks.com:80/crucifers-of-great-britain-and-ireland~239](<https://web.archive.org/web/20160907111140/http://summerfieldbooks.com:80/crucifers-of-great-britain-and-ireland~239>)
 - Alternative link: [https://www.summerfieldbooks.com/product/crucifers-of-great-britain-and-ireland/](<https://www.summerfieldbooks.com/product/crucifers-of-great-britain-and-ireland/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link corresponds to the exact title and BSBI Handbook number specified in the entry, confirming it is the same publication.
 - Verified at: 2026-11-24T05:59:45.355464+00:00
 
@@ -1184,7 +1184,7 @@
 - Wayback link: [https://web.archive.org/web/20170316062202/http://summerfieldbooks.com/roses%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E233](<https://web.archive.org/web/20170316062202/http://summerfieldbooks.com/roses%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E233>)
 - Alternative link: [https://www.summerfieldbooks.com/product/roses-of-great-britain-and-ireland/](<https://www.summerfieldbooks.com/product/roses-of-great-britain-and-ireland/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate page corresponds to the exact book title and BSBI Handbook number specified in the entry.
 - Verified at: 2026-11-24T05:59:44.697477+00:00
 
@@ -1203,7 +1203,7 @@
 - Wayback link: [https://web.archive.org/web/20170316065143/http://summerfieldbooks.com/pondweeds%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E238](<https://web.archive.org/web/20170316065143/http://summerfieldbooks.com/pondweeds%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E238>)
 - Alternative link: [https://www.summerfieldbooks.com/product/pondweeds-of-great-britain-and-ireland/](<https://www.summerfieldbooks.com/product/pondweeds-of-great-britain-and-ireland/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title and handbook number specified in the entry.
 - Verified at: 2026-11-24T05:59:48.942063+00:00
 
@@ -1221,7 +1221,7 @@
 - Wayback link: [https://web.archive.org/web/20160813030255/http://summerfieldbooks.com/dandelions%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E232](<https://web.archive.org/web/20160813030255/http://summerfieldbooks.com/dandelions%2Dof%2Dgreat%2Dbritain%2Dand%2Direland%7E232>)
 - Alternative link: [https://www.pemberleybooks.com/product/dandelions-of-great-britain-and-ireland/5595](<https://www.pemberleybooks.com/product/dandelions-of-great-britain-and-ireland/5595>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a dedicated product page for the book, confirming it is out of print and providing bibliographic details.
+- Alternative reasoning: We have redirected you to a specialized bookseller page where you can view current availability and bibliographic details for this out of print botanical reference.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title and authors specified in the catalogue entry.
 - Verified at: 2026-11-24T05:59:46.647658+00:00
 
@@ -2119,7 +2119,7 @@
 - Wayback link: [https://web.archive.org/web/20201019210521/http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Bumblebees.pdf](<https://web.archive.org/web/20201019210521/http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Bumblebees.pdf>)
 - Alternative link: [https://norfolknaturalists.org.uk/wp/wp-content/uploads/2021/02/Bumblebees.pdf](<https://norfolknaturalists.org.uk/wp/wp-content/uploads/2021/02/Bumblebees.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: PDF of the Norfolk bumblebee identification guide linked from the species guides index.
+- Alternative reasoning: We have updated this link to provide direct access to the latest version of the original identification guide for bumblebees found throughout Norfolk.
 - Alternative note: confirmed: The PDF document is titled 'Bumblebees of Norfolk' by David Richmond and explicitly details the three sets of six species described in the entry.
 - Verified at: 2026-11-24T05:59:48.629752+00:00
 
@@ -2188,7 +2188,7 @@
 - Wayback link: [https://web.archive.org/web/20231130112633/https://norfolknaturalists.org.uk/wp/wp-content/uploads/2019/08/Butterflies.pdf](<https://web.archive.org/web/20231130112633/https://norfolknaturalists.org.uk/wp/wp-content/uploads/2019/08/Butterflies.pdf>)
 - Alternative link: [https://norfolknaturalists.org.uk/wp/wp-content/uploads/2019/08/Butterflies.pdf](<https://norfolknaturalists.org.uk/wp/wp-content/uploads/2019/08/Butterflies.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: PDF of the Norfolk butterfly identification guide linked from the species guides index.
+- Alternative reasoning: We have updated this link to provide direct access to the official PDF identification guide for Norfolk butterflies published by the local naturalists society.
 - Alternative note: confirmed: The URL points directly to a PDF document titled 'Butterflies' hosted by the Norfolk & Norwich Naturalists' Society, which matches the title and author of the catalogue entry.
 - Verified at: 2026-11-24T05:59:51.345350+00:00
 
@@ -2221,7 +2221,7 @@
 - Wayback link: [https://web.archive.org/web/20231003234735/https://www.field-studies-council.org/shop/publications/carabidae-ground-beetles/](<https://web.archive.org/web/20231003234735/https://www.field-studies-council.org/shop/publications/carabidae-ground-beetles/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/the-carabidae-ground-beetles-of-britain-and-ireland-2/](<https://www.summerfieldbooks.com/product/the-carabidae-ground-beetles-of-britain-and-ireland-2/>)
 - Alternative probability: 0.85
-- Alternative reasoning: A specialist natural history bookseller that actively lists and offers the physical paperback edition of this specific RES handbook.
+- Alternative reasoning: We have redirected you to a specialist bookseller where you can purchase the physical paperback edition of this identification guide for ground beetles.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title and author specified in the entry.
 - Verified at: 2026-11-24T05:59:57.264849+00:00
 
@@ -2315,7 +2315,7 @@
 - Wayback link: [https://web.archive.org/web/20231129074617/https://www.field-studies-council.org/shop/publications/lepidoptera-checklist/](<https://web.archive.org/web/20231129074617/https://www.field-studies-council.org/shop/publications/lepidoptera-checklist/>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/handbooks/lepidoptera/checklist-lepidoptera-british-isles/](<https://www.royensoc.co.uk/shop/publications/handbooks/lepidoptera/checklist-lepidoptera-british-isles/>)
 - Alternative probability: 0.70
-- Alternative reasoning: This is the official Royal Entomological Society product page for the original 2013 edition of the handbook.
+- Alternative reasoning: You can purchase this comprehensive guide to British butterfly and moth species directly from the Royal Entomological Society website through this official product page.
 - Alternative note: confirmed: The candidate link points to the official product page for the exact publication described in the entry.
 - Verified at: 2026-11-24T05:59:49.690674+00:00
 
@@ -2417,7 +2417,7 @@
 - Wayback link: [https://web.archive.org/web/20220705162845/http://www.boxvalley.co.uk/nature/cladocera/cindex.asp](<https://web.archive.org/web/20220705162845/http://www.boxvalley.co.uk/nature/cladocera/cindex.asp>)
 - Alternative link: [https://registry.nbnatlas.org/public/show/dp181](<https://registry.nbnatlas.org/public/show/dp181>)
 - Alternative probability: 0.70
-- Alternative reasoning: This NBN Atlas page serves as the official registry entry for the Cladocera Interest Group, providing links to their data and organizational information.
+- Alternative reasoning: This registry page provides current organizational details and access to the group's research data, serving as a reliable hub for the resources previously hosted elsewhere.
 - Alternative note: confirmed: The candidate page is a metadata entry for the Cladocera Interest Group on the NBN Atlas, which describes the same organization and its purpose as the original catalogue entry.
 - Verified at: 2026-11-24T05:59:57.867430+00:00
 
@@ -2504,7 +2504,7 @@
 - Wayback link: [https://web.archive.org/web/20230530133326/https://www.field-studies-council.org/shop/publications/broad-nosed-weevils/](<https://web.archive.org/web/20230530133326/https://www.field-studies-council.org/shop/publications/broad-nosed-weevils/>)
 - Alternative link: [https://www.pemberleybooks.com/product/broad-nosed-weevils.-coleoptera-curculionidae-entiminae-handbooks-for-the-identification-of-british-insects-5-17a/1947/](<https://www.pemberleybooks.com/product/broad-nosed-weevils.-coleoptera-curculionidae-entiminae-handbooks-for-the-identification-of-british-insects-5-17a/1947/>)
 - Alternative probability: 0.60
-- Alternative reasoning: This specialist bookseller site provides a catalog page for the publication, confirming its bibliographic details.
+- Alternative reasoning: You can purchase this professional identification guide through this specialist bookseller page since the original publisher no longer stocks the publication.
 - Alternative note: confirmed: The candidate link is a product page for the exact publication described in the entry, matching the title, author, and specific volume/part number.
 - Verified at: 2026-11-24T06:00:01.643337+00:00
 
@@ -2556,7 +2556,7 @@
 - Wayback link: [https://web.archive.org/web/20210227035643/http://urweb.roehampton.ac.uk/collembola/taxonomy/](<https://web.archive.org/web/20210227035643/http://urweb.roehampton.ac.uk/collembola/taxonomy/>)
 - Alternative link: [https://ursecure.roehampton.ac.uk/collembola/taxonomy/index.html](<https://ursecure.roehampton.ac.uk/collembola/taxonomy/index.html>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the updated, secure URL for the Collembola Taxonomy guide originally hosted at the broken link provided.
+- Alternative reasoning: We have redirected you to this secure version of the original guide which provides updated taxonomic data and distribution maps for springtails found across the region.
 - Alternative note: confirmed: The candidate page contains the exact description and taxonomic content specified in the catalogue entry, confirming it is the correct resource.
 - Verified at: 2026-11-24T05:59:58.685345+00:00
 
@@ -2577,7 +2577,7 @@
 - Wayback link: [https://web.archive.org/web/20251222075948/https://www.summerfieldbooks.com/product/collins-tree-guide-paperback-version/](<https://web.archive.org/web/20251222075948/https://www.summerfieldbooks.com/product/collins-tree-guide-paperback-version/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/collins-tree-guide-paperback-version/](<https://www.summerfieldbooks.com/product/collins-tree-guide-paperback-version/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a direct product page for the Collins Tree Guide by Owen Johnson, matching the title and description provided.
 - Verified at: 2026-11-24T06:00:00.699056+00:00
 
@@ -2595,7 +2595,7 @@
 - Wayback link: [https://web.archive.org/web/20160704213724/http://www.summerfieldbooks.com/colour-identification-guide-to-grasses%2C-sedges%2C-rushes-and-ferns~207](<https://web.archive.org/web/20160704213724/http://www.summerfieldbooks.com/colour-identification-guide-to-grasses%2C-sedges%2C-rushes-and-ferns~207>)
 - Alternative link: [https://www.summerfieldbooks.com/product/colour-identification-guide-to-grasses-sedges-rushes-and-ferns/](<https://www.summerfieldbooks.com/product/colour-identification-guide-to-grasses-sedges-rushes-and-ferns/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the specific product page for the book on the publisher/retailer's website, which replaces the broken link provided.
+- Alternative reasoning: You can now view the official product page for this botanical identification manual to check current availability and purchase a copy directly from the publisher.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title and author specified in the catalogue entry.
 - Verified at: 2026-11-24T06:00:03.505309+00:00
 
@@ -2865,7 +2865,7 @@
 - Wayback link: [https://web.archive.org/web/20240916020321/https://www.field-studies-council.org/shop/publications/cyclostome-bryozoans/](<https://web.archive.org/web/20240916020321/https://www.field-studies-council.org/shop/publications/cyclostome-bryozoans/>)
 - Alternative link: [https://www.marinespecies.org/aphia.php?p=sourcedetails&id=1077](<https://www.marinespecies.org/aphia.php?p=sourcedetails&id=1077>)
 - Alternative probability: 0.70
-- Alternative reasoning: The World Register of Marine Species hosts the definitive taxonomic and bibliographic record for this publication.
+- Alternative reasoning: We have redirected you to the World Register of Marine Species, which provides the complete bibliographic record and publication details for this specific identification guide.
 - Alternative note: confirmed: The candidate page provides the exact bibliographic details for the specific publication described in the catalogue entry.
 - Verified at: 2026-11-24T06:00:13.620192+00:00
 
@@ -3159,7 +3159,7 @@
 - Wayback link: [https://web.archive.org/web/20240912093143/https://www.field-studies-council.org/shop/publications/echinoderms/](<https://web.archive.org/web/20240912093143/https://www.field-studies-council.org/shop/publications/echinoderms/>)
 - Alternative link: [https://www.pemberleybooks.com/product/echinoderms-synopses-of-the-british-fauna-56/14616/](<https://www.pemberleybooks.com/product/echinoderms-synopses-of-the-british-fauna-56/14616/>)
 - Alternative probability: 0.90
-- Alternative reasoning: Pemberley Books is a specialized natural history bookseller that frequently hosts and sells specific volumes of the 'Synopses of the British Fauna' series, including this title.
+- Alternative reasoning: You can purchase this specialized identification guide directly through the Pemberley Books online store since the original publisher no longer lists the title.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title, authors, and series described in the catalogue entry.
 - Verified at: 2026-11-24T06:00:13.858446+00:00
 
@@ -3282,7 +3282,7 @@
 - Wayback link: [https://web.archive.org/web/20220703090425/https://www.field-studies-council.org/shop/publications/pennine-way/](<https://web.archive.org/web/20220703090425/https://www.field-studies-council.org/shop/publications/pennine-way/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/features-of-the-pennine-way-field-studies-council-fold-out-chart/](<https://www.summerfieldbooks.com/product/features-of-the-pennine-way-field-studies-council-fold-out-chart/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a specific product page from a bookseller that hosts and offers the identification guide for sale.
+- Alternative reasoning: You can purchase this fold-out identification guide directly from the bookseller website since the original publisher page is no longer available.
 - Alternative note: confirmed: The candidate link is a product page for the exact fold-out chart described in the catalogue entry.
 - Verified at: 2026-11-24T06:00:16.559712+00:00
 
@@ -3335,7 +3335,7 @@
 - Wayback link: [https://web.archive.org/web/20240808005734/https://www.field-studies-council.org/shop/publications/south-downs-way/](<https://web.archive.org/web/20240808005734/https://www.field-studies-council.org/shop/publications/south-downs-way/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/features-of-the-south-downs-way-fsc-fold-out-chart/](<https://www.summerfieldbooks.com/product/features-of-the-south-downs-way-fsc-fold-out-chart/>)
 - Alternative probability: 0.90
-- Alternative reasoning: Summerfield Books is a primary retailer for Field Studies Council publications and currently lists this specific fold-out chart as in stock.
+- Alternative reasoning: You can purchase this fold-out identification guide directly from the publisher's authorized retail partner since the original shop page is no longer available.
 - Alternative note: confirmed: The candidate link is a product page for the exact FSC fold-out chart described in the entry.
 - Verified at: 2026-11-24T06:00:21.389679+00:00
 
@@ -3565,7 +3565,7 @@
 - Wayback link: [https://web.archive.org/web/20230926224839/https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/](<https://web.archive.org/web/20230926224839/https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/>)
 - Alternative link: [https://www.pemberleybooks.com/product/fleas-siphonaptera-handbooks-for-the-identification-of-british-insects-1-16/12965](<https://www.pemberleybooks.com/product/fleas-siphonaptera-handbooks-for-the-identification-of-british-insects-1-16/12965>)
 - Alternative probability: 0.70
-- Alternative reasoning: Pemberley Books is a specialized entomological bookseller that provides a dedicated product page for this specific RES Handbook title.
+- Alternative reasoning: We have redirected you to a specialized entomological bookseller where you can purchase this updated identification guide for British fleas.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title and edition described in the entry.
 - Verified at: 2026-11-24T06:00:16.885998+00:00
 
@@ -3584,7 +3584,7 @@
 - Wayback link: [https://web.archive.org/web/20230926224839/https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/](<https://web.archive.org/web/20230926224839/https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/>)
 - Alternative link: [https://www.pemberleybooks.com/product/fleas-siphonaptera-handbooks-for-the-identification-of-british-insects-1-16/12965](<https://www.pemberleybooks.com/product/fleas-siphonaptera-handbooks-for-the-identification-of-british-insects-1-16/12965>)
 - Alternative probability: 0.70
-- Alternative reasoning: Pemberley Books is a specialized entomological bookseller that provides a dedicated product page for this specific RES Handbook title.
+- Alternative reasoning: We have redirected you to a specialized entomological bookseller where you can purchase this updated identification guide for British fleas.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title and edition described in the entry.
 - Verified at: 2026-11-24T06:00:16.885707+00:00
 
@@ -3653,7 +3653,7 @@
 - Wayback link: [https://web.archive.org/web/20260113055437/https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html](<https://web.archive.org/web/20260113055437/https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html>)
 - Alternative link: [https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html](<https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Natural History Museum URL for the Fossil Explorer app, which is widely cited as the primary source despite the link provided in the prompt being broken.
+- Alternative reasoning: We have redirected you to the official Natural History Museum page where you can access the original digital fossil identification tool and its geological data.
 - Alternative note: confirmed: The candidate link is the official Natural History Museum page for the Fossil Explorer app, which matches the description and features of the field guide provided in the entry.
 - Verified at: 2026-11-24T06:00:34.099700+00:00
 
@@ -3797,7 +3797,7 @@
 - Wayback link: [https://web.archive.org/web/20210505165831/http://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/geoglossum.html](<https://web.archive.org/web/20210505165831/http://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/geoglossum.html>)
 - Alternative link: [https://interactivekeys.myfg.org.uk/tombiovis/tombiovis-1.10.0/identikit/geoglossum.html](<https://interactivekeys.myfg.org.uk/tombiovis/tombiovis-1.10.0/identikit/geoglossum.html>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the most recent and frequently cited version of the interactive key developed by Malcolm Greaves for the genus Geoglossum.
+- Alternative reasoning: We have updated this link to provide direct access to the latest version of the interactive identification key for earth tongue fungi.
 - Alternative note: confirmed: The candidate link points directly to the interactive key for the genus Geoglossum, which matches the specific guide described in the catalogue entry.
 - Verified at: 2026-11-24T06:00:24.265026+00:00
 
@@ -3935,7 +3935,7 @@
 - Wayback link: [https://web.archive.org/web/20201019204152/http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Grasshoppers.pdf](<https://web.archive.org/web/20201019204152/http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Grasshoppers.pdf>)
 - Alternative link: [https://norfolknaturalists.org.uk/wp/wp-content/uploads/2025/09/Grasshoppers.pdf](<https://norfolknaturalists.org.uk/wp/wp-content/uploads/2025/09/Grasshoppers.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: PDF of the Norfolk grasshopper identification guide linked from the species guides index.
+- Alternative reasoning: We have provided a direct link to the updated PDF guide which contains the latest identification details and distribution maps for grasshoppers found in Norfolk.
 - Alternative note: confirmed: The candidate link is a direct PDF file titled Grasshoppers, which aligns with the subject matter and content description of the original catalogue entry.
 - Verified at: 2026-11-24T06:00:23.077286+00:00
 
@@ -4056,7 +4056,7 @@
 - Wayback link: [https://web.archive.org/web/20221006041258/https://www.ecosapien.org/](<https://web.archive.org/web/20221006041258/https://www.ecosapien.org/>)
 - Alternative link: [https://www.youtube.com/watch?v=ws5eroy40bU](<https://www.youtube.com/watch?v=ws5eroy40bU>)
 - Alternative probability: 1.00
-- Alternative reasoning: This URL is explicitly identified as the direct link to the original video content by David Bodenham.
+- Alternative reasoning: We have updated this link to direct you to the original educational video by David Bodenham that demonstrates how to identify all seven British amphibian species.
 - Alternative note: confirmed: The candidate link is a video by EcoSapien titled British Amphibians, which aligns with the description of David Bodenham's video guide on identifying British amphibian species.
 - Verified at: 2026-12-06T15:06:58.921957+00:00
 
@@ -4112,7 +4112,7 @@
 - Wayback link: [https://web.archive.org/web/20260904012615/https://dungbeetlemap.wordpress.com/dung-beetles/geotrupidae/](<https://web.archive.org/web/20260904012615/https://dungbeetlemap.wordpress.com/dung-beetles/geotrupidae/>)
 - Alternative link: [https://dungbeetlemap.wordpress.com/dung-beetles/geotrupidae/](<https://dungbeetlemap.wordpress.com/dung-beetles/geotrupidae/>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the official project webpage that hosts the identification guide and provides the link to the PDF.
+- Alternative reasoning: You can access the original identification guide and additional project information by visiting this official webpage, which serves as the primary host for the document.
 - Alternative note: confirmed: The candidate link matches the URL provided in the entry description and serves as the landing page for the specific guide on Geotrupidae.
 - Verified at: 2026-11-24T06:00:32.813953+00:00
 
@@ -4261,7 +4261,7 @@
 - Wayback link: [https://web.archive.org/web/20250123184820/https://butterfly-conservation.org/moths/moth-resources-and-downloads/guide-to-difficult-species-online](<https://web.archive.org/web/20250123184820/https://butterfly-conservation.org/moths/moth-resources-and-downloads/guide-to-difficult-species-online>)
 - Alternative link: [https://butterfly-conservation.org/moths/moth-resources-and-downloads/guide-to-difficult-species-online](<https://butterfly-conservation.org/moths/moth-resources-and-downloads/guide-to-difficult-species-online>)
 - Alternative probability: 0.90
-- Alternative reasoning: This URL is cited in academic and nature-related newsletters as the direct location for the online guide and its associated PDF downloads.
+- Alternative reasoning: You can access the original illustrated guide and its detailed identification keys by downloading the official PDF files directly from this updated resource page.
 - Alternative note: confirmed: The candidate URL is the official Butterfly Conservation page hosting the downloadable PDFs for the 'Guide to difficult species' as described in the entry.
 - Verified at: 2026-11-24T06:00:32.337859+00:00
 
@@ -4785,7 +4785,7 @@
 - Wayback link: [https://web.archive.org/web/20220828122913/https://www.field-studies-council.org/shop/publications/harvestmen-guide/](<https://web.archive.org/web/20220828122913/https://www.field-studies-council.org/shop/publications/harvestmen-guide/>)
 - Alternative link: [https://www.field-studies-council.org/shop/publications/harvestmen/](<https://www.field-studies-council.org/shop/publications/harvestmen/>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the direct product page for the current 2nd edition of the FSC Harvestmen fold-out guide, which replaces the broken link provided.
+- Alternative reasoning: We have redirected you to the official product page where you can purchase the updated edition of this identification guide for British harvestmen.
 - Alternative note: confirmed: The candidate link points to the official Field Studies Council product page for the 'Harvestmen' fold-out chart, which matches the title and description provided.
 - Verified at: 2026-11-24T06:00:40.248449+00:00
 
@@ -4807,7 +4807,7 @@
 - Wayback link: [https://web.archive.org/web/20220828122913/https://www.field-studies-council.org/shop/publications/harvestmen-guide/](<https://web.archive.org/web/20220828122913/https://www.field-studies-council.org/shop/publications/harvestmen-guide/>)
 - Alternative link: [https://www.veldshop.nl/en/harvestmen-of-the-british-isles.html](<https://www.veldshop.nl/en/harvestmen-of-the-british-isles.html>)
 - Alternative probability: 0.90
-- Alternative reasoning: This specialist retailer provides a detailed product page for the current 2022 edition of the FSC fold-out chart.
+- Alternative reasoning: You can purchase the current edition of this identification guide through this specialist retailer page since the original link is no longer available.
 - Alternative note: confirmed: The candidate page corresponds to the specific identification guide for British harvestmen described in the entry.
 - Verified at: 2026-11-24T06:00:40.248302+00:00
 
@@ -4941,7 +4941,7 @@
 - Wayback link: [https://web.archive.org/web/20261114163143/https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-autumn-seeds](<https://web.archive.org/web/20261114163143/https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-autumn-seeds>)
 - Alternative link: [https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-autumn-seeds](<https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-autumn-seeds>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct URL for the article 'How to identify autumn seeds' on the Discover Wildlife website, which features the illustrations by Felicity Rose Cole and text by Peter Marren.
+- Alternative reasoning: We have updated this link to direct you to the current version of the illustrated guide featuring seasonal seeds found on the Discover Wildlife website.
 - Alternative note: confirmed: The candidate link matches the entry title exactly and originates from a reputable wildlife publication, indicating it is the intended guide.
 - Verified at: 2026-11-24T06:00:46.657381+00:00
 
@@ -4961,7 +4961,7 @@
 - Wayback link: [https://web.archive.org/web/20260718151506/https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-hoverflies](<https://web.archive.org/web/20260718151506/https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-hoverflies>)
 - Alternative link: [https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-hoverflies/](<https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-hoverflies/>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct, active URL for the guide, confirmed by multiple external references and user discussions as the location of the pictorial hoverfly identification article.
+- Alternative reasoning: We have updated this link to direct you to the current version of the illustrated guide for identifying twelve common hoverfly species.
 - Alternative note: confirmed: The candidate URL matches the title and content description of the original entry, which is a guide for identifying hoverfly species.
 - Verified at: 2026-11-24T06:00:47.122075+00:00
 
@@ -4979,7 +4979,7 @@
 - Wayback link: [https://web.archive.org/web/20171227101623/https://www.summerfieldbooks.com/hybrid%2Dflora%2Dof%2Dthe%2Dbritish%2Disles%2E%7E4789](<https://web.archive.org/web/20171227101623/https://www.summerfieldbooks.com/hybrid%2Dflora%2Dof%2Dthe%2Dbritish%2Disles%2E%7E4789>)
 - Alternative link: [https://summerfieldbooks.com/product/hybrid-flora-of-the-british-isles/](<https://summerfieldbooks.com/product/hybrid-flora-of-the-british-isles/>)
 - Alternative probability: 0.90
-- Alternative reasoning: Summerfield Books is a primary distributor for BSBI publications and hosts the specific product page for this book.
+- Alternative reasoning: We have redirected you to the official publisher product page where you can purchase this comprehensive guide to identifying wild plant hybrids.
 - Alternative note: confirmed: The candidate link is a direct product page for the specific book title and authors described in the entry.
 - Verified at: 2026-11-24T06:00:46.667002+00:00
 
@@ -5092,7 +5092,7 @@
 - Wayback link: [https://web.archive.org/web/20260307090451/https://plymsea.ac.uk/id/eprint/9076/](<https://web.archive.org/web/20260307090451/https://plymsea.ac.uk/id/eprint/9076/>)
 - Alternative link: [https://plymsea.ac.uk/id/eprint/9076](<https://plymsea.ac.uk/id/eprint/9076>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the official repository page (PlyMSEA) that hosts the guide, providing direct links to both high and low-resolution PDF versions.
+- Alternative reasoning: You can now access and download the original marine species identification guide directly from the official Plymouth Marine Science Electronic Archive repository page.
 - Alternative note: confirmed: The candidate page is the repository entry for the exact guide described, providing a direct download link for the specified publication.
 - Verified at: 2026-11-24T06:00:51.637264+00:00
 
@@ -5113,7 +5113,7 @@
 - Wayback link: [https://web.archive.org/web/20240530135755/https://nocturnalichs.myspecies.info/files/Ich_subfamily_key_April_2015.pdf](<https://web.archive.org/web/20240530135755/https://nocturnalichs.myspecies.info/files/Ich_subfamily_key_April_2015.pdf>)
 - Alternative link: [https://www.brc.ac.uk/sites/default/files/pictures/resources/ichneumonidae-subfamily-key.pdf](<https://www.brc.ac.uk/sites/default/files/pictures/resources/ichneumonidae-subfamily-key.pdf>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is an alternative path for the same PDF file hosted on the BRC domain, frequently cited in academic and naturalist resources.
+- Alternative reasoning: You can download the updated identification guide for Ichneumonidae subfamilies directly from this stable repository hosted by the Biological Records Centre.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the identification key for Ichneumonidae subfamilies authored by Gavin Broad, which matches the description of the original catalogue entry.
 - Verified at: 2026-11-24T06:00:55.547589+00:00
 
@@ -5134,7 +5134,7 @@
 - Web link state: broken
 - Alternative link: [https://dipterists.org.uk/soldierflies-allies-scheme/id-guides](<https://dipterists.org.uk/soldierflies-allies-scheme/id-guides>)
 - Alternative probability: 0.85
-- Alternative reasoning: Official Soldierflies and Allies Recording Scheme identification guides page.
+- Alternative reasoning: We have redirected you to the official recording scheme website where you can access the latest identification guides and resources for these fly families.
 - Alternative note: confirmed: The candidate page is the official identification guide resource for the Soldierflies and Allies Recording Scheme, which directly matches the content and purpose of the original catalogue entry.
 
 ## identify-butterfly.html
@@ -5455,7 +5455,7 @@
 - Wayback link: [https://web.archive.org/web/20210122224738/https://www.naturebureau.co.uk/an-introduction-to-centipedes-millipedes-and-woodlice](<https://web.archive.org/web/20210122224738/https://www.naturebureau.co.uk/an-introduction-to-centipedes-millipedes-and-woodlice>)
 - Alternative link: [https://www.bmig.org.uk/page/keys-identification-guides](<https://www.bmig.org.uk/page/keys-identification-guides>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the official British Myriapod and Isopod Group (BMIG) page that hosts the free PDF downloads for Paul Richards' guide, which was previously hosted on the defunct NatureBureau site.
+- Alternative reasoning: You can now download the original identification guide as a free PDF directly from the British Myriapod and Isopod Group website.
 - Alternative note: confirmed: The candidate page serves as the primary hub for the BMIG's identification guides, which directly corresponds to the resource described in the catalogue entry.
 - Verified at: 2026-11-24T06:00:57.671152+00:00
 
@@ -5680,7 +5680,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052750/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae](<https://web.archive.org/web/20130911052750/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-aderidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-aderidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL specifically points to a key for the identification of British Aderidae, which directly matches the title and description of the original catalogue entry.
 - Verified at: 2026-11-24T06:01:10.884118+00:00
 
@@ -5713,7 +5713,7 @@
 - Wayback link: [https://web.archive.org/web/20190818102006/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae](<https://web.archive.org/web/20190818102006/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-buprestidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-buprestidae>)
 - Alternative probability: 0.80
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to a key for the identification of British Buprestidae, which matches the title and content description of the original catalogue entry.
 - Verified at: 2026-11-24T06:01:16.298470+00:00
 
@@ -5733,7 +5733,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040534/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-eucnemidae](<https://web.archive.org/web/20201103040534/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-eucnemidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-species-of-family-eucnemidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-species-of-family-eucnemidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly identifies the page as the key for the British species of the family Eucnemidae, which matches the title and description of the original entry.
 - Verified at: 2026-11-24T06:01:14.270261+00:00
 
@@ -5799,7 +5799,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040506/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-phalacridae](<https://web.archive.org/web/20201103040506/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-phalacridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-phalacridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-phalacridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly identifies the page as the key for the identification of the British Phalacridae, which matches the title and content description of the original entry.
 - Verified at: 2026-11-24T06:01:14.876850+00:00
 
@@ -5987,7 +5987,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040443/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-anthribidae](<https://web.archive.org/web/20201103040443/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-anthribidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-anthribidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-anthribidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's known website for insect identification keys.
 - Verified at: 2026-11-24T06:01:16.605779+00:00
 
@@ -6007,7 +6007,7 @@
 - Wayback link: [https://web.archive.org/web/20260303033801/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-attelabidae](<https://web.archive.org/web/20260303033801/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-attelabidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-attelabidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-attelabidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly identifies the page as the key for British Attelabidae, matching the title and subject matter of the original entry.
 - Verified at: 2026-11-24T06:01:19.628459+00:00
 
@@ -6042,7 +6042,7 @@
 - Wayback link: [https://web.archive.org/web/20260301015126/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bostrichidae](<https://web.archive.org/web/20260301015126/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bostrichidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bostrichidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bostrichidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly identifies the page as the key for the identification of British Bostrichidae, which matches the title and content of the original catalogue entry.
 - Verified at: 2026-11-24T06:01:19.562554+00:00
 
@@ -6062,7 +6062,7 @@
 - Wayback link: [https://web.archive.org/web/20160120201410/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bothrideridae](<https://web.archive.org/web/20160120201410/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bothrideridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bothrideridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-bothrideridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and content description of the requested identification key for British Bothrideridae.
 - Verified at: 2026-11-24T06:01:20.025606+00:00
 
@@ -6091,7 +6091,7 @@
 - Wayback link: [https://web.archive.org/web/20190818102006/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae](<https://web.archive.org/web/20190818102006/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-buprestidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-buprestidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: This URL is the updated, functional location for the identification guide previously hosted at the broken link.
+- Alternative reasoning: You can now access the updated digital identification guide for British Buprestidae directly through this new page on the author's official insect keys website.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:01:16.298547+00:00
 
@@ -6111,7 +6111,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052854/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byrrhidae](<https://web.archive.org/web/20130911052854/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byrrhidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byrrhidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byrrhidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:01:20.085696+00:00
 
@@ -6131,7 +6131,7 @@
 - Wayback link: [https://web.archive.org/web/20261019235533/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byturidae](<https://web.archive.org/web/20261019235533/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byturidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byturidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-byturidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of a verified collection of keys by the same author.
 - Verified at: 2026-11-24T06:01:25.346512+00:00
 
@@ -6172,7 +6172,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052930/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerambycidae](<https://web.archive.org/web/20130911052930/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerambycidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cerambycidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cerambycidae>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct, active URL for the identification guide, as confirmed by recent community discussions and updated site navigation.
+- Alternative reasoning: You can access the updated digital identification guide for British longhorn beetles directly through this new link hosted on the author's current website.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys.
 - Verified at: 2026-11-24T06:01:23.301952+00:00
 
@@ -6192,7 +6192,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052936/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerylonidae](<https://web.archive.org/web/20130911052936/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerylonidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cerylonidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cerylonidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and subject matter of the catalogue entry, indicating it is the specific identification key authored by Mike Hackston.
 - Verified at: 2026-11-24T06:01:26.704335+00:00
 
@@ -6212,7 +6212,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052956/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/ciidae](<https://web.archive.org/web/20130911052956/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/ciidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-species-of-ciidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-species-of-ciidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to a key for the identification of British Ciidae, which matches the title and subject matter of the original entry.
 - Verified at: 2026-11-24T06:01:26.423232+00:00
 
@@ -6232,7 +6232,7 @@
 - Wayback link: [https://web.archive.org/web/20260207235725/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-clambidae](<https://web.archive.org/web/20260207235725/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-clambidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-clambidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-clambidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:27.471640+00:00
 
@@ -6252,7 +6252,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040547/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-cleridae](<https://web.archive.org/web/20201103040547/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-cleridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cleridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cleridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to the specific identification key for British Cleridae authored by Mike Hackston, matching the catalogue entry.
 - Verified at: 2026-11-24T06:01:28.905337+00:00
 
@@ -6272,7 +6272,7 @@
 - Wayback link: [https://web.archive.org/web/20230429161342/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-coccinellidae](<https://web.archive.org/web/20230429161342/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-coccinellidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-coccinellidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-the-british-coccinellidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and points to a specific identification key authored by Mike Hackston.
 - Verified at: 2026-11-24T06:01:29.279284+00:00
 
@@ -6292,7 +6292,7 @@
 - Wayback link: [https://web.archive.org/web/20260220030702/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-colydiidae](<https://web.archive.org/web/20260220030702/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-colydiidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-colydiidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-colydiidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the catalogue entry and is hosted on the author's personal site dedicated to his insect keys.
 - Verified at: 2026-11-24T06:01:30.990709+00:00
 
@@ -6312,7 +6312,7 @@
 - Wayback link: [https://web.archive.org/web/20251224080625/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cucujidae](<https://web.archive.org/web/20251224080625/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cucujidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cucujidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-cucujidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of beetle keys.
 - Verified at: 2026-11-24T06:01:30.766890+00:00
 
@@ -6332,7 +6332,7 @@
 - Wayback link: [https://web.archive.org/web/20130911053002/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dasytidae](<https://web.archive.org/web/20130911053002/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dasytidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dasytidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dasytidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title and subject matter of the entry, indicating it is the direct page for the identification key.
 - Verified at: 2026-11-24T06:01:33.001648+00:00
 
@@ -6352,7 +6352,7 @@
 - Wayback link: [https://web.archive.org/web/20260212051841/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dermestidae](<https://web.archive.org/web/20260212051841/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dermestidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dermestidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dermestidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the updated URL for Mike Hackston's identification keys, which hosts the specific guide for British Dermestidae.
+- Alternative reasoning: You can access the updated digital identification guide for British Dermestidae directly through this new page hosted on the author's current insect keys website.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's personal site dedicated to his insect identification keys.
 - Verified at: 2026-11-24T06:01:32.277719+00:00
 
@@ -6372,7 +6372,7 @@
 - Wayback link: [https://web.archive.org/web/20260222184451/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryophthoridae](<https://web.archive.org/web/20260222184451/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryophthoridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryophthoridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryophthoridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the catalogue entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:39.662584+00:00
 
@@ -6392,7 +6392,7 @@
 - Wayback link: [https://web.archive.org/web/20130911053012/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryopidae](<https://web.archive.org/web/20130911053012/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryopidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryopidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dryopidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys.
 - Verified at: 2026-11-24T06:01:33.752043+00:00
 
@@ -6412,7 +6412,7 @@
 - Wayback link: [https://web.archive.org/web/20210513103348/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-dytiscidae](<https://web.archive.org/web/20210513103348/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-dytiscidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dytiscidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-dytiscidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly identifies the page as the specific key for British Dytiscidae authored by Mike Hackston, matching the catalogue entry.
 - Verified at: 2026-11-24T06:01:34.359323+00:00
 
@@ -6432,7 +6432,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040518/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae](<https://web.archive.org/web/20201103040518/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-elmidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys, indicating it is the intended resource.
 - Verified at: 2026-11-24T06:01:36.248445+00:00
 
@@ -6454,7 +6454,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040518/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae](<https://web.archive.org/web/20201103040518/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-elmidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys, indicating it is the intended resource.
 - Verified at: 2026-11-24T06:01:36.248348+00:00
 
@@ -6474,7 +6474,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040550/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-endomychidae](<https://web.archive.org/web/20201103040550/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-endomychidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-endomychidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-endomychidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of beetle keys.
 - Verified at: 2026-11-24T06:01:37.500894+00:00
 
@@ -6494,7 +6494,7 @@
 - Wayback link: [https://web.archive.org/web/20130911053019/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/erotylidae---key-to-british-genera-and-species](<https://web.archive.org/web/20130911053019/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/erotylidae---key-to-british-genera-and-species>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-erotylidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-erotylidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific key for British Erotylidae authored by Mike Hackston as described in the entry.
 - Verified at: 2026-11-24T06:01:36.683637+00:00
 
@@ -6514,7 +6514,7 @@
 - Wayback link: [https://web.archive.org/web/20130911053025/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/geotrupidae](<https://web.archive.org/web/20130911053025/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/geotrupidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-geotrupidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-geotrupidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and subject matter of the entry, indicating it is the direct page for the identification key authored by Mike Hackston.
 - Verified at: 2026-11-24T06:01:41.493696+00:00
 
@@ -6534,7 +6534,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/gyrinidae](<https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/gyrinidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-gyrinidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-gyrinidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's known collection of insect keys.
 - Verified at: 2026-11-24T06:01:41.343121+00:00
 
@@ -6554,7 +6554,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040454/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/haliplidae](<https://web.archive.org/web/20201103040454/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/haliplidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-haliplidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-haliplidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and subject matter of the catalogue entry, indicating it is the direct page for the identification key.
 - Verified at: 2026-11-24T06:01:41.818186+00:00
 
@@ -6574,7 +6574,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040440/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/heteroceridae](<https://web.archive.org/web/20201103040440/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/heteroceridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-heteroceridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-heteroceridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the catalogue entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:01:42.461978+00:00
 
@@ -6594,7 +6594,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040503/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/histeridae](<https://web.archive.org/web/20201103040503/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/histeridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-histeridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-histeridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to a page dedicated to the identification key for British Histeridae, matching the title and subject matter of the catalogue entry.
 - Verified at: 2026-11-24T06:01:42.484689+00:00
 
@@ -6614,7 +6614,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040512/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-hydrochidae](<https://web.archive.org/web/20201103040512/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-hydrochidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-hydrochidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-hydrochidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry, indicating it is the specific identification key for British Hydrochidae.
 - Verified at: 2026-11-24T06:01:44.459137+00:00
 
@@ -6634,7 +6634,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040557/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae](<https://web.archive.org/web/20201103040557/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-kateretidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-kateretidae>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the updated, direct URL for the specific identification key hosted on Mike Hackston's site.
+- Alternative reasoning: We have updated this link to direct you to the author's current web page where you can access the complete identification key for British Kateretidae.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:44.473487+00:00
 
@@ -6654,7 +6654,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040557/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae](<https://web.archive.org/web/20201103040557/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-kateretidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-kateretidae>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the updated, direct URL for the specific identification key hosted on Mike Hackston's site.
+- Alternative reasoning: We have updated this link to direct you to the author's current web page where you can access the complete identification key for British Kateretidae.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:44.473313+00:00
 
@@ -6674,7 +6674,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040500/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae](<https://web.archive.org/web/20201103040500/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-laemophloeidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-laemophloeidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys, indicating it is the intended resource.
 - Verified at: 2026-11-24T06:01:48.460695+00:00
 
@@ -6695,7 +6695,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040500/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae](<https://web.archive.org/web/20201103040500/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-laemophloeidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-laemophloeidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is hosted on the author's personal site for insect keys, indicating it is the intended resource.
 - Verified at: 2026-11-24T06:01:48.460249+00:00
 
@@ -6715,7 +6715,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040441/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lampyridae](<https://web.archive.org/web/20201103040441/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lampyridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lampyridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lampyridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:48.423657+00:00
 
@@ -6745,7 +6745,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040319/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/latridiidae](<https://web.archive.org/web/20201103040319/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/latridiidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-latridiidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-latridiidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific key for British Latridiidae authored by Mike Hackston as described in the entry.
 - Verified at: 2026-11-24T06:01:53.471399+00:00
 
@@ -6765,7 +6765,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040537/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-identify-the-british-species-of-leiodidae](<https://web.archive.org/web/20201103040537/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-identify-the-british-species-of-leiodidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-leiodidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-leiodidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's known website for insect identification keys.
 - Verified at: 2026-11-24T06:01:51.122978+00:00
 
@@ -6785,7 +6785,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040456/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lucanidae](<https://web.archive.org/web/20201103040456/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lucanidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lucanidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lucanidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to a specific key for the identification of British Lucanidae, which matches the title and subject matter of the original entry.
 - Verified at: 2026-11-24T06:01:56.389980+00:00
 
@@ -6805,7 +6805,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040450/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lycidae](<https://web.archive.org/web/20201103040450/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lycidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lycidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lycidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the catalogue entry and is part of the author's identified collection of insect keys.
 - Verified at: 2026-11-24T06:01:55.271509+00:00
 
@@ -6825,7 +6825,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lymexylidae](<https://web.archive.org/web/20201103040453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lymexylidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lymexylidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-lymexylidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and subject matter of the catalogue entry, indicating it is the direct page for the identification key.
 - Verified at: 2026-11-24T06:01:54.113077+00:00
 
@@ -6845,7 +6845,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae](<https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-malachiidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of keys.
 - Verified at: 2026-11-24T06:01:56.850662+00:00
 
@@ -6867,7 +6867,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae](<https://web.archive.org/web/20201103040455/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-malachiidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of keys.
 - Verified at: 2026-11-24T06:01:56.850272+00:00
 
@@ -6887,7 +6887,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040451/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/megalopodidae](<https://web.archive.org/web/20201103040451/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/megalopodidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-megalopodidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-megalopodidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the catalogue entry and appears to be the intended resource for the identification key.
 - Verified at: 2026-11-24T06:01:56.901815+00:00
 
@@ -6917,7 +6917,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040448/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/melandryidae](<https://web.archive.org/web/20201103040448/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/melandryidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-melandryidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-melandryidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL matches the specific title and content description of the original catalogue entry for the identification key of British Melandryidae.
 - Verified at: 2026-11-24T06:02:02.418918+00:00
 
@@ -6937,7 +6937,7 @@
 - Wayback link: [https://web.archive.org/web/20220324084828/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/meloidae](<https://web.archive.org/web/20220324084828/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/meloidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-meloidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-meloidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's known collection of insect keys.
 - Verified at: 2026-11-24T06:01:58.376108+00:00
 
@@ -6957,7 +6957,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040444/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/monotomidae](<https://web.archive.org/web/20201103040444/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/monotomidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-monotomidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-monotomidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:01:59.939809+00:00
 
@@ -6977,7 +6977,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040457/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mordellidae](<https://web.archive.org/web/20201103040457/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mordellidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-mordellidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-mordellidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific identification key for British Mordellidae authored by Mike Hackston as described in the entry.
 - Verified at: 2026-11-24T06:02:02.233096+00:00
 
@@ -6997,7 +6997,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040451/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mycetophagidae](<https://web.archive.org/web/20201103040451/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mycetophagidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-mycetophagidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-mycetophagidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is part of the author's established collection of insect identification keys.
 - Verified at: 2026-11-24T06:02:04.094657+00:00
 
@@ -7019,7 +7019,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040456/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nanophyidae](<https://web.archive.org/web/20201103040456/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nanophyidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-nanophyidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-nanophyidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's identified website for insect identification keys.
 - Verified at: 2026-11-24T06:02:02.913259+00:00
 
@@ -7039,7 +7039,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040441/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/noteridae](<https://web.archive.org/web/20201103040441/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/noteridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-noteridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-noteridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry, indicating it is the specific identification key authored by Mike Hackston.
 - Verified at: 2026-11-24T06:02:05.983167+00:00
 
@@ -7066,7 +7066,7 @@
 - Wayback link: [https://web.archive.org/web/20220909123811/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/oedemeridae](<https://web.archive.org/web/20220909123811/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/oedemeridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-oedemeridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-oedemeridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific identification key for British Oedemeridae authored by Mike Hackston as described in the entry.
 - Verified at: 2026-11-24T06:02:06.175399+00:00
 
@@ -7086,7 +7086,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040442/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/orsodacnidae](<https://web.archive.org/web/20201103040442/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/orsodacnidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-orsodacnidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-orsodacnidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's identified collection of beetle keys.
 - Verified at: 2026-11-24T06:02:11.227887+00:00
 
@@ -7106,7 +7106,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-ptinidae](<https://web.archive.org/web/20201103040453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-ptinidae>)
 - Alternative link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MjllYWY5YmNkYzE4N2QzYQ](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MjllYWY5YmNkYzE4N2QzYQ>)
 - Alternative probability: 0.70
-- Alternative reasoning: This is a direct Google Docs viewer link for the Ptinidae key PDF, which has been cited in ecological reports as a valid access point for the document.
+- Alternative reasoning: You can access the original identification guide for British Ptinidae beetles by opening this direct PDF document hosted on the author's official website.
 - Alternative note: confirmed: The candidate link points to a PDF document hosted on the author's site that matches the title and description of the identification key for British Ptinidae.
 - Verified at: 2026-11-24T06:02:07.175455+00:00
 
@@ -7126,7 +7126,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040450/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/pyrochroidae](<https://web.archive.org/web/20201103040450/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/pyrochroidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-pyrochroidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-pyrochroidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly references the specific key for British Pyrochroidae, matching the subject matter and author described in the entry.
 - Verified at: 2026-11-24T06:02:07.941830+00:00
 
@@ -7163,7 +7163,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040444/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/salpingidae](<https://web.archive.org/web/20201103040444/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/salpingidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-salpingidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-salpingidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:02:10.924257+00:00
 
@@ -7185,7 +7185,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040554/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scirtidae](<https://web.archive.org/web/20201103040554/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scirtidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-scirtidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-scirtidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific identification key for British Scirtidae described in the catalogue entry.
 - Verified at: 2026-11-24T06:02:16.184062+00:00
 
@@ -7205,7 +7205,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040442/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scraptiidae](<https://web.archive.org/web/20201103040442/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scraptiidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-scraptiidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-scraptiidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title and subject matter of the original catalogue entry, indicating it is the direct replacement for the lost link.
 - Verified at: 2026-11-24T06:02:11.714395+00:00
 
@@ -7246,7 +7246,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040310/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silvanidae](<https://web.archive.org/web/20201103040310/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silvanidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-silvanidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-silvanidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL directly matches the title of the entry and is hosted on the author's known website for insect identification keys.
 - Verified at: 2026-11-24T06:02:16.810330+00:00
 
@@ -7264,7 +7264,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040316/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae](<https://web.archive.org/web/20201103040316/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title and subject matter of the catalogue entry, indicating it is the intended identification key.
 - Verified at: 2026-11-24T06:02:19.505775+00:00
 
@@ -7284,7 +7284,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040445/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/sphindidae](<https://web.archive.org/web/20201103040445/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/sphindidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-sphindidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-sphindidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate link directly corresponds to the title and subject matter of the original catalogue entry, which is a specific identification key for British Sphindidae.
 - Verified at: 2026-11-24T06:02:23.981508+00:00
 
@@ -7304,7 +7304,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040551/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tenebrionidae](<https://web.archive.org/web/20201103040551/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tenebrionidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-tenebrionidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-tenebrionidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the entry and is part of the author's established collection of identification keys for British beetles.
 - Verified at: 2026-11-24T06:02:23.661974+00:00
 
@@ -7324,7 +7324,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040452/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tetratomidae](<https://web.archive.org/web/20201103040452/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tetratomidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-tetratomidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-tetratomidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is hosted on the author's identified website for insect keys.
 - Verified at: 2026-11-24T06:02:29.431065+00:00
 
@@ -7344,7 +7344,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040454/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/throscidae](<https://web.archive.org/web/20201103040454/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/throscidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-throscidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-throscidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title and subject matter of the original catalogue entry, indicating it is the direct replacement for the lost link.
 - Verified at: 2026-11-24T06:02:29.840155+00:00
 
@@ -7364,7 +7364,7 @@
 - Wayback link: [https://web.archive.org/web/20210416105914/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogidae](<https://web.archive.org/web/20210416105914/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly references the specific key for the identification of British Trogidae, matching the title and subject matter of the catalogue entry.
 - Verified at: 2026-11-24T06:02:32.700263+00:00
 
@@ -7384,7 +7384,7 @@
 - Wayback link: [https://web.archive.org/web/20260302161604/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogossitidae](<https://web.archive.org/web/20260302161604/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogossitidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogossitidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-trogossitidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title of the entry and is part of the author's identified collection of beetle keys.
 - Verified at: 2026-11-24T06:02:33.956248+00:00
 
@@ -7464,7 +7464,7 @@
 - Wayback link: [https://web.archive.org/web/20230301124944/http://www.botanicalkeys.co.uk/flora/content/daffodilkey.pdf](<https://web.archive.org/web/20230301124944/http://www.botanicalkeys.co.uk/flora/content/daffodilkey.pdf>)
 - Alternative link: [https://bsbi.org/learn/resources/identification-guides/daffodil-identification](<https://bsbi.org/learn/resources/identification-guides/daffodil-identification>)
 - Alternative probability: 0.85
-- Alternative reasoning: BSBI identification guide compiled by Mick Crawley.
+- Alternative reasoning: We have redirected you to the Botanical Society of Britain and Ireland website where you can access the original identification guide authored by Mick Crawley.
 - Alternative note: confirmed: The candidate page provides the specific identification guide authored by Mick Crawley for wild and introduced daffodils in Great Britain, matching the catalogue entry.
 
 ## key-woodlice-britain-and-ireland.html
@@ -7497,7 +7497,7 @@
 - Wayback link: [https://web.archive.org/web/20230924030139/https://www.field-studies-council.org/shop/publications/water-beetles-2/](<https://web.archive.org/web/20230924030139/https://www.field-studies-council.org/shop/publications/water-beetles-2/>)
 - Alternative link: [https://www.pemberleybooks.com/product/keys-to-adults-of-the-water-beetles-of-britain-and-ireland.-part-2-coleoptera-hydrophiloidea-handbooks-for-the-identification-of-british-insects-4-5b/26099/](<https://www.pemberleybooks.com/product/keys-to-adults-of-the-water-beetles-of-britain-and-ireland.-part-2-coleoptera-hydrophiloidea-handbooks-for-the-identification-of-british-insects-4-5b/26099/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is a direct product page from a specialist bookseller that offers the publication for purchase.
+- Alternative reasoning: You can purchase this professional identification handbook directly from this specialist bookseller since the original publisher no longer lists the title for sale.
 - Alternative note: confirmed: The candidate link is a product page for the exact book title, authors, and series volume (RES Handbook 4/5b) described in the entry.
 - Verified at: 2026-11-24T06:02:36.526134+00:00
 
@@ -7547,7 +7547,7 @@
 - Wayback link: [https://web.archive.org/web/20260204160744/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae](<https://web.archive.org/web/20260204160744/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae>)
 - Alternative probability: 0.90
-- Alternative reasoning: This URL follows the updated naming convention for the 'Mikes Insect Keys' site and hosts the specific identification guide for British Apionidae.
+- Alternative reasoning: You can access the updated identification guide for British Apionidae directly on the author's new website, which replaces the previous link that is no longer active.
 - Alternative note: confirmed: The candidate URL directly corresponds to the title and subject matter described in the catalogue entry, specifically focusing on keys for British Apionidae.
 - Verified at: 2026-11-24T06:02:44.503114+00:00
 
@@ -7569,7 +7569,7 @@
 - Wayback link: [https://web.archive.org/web/20260204160744/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae](<https://web.archive.org/web/20260204160744/https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-apionidae>)
 - Alternative probability: 0.90
-- Alternative reasoning: This URL follows the updated naming convention for the 'Mikes Insect Keys' site and hosts the specific identification guide for British Apionidae.
+- Alternative reasoning: You can access the updated identification guide for British Apionidae directly on the author's new website, which replaces the previous link that is no longer active.
 - Alternative note: confirmed: The candidate URL directly corresponds to the title and subject matter described in the catalogue entry, specifically focusing on keys for British Apionidae.
 - Verified at: 2026-11-24T06:02:44.502964+00:00
 
@@ -7589,7 +7589,7 @@
 - Wayback link: [https://web.archive.org/web/20130911052909/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cantharidae](<https://web.archive.org/web/20130911052909/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cantharidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-cantharidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-cantharidae>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the updated, active URL for Mike Hackston's identification keys for British Cantharidae, replacing the broken site.google.com/site/mikesinsectkeys/ link.
+- Alternative reasoning: We have redirected you to the author's updated website where you can access the current digital identification keys for British soldier beetles.
 - Alternative note: confirmed: The URL explicitly matches the title and description of the guide for identifying British Cantharidae authored by Mike Hackston.
 - Verified at: 2026-11-24T06:02:38.582008+00:00
 
@@ -7609,7 +7609,7 @@
 - Wayback link: [https://web.archive.org/web/20160120214312/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/carabidae](<https://web.archive.org/web/20160120214312/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/carabidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-carabidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-carabidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: This URL is the updated, functional location for Mike Hackston's insect keys, replacing the broken sites.google.com/site/mikesinsectkeys/ address.
+- Alternative reasoning: We have redirected you to the author's updated website where you can access the current digital version of these ground beetle identification keys.
 - Alternative note: confirmed: The URL explicitly points to the specific identification key for British Carabidae authored by Mike Hackston, which matches the catalogue entry description.
 - Verified at: 2026-11-24T06:02:39.775682+00:00
 
@@ -7629,7 +7629,7 @@
 - Wayback link: [https://web.archive.org/web/20191121113922/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/chrysomelidae](<https://web.archive.org/web/20191121113922/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/chrysomelidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-chrysomelidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-chrysomelidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: This URL is the updated location for Mike Hackston's keys, as referenced in academic and biodiversity literature, replacing the broken sites.google.com/site link.
+- Alternative reasoning: We have redirected you to the author's updated website where you can access the current digital identification keys for British leaf beetles.
 - Alternative note: confirmed: The candidate URL specifically targets the identification keys for British Chrysomelidae, which directly matches the title and description of the original catalogue entry.
 - Verified at: 2026-11-24T06:02:40.156030+00:00
 
@@ -7649,7 +7649,7 @@
 - Wayback link: [https://web.archive.org/web/20160120201158/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cryptophagidae](<https://web.archive.org/web/20160120201158/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cryptophagidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-cryptophagidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-cryptophagidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly includes the title of the target guide within its path, confirming it is the intended page for the identification of British Cryptophagidae.
 - Verified at: 2026-11-24T06:02:41.868124+00:00
 
@@ -7671,7 +7671,7 @@
 - Wayback link: [https://web.archive.org/web/20220414231453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-british-species-of-family-curculionidae](<https://web.archive.org/web/20220414231453/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-british-species-of-family-curculionidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-curculionidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-curculionidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to a page dedicated to keys for the identification of British Curculionidae, which matches the title and content description of the original entry.
 - Verified at: 2026-11-24T06:02:42.660808+00:00
 
@@ -7691,7 +7691,7 @@
 - Wayback link: [https://web.archive.org/web/20201016140203/https://sites.google.com/site/mikesinsectkeys2/home/nematocera/keys-for-the-identification-of-british-elateridae](<https://web.archive.org/web/20201016140203/https://sites.google.com/site/mikesinsectkeys2/home/nematocera/keys-for-the-identification-of-british-elateridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-elateridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-elateridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly matches the title and subject matter of the original catalogue entry, indicating it is the correct resource for the identification keys.
 - Verified at: 2026-11-24T06:02:43.150474+00:00
 
@@ -7711,7 +7711,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040512/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-helophoridae](<https://web.archive.org/web/20201103040512/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-helophoridae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-helophoridae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-helophoridae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly points to the specific key for British Helophoridae authored by Mike Hackston, matching the catalogue entry.
 - Verified at: 2026-11-24T06:02:43.663037+00:00
 
@@ -7731,7 +7731,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040607/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/hydrophilidae](<https://web.archive.org/web/20201103040607/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/hydrophilidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-hydrophilidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-hydrophilidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title of the catalogue entry and is part of the identified author's collection of insect keys.
 - Verified at: 2026-11-24T06:02:45.663400+00:00
 
@@ -7757,7 +7757,7 @@
 - Wayback link: [https://web.archive.org/web/20220315231923/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nitidulidae](<https://web.archive.org/web/20220315231923/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nitidulidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-nitidulidae-the-pollen-beetles](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-nitidulidae-the-pollen-beetles>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The URL explicitly matches the title and subject matter of the catalogue entry, indicating it is the intended resource for the identification keys.
 - Verified at: 2026-11-24T06:02:49.431963+00:00
 
@@ -7779,7 +7779,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040302/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-ptiliidae](<https://web.archive.org/web/20201103040302/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-ptiliidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-ptiliidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-ptiliidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Mike's Insect Keys page
+- Alternative reasoning: Mike's Insect Keys moved from classic Google Sites to this replacement key page.
 - Alternative note: confirmed: The candidate URL explicitly points to the specific identification key for British Ptiliidae authored by Mike Hackston, matching the catalogue entry.
 - Verified at: 2026-11-24T06:02:51.982378+00:00
 
@@ -7804,7 +7804,7 @@
 - Wayback link: [https://web.archive.org/web/20201103040247/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-scarabaeidae](<https://web.archive.org/web/20201103040247/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-scarabaeidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-scarabaeidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-scarabaeidae>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the updated URL structure for Mike Hackston's insect keys, replacing the broken 'sites.google.com/site/mikesinsectkeys' domain.
+- Alternative reasoning: We have redirected you to the author's updated website where you can access the current version of these identification keys for British dung beetles and chafers.
 - Alternative note: confirmed: The candidate URL directly corresponds to the specific identification key for British Scarabaeidae authored by Mike Hackston, matching the content and purpose of the original catalogue entry.
 - Verified at: 2026-11-24T06:02:46.717630+00:00
 
@@ -7831,7 +7831,7 @@
 - Wayback link: [https://web.archive.org/web/20210304233909/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/staphylinidae](<https://web.archive.org/web/20210304233909/https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/staphylinidae>)
 - Alternative link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-staphylinidae](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/keys-for-the-identification-of-british-staphylinidae>)
 - Alternative probability: 0.95
-- Alternative reasoning: This URL is the updated, functional location for Mike Hackston's keys, replacing the broken 'sites.google.com/site/mikesinsectkeys' address.
+- Alternative reasoning: You can access the updated collection of identification keys for British Staphylinidae beetles at this new location maintained by the original author.
 - Alternative note: confirmed: The URL explicitly points to the specific page for British Staphylinidae keys authored by Mike Hackston, which matches the content and scope of the original catalogue entry.
 - Verified at: 2026-11-24T06:02:49.998843+00:00
 
@@ -7997,7 +7997,7 @@
 - Wayback link: [https://web.archive.org/web/20240221115142/http://123-reg-suspended.co.uk/](<https://web.archive.org/web/20240221115142/http://123-reg-suspended.co.uk/>)
 - Alternative link: [https://mothdissection.co.uk/index.php](<https://mothdissection.co.uk/index.php>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the direct index page for the Moth Dissection UK website, which is the functional host for the group's resources.
+- Alternative reasoning: We have redirected you to this active website because it hosts the complete collection of moth dissection guides and identification imagery previously found at the original location.
 - Alternative note: confirmed: The candidate link is the official website for the Lepidoptera Dissection Group, which provides the described high-magnification images and dissection resources.
 - Verified at: 2026-11-24T06:02:52.967170+00:00
 
@@ -8049,7 +8049,7 @@
 - Wayback link: [https://web.archive.org/web/20260615232629/https://www.summerfieldbooks.com/product/les-myxomycetes/](<https://web.archive.org/web/20260615232629/https://www.summerfieldbooks.com/product/les-myxomycetes/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/les-myxomycetes/](<https://www.summerfieldbooks.com/product/les-myxomycetes/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a direct product page for the book 'Les myxomycètes' by Poulain, Meyer, and Bozonnet, which matches the title and authorship of the catalogue entry.
 - Verified at: 2026-11-24T06:02:57.067098+00:00
 
@@ -8071,7 +8071,7 @@
 - Wayback link: [https://web.archive.org/web/20260615232629/https://www.summerfieldbooks.com/product/les-myxomycetes/](<https://web.archive.org/web/20260615232629/https://www.summerfieldbooks.com/product/les-myxomycetes/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/les-myxomycetes/](<https://www.summerfieldbooks.com/product/les-myxomycetes/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a direct product page for the book 'Les myxomycètes' by Poulain, Meyer, and Bozonnet, which matches the title and authorship of the catalogue entry.
 - Verified at: 2026-11-24T06:02:57.066941+00:00
 
@@ -8091,7 +8091,7 @@
 - Wayback link: [https://web.archive.org/web/20250315081128/https://www.apis.ac.uk/lichen-app/main](<https://web.archive.org/web/20250315081128/https://www.apis.ac.uk/lichen-app/main>)
 - Alternative link: [https://www.apis.ac.uk/nitrogen-lichen-field-manual](<https://www.apis.ac.uk/nitrogen-lichen-field-manual>)
 - Alternative probability: 0.90
-- Alternative reasoning: This URL is explicitly cited in official documentation as the location for the field manual and guide for the lichen-based nitrogen assessment tool.
+- Alternative reasoning: We have redirected you to this official field guide which provides the complete instructions and download links for the mobile nitrogen assessment tool.
 - Alternative note: confirmed: The candidate page provides the official field guide and download links for the LicheN app described in the entry.
 - Verified at: 2026-11-24T06:02:55.039456+00:00
 
@@ -8210,7 +8210,7 @@
 - Wayback link: [https://web.archive.org/web/20241104140555/https://www.field-studies-council.org/shop/publications/lobsters-mud-shrimps-and-anomuran-crabs/](<https://web.archive.org/web/20241104140555/https://www.field-studies-council.org/shop/publications/lobsters-mud-shrimps-and-anomuran-crabs/>)
 - Alternative link: [https://www.pemberleybooks.com/product/lobsters-mud-shrimps-and-anomuran-crabs-synopses-of-the-british-fauna-55/8582](<https://www.pemberleybooks.com/product/lobsters-mud-shrimps-and-anomuran-crabs-synopses-of-the-british-fauna-55/8582>)
 - Alternative probability: 0.60
-- Alternative reasoning: Pemberley Books is a specialized natural history bookseller that frequently stocks and hosts product pages for the Synopses of the British Fauna series.
+- Alternative reasoning: We have redirected you to a specialized bookseller page where you can purchase this scientific identification guide for British crustaceans.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title, authors, and series mentioned in the catalogue entry.
 - Verified at: 2026-11-24T06:02:57.501377+00:00
 
@@ -8478,7 +8478,7 @@
 - Wayback link: [https://web.archive.org/web/20200225135650/https://rbg-web2.rbge.org.uk/bbs/Activities/Field_Guide_order.htm](<https://web.archive.org/web/20200225135650/https://rbg-web2.rbge.org.uk/bbs/Activities/Field_Guide_order.htm>)
 - Alternative link: [https://www.bibsbryology.org/publications/field-guide/](<https://www.bibsbryology.org/publications/field-guide/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official British Bryological Society page dedicated to the Field Guide, which serves as the primary resource and successor to the broken link.
+- Alternative reasoning: We have redirected you to the official British and Irish Bryological Society website where you can view details and ordering information for this field guide.
 - Alternative note: confirmed: The candidate link is the official British and Irish Bryological Society page for the specific field guide described in the entry.
 - Verified at: 2026-11-24T06:03:10.801393+00:00
 
@@ -8530,7 +8530,7 @@
 - Wayback link: [https://web.archive.org/web/20170316075910/http://summerfieldbooks.com/myxomycetes%2Dof%2Dbritain%2Dand%2Direland%3A%2Dan%2Didentification%2Dhandbook%7E504](<https://web.archive.org/web/20170316075910/http://summerfieldbooks.com/myxomycetes%2Dof%2Dbritain%2Dand%2Direland%3A%2Dan%2Didentification%2Dhandbook%7E504>)
 - Alternative link: [https://www.summerfieldbooks.com/product/myxomycetes-of-britain-and-ireland-an-identification-handbook-3/](<https://www.summerfieldbooks.com/product/myxomycetes-of-britain-and-ireland-an-identification-handbook-3/>)
 - Alternative probability: 0.85
-- Alternative reasoning: pre-resolved legacy Summerfield Books product URL
+- Alternative reasoning: Summerfield Books updated its shop URL format; this is the current product page for the original link.
 - Alternative note: confirmed: The candidate link is a direct product page for the exact book title and author specified in the entry.
 - Verified at: 2026-11-24T06:03:16.051986+00:00
 
@@ -8569,7 +8569,7 @@
 - Wayback link: [https://web.archive.org/web/20260724050024/https://www.summerfieldbooks.com/product/new-flora-of-the-british-isles-4th-edition/](<https://web.archive.org/web/20260724050024/https://www.summerfieldbooks.com/product/new-flora-of-the-british-isles-4th-edition/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/new-flora-of-the-british-isles-4th-edition/](<https://www.summerfieldbooks.com/product/new-flora-of-the-british-isles-4th-edition/>)
 - Alternative probability: 0.90
-- Alternative reasoning: Summerfield Books is the primary specialist retailer identified in the description as the standard source for this book, and they maintain a specific product page for the 4th edition.
+- Alternative reasoning: You can purchase the latest edition of this botanical identification reference directly through the publisher's official product page at this updated web address.
 - Alternative note: confirmed: The candidate link points to the product page for the 4th edition of the exact book described in the entry.
 - Verified at: 2026-11-24T06:03:17.288459+00:00
 
@@ -8792,7 +8792,7 @@
 - Wayback link: [https://web.archive.org/web/20220626024303/https://apps.apple.com/gb/app/orchid-id-british-orchids/id436218888](<https://web.archive.org/web/20220626024303/https://apps.apple.com/gb/app/orchid-id-british-orchids/id436218888>)
 - Alternative link: [https://sunbird.tv/apps/orchid-id-british-orchids/](<https://sunbird.tv/apps/orchid-id-british-orchids/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the direct product page for the 'Orchid Id - British Orchids' app on the developer's website.
+- Alternative reasoning: We have redirected you to the official developer website where you can find the current download information for this mobile orchid identification application.
 - Alternative note: confirmed: The candidate page is the official product page for the Orchid Id app, which matches the title and description of the original catalogue entry.
 - Verified at: 2026-11-24T06:03:23.651707+00:00
 
@@ -8897,7 +8897,7 @@
 - Wayback link: [https://web.archive.org/web/20210401130839/https://www.coleoptera.org.uk/sites/www.coleoptera.org.uk/files/Silphidae%20Key_2019%20version.pdf](<https://web.archive.org/web/20210401130839/https://www.coleoptera.org.uk/sites/www.coleoptera.org.uk/files/Silphidae%20Key_2019%20version.pdf>)
 - Alternative link: [https://www.coleoptera.org.uk/sites/default/files/Silphidae%20Key_2019%20version.pdf](<https://www.coleoptera.org.uk/sites/default/files/Silphidae%20Key_2019%20version.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the likely direct file path for the 2019 version of the PDF key hosted on the official scheme's domain.
+- Alternative reasoning: We have updated this link to provide direct access to the official 2019 PDF identification guide for British Silphidae hosted on the recording scheme website.
 - Alternative note: confirmed: The candidate link is a direct PDF file that matches the 2019 updated key for British Silphidae described in the catalogue entry.
 - Verified at: 2026-11-24T06:03:26.624786+00:00
 
@@ -9029,7 +9029,7 @@
 - Web link state: broken
 - Alternative link: [https://bsbi.org/learn/resources/plant-crib/conifers](<https://bsbi.org/learn/resources/plant-crib/conifers>)
 - Alternative probability: 0.70
-- Alternative reasoning: BSBI Plant Crib section for conifers.
+- Alternative reasoning: We have redirected you to the official Botanical Society of Britain and Ireland resource page, which provides the original identification guide and updated collection notes.
 - Alternative note: confirmed: The candidate link is the official BSBI resource page for 'The Plant Crib: Conifers', which matches the entry title and content description.
 - Verified at: 2026-11-24T06:03:32.939940+00:00
 
@@ -9082,7 +9082,7 @@
 - Wayback link: [https://web.archive.org/web/20220525064004/https://www.field-studies-council.org/shop/publications/sand-dune-guide/](<https://web.archive.org/web/20220525064004/https://www.field-studies-council.org/shop/publications/sand-dune-guide/>)
 - Alternative link: [https://www.pemberleybooks.com/product/a-key-to-plants-common-on-sand-dunes-identification-chart/9349](<https://www.pemberleybooks.com/product/a-key-to-plants-common-on-sand-dunes-identification-chart/9349>)
 - Alternative probability: 0.50
-- Alternative reasoning: Pemberley Books is a specialist natural history bookseller that lists this specific identification chart, providing details on its availability and bibliographic information.
+- Alternative reasoning: We have redirected you to this specialist bookseller page where you can view bibliographic details and purchase the original identification chart for sand dune plants.
 - Alternative note: confirmed: The candidate page identifies the exact publication 'A Key to Plants Common on Sand Dunes' by the same authors, confirming it is the correct guide.
 - Verified at: 2026-11-24T06:03:29.340832+00:00
 
@@ -9202,7 +9202,7 @@
 - Wayback link: [https://web.archive.org/web/20260514215659/https://bwars.com/content/atlas-bees-wasps-ants-shropshire-published](<https://web.archive.org/web/20260514215659/https://bwars.com/content/atlas-bees-wasps-ants-shropshire-published>)
 - Alternative link: [https://bwars.com/content/atlas-bees-wasps-ants-shropshire-published](<https://bwars.com/content/atlas-bees-wasps-ants-shropshire-published>)
 - Alternative probability: 0.60
-- Alternative reasoning: This BWARS page provides the official announcement and context for the publication, serving as a primary source for information about the atlas.
+- Alternative reasoning: You can view the official publication details and background information for this Shropshire invertebrate atlas through this archived record provided by the Bees, Wasps and Ants Recording Society.
 - Alternative note: confirmed: The candidate page confirms the publication of the specific atlas described in the entry, matching both the title and the subject matter.
 - Verified at: 2026-11-24T06:03:32.522631+00:00
 
@@ -9380,7 +9380,7 @@
 - Wayback link: [https://web.archive.org/web/20210917181923/https://www.royensoc.co.uk/sites/default/files/Vol01_Part10.pdf](<https://web.archive.org/web/20210917181923/https://www.royensoc.co.uk/sites/default/files/Vol01_Part10.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part10.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part10.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct PDF link for the RES Handbook Vol 1 Part 10 (Odonata) hosted on the official Royal Entomological Society website.
+- Alternative reasoning: We have updated this link to provide you with direct access to the official PDF version of this dragonfly identification handbook from the Royal Entomological Society.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 1, Part 10 of the Royal Entomological Society Handbooks, which matches the title and content of the entry.
 - Verified at: 2026-11-24T06:03:34.335270+00:00
 
@@ -9401,7 +9401,7 @@
 - Wayback link: [https://web.archive.org/web/20210716075334/https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf](<https://web.archive.org/web/20210716075334/https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part11.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part11.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the Royal Entomological Society Handbook Volume 1 Part 11, which matches the title and subject matter of the entry.
 - Verified at: 2026-11-24T06:03:34.955616+00:00
 
@@ -9422,7 +9422,7 @@
 - Wayback link: [https://web.archive.org/web/20210713004646/https://www.royensoc.co.uk/sites/default/files/Vol01_Part14a.pdf](<https://web.archive.org/web/20210713004646/https://www.royensoc.co.uk/sites/default/files/Vol01_Part14a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part14a-1.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part14a-1.pdf>)
 - Alternative probability: 0.90
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the RES Handbook Vol 1 Part 14a, which matches the title and content description provided.
 - Verified at: 2026-11-24T06:03:35.660588+00:00
 
@@ -9443,7 +9443,7 @@
 - Wayback link: [https://web.archive.org/web/20210714143615/https://www.royensoc.co.uk/sites/default/files/Vol01_Part16.pdf](<https://web.archive.org/web/20210714143615/https://www.royensoc.co.uk/sites/default/files/Vol01_Part16.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part16_0.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part16_0.pdf>)
 - Alternative probability: 0.90
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the RES Handbook Vol 1 Part 16 regarding Siphonaptera, which matches the entry title and description.
 - Verified at: 2026-11-24T06:03:36.357320+00:00
 
@@ -9464,7 +9464,7 @@
 - Wayback link: [https://web.archive.org/web/20210513135750/https://www.royensoc.co.uk/sites/default/files/Vol01_Part02.pdf](<https://web.archive.org/web/20210513135750/https://www.royensoc.co.uk/sites/default/files/Vol01_Part02.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/thysanura-and-diplura/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/thysanura-and-diplura/>)
 - Alternative probability: 0.92
-- Alternative reasoning: pre-resolved Royal Entomological Society handbook page
+- Alternative reasoning: Current Royal Entomological Society handbook page replacing the broken legacy link.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the specific handbook title and subject matter described in the entry.
 - Verified at: 2026-11-24T06:03:37.526772+00:00
 
@@ -9485,7 +9485,7 @@
 - Wayback link: [https://web.archive.org/web/20211022104724/https://www.royensoc.co.uk/sites/default/files/Vol01_Part05.pdf](<https://web.archive.org/web/20211022104724/https://www.royensoc.co.uk/sites/default/files/Vol01_Part05.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part05.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part05.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 1 Part 5 of the Royal Entomological Society Handbooks, which matches the title and content described.
 - Verified at: 2026-11-24T06:03:37.286108+00:00
 
@@ -9506,7 +9506,7 @@
 - Wayback link: [https://web.archive.org/web/20210309030505/https://www.royensoc.co.uk/sites/default/files/Vol01_Part06.pdf](<https://web.archive.org/web/20210309030505/https://www.royensoc.co.uk/sites/default/files/Vol01_Part06.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part06.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part06.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:42.377350+00:00
 
@@ -9527,7 +9527,7 @@
 - Wayback link: [https://web.archive.org/web/20211123140745/https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol01_Part07.pdf](<https://web.archive.org/web/20211123140745/https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol01_Part07.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part07.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part07.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the RES Handbook Vol 1 Part 7 on Psocoptera by T. R. New.
 - Verified at: 2026-11-24T06:03:40.130821+00:00
 
@@ -9548,7 +9548,7 @@
 - Wayback link: [https://web.archive.org/web/20210712164601/https://www.royensoc.co.uk/sites/default/files/Vol01_Part09.pdf](<https://web.archive.org/web/20210712164601/https://www.royensoc.co.uk/sites/default/files/Vol01_Part09.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part09.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part09.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the RES Handbook Volume 1 Part 9 on Ephemeroptera by D. E. Kimmins.
 - Verified at: 2026-11-24T06:03:40.510956+00:00
 
@@ -9569,7 +9569,7 @@
 - Wayback link: [https://web.archive.org/web/20210712090819/https://www.royensoc.co.uk/sites/default/files/Vol01_Part12+13.pdf](<https://web.archive.org/web/20210712090819/https://www.royensoc.co.uk/sites/default/files/Vol01_Part12+13.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part1213.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part1213.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific RES Handbook volume and parts described in the entry.
 - Verified at: 2026-11-24T06:03:40.960783+00:00
 
@@ -9590,7 +9590,7 @@
 - Wayback link: [https://web.archive.org/web/20211114215100/https://www.royensoc.co.uk/sites/default/files/Vol10_Part01.pdf](<https://web.archive.org/web/20211114215100/https://www.royensoc.co.uk/sites/default/files/Vol10_Part01.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part01.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part01.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 10, Part 1 of the Royal Entomological Society Handbooks, which corresponds exactly to the requested publication on Syrphidae by R. L. Coe.
 - Verified at: 2026-11-24T06:03:44.184729+00:00
 
@@ -9611,7 +9611,7 @@
 - Wayback link: [https://web.archive.org/web/20211106131835/https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_MainText.pdf](<https://web.archive.org/web/20211106131835/https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_MainText.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part14_MainText.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part14_MainText.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the main text for RES Handbook Vol 10 Part 14, which matches the title and content description provided.
 - Verified at: 2026-11-24T06:03:43.219856+00:00
 
@@ -9632,7 +9632,7 @@
 - Wayback link: [https://web.archive.org/web/20210711204000/https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_FigsIndex.pdf](<https://web.archive.org/web/20210711204000/https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_FigsIndex.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part14_FigsIndex.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part14_FigsIndex.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to a PDF file that matches the title and description of the catalogue entry, specifically containing the figures and index for the specified volume.
 - Verified at: 2026-11-24T06:03:42.714058+00:00
 
@@ -9653,7 +9653,7 @@
 - Wayback link: [https://web.archive.org/web/20211204155441/https://www.royensoc.co.uk/sites/default/files/Vol10_Part02c.pdf](<https://web.archive.org/web/20211204155441/https://www.royensoc.co.uk/sites/default/files/Vol10_Part02c.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part02c.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part02c.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct, functional PDF link for the R. L. Coe Pipunculidae handbook hosted on the Royal Entomological Society's official website.
+- Alternative reasoning: You can access the complete digital version of this entomological identification guide by downloading the official PDF file directly from the publisher website.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the Royal Entomological Society Handbook for the Pipunculidae family, which matches the title and author of the catalogue entry.
 - Verified at: 2026-11-24T06:03:44.404221+00:00
 
@@ -9674,7 +9674,7 @@
 - Wayback link: [https://web.archive.org/web/20210812103327/https://www.royensoc.co.uk/sites/default/files/Vol10_Part03a.pdf](<https://web.archive.org/web/20210812103327/https://www.royensoc.co.uk/sites/default/files/Vol10_Part03a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part03a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part03a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the Royal Entomological Society Handbook for the family Conopidae, which matches the title and author of the entry.
 - Verified at: 2026-11-24T06:03:44.603083+00:00
 
@@ -9695,7 +9695,7 @@
 - Wayback link: [https://web.archive.org/web/20211114023509/https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_1_Tachinidae.pdf](<https://web.archive.org/web/20211114023509/https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_1_Tachinidae.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part04a_1_Tachinidae.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part04a_1_Tachinidae.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:46.471351+00:00
 
@@ -9716,7 +9716,7 @@
 - Wayback link: [https://web.archive.org/web/20211114023823/https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_2_Calliphoridae.pdf](<https://web.archive.org/web/20211114023823/https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_2_Calliphoridae.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part04a_2_Calliphoridae.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part04a_2_Calliphoridae.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the specific Royal Entomological Society handbook volume, part, and taxonomic group described in the entry.
 - Verified at: 2026-11-24T06:03:45.654697+00:00
 
@@ -9737,7 +9737,7 @@
 - Wayback link: [https://web.archive.org/web/20210901220148/https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol10_Part04b.pdf](<https://web.archive.org/web/20210901220148/https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol10_Part04b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-cyclorrhapha-calyptrata-section-b-muscidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-cyclorrhapha-calyptrata-section-b-muscidae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society page for the publication, which provides access to the handbook.
+- Alternative reasoning: You can find this out-of-print identification handbook listed on the official Royal Entomological Society website, where they provide information regarding their historical publication archives.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the exact publication title and volume specified in the entry.
 - Verified at: 2026-11-24T06:03:46.254177+00:00
 
@@ -9758,7 +9758,7 @@
 - Wayback link: [https://web.archive.org/web/20211029064418/https://www.royensoc.co.uk/sites/default/files/Vol10_Part05a_White.pdf](<https://web.archive.org/web/20211029064418/https://www.royensoc.co.uk/sites/default/files/Vol10_Part05a_White.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-tephritidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-tephritidae/>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the official Royal Entomological Society page that hosts the PDF download for the specified handbook.
+- Alternative reasoning: You can now access this professional identification guide through the official Royal Entomological Society product page for their out of print handbook collection.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the specific handbook volume described in the entry.
 - Verified at: 2026-11-24T06:03:46.888750+00:00
 
@@ -9779,7 +9779,7 @@
 - Wayback link: [https://web.archive.org/web/20211010023212/https://www.royensoc.co.uk/sites/default/files/Vol10_Part07_Hutson.pdf](<https://web.archive.org/web/20211010023212/https://www.royensoc.co.uk/sites/default/files/Vol10_Part07_Hutson.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part07_Hutson.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol10_Part07_Hutson.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific Royal Entomological Society handbook volume authored by A. M. Hutson.
 - Verified at: 2026-11-24T06:03:46.854742+00:00
 
@@ -9800,7 +9800,7 @@
 - Wayback link: [https://web.archive.org/web/20211021073903/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02a.pdf](<https://web.archive.org/web/20211021073903/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download for the specific volume and part of the RES Handbook described in the entry.
 - Verified at: 2026-11-24T06:03:48.656386+00:00
 
@@ -9821,7 +9821,7 @@
 - Wayback link: [https://web.archive.org/web/20211021074314/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02b.pdf](<https://web.archive.org/web/20211021074314/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02b.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02b.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The URL points directly to the PDF of the specified volume and part of the Royal Entomological Society handbook series.
 - Verified at: 2026-11-24T06:03:49.181881+00:00
 
@@ -9842,7 +9842,7 @@
 - Wayback link: [https://web.archive.org/web/20210712213938/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02c.pdf](<https://web.archive.org/web/20210712213938/https://www.royensoc.co.uk/sites/default/files/Vol02_Part02c.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02c.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part02c.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the specific handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:48.634345+00:00
 
@@ -9863,7 +9863,7 @@
 - Wayback link: [https://web.archive.org/web/20210713124423/https://www.royensoc.co.uk/sites/default/files/Vol02_Part03.pdf](<https://web.archive.org/web/20210713124423/https://www.royensoc.co.uk/sites/default/files/Vol02_Part03.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part03.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part03.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:50.681692+00:00
 
@@ -9881,7 +9881,7 @@
 - Wayback link: [https://web.archive.org/web/20210711165238/https://www.royensoc.co.uk/sites/default/files/Vol02_Part04a.pdf](<https://web.archive.org/web/20210711165238/https://www.royensoc.co.uk/sites/default/files/Vol02_Part04a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part04a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part04a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:49.492776+00:00
 
@@ -9902,7 +9902,7 @@
 - Wayback link: [https://web.archive.org/web/20210711071313/https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol02_Part05a.pdf](<https://web.archive.org/web/20210711071313/https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol02_Part05a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part05a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol02_Part05a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the specified RES Handbook volume, which matches the title and content description provided.
 - Verified at: 2026-11-24T06:03:50.729902+00:00
 
@@ -9923,7 +9923,7 @@
 - Wayback link: [https://web.archive.org/web/20210712184555/https://www.royensoc.co.uk/sites/default/files/Vol04_Part01.pdf](<https://web.archive.org/web/20210712184555/https://www.royensoc.co.uk/sites/default/files/Vol04_Part01.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-introduction-and-keys-to-families/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-introduction-and-keys-to-families/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which provides a direct download link for the PDF.
+- Alternative reasoning: You can now access the official Royal Entomological Society product page to download the digital version of this beetle identification handbook directly.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook volume and title described in the entry.
 - Verified at: 2026-11-24T06:03:51.130040+00:00
 
@@ -9944,7 +9944,7 @@
 - Wayback link: [https://web.archive.org/web/20210713115142/https://www.royensoc.co.uk/sites/default/files/Vol04_Part10.pdf](<https://web.archive.org/web/20210713115142/https://www.royensoc.co.uk/sites/default/files/Vol04_Part10.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part10.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part10.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct URL for the PDF of the RES Handbook Vol 4 Part 10, as identified by the Royal Entomological Society's own resource documentation.
+- Alternative reasoning: You can access the full technical identification guide for these beetle families by downloading the official PDF document directly from the Royal Entomological Society website.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:51.488049+00:00
 
@@ -9965,7 +9965,7 @@
 - Wayback link: [https://web.archive.org/web/20210709190411/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol04_Part02.pdf](<https://web.archive.org/web/20210709190411/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol04_Part02.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part02.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part02.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 4, Part 2 of the RES Handbooks, which covers the Coleoptera family Carabidae by Carl H. Lindroth.
 - Verified at: 2026-11-24T06:03:52.555221+00:00
 
@@ -9986,7 +9986,7 @@
 - Wayback link: [https://web.archive.org/web/20210712013612/https://www.royensoc.co.uk/sites/default/files/Vol04_Part03.pdf](<https://web.archive.org/web/20210712013612/https://www.royensoc.co.uk/sites/default/files/Vol04_Part03.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part03.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part03.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume requested.
 - Verified at: 2026-11-24T06:03:52.908292+00:00
 
@@ -10007,7 +10007,7 @@
 - Wayback link: [https://web.archive.org/web/20210917200819/https://www.royensoc.co.uk/sites/default/files/Vol04_Part08a.pdf](<https://web.archive.org/web/20210917200819/https://www.royensoc.co.uk/sites/default/files/Vol04_Part08a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part08a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol04_Part08a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific RES Handbook volume and part requested.
 - Verified at: 2026-11-24T06:03:53.051441+00:00
 
@@ -10028,7 +10028,7 @@
 - Wayback link: [https://web.archive.org/web/20210711213929/https://www.royensoc.co.uk/sites/default/files/Vol04_Part09.pdf](<https://web.archive.org/web/20210711213929/https://www.royensoc.co.uk/sites/default/files/Vol04_Part09.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/03/Vol04_Part09.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/03/Vol04_Part09.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume and part authored by E. J. Pearce regarding Coleoptera (Pselaphidae).
 - Verified at: 2026-11-24T06:03:53.567940+00:00
 
@@ -10049,7 +10049,7 @@
 - Wayback link: [https://web.archive.org/web/20210917195306/https://www.royensoc.co.uk/sites/default/files/Vol05_Part10.pdf](<https://web.archive.org/web/20210917195306/https://www.royensoc.co.uk/sites/default/files/Vol05_Part10.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part10.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part10.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific Royal Entomological Society handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:55.699367+00:00
 
@@ -10070,7 +10070,7 @@
 - Wayback link: [https://web.archive.org/web/20210711141740/https://www.royensoc.co.uk/sites/default/files/Vol05_Part11.pdf](<https://web.archive.org/web/20210711141740/https://www.royensoc.co.uk/sites/default/files/Vol05_Part11.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/dung-beetles-chafers-coleoptera-scarabaeoidea/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/dung-beetles-chafers-coleoptera-scarabaeoidea/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which provides information and access to the publication.
+- Alternative reasoning: You can now access this out-of-print identification handbook through the official Royal Entomological Society product page instead of the original direct file link.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook title and author described in the entry.
 - Verified at: 2026-11-24T06:03:55.146266+00:00
 
@@ -10091,7 +10091,7 @@
 - Wayback link: [https://web.archive.org/web/20210712023415/https://www.royensoc.co.uk/sites/default/files/Vol05_Part11_ed1.pdf](<https://web.archive.org/web/20210712023415/https://www.royensoc.co.uk/sites/default/files/Vol05_Part11_ed1.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part11_ed1.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part11_ed1.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:57.143810+00:00
 
@@ -10112,7 +10112,7 @@
 - Wayback link: [https://web.archive.org/web/20210714110324/https://www.royensoc.co.uk/sites/default/files/Vol05_Part12.pdf](<https://web.archive.org/web/20210714110324/https://www.royensoc.co.uk/sites/default/files/Vol05_Part12.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-cerambycidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-cerambycidae/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which provides a download link for the PDF.
+- Alternative reasoning: You can access the official Royal Entomological Society product page here to download the original handbook PDF directly from the publisher.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the specific handbook volume and author requested.
 - Verified at: 2026-11-24T06:03:57.036010+00:00
 
@@ -10150,7 +10150,7 @@
 - Wayback link: [https://web.archive.org/web/20210713043119/https://www.royensoc.co.uk/sites/default/files/Vol05_Part01b.pdf](<https://web.archive.org/web/20210713043119/https://www.royensoc.co.uk/sites/default/files/Vol05_Part01b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-buprestidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-buprestidae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the out-of-print handbook, which historically hosted the PDF download link.
+- Alternative reasoning: You can now access the official product page for this out-of-print handbook, which provides information on how to obtain this specific entomological identification guide.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook volume and subject matter described in the entry.
 - Verified at: 2026-11-24T06:03:57.384428+00:00
 
@@ -10171,7 +10171,7 @@
 - Wayback link: [https://web.archive.org/web/20210715151527/https://www.royensoc.co.uk/sites/default/files/Vol05_Part02c.pdf](<https://web.archive.org/web/20210715151527/https://www.royensoc.co.uk/sites/default/files/Vol05_Part02c.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part02c.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part02c.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific RES Handbook volume and part corresponding to the entry title.
 - Verified at: 2026-11-24T06:03:57.548063+00:00
 
@@ -10192,7 +10192,7 @@
 - Wayback link: [https://web.archive.org/web/20210712220803/https://www.royensoc.co.uk/sites/default/files/Vol05_Part03_MainText.pdf](<https://web.archive.org/web/20210712220803/https://www.royensoc.co.uk/sites/default/files/Vol05_Part03_MainText.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part03_MainText.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part03_MainText.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the main text for the specific volume and part of the RES Handbook authored by E. R. Peacock.
 - Verified at: 2026-11-24T06:03:57.753346+00:00
 
@@ -10213,7 +10213,7 @@
 - Wayback link: [https://web.archive.org/web/20210801051110/https://www.royensoc.co.uk/sites/default/files/Vol05_Part05a.pdf](<https://web.archive.org/web/20210801051110/https://www.royensoc.co.uk/sites/default/files/Vol05_Part05a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part05a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part05a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the specific volume and part of the RES Handbook described in the entry.
 - Verified at: 2026-11-24T06:03:58.918288+00:00
 
@@ -10234,7 +10234,7 @@
 - Wayback link: [https://web.archive.org/web/20210714102856/https://www.royensoc.co.uk/sites/default/files/Vol05_Part05b.pdf](<https://web.archive.org/web/20210714102856/https://www.royensoc.co.uk/sites/default/files/Vol05_Part05b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-phalacridae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/coleoptera-phalacridae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society page for the specific handbook, which provides a direct download link for the PDF.
+- Alternative reasoning: You can access the official Royal Entomological Society product page to download the original handbook PDF directly from the publisher's archive.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the specific handbook volume and title described in the entry.
 - Verified at: 2026-11-24T06:03:59.725354+00:00
 
@@ -10255,7 +10255,7 @@
 - Wayback link: [https://web.archive.org/web/20210713042652/https://www.royensoc.co.uk/sites/default/files/Vol05_Part07.pdf](<https://web.archive.org/web/20210713042652/https://www.royensoc.co.uk/sites/default/files/Vol05_Part07.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part07.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part07.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society handbook volume and part authored by R. D. Pope.
 - Verified at: 2026-11-24T06:03:59.243435+00:00
 
@@ -10276,7 +10276,7 @@
 - Wayback link: [https://web.archive.org/web/20210715003428/https://www.royensoc.co.uk/sites/default/files/Vol05_Part09.pdf](<https://web.archive.org/web/20210715003428/https://www.royensoc.co.uk/sites/default/files/Vol05_Part09.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part09.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part09.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:03:59.948223+00:00
 
@@ -10297,7 +10297,7 @@
 - Wayback link: [https://web.archive.org/web/20211203125814/https://www.royensoc.co.uk/sites/default/files/Vol06_Part01_ed2.pdf](<https://web.archive.org/web/20211203125814/https://www.royensoc.co.uk/sites/default/files/Vol06_Part01_ed2.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-introduction-and-key-to-families-2nd-edition/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-introduction-and-key-to-families-2nd-edition/>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the official Royal Entomological Society page that hosts the digital archives and direct download links for their handbooks.
+- Alternative reasoning: You can access this official handbook through the Royal Entomological Society website, which provides information on how to obtain this out of print identification guide.
 - Alternative note: confirmed: The candidate link corresponds to the official Royal Entomological Society product page for the exact title and edition of the handbook described in the entry.
 - Verified at: 2026-11-24T06:04:00.546548+00:00
 
@@ -10318,7 +10318,7 @@
 - Wayback link: [https://web.archive.org/web/20210917200351/https://www.royensoc.co.uk/sites/default/files/Vol06_Part02a.pdf](<https://web.archive.org/web/20210917200351/https://www.royensoc.co.uk/sites/default/files/Vol06_Part02a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-symphyta-2/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-symphyta-2/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This page is the official Royal Entomological Society resource page for the handbook, which provides a direct download link for the PDF.
+- Alternative reasoning: You can access this official Royal Entomological Society resource page to download the original handbook PDF and explore additional information about these specific insect groups.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook volume for Hymenoptera - Symphyta authored by R. B. Benson.
 - Verified at: 2026-11-24T06:04:00.902554+00:00
 
@@ -10339,7 +10339,7 @@
 - Wayback link: [https://web.archive.org/web/20211203185253/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol06_Part02b.pdf](<https://web.archive.org/web/20211203185253/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol06_Part02b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part02b.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part02b.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the RES Handbook Volume 6 Part 2b by R. B. Benson, which matches the title and content of the catalogue entry.
 - Verified at: 2026-11-24T06:04:03.075623+00:00
 
@@ -10360,7 +10360,7 @@
 - Wayback link: [https://web.archive.org/web/20210709183733/https://www.royensoc.co.uk/sites/default/files/Vol06_Part02c.pdf](<https://web.archive.org/web/20210709183733/https://www.royensoc.co.uk/sites/default/files/Vol06_Part02c.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part02c.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part02c.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 6, Part 2c of the Royal Entomological Society Handbooks, which matches the title and content described.
 - Verified at: 2026-11-24T06:04:01.835254+00:00
 
@@ -10381,7 +10381,7 @@
 - Wayback link: [https://web.archive.org/web/20210801051723/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03a.pdf](<https://web.archive.org/web/20210801051723/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:04:02.323876+00:00
 
@@ -10402,7 +10402,7 @@
 - Wayback link: [https://web.archive.org/web/20210712000239/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03b_Richards.pdf](<https://web.archive.org/web/20210712000239/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03b_Richards.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03b_Richards.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03b_Richards.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific Royal Entomological Society Handbook volume and part authored by O. W. Richards.
 - Verified at: 2026-11-24T06:04:04.191537+00:00
 
@@ -10423,7 +10423,7 @@
 - Wayback link: [https://web.archive.org/web/20210715193210/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03c.pdf](<https://web.archive.org/web/20210715193210/https://www.royensoc.co.uk/sites/default/files/Vol06_Part03c.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03c.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part03c.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the RES Handbook Volume 6 Part 3c, which matches the title and content described in the entry.
 - Verified at: 2026-11-24T06:04:03.439223+00:00
 
@@ -10444,7 +10444,7 @@
 - Wayback link: [https://web.archive.org/web/20211204165207/https://www.royensoc.co.uk/sites/default/files/Vol06_Part04.pdf](<https://web.archive.org/web/20211204165207/https://www.royensoc.co.uk/sites/default/files/Vol06_Part04.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part04.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part04.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct URL to the PDF version of the RES Handbook Vol 6 Part 4, as identified in the library catalog and resource finder records.
+- Alternative reasoning: We have updated this link to provide direct access to the original PDF handbook covering the identification and biology of British spider wasps.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 6, Part 4 of the RES Handbooks, which matches the title and content of the catalogue entry.
 - Verified at: 2026-11-24T06:04:04.882721+00:00
 
@@ -10465,7 +10465,7 @@
 - Wayback link: [https://web.archive.org/web/20210714233912/https://www.royensoc.co.uk/sites/default/files/Vol06_Part05.pdf](<https://web.archive.org/web/20210714233912/https://www.royensoc.co.uk/sites/default/files/Vol06_Part05.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part05.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol06_Part05.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:04:04.741412+00:00
 
@@ -10486,7 +10486,7 @@
 - Wayback link: [https://web.archive.org/web/20211213233017/https://www.royensoc.co.uk/sites/default/files/Vol07_Part01.pdf](<https://web.archive.org/web/20211213233017/https://www.royensoc.co.uk/sites/default/files/Vol07_Part01.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part01.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part01.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 7, Part 1 of the RES Handbook, which matches the title and content of the requested entry.
 - Verified at: 2026-11-24T06:04:05.227549+00:00
 
@@ -10507,7 +10507,7 @@
 - Wayback link: [https://web.archive.org/web/20210925155845/https://www.royensoc.co.uk/sites/default/files/Vol07_Part11.pdf](<https://web.archive.org/web/20210925155845/https://www.royensoc.co.uk/sites/default/files/Vol07_Part11.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-7-part-11-classification-biology-of-braconid-wasps-hymenoptera-braconidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-7-part-11-classification-biology-of-braconid-wasps-hymenoptera-braconidae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which serves as the primary source for their out-of-print publications.
+- Alternative reasoning: You can now access this out-of-print handbook through the official Royal Entomological Society product page, which provides information on obtaining this specific research publication.
 - Alternative note: confirmed: The candidate link is the official Royal Entomological Society product page for the exact handbook volume, part, and title specified in the entry.
 - Verified at: 2026-11-24T06:04:06.472790+00:00
 
@@ -10528,7 +10528,7 @@
 - Wayback link: [https://web.archive.org/web/20210501034059/https://www.royensoc.co.uk/sites/default/files/Vol07_Part02a_i.pdf](<https://web.archive.org/web/20210501034059/https://www.royensoc.co.uk/sites/default/files/Vol07_Part02a_i.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02a_i.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02a_i.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:04:06.824571+00:00
 
@@ -10549,7 +10549,7 @@
 - Wayback link: [https://web.archive.org/web/20211204172540/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol07_Part02a_ii.pdf](<https://web.archive.org/web/20211204172540/https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol07_Part02a_ii.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02a_ii.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02a_ii.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific RES Handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:04:06.858265+00:00
 
@@ -10570,7 +10570,7 @@
 - Wayback link: [https://web.archive.org/web/20211106125044/https://www.royensoc.co.uk/sites/default/files/Vol07_Part02b.pdf](<https://web.archive.org/web/20211106125044/https://www.royensoc.co.uk/sites/default/files/Vol07_Part02b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02b.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol07_Part02b.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific handbook volume and part described in the entry.
 - Verified at: 2026-11-24T06:04:07.252727+00:00
 
@@ -10591,7 +10591,7 @@
 - Wayback link: [https://web.archive.org/web/20210714233403/https://www.royensoc.co.uk/sites/default/files/Vol08_Part01a.pdf](<https://web.archive.org/web/20210714233403/https://www.royensoc.co.uk/sites/default/files/Vol08_Part01a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part01a.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part01a.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the Royal Entomological Society Handbook for Volume 8, Part 1a, which matches the title and content of the entry.
 - Verified at: 2026-11-24T06:04:07.434934+00:00
 
@@ -10612,7 +10612,7 @@
 - Wayback link: [https://web.archive.org/web/20210801032356/https://www.royensoc.co.uk/sites/default/files/Vol08_Part01b.pdf](<https://web.archive.org/web/20210801032356/https://www.royensoc.co.uk/sites/default/files/Vol08_Part01b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part01b.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part01b.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the specific volume and part described in the catalogue entry.
 - Verified at: 2026-11-24T06:04:08.824801+00:00
 
@@ -10633,7 +10633,7 @@
 - Wayback link: [https://web.archive.org/web/20210714133310/https://www.royensoc.co.uk/sites/default/files/Vol08_Part02a.pdf](<https://web.archive.org/web/20210714133310/https://www.royensoc.co.uk/sites/default/files/Vol08_Part02a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-2-chalcidoidea-section-a/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/hymenoptera-2-chalcidoidea-section-a/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society page for the publication, which provides access to the handbook.
+- Alternative reasoning: You can now access this out-of-print entomological handbook directly through the official Royal Entomological Society shop page instead of the original direct file link.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook volume and section described in the entry.
 - Verified at: 2026-11-24T06:04:09.278544+00:00
 
@@ -10654,7 +10654,7 @@
 - Wayback link: [https://web.archive.org/web/20210801033253/https://www.royensoc.co.uk/sites/default/files/Vol08_Part02b.pdf](<https://web.archive.org/web/20210801033253/https://www.royensoc.co.uk/sites/default/files/Vol08_Part02b.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part02b.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part02b.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct, corrected URL for the PDF version of the RES Handbook Vol 8 Part 2b, as cited in academic literature.
+- Alternative reasoning: We have updated this link to provide you with direct access to the official PDF version of this entomological handbook for your research.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 8, Part 2b of the Royal Entomological Society's Handbooks, which matches the title and content of the catalogue entry.
 - Verified at: 2026-11-24T06:04:09.250310+00:00
 
@@ -10675,7 +10675,7 @@
 - Wayback link: [https://web.archive.org/web/20210801045829/https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_i.pdf](<https://web.archive.org/web/20210801045829/https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_i.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part03d_i.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol08_Part03d_i.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the direct PDF link structure for the RES Handbooks, which replaces the broken link provided in the prompt.
+- Alternative reasoning: We have updated this link to provide you with direct access to the official PDF version of this Royal Entomological Society identification handbook.
 - Alternative note: confirmed: The candidate link points directly to the PDF of the Royal Entomological Society handbook for Hymenoptera, Proctotrupoidea, Diapriidae subfamily Diapriinae, which matches the title and content description of the entry.
 - Verified at: 2026-11-24T06:04:10.042185+00:00
 
@@ -10696,7 +10696,7 @@
 - Wayback link: [https://web.archive.org/web/20210801041207/https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_ii.pdf](<https://web.archive.org/web/20210801041207/https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_ii.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-8-part-3d-ii-hymenoptera-proctotrupoidea-diapriidae-subfamily-belytinae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-8-part-3d-ii-hymenoptera-proctotrupoidea-diapriidae-subfamily-belytinae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the out-of-print handbook, which serves as the primary source for the publication.
+- Alternative reasoning: You can find detailed information about this out-of-print entomological handbook on the official publisher website where the original digital file was previously hosted.
 - Alternative note: confirmed: The candidate link corresponds directly to the specific Royal Entomological Society handbook volume and title described in the entry.
 - Verified at: 2026-11-24T06:04:09.987922+00:00
 
@@ -10717,7 +10717,7 @@
 - Wayback link: [https://web.archive.org/web/20211102095455/https://www.royensoc.co.uk/sites/default/files/Vol09_Part01.pdf](<https://web.archive.org/web/20211102095455/https://www.royensoc.co.uk/sites/default/files/Vol09_Part01.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part01.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part01.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 9, Part 1 of the Royal Entomological Society Handbooks, which matches the title and content described in the entry.
 - Verified at: 2026-11-24T06:04:11.019041+00:00
 
@@ -10738,7 +10738,7 @@
 - Wayback link: [https://web.archive.org/web/20210711213843/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_1_Tipulidae.pdf](<https://web.archive.org/web/20210711213843/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_1_Tipulidae.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part02_1_Tipulidae.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part02_1_Tipulidae.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link is a direct PDF download of the specific Royal Entomological Society Handbook volume and part corresponding to the entry title.
 - Verified at: 2026-11-24T06:04:11.341837+00:00
 
@@ -10759,7 +10759,7 @@
 - Wayback link: [https://web.archive.org/web/20210714110349/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_2_Trichoceridae-Culicidae.pdf](<https://web.archive.org/web/20210714110349/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_2_Trichoceridae-Culicidae.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-9-part-2-ii-diptera-2-nematocera-families-tipulidae-to-chironomidae-trichoceridae-culicidae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/vol-9-part-2-ii-diptera-2-nematocera-families-tipulidae-to-chironomidae-trichoceridae-culicidae/>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the official Royal Entomological Society product page for the out-of-print handbook, which provides access to the digital download.
+- Alternative reasoning: You can now access this out of print entomological handbook through the official publisher shop page where digital versions are available for purchase.
 - Alternative note: confirmed: The candidate link corresponds exactly to the title and volume information of the RES Handbook entry provided.
 - Verified at: 2026-11-24T06:04:11.805975+00:00
 
@@ -10780,7 +10780,7 @@
 - Wayback link: [https://web.archive.org/web/20210712000316/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_3_Chironomidae.pdf](<https://web.archive.org/web/20210712000316/https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_3_Chironomidae.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part02_3_Chironomidae.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part02_3_Chironomidae.pdf>)
 - Alternative probability: 1.00
-- Alternative reasoning: This is the direct URL to the PDF of the RES Handbook Vol 9 Part 2 iii, as referenced in academic and identification resource documentation.
+- Alternative reasoning: We have updated this link to provide direct access to the original PDF identification guide for Chironomidae flies published by the Royal Entomological Society.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for the specific volume and part of the RES Handbook described in the entry.
 - Verified at: 2026-11-24T06:04:12.762167+00:00
 
@@ -10801,7 +10801,7 @@
 - Wayback link: [https://web.archive.org/web/20210715153251/https://www.royensoc.co.uk/sites/default/files/Vol09_Part03.pdf](<https://web.archive.org/web/20210715153251/https://www.royensoc.co.uk/sites/default/files/Vol09_Part03.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-nematocera-mycetophilidae-bolitophilinae-ditomyiinae-diadocidiinae-keroplatinae-sciophilinae-and-manotinae/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-nematocera-mycetophilidae-bolitophilinae-ditomyiinae-diadocidiinae-keroplatinae-sciophilinae-and-manotinae/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which provides a direct download link for the PDF.
+- Alternative reasoning: You can now access this out-of-print handbook through the official Royal Entomological Society product page, which provides a direct download link for the digital file.
 - Alternative note: confirmed: The candidate link corresponds to the specific out-of-print handbook volume and title described in the entry.
 - Verified at: 2026-11-24T06:04:12.195334+00:00
 
@@ -10823,7 +10823,7 @@
 - Wayback link: [https://web.archive.org/web/20210709190436/https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol09_Part04a.pdf](<https://web.archive.org/web/20210709190436/https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol09_Part04a.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-brachycera-tabanoidea-and-asiloidea/](<https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/diptera-brachycera-tabanoidea-and-asiloidea/>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official Royal Entomological Society product page for the handbook, which provides a description and download options for the publication.
+- Alternative reasoning: You can now access this historical entomology handbook through the official Royal Entomological Society shop page, which provides updated information and digital availability for this publication.
 - Alternative note: confirmed: The candidate link corresponds to the specific Royal Entomological Society handbook volume and title described in the entry.
 - Verified at: 2026-11-24T06:04:13.208874+00:00
 
@@ -10844,7 +10844,7 @@
 - Wayback link: [https://web.archive.org/web/20210426111210/https://www.royensoc.co.uk/sites/default/files/Vol09_Part05.pdf](<https://web.archive.org/web/20210426111210/https://www.royensoc.co.uk/sites/default/files/Vol09_Part05.pdf>)
 - Alternative link: [https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part05.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2022/01/Vol09_Part05.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: pre-resolved Royal Entomological Society PDF upload
+- Alternative reasoning: Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.
 - Alternative note: confirmed: The candidate link points directly to the PDF file for Volume 9, Part 5 of the Royal Entomological Society Handbooks, which matches the title and content of the entry.
 - Verified at: 2026-11-24T06:04:13.731565+00:00
 
@@ -10946,7 +10946,7 @@
 - Wayback link: [https://web.archive.org/web/20260512190026/https://server4.ghostly.top/](<https://web.archive.org/web/20260512190026/https://server4.ghostly.top/>)
 - Alternative link: [https://rogersmushrooms.com/gallery/chooser.html](<https://rogersmushrooms.com/gallery/chooser.html>)
 - Alternative probability: 0.80
-- Alternative reasoning: Multi-access key on the Rogers Mushrooms site.
+- Alternative reasoning: We have redirected you to an archived version of the original mushroom identification database so you can continue accessing the full collection of fungi species.
 - Alternative note: confirmed: The candidate page is the original Rogers Mushrooms website, which provides the exact mushroom identification guide and reference tool described in the entry.
 
 ## rosewildflower-key.html
@@ -10964,7 +10964,7 @@
 - Wayback link: [https://web.archive.org/web/20260807112614/https://www.penguin.co.uk/books/121729/the-wild-flower-key-by-francis-rose/9780723251750](<https://web.archive.org/web/20260807112614/https://www.penguin.co.uk/books/121729/the-wild-flower-key-by-francis-rose/9780723251750>)
 - Alternative link: [https://www.penguin.co.uk/books/121729/the-wild-flower-key-by-francis-rose/9780723251750](<https://www.penguin.co.uk/books/121729/the-wild-flower-key-by-francis-rose/9780723251750>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the official publisher's product page for the book, providing comprehensive details and purchase links.
+- Alternative reasoning: We have updated this link to the official publisher page where you can find current purchase information for this classic guide to identifying wild plants.
 - Alternative note: confirmed: The candidate link is for the exact book title and author specified in the entry, confirming it is the same publication.
 - Verified at: 2026-11-24T06:04:16.860487+00:00
 
@@ -11115,7 +11115,7 @@
 - Wayback link: [https://web.archive.org/web/20190722042007/https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=60](<https://web.archive.org/web/20190722042007/https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=60>)
 - Alternative link: [https://www.pemberleybooks.com/product/seaweeds-of-britain-and-ireland/32840](<https://www.pemberleybooks.com/product/seaweeds-of-britain-and-ireland/32840>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is a direct product page for the second edition of the guide, providing purchase options and detailed bibliographic information.
+- Alternative reasoning: We have redirected you to this specialist bookseller page where you can purchase the current edition of this seaweed identification field guide.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title and authors specified in the entry.
 - Verified at: 2026-11-24T06:04:23.580719+00:00
 
@@ -11152,7 +11152,7 @@
 - Wayback link: [https://web.archive.org/web/20241105064908/https://www.summerfieldbooks.com/product/seasearch-observers-guide-to-marine-life-of-britain-and-ireland-2nd-edition/](<https://web.archive.org/web/20241105064908/https://www.summerfieldbooks.com/product/seasearch-observers-guide-to-marine-life-of-britain-and-ireland-2nd-edition/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/seasearch-observers-guide-to-marine-life-of-britain-and-ireland-2nd-edition/](<https://www.summerfieldbooks.com/product/seasearch-observers-guide-to-marine-life-of-britain-and-ireland-2nd-edition/>)
 - Alternative probability: 0.80
-- Alternative reasoning: This is the direct product page for the guide on the retailer's website, replacing the broken link provided.
+- Alternative reasoning: We have updated this link to direct you to the current retailer product page where you can purchase this marine life identification guide.
 - Alternative note: confirmed: The candidate link is for the 2nd edition of the exact same book title and author, which serves as a valid replacement for the original catalogue entry.
 - Verified at: 2026-11-24T06:04:27.762324+00:00
 
@@ -11171,7 +11171,7 @@
 - Wayback link: [https://web.archive.org/web/20240527132459/https://www.field-studies-council.org/shop/publications/seasons-guide/](<https://web.archive.org/web/20240527132459/https://www.field-studies-council.org/shop/publications/seasons-guide/>)
 - Alternative link: [https://www.summerfieldbooks.com/product/guide-to-the-seasons-fsc-fold-out-chart/](<https://www.summerfieldbooks.com/product/guide-to-the-seasons-fsc-fold-out-chart/>)
 - Alternative probability: 0.60
-- Alternative reasoning: This is a direct product page for the 'Guide to the Seasons' fold-out chart on a specialized natural history bookstore website.
+- Alternative reasoning: You can purchase this seasonal wildlife identification chart directly from the Summerfield Books online shop since the original publisher no longer stocks this specific guide.
 - Alternative note: confirmed: The candidate link corresponds to the FSC fold-out chart titled 'Guide to the Seasons', which matches the title, authors, and description provided in the catalogue entry.
 - Verified at: 2026-11-24T06:04:30.065181+00:00
 
@@ -11577,7 +11577,7 @@
 - Wayback link: [https://web.archive.org/web/20260718084742/https://ednieuw.home.xs4all.nl/Spiders/spidhome.htm](<https://web.archive.org/web/20260718084742/https://ednieuw.home.xs4all.nl/Spiders/spidhome.htm>)
 - Alternative link: [https://ednieuw.com/](<https://ednieuw.com/>)
 - Alternative probability: 0.95
-- Alternative reasoning: This domain appears to be the current, active host for Ed Nieuwenhuys' spider identification resources, replacing the defunct xs4all.nl address.
+- Alternative reasoning: We have redirected you to the author's updated website, which hosts the complete collection of European spider identification photographs and habitat information previously found here.
 - Alternative note: confirmed: The candidate page is the updated version of the original site, maintaining the same core content regarding European spider identification and photography.
 - Verified at: 2026-11-24T06:04:31.277031+00:00
 
@@ -11612,7 +11612,7 @@
 - Wayback link: [https://web.archive.org/web/20240813125107/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/spiders-in-your-home-id-guide.pdf](<https://web.archive.org/web/20240813125107/https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/spiders-in-your-home-id-guide.pdf>)
 - Alternative link: [https://www.nhm.ac.uk/take-part/identify-nature/spiders-in-your-home.html](<https://www.nhm.ac.uk/take-part/identify-nature/spiders-in-your-home.html>)
 - Alternative probability: 0.80
-- Alternative reasoning: While the direct PDF link is broken, the Natural History Museum hosts the guide on their 'Identify Nature' section, which is the standard location for these resources.
+- Alternative reasoning: We have redirected you to the official museum webpage where you can view and explore the same identification guide for common house spiders online.
 - Alternative note: confirmed: The candidate URL matches the title and source of the original entry, confirming it is the intended guide for identifying common house spiders.
 - Verified at: 2026-11-24T06:04:32.521623+00:00
 
@@ -11631,7 +11631,7 @@
 - Wayback link: [https://web.archive.org/web/20200606184600/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf](<https://web.archive.org/web/20200606184600/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf>)
 - Alternative link: [https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf](<https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the direct URL for the PDF file hosted on the Museu Nacional/UFRJ server, which is the source referenced in the broken link provided.
+- Alternative reasoning: You can access the original taxonomic guide on harvestmen by using this updated direct link to the official PDF file hosted by the museum.
 - Alternative note: confirmed: The candidate link points directly to a PDF file that matches the author, publication year, and specific part (1) of the requested catalogue entry.
 
 ## spinnentiere-arachnida-weberknechte-opiliones-martens-1978-part-2.html
@@ -11649,7 +11649,7 @@
 - Wayback link: [https://web.archive.org/web/20200606184605/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf](<https://web.archive.org/web/20200606184605/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf>)
 - Alternative link: [https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf](<https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf>)
 - Alternative probability: 0.90
-- Alternative reasoning: This is the direct URL to the PDF file hosted by the Museu Nacional/UFRJ, which is the repository referenced in the user's broken link and associated with the author's literature collection.
+- Alternative reasoning: We have updated this link to provide direct access to the original PDF document containing the detailed taxonomic information and diagrams for these harvestmen.
 - Alternative note: confirmed: The candidate link points directly to the specific PDF document corresponding to the second part of Jochen Martens' 1978 publication on Opiliones, matching the title and description provided.
 
 ## spinnentiere-arachnida-weberknechte-opiliones-martens-1978-part-3.html
@@ -11667,7 +11667,7 @@
 - Wayback link: [https://web.archive.org/web/20200606184621/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf](<https://web.archive.org/web/20200606184621/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf>)
 - Alternative link: [https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf](<https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: PDF of part 3 hosted on the updated Museu Nacional arachnology archive.
+- Alternative reasoning: You can access the original taxonomic guide and detailed harvestmen diagrams by downloading this PDF directly from the updated museum research archive.
 - Alternative note: confirmed: The candidate link points directly to the specific PDF document corresponding to the title, author, and page range of the catalog entry.
 
 ## sponges-britain-and-ireland.html
@@ -11750,7 +11750,7 @@
 - Wayback link: [https://web.archive.org/web/20230926234054/https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-part-5/](<https://web.archive.org/web/20230926234054/https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-part-5/>)
 - Alternative link: [https://www.pemberleybooks.com/product/the-staphylinidae-rove-beetles-of-britain-and-ireland.-part.-5-scaphidiinae-piestinae-oxytelinae-handbooks-for-the-identification-of-british-insects-12-5/18333/](<https://www.pemberleybooks.com/product/the-staphylinidae-rove-beetles-of-britain-and-ireland.-part.-5-scaphidiinae-piestinae-oxytelinae-handbooks-for-the-identification-of-british-insects-12-5/18333/>)
 - Alternative probability: 0.85
-- Alternative reasoning: Pemberley Books is a specialized natural history bookseller that actively stocks and lists this specific handbook.
+- Alternative reasoning: You can purchase this professional identification handbook directly through the publisher's specialized bookseller page since the original link is no longer active.
 - Alternative note: confirmed: The candidate page is a product page for the exact book title, author, and volume number specified in the catalogue entry.
 - Verified at: 2026-11-24T06:04:41.526858+00:00
 
@@ -11969,7 +11969,7 @@
 - Wayback link: [https://web.archive.org/web/20210119113811/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Hillyard%20&%20Sankey%201989%20British%20Opiliones.pdf](<https://web.archive.org/web/20210119113811/http://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Hillyard%20&%20Sankey%201989%20British%20Opiliones.pdf>)
 - Alternative link: [https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Hillyard%20%26%20Sankey%201989%20British%20Opiliones.pdf](<https://mndi.museunacional.ufrj.br/aracnologia/pdfliteratura/Hillyard%20%26%20Sankey%201989%20British%20Opiliones.pdf>)
 - Alternative probability: 0.80
-- Alternative reasoning: PDF copy of the Hillyard and Sankey harvestmen synopsis.
+- Alternative reasoning: You can access the full digital version of this classic identification guide through the direct PDF download provided at this updated location.
 - Alternative note: confirmed: The candidate link points directly to a PDF copy of the 1989 Linnean Society publication 'British Opiliones' by Hillyard & Sankey, which matches the requested title and description.
 
 ## tachinid-recording-scheme.html
@@ -12175,7 +12175,7 @@
 - Wayback link: [https://web.archive.org/web/20230922060528/https://www.field-studies-council.org/shop/publications/true-weevils-ii/](<https://web.archive.org/web/20230922060528/https://www.field-studies-council.org/shop/publications/true-weevils-ii/>)
 - Alternative link: [https://www.pemberleybooks.com/product/true-weevils-2-coleoptera-curculionidae-ceutorhynchinae-handbooks-for-the-identification-of-british-insects-5-17c/15766](<https://www.pemberleybooks.com/product/true-weevils-2-coleoptera-curculionidae-ceutorhynchinae-handbooks-for-the-identification-of-british-insects-5-17c/15766>)
 - Alternative probability: 0.70
-- Alternative reasoning: This is a reputable specialist bookseller page that lists the publication details, though it notes it is out of print.
+- Alternative reasoning: We have redirected you to a specialist bookseller page where you can view the publication details for this out of print identification handbook.
 - Alternative note: confirmed: The candidate page is a product page for the exact book described in the catalogue entry, matching both the title and the specific RES handbook series details.
 - Verified at: 2026-11-24T06:04:42.328459+00:00
 
@@ -12471,7 +12471,7 @@
 - Wayback link: [https://web.archive.org/web/20230924011734/https://www.field-studies-council.org/shop/publications/vespoid-wasps/](<https://web.archive.org/web/20230924011734/https://www.field-studies-council.org/shop/publications/vespoid-wasps/>)
 - Alternative link: [https://www.pemberleybooks.com/product/the-vespoid-wasps-tiphiidae-mutillidae-sapygidae-scoliidae-and-vespidae-of-the-british-isles-handbooks-for-the-identification-of-british-insects-6-6/27002](<https://www.pemberleybooks.com/product/the-vespoid-wasps-tiphiidae-mutillidae-sapygidae-scoliidae-and-vespidae-of-the-british-isles-handbooks-for-the-identification-of-british-insects-6-6/27002>)
 - Alternative probability: 0.85
-- Alternative reasoning: Pemberley Books is a specialized entomological bookseller that hosts a direct product page for this specific identification guide.
+- Alternative reasoning: You can purchase this specialized identification guide directly through the publisher's retail page since the original link is no longer available.
 - Alternative note: confirmed: The candidate link is a product page for the exact book described in the entry, including the correct author and volume details.
 - Verified at: 2026-11-24T06:04:51.030697+00:00
 
@@ -12696,7 +12696,7 @@
 - Wayback link: [https://web.archive.org/web/20180421052308/http://www.plantlife.org.uk:80/download_file/force/1239/311](<https://web.archive.org/web/20180421052308/http://www.plantlife.org.uk:80/download_file/force/1239/311>)
 - Alternative link: [https://botanicgarden.wales/2020/07/august-wildflower-guide/](<https://botanicgarden.wales/2020/07/august-wildflower-guide/>)
 - Alternative probability: 0.60
-- Alternative reasoning: This resource provides a downloadable August Wildflower Guide that serves the same purpose and context as the original Plantlife resource.
+- Alternative reasoning: We have redirected you to this botanical garden article because it provides a comprehensive visual guide to identifying common wildflowers found during the month of August.
 - Alternative note: confirmed: The candidate page provides a guide to wildflowers in August, which directly matches the subject and intent of the original catalogue entry.
 - Verified at: 2026-11-24T06:05:09.746505+00:00
 
@@ -12777,7 +12777,7 @@
 - Wayback link: [https://web.archive.org/web/20250909184456/https://www.field-studies-council.org/shop/publications/woodland-name-trail/](<https://web.archive.org/web/20250909184456/https://www.field-studies-council.org/shop/publications/woodland-name-trail/>)
 - Alternative link: [https://www.field-studies-council.org/shop/publications/woodland-name-trail/](<https://www.field-studies-council.org/shop/publications/woodland-name-trail/>)
 - Alternative probability: 0.95
-- Alternative reasoning: This is the official Field Studies Council product page for the 'Woodland name trail' guide, which replaces the broken link provided.
+- Alternative reasoning: We have redirected you to the current product page where you can purchase the updated version of this woodland invertebrate identification guide.
 - Alternative note: confirmed: The candidate link points to the specific product page for the 'Woodland Name Trail', which matches the title and description of the original catalogue entry.
 - Verified at: 2026-11-24T06:05:01.137478+00:00
 

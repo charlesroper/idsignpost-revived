@@ -121,7 +121,7 @@ def _resolve_summerfield(url: str) -> list[Candidate]:
         Candidate(
             url=f"https://www.summerfieldbooks.com/product/{clean_slug}/",
             probability=0.85,
-            reasoning="pre-resolved legacy Summerfield Books product URL",
+            reasoning="Summerfield Books updated its shop URL format; this is the current product page for the original link.",
         )
     ]
 
@@ -208,7 +208,7 @@ def _score_royensoc_media(item: dict[str, Any], clean_stem: str) -> Candidate | 
     return Candidate(
         url=source_url,
         probability=best,
-        reasoning="pre-resolved Royal Entomological Society PDF upload",
+        reasoning="Direct PDF hosted in the Royal Entomological Society media archive, replacing the broken legacy PDF link.",
     )
 
 
@@ -240,7 +240,7 @@ def _score_royensoc_product(
     return Candidate(
         url=link,
         probability=round(min(score, 0.92), 2),
-        reasoning="pre-resolved Royal Entomological Society handbook page",
+        reasoning="Current Royal Entomological Society handbook page replacing the broken legacy link.",
     )
 
 
@@ -318,7 +318,7 @@ def _score_mikes_link(
     return Candidate(
         url=cand_url,
         probability=round(min(score, 0.95), 2),
-        reasoning="pre-resolved Mike's Insect Keys page",
+        reasoning="Mike's Insect Keys moved from classic Google Sites to this replacement key page.",
     )
 
 

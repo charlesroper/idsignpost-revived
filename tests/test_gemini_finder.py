@@ -155,6 +155,21 @@ def test_parse_redirect_verdict_rejects_unrecognized_string(raw_flag: str) -> No
     assert parse_redirect_verdict(payload) is None
 
 
+def test_parse_redirect_verdict_accepts_alternative_reasoning() -> None:
+    payload = json.dumps(
+        {
+            "is_match": True,
+            "reasoning": "same guide",
+            "alternative_reasoning": "Republished by the BSBI after the original site went offline.",
+        }
+    )
+    assert parse_redirect_verdict(payload) == RedirectVerdict(
+        True,
+        "same guide",
+        "Republished by the BSBI after the original site went offline.",
+    )
+
+
 def test_parse_redirect_verdict_rejects_missing_flag() -> None:
     assert parse_redirect_verdict('{"reasoning": "unclear"}') is None
     assert parse_redirect_verdict("not json") is None
@@ -345,6 +360,9 @@ async def test_confirmation_prompt_includes_the_page_metadata() -> None:
     )
 
     prompt = generator.calls[0].prompt
+    web_link = entry().web_link
+    assert web_link is not None
+    assert web_link in prompt
     assert "https://shop.example/guide" in prompt
     assert "Bats in flight" in prompt
     assert "Bat guide" in prompt

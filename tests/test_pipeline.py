@@ -3579,3 +3579,70 @@ async def test_run_verification_dropping_shared_alternative_clears_alternative_w
     assert merged[1].wayback_link is None
     assert merged[2].wayback_link == untouched_orig_snapshot
     assert stats.alternatives == 0
+
+
+async def test_confirmation_refines_discovered_reasoning_but_preserves_pre_resolver(
+    tmp_path: Path,
+) -> None:
+    pre_url = "https://publisher.example/pre-guide"
+    disc_url = "https://publisher.example/disc-guide"
+    checker = FakeChecker(
+        {
+            "https://example.org/pre": CheckResult("404", "broken"),
+            "https://example.org/disc": CheckResult("404", "broken"),
+            pre_url: live(pre_url),
+            disc_url: live(disc_url),
+        }
+    )
+    finder = FakeFinder(
+        candidates={"disc": [Candidate(disc_url, 0.9, "Initial search reason.")]},
+        confirmations={
+            pre_url: RedirectVerdict(
+                True,
+                "confirmed pre",
+                "Generic confirmation summary.",
+            ),
+            disc_url: RedirectVerdict(
+                True,
+                "page matches guide",
+                "Society republished this guide after the old host closed.",
+            ),
+        },
+    )
+    pre_resolver = CloseablePreResolver(
+        candidates={
+            "pre": [
+                Candidate(
+                    pre_url,
+                    0.85,
+                    "Publisher updated its shop URL format; this is the current product page.",
+                )
+            ]
+        }
+    )
+    verifier = Verifier(
+        cache=CatalogCache(path=tmp_path / "cache.json", now=lambda: NOW),
+        checker=checker,
+        finder=finder,
+        wayback=FakeArchive(),
+        resolver=public_resolver,
+        pre_resolver=pre_resolver,
+    )
+
+    result = await verifier.verify(
+        [
+            entry("pre", title="Pre Guide", web_link="https://example.org/pre"),
+            entry("disc", title="Disc Guide", web_link="https://example.org/disc"),
+        ]
+    )
+
+    assert (
+        result[0].alternative_reasoning
+        == "Publisher updated its shop URL format; this is the current product page."
+    )
+    assert result[0].alternative_note == "confirmed: confirmed pre"
+    assert (
+        result[1].alternative_reasoning
+        == "Society republished this guide after the old host closed."
+    )
+    assert result[1].alternative_note == "confirmed: page matches guide"

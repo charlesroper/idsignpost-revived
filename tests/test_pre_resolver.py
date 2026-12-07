@@ -72,7 +72,8 @@ async def test_summerfield_legacy_urls_rewrite_deterministically(
     assert candidates[0].url == expected_url
     assert candidates[0].probability == pytest.approx(0.85)
     assert (
-        candidates[0].reasoning == "pre-resolved legacy Summerfield Books product URL"
+        candidates[0].reasoning
+        == "Summerfield Books updated its shop URL format; this is the current product page for the original link."
     )
 
 

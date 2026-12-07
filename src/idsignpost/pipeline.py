@@ -800,7 +800,11 @@ class Verifier:
             )
 
     async def _evaluate_candidate(
-        self, entry: CatalogEntry, candidate: Candidate
+        self,
+        entry: CatalogEntry,
+        candidate: Candidate,
+        *,
+        preserve_reasoning: bool = False,
     ) -> DiscoveryOutcome:
         """Apply policy, cached HTTP liveness, and confirmation to one candidate."""
         broken_link = entry.web_link or ""
@@ -843,8 +847,15 @@ class Verifier:
             if verdict is not None and verdict.reasoning
             else None
         )
+        reasoning = candidate.reasoning
+        if (
+            not preserve_reasoning
+            and verdict is not None
+            and verdict.alternative_reasoning
+        ):
+            reasoning = verdict.alternative_reasoning
         return DiscoveryOutcome(
-            alternative=Alternative(url, candidate.probability, candidate.reasoning),
+            alternative=Alternative(url, candidate.probability, reasoning),
             confirmed=verdict is not None,
             note=note,
         )
@@ -854,11 +865,15 @@ class Verifier:
         entry: CatalogEntry,
         candidates: Sequence[Candidate],
         notes: list[str],
+        *,
+        preserve_reasoning: bool = False,
     ) -> tuple[DiscoveryOutcome | None, bool]:
         """Evaluate candidates in order, returning the first match and transient flag."""
         transient = False
         for candidate in candidates:
-            attempt = await self._evaluate_candidate(entry, candidate)
+            attempt = await self._evaluate_candidate(
+                entry, candidate, preserve_reasoning=preserve_reasoning
+            )
             transient = transient or attempt.transient
             if attempt.note:
                 notes.append(attempt.note)
@@ -890,7 +905,7 @@ class Verifier:
         if self.pre_resolver is not None:
             pre_candidates = await self.pre_resolver.resolve(entry)
             outcome, pre_transient = await self._evaluate_candidates(
-                entry, pre_candidates, notes
+                entry, pre_candidates, notes, preserve_reasoning=True
             )
             transient = transient or pre_transient
             if outcome is not None:
