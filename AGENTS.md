@@ -6,7 +6,7 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 
 - **Toolchain:** Target Python 3.12+ and manage all Python tools exclusively via `uv run` (`uv run ruff check --fix .`, `uv run ruff format .`, `uv run ty check`, `uv run pytest`). Keep tests offline by default using `respx`.
 - **Cross-platform / PRoot:** Before creating worktrees, handling heredocs or setting up virtual environments on filesystems without symlinks, read `docs/agents/tooling.md`.
-- **Web layout checks:** Before editing `src/idsignpost/web/` layout or theme rules, read `docs/agents/browser-verification.md`.
+- **Web layout checks:** Before editing `src/idsignpost/web/`, `tests/js/` or `idsignpost.json` web data, read `docs/agents/browser-verification.md`.
 - **AI model default:** Use `gemini-3.1-flash-lite` for discovery and verification tasks.
 
 ## Documentation and plans
@@ -18,6 +18,6 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 
 ## Git and project conventions
 
-- **Commit policy:** Read and follow `docs/agents/commit-policy.md` for every commit, and pass the pre-commit quality gate (`ruff`, `ty`, `pytest`) beforehand. Keep commits atomic.
+- **Commit policy:** Read and follow `docs/agents/commit-policy.md` for every commit and keep commits atomic. Run targeted tests while iterating and let `.githooks/pre-commit` run the full offline gate once at commit time.
 - **Issue tracker & labels:** `charlesroper/idsignpost-revived` via `gh`. See `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
 - **Domain glossary:** Single-context glossary in `GLOSSARY.md` (`docs/adr/` when ADRs exist). See `docs/agents/domain.md`.

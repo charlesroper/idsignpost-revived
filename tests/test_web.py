@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -124,6 +125,24 @@ def test_removed_chrome_stays_removed(fragment: str) -> None:
 def test_copy_uses_glossary_terms(term: str) -> None:
     combined = _read("index.html") + _read("app.js") + _read("catalogue.js")
     assert term.lower() not in combined.lower()
+
+
+def test_catalog_alternative_reasoning_is_impersonal_and_free_of_jargon() -> None:
+    catalog_path = REPO_ROOT / "idsignpost.json"
+    entries = json.loads(catalog_path.read_text(encoding="utf-8"))
+    pronoun_re = re.compile(r"\b(we|our|ours|you|your|yours)\b", re.IGNORECASE)
+    offenders: list[tuple[str, str]] = []
+    for entry in entries:
+        reasoning = entry.get("alternative_reasoning")
+        if not reasoning:
+            continue
+        if (
+            "pre-resolved" in reasoning.lower()
+            or "\u2014" in reasoning
+            or pronoun_re.search(reasoning)
+        ):
+            offenders.append((entry["id"], reasoning))
+    assert offenders == []
 
 
 def test_every_element_the_script_looks_up_exists() -> None:

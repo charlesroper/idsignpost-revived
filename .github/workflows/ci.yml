@@ -27,4 +27,5 @@ jobs:
       - name: Check types with ty
         run: uv run ty check
       - name: Run offline test suite
+        # Headless browser checks (-m browser) run in .githooks/pre-commit, not CI, to avoid downloading Chromium.
         run: uv run pytest

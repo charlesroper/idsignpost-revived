@@ -1,6 +1,6 @@
 # Coding Standards
 
-Judgement-call standards for `/code-review` and contributors in this repository. Deterministic rules (formatting, lint, static types, em-dash checks and commit message policy) run via `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`, `uv run pytest` and `.githooks/commit-msg`.
+Judgement-call standards for `/code-review` and contributors in this repository. Deterministic rules (formatting, lint, static types, em-dash checks, catalog reason checks and commit message policy) run via `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`, `uv run pytest` and `.githooks/commit-msg`.
 
 ## Domain vocabulary
 
@@ -26,6 +26,7 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 
 - Follow `docs/agents/writing-policy.md` and `AGENTS.md`: route each documentation section by reader job (`on-writing-well`, `ste-80` or `project-narrative`), then pass prose through `guardian-style-guide`.
 - Use British English (`-ise`, `-our`), down-style headings and zero Oxford commas unless needed to prevent ambiguity.
+- Write `alternative_reasoning` prompts and pre-resolver strings (`src/idsignpost/gemini_finder.py`, `src/idsignpost/pre_resolver.py`) in concise, impersonal third person that states provenance or what the destination offers rather than repeating the title or author.
 
 ## Web directory (`src/idsignpost/web/`)
 
