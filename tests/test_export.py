@@ -126,6 +126,59 @@ def test_csv_quotes_embedded_newlines_and_quotes(
     assert first["description"] == 'He said "hi", then left.\nSecond paragraph.'
 
 
+@pytest.mark.parametrize(
+    ("raw_value", "expected"),
+    [
+        ("=HYPERLINK(1)", "'=HYPERLINK(1)"),
+        ("+1+1", "'+1+1"),
+        ("-2+3", "'-2+3"),
+        ("@SUM(A1:A2)", "'@SUM(A1:A2)"),
+        ("\tcmd", "'\tcmd"),
+        ("\rcmd", "'\rcmd"),
+        ("normal title", "normal title"),
+        ("2018-05-16", "2018-05-16"),
+        ("user@example.org", "user@example.org"),
+        ("", ""),
+    ],
+)
+def test_csv_neutralizes_formula_prefixes_and_preserves_safe_values(
+    raw_value: str, expected: str, tmp_path: Path
+) -> None:
+    path = tmp_path / "idsignpost.csv"
+    write_csv([make_entry("a-bats", title=raw_value)], path)
+
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        header, row = list(csv.reader(handle))
+    record = dict(zip(header, row, strict=True))
+    assert record["title"] == expected
+
+
+def test_csv_neutralizes_formula_lists_and_preserves_booleans_and_urls(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "idsignpost.csv"
+    write_csv(
+        [
+            make_entry(
+                "a-bats",
+                is_free=True,
+                available_as=["=1", "PDF"],
+                web_link="https://example.org/guide.pdf?x=1",
+                submitted_by=None,
+            )
+        ],
+        path,
+    )
+
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        header, row = list(csv.reader(handle))
+    record = dict(zip(header, row, strict=True))
+    assert record["is_free"] == "True"
+    assert record["available_as"] == "'=1; PDF"
+    assert record["web_link"] == "https://example.org/guide.pdf?x=1"
+    assert record["submitted_by"] == ""
+
+
 def test_parquet_uses_native_types(entries: list[CatalogEntry], tmp_path: Path) -> None:
     path = tmp_path / "idsignpost.parquet"
     write_parquet(entries, path)

@@ -74,14 +74,21 @@ def write_json(entries: Iterable[CatalogEntry], path: str | Path) -> Path:
     return _write_text(path, catalog_json(entries))
 
 
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
 def _csv_cell(name: str, value: Any) -> str:
     if value is None:
-        return ""
-    if name == "web_link_state":
-        return display_state(value) or ""
-    if isinstance(value, list):
-        return "; ".join(str(item) for item in value)
-    return str(value)
+        text = ""
+    elif name == "web_link_state":
+        text = display_state(value) or ""
+    elif isinstance(value, list):
+        text = "; ".join(str(item) for item in value)
+    else:
+        text = str(value)
+    if text.startswith(_CSV_FORMULA_PREFIXES):
+        return f"'{text}"
+    return text
 
 
 def write_csv(entries: Iterable[CatalogEntry], path: str | Path) -> Path:
