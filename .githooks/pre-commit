@@ -1,0 +1,10 @@
+#!/bin/sh
+
+set -e
+uv run ruff check .
+uv run ruff format --check .
+uv run ty check
+uv run pytest -q
+if git diff --cached --name-only | grep -Eq '^(src/idsignpost/web/|tests/js/|tests/test_web_catalogue\.py)'; then
+    uv run pytest -q -m browser
+fi

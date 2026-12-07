@@ -30,11 +30,12 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-addopts = "-m 'not live'"
+addopts = "-m 'not live and not browser'"
 testpaths = ["tests"]
 asyncio_mode = "auto"
 markers = [
     "live: tests that call live network endpoints",
+    "browser: headless Chromium layout tests (run on web changes)",
 ]
 
 [tool.ruff]

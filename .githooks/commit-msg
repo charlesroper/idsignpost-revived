@@ -1,0 +1,4 @@
+#!/bin/sh
+
+set -e
+exec uv run python "$(dirname "$0")/check_commit_msg.py" "$1"

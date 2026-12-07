@@ -1,6 +1,6 @@
 # Coding Standards
 
-Judgement-call standards for `/code-review` and contributors in this repository. Deterministic rules (formatting, lint, static types and em-dash checks) run via `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check` and `uv run pytest`.
+Judgement-call standards for `/code-review` and contributors in this repository. Deterministic rules (formatting, lint, static types, em-dash checks and commit message policy) run via `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`, `uv run pytest` and `.githooks/commit-msg`.
 
 ## Domain vocabulary
 
@@ -20,12 +20,12 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 - Prefer Python (`pathlib.Path`, `pytest`, `uv run`) over shell scripts or POSIX-only utilities (`grep`, `sed`, `awk`, `/bin/sh`).
 - Specify `encoding="utf-8"` explicitly on all text file reads and writes.
 - Close open file handles before calling `Path.replace()` so atomic file writes succeed on Windows as well as POSIX systems.
+- Synchronise concurrent or async tests with deterministic primitives (`threading.Event`, `asyncio.Event`) rather than `time.sleep` versus `time.monotonic()` ordering assertions, which flake on Windows 15.6 ms timer resolution.
 
 ## Editorial and prose standards
 
 - Follow `docs/agents/writing-policy.md` and `AGENTS.md`: route each documentation section by reader job (`on-writing-well`, `ste-80` or `project-narrative`), then pass prose through `guardian-style-guide`.
 - Use British English (`-ise`, `-our`), down-style headings and zero Oxford commas unless needed to prevent ambiguity.
-- Never include em-dashes (`\u2014`) anywhere in prose, docstrings, comments or commit messages.
 
 ## Web directory (`src/idsignpost/web/`)
 

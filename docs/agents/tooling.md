@@ -21,3 +21,15 @@ uv sync --link-mode copy
 ```
 
 If a cached wheel extracts incompletely, reinstall with `uv sync --reinstall --no-cache --link-mode copy`. Keep `TMPDIR` set for `uv run` commands and never commit the external environment path.
+
+## Git hooks
+
+Activate repository-managed hooks in each clone or worktree:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+- `.githooks/pre-commit` runs `ruff`, `ty` and `uv run pytest -q`, plus `uv run pytest -q -m browser` when files under `src/idsignpost/web/`, `tests/js/` or `tests/test_web_catalogue.py` are staged.
+- `.githooks/commit-msg` validates header length (72 characters), blank separator line, body wrapping (72 characters) and zero em-dashes (`\u2014`) per `docs/agents/commit-policy.md`.
+- During TDD loops, run targeted test files (for example `uv run pytest tests/test_urls.py`) and let `pre-commit` run the full offline suite once at commit time.

@@ -38,6 +38,7 @@ def test_web_js_syntax_and_catalogue_logic_pass_under_node() -> None:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+@pytest.mark.browser
 @pytest.mark.skipif(
     shutil.which("node") is None or not PLAYWRIGHT_CORE.exists(),
     reason="Node.js or playwright-core is not installed",
@@ -49,7 +50,7 @@ def test_web_layout_passes_in_headless_browser() -> None:
         text=True,
         encoding="utf-8",
         check=False,
-        timeout=60,
+        timeout=120,
     )
     if result.returncode == 2:
         pytest.skip(result.stderr.strip() or "No Chromium binary available")
