@@ -274,6 +274,26 @@ def _is_multi_resource_host(url: str) -> bool:
     return host_matches(url, MULTI_RESOURCE_HOSTS)
 
 
+async def _is_public_url(
+    url: str,
+    *,
+    resolver: Callable[..., Any] | None = None,
+    raise_on_dns_error: bool = False,
+) -> bool:
+    if resolver is not None:
+        return await asyncio.to_thread(
+            is_public_http_url,
+            url,
+            resolver=resolver,
+            raise_on_dns_error=raise_on_dns_error,
+        )
+    return await asyncio.to_thread(
+        is_public_http_url,
+        url,
+        raise_on_dns_error=raise_on_dns_error,
+    )
+
+
 def _url_policy_note(url: str, broken_link: str) -> str | None:
     """Apply pure URL policy checks without DNS or network I/O."""
     try:
@@ -487,16 +507,12 @@ class Verifier:
             checked=True,
         )
 
-    def _policy_note(self, url: str, broken_link: str) -> str | None:
+    async def _policy_note(self, url: str, broken_link: str) -> str | None:
         note = _url_policy_note(url, broken_link)
         if note is not None:
             return note
         cleaned = cache_key(url)
-        public = (
-            is_public_http_url(cleaned, resolver=self._resolver)
-            if self._resolver is not None
-            else is_public_http_url(cleaned)
-        )
+        public = await _is_public_url(cleaned, resolver=self._resolver)
         if not public:
             return "ignored: private address"
         return None
@@ -721,7 +737,7 @@ class Verifier:
     ) -> DiscoveryOutcome:
         """Apply policy, cached HTTP liveness, and confirmation to one candidate."""
         broken_link = entry.web_link or ""
-        policy_note = self._policy_note(candidate.url, broken_link)
+        policy_note = await self._policy_note(candidate.url, broken_link)
         if policy_note is not None:
             return DiscoveryOutcome(note=policy_note)
 
@@ -737,7 +753,7 @@ class Verifier:
                 note=f"rejected: link returned {result.status or result.state}"
             )
         if result.resolved_url:
-            redirect_note = self._policy_note(result.resolved_url, broken_link)
+            redirect_note = await self._policy_note(result.resolved_url, broken_link)
             if redirect_note is not None:
                 return DiscoveryOutcome(note=redirect_note)
 
@@ -959,7 +975,14 @@ async def run_verification(
     active_checker: Checker = (
         active_deps.checker
         if active_deps.checker is not None
-        else HTTPChecker(timeout=config.timeout)
+        else HTTPChecker(
+            timeout=config.timeout,
+            url_validator=lambda target: _is_public_url(
+                target,
+                resolver=active_deps.resolver,
+                raise_on_dns_error=True,
+            ),
+        )
     )
     use_ia_keys = config.save_archive and not config.no_ia_keys
     if use_ia_keys and active_deps.wayback is None:

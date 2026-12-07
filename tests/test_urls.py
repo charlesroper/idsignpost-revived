@@ -139,3 +139,15 @@ def test_public_url_rejects_dns_failure() -> None:
         raise OSError("no such host")
 
     assert not is_public_http_url("https://missing.example/", resolver=failing_resolver)
+
+
+def test_public_url_can_propagate_dns_oserror() -> None:
+    def failing_resolver(host: str, port: object = None) -> list[tuple[object, ...]]:
+        raise OSError("no such host")
+
+    with pytest.raises(OSError, match="no such host"):
+        is_public_http_url(
+            "https://missing.example/",
+            resolver=failing_resolver,
+            raise_on_dns_error=True,
+        )

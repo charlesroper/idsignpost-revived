@@ -140,10 +140,17 @@ def _is_public_ip(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> boo
     )
 
 
-def _socket_addresses(resolver: Callable[..., Iterable[Any]], host: str) -> list[str]:
+def _socket_addresses(
+    resolver: Callable[..., Iterable[Any]],
+    host: str,
+    *,
+    raise_on_error: bool = False,
+) -> list[str]:
     try:
         results = resolver(host, None)
     except OSError:
+        if raise_on_error:
+            raise
         return []
     addresses: list[str] = []
     for result in results:
@@ -157,6 +164,7 @@ def is_public_http_url(
     url: str,
     *,
     resolver: Callable[..., Iterable[Any]] = socket.getaddrinfo,
+    raise_on_dns_error: bool = False,
 ) -> bool:
     """Return True when a URL uses HTTP or HTTPS and resolves only to public IPs."""
     try:
@@ -175,7 +183,9 @@ def is_public_http_url(
     if literal is not None:
         return _is_public_ip(literal)
 
-    addresses = _socket_addresses(resolver, parts.hostname)
+    addresses = _socket_addresses(
+        resolver, parts.hostname, raise_on_error=raise_on_dns_error
+    )
     if not addresses:
         return False
 

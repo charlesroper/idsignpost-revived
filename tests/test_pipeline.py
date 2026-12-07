@@ -8,6 +8,7 @@ import asyncio
 import json
 from pathlib import Path
 import socket
+import time
 from typing import Any
 
 import httpx
@@ -3030,7 +3031,7 @@ async def test_pre_resolver_falls_back_to_discover_when_rejected_or_empty(
     verifier.cache.save()
 
     assert pre_resolver.calls == ["e1", "e2"]
-    assert finder.discovery_calls == ["e1", "e2"]
+    assert sorted(finder.discovery_calls) == ["e1", "e2"]
     assert result[0].alternative_link == fallback_alt
     assert result[0].alternative_note == "confirmed: exact guide"
     # When pre-resolved candidate was rejected and finder.discover() returned None,
@@ -3063,3 +3064,237 @@ async def test_run_verification_closes_injected_pre_resolver(tmp_path: Path) -> 
     )
 
     assert pre_resolver.closed is True
+
+
+@pytest.mark.parametrize(
+    "private_target",
+    [
+        "http://127.0.0.1/internal",
+        "http://169.254.169.254/latest/meta-data",
+        "http://10.0.0.5/admin",
+    ],
+)
+@respx.mock
+async def test_run_verification_rejects_candidate_redirect_to_private_ip(
+    tmp_path: Path, private_target: str
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    candidate_url = "https://example.org/move"
+    respx.get(URL).mock(return_value=httpx.Response(404, text="Missing"))
+    respx.get(candidate_url).mock(
+        return_value=httpx.Response(302, headers={"location": private_target})
+    )
+    private_route = respx.get(private_target).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Private Metadata</title>",
+        )
+    )
+    finder = FakeFinder(candidates={"guide": [Candidate(candidate_url, 0.9)]})
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert private_route.call_count == 0
+    assert merged[0].alternative_link is None
+    assert finder.confirm_calls == []
+    reloaded = CatalogCache.load(cache_file)
+    assert reloaded.get_url(private_target) is None
+    candidate_record = reloaded.get_url(candidate_url)
+    assert candidate_record is not None
+    assert candidate_record.resolved_url is None
+    assert candidate_record.page_title is None
+    assert private_target not in cache_file.read_text(encoding="utf-8")
+
+
+@respx.mock
+async def test_run_verification_blocks_primary_redirect_to_private_ip(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    private_target = "http://169.254.169.254/latest/meta-data"
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": private_target})
+    )
+    private_route = respx.get(private_target).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Instance Secret</title>",
+        )
+    )
+    finder = FakeFinder(candidates={"guide": []})
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert private_route.call_count == 0
+    assert finder.redirect_calls == []
+    assert merged[0].web_link_state == "broken"
+    assert merged[0].web_link_status == "invalid_url"
+    assert merged[0].web_link_resolved is None
+    reloaded = CatalogCache.load(cache_file)
+    assert reloaded.get_url(private_target) is None
+    record = reloaded.get_url(URL)
+    assert record is not None
+    assert record.resolved_url is None
+    assert record.page_title is None
+    assert "Instance Secret" not in cache_file.read_text(encoding="utf-8")
+
+
+@respx.mock
+async def test_run_verification_stops_multihop_public_private_public_chain(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    private_hop = "http://127.0.0.1/hop"
+    final_public = "https://example.org/final"
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": private_hop})
+    )
+    hop_route = respx.get(private_hop).mock(
+        return_value=httpx.Response(302, headers={"location": final_public})
+    )
+    final_route = respx.get(final_public).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Final Public</title>",
+        )
+    )
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=FakeFinder(candidates={"guide": []}),
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert hop_route.call_count == 0
+    assert final_route.call_count == 0
+    assert merged[0].web_link_state == "broken"
+    assert merged[0].web_link_status == "invalid_url"
+    assert merged[0].web_link_resolved is None
+
+
+@respx.mock
+async def test_run_verification_slow_dns_does_not_block_event_loop(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    slow_url = "https://slow-dns.example/guide"
+    fast_url = "https://fast.example/guide"
+    respx.get(slow_url).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Slow Guide</title>",
+        )
+    )
+    respx.get(fast_url).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Fast Guide</title>",
+        )
+    )
+
+    slow_done_at = 0.0
+    heartbeat_done_at = 0.0
+
+    def slow_resolver(host: str, port: Any) -> list[tuple[Any, ...]]:
+        nonlocal slow_done_at
+        if host == "slow-dns.example":
+            time.sleep(0.25)
+            slow_done_at = time.monotonic()
+        return public_resolver(host, port)
+
+    ticks = 0
+
+    async def heartbeat() -> None:
+        nonlocal ticks, heartbeat_done_at
+        for _ in range(5):
+            await asyncio.sleep(0.02)
+            ticks += 1
+        heartbeat_done_at = time.monotonic()
+
+    config = VerifyConfig(concurrency=4, cache_file=cache_file, cost_file=cost_file)
+    heartbeat_task = asyncio.create_task(heartbeat())
+    try:
+        merged, _ = await run_verification(
+            [
+                entry("slow", web_link=slow_url),
+                entry("fast", web_link=fast_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+                pre_resolver=CloseablePreResolver(),
+                resolver=slow_resolver,
+            ),
+        )
+        assert heartbeat_task.done()
+    finally:
+        await heartbeat_task
+
+    assert ticks == 5
+    assert heartbeat_done_at < slow_done_at
+    assert [item.web_link_state for item in merged] == ["ok", "ok"]
+
+
+async def test_run_verification_dns_oserror_triggers_offline_abort(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+
+    def dead_dns(_host: str, _port: Any) -> list[tuple[Any, ...]]:
+        raise OSError("temporary failure in name resolution")
+
+    entries = [
+        entry(f"e{i}", web_link=f"https://example{i}.org/guide") for i in range(10)
+    ]
+    config = VerifyConfig(concurrency=1, cache_file=cache_file, cost_file=cost_file)
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            entries,
+            config,
+            deps=VerifyDeps(
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+                pre_resolver=CloseablePreResolver(),
+                resolver=dead_dns,
+            ),
+        )
+
+    assert not cache_file.exists()
