@@ -8,6 +8,7 @@ import asyncio
 import json
 from pathlib import Path
 import socket
+import threading
 import time
 from typing import Any
 
@@ -3172,7 +3173,7 @@ async def test_run_verification_slow_dns_does_not_block_event_loop(
             content=b"<title>Slow Guide</title>",
         )
     )
-    respx.get(fast_url).mock(
+    fast_route = respx.get(fast_url).mock(
         return_value=httpx.Response(
             200,
             headers={"content-type": "text/html"},
@@ -3180,24 +3181,31 @@ async def test_run_verification_slow_dns_does_not_block_event_loop(
         )
     )
 
-    slow_done_at = 0.0
-    heartbeat_done_at = 0.0
+    dns_entered = threading.Event()
+    release_dns = threading.Event()
+    dns_unblocked = False
 
     def slow_resolver(host: str, port: Any) -> list[tuple[Any, ...]]:
-        nonlocal slow_done_at
+        nonlocal dns_unblocked
         if host == "slow-dns.example":
-            time.sleep(0.25)
-            slow_done_at = time.monotonic()
+            dns_entered.set()
+            dns_unblocked = release_dns.wait(timeout=5.0)
         return public_resolver(host, port)
 
     ticks = 0
+    concurrent_progress = False
 
     async def heartbeat() -> None:
-        nonlocal ticks, heartbeat_done_at
-        for _ in range(5):
-            await asyncio.sleep(0.02)
+        nonlocal ticks, concurrent_progress
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
             ticks += 1
-        heartbeat_done_at = time.monotonic()
+            if dns_entered.is_set() and fast_route.called and ticks >= 5:
+                concurrent_progress = True
+                release_dns.set()
+                return
+            await asyncio.sleep(0.005)
+        release_dns.set()
 
     config = VerifyConfig(concurrency=4, cache_file=cache_file, cost_file=cost_file)
     heartbeat_task = asyncio.create_task(heartbeat())
@@ -3217,10 +3225,12 @@ async def test_run_verification_slow_dns_does_not_block_event_loop(
         )
         assert heartbeat_task.done()
     finally:
+        release_dns.set()
         await heartbeat_task
 
-    assert ticks == 5
-    assert heartbeat_done_at < slow_done_at
+    assert concurrent_progress
+    assert dns_unblocked
+    assert ticks >= 5
     assert [entry.web_link_state for entry in merged] == ["ok", "ok"]
 
 
