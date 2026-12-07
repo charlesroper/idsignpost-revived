@@ -563,3 +563,143 @@ async def test_youtube_channel_url_skips_oembed() -> None:
 
     assert result.state == "ok"
     assert result.page_title == "EcoSapien - YouTube"
+
+
+@respx.mock
+async def test_url_validator_rejects_initial_url_without_request() -> None:
+    private_url = "http://127.0.0.1/secret"
+    route = respx.get(private_url).mock(return_value=html("<title>Secret</title>"))
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(client=client, url_validator=lambda _url: False)
+        result = await checker.check(private_url)
+
+    assert route.call_count == 0
+    assert result.state == "broken"
+    assert result.status == "invalid_url"
+    assert result.resolved_url is None
+    assert result.page_title is None
+    assert result.cacheable is True
+    assert checker.network_failures == 0
+
+
+@pytest.mark.parametrize(
+    "location",
+    [
+        "http://127.0.0.1/secret",
+        "http://169.254.169.254/latest/meta-data",
+        "http://10.0.0.1/admin",
+        "//127.0.0.1/secret",
+        "file:///etc/passwd",
+        "ftp://example.org/file",
+    ],
+)
+@respx.mock
+async def test_redirect_to_blocked_target_stops_before_fetching(
+    location: str,
+) -> None:
+    from idsignpost.urls import is_public_http_url
+
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": location})
+    )
+    target = httpx.URL(URL).join(location)
+    private_route = respx.get(str(target)).mock(
+        return_value=html("<title>Secret</title>")
+    )
+
+    def public_except_private(candidate: str) -> bool:
+        return is_public_http_url(
+            candidate,
+            resolver=lambda _h, _p: [(2, 1, 6, "", ("93.184.216.34", 0))],
+        )
+
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(client=client, url_validator=public_except_private)
+        result = await checker.check(URL)
+
+    assert private_route.call_count == 0
+    assert result.state == "broken"
+    assert result.status == "invalid_url"
+    assert result.resolved_url is None
+    assert result.page_title is None
+
+
+@respx.mock
+async def test_multihop_public_private_public_stops_at_private_hop() -> None:
+    private_hop = "http://127.0.0.1/hop"
+    final_public = "https://example.org/final"
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": private_hop})
+    )
+    hop_route = respx.get(private_hop).mock(
+        return_value=httpx.Response(302, headers={"location": final_public})
+    )
+    final_route = respx.get(final_public).mock(
+        return_value=html("<title>Final</title>")
+    )
+
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(
+            client=client,
+            url_validator=lambda u: not u.startswith("http://127.0.0.1"),
+        )
+        result = await checker.check(URL)
+
+    assert hop_route.call_count == 0
+    assert final_route.call_count == 0
+    assert result.state == "broken"
+    assert result.status == "invalid_url"
+    assert result.resolved_url is None
+
+
+@respx.mock
+async def test_403_retry_validates_redirect_hops_and_supports_async_validator() -> None:
+    private_hop = "http://127.0.0.1/secret"
+    respx.get(URL).mock(
+        side_effect=[
+            html("", status=403),
+            httpx.Response(302, headers={"location": private_hop}),
+        ]
+    )
+    private_route = respx.get(private_hop).mock(
+        return_value=html("<title>Secret</title>")
+    )
+
+    async def async_validator(candidate: str) -> bool:
+        return not candidate.startswith("http://127.0.0.1")
+
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(client=client, url_validator=async_validator)
+        result = await checker.check(URL)
+
+    assert private_route.call_count == 0
+    assert result.state == "broken"
+    assert result.status == "invalid_url"
+
+
+@respx.mock
+async def test_url_validator_dns_oserror_maps_to_connect_error() -> None:
+    def failing_validator(_url: str) -> bool:
+        raise OSError("temporary failure in name resolution")
+
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(client=client, url_validator=failing_validator)
+        result = await checker.check(URL)
+
+    assert result.state == "broken"
+    assert result.status == "connect_error"
+    assert result.cacheable is False
+    assert checker.network_failures == 1
+
+
+@respx.mock
+async def test_redirect_loop_exceeding_max_redirects_returns_too_many_redirects() -> (
+    None
+):
+    respx.get(URL).mock(return_value=httpx.Response(302, headers={"location": URL}))
+    async with httpx.AsyncClient(follow_redirects=True, max_redirects=10) as client:
+        checker = HTTPChecker(client=client, url_validator=lambda _u: True)
+        result = await checker.check(URL)
+
+    assert result.state == "broken"
+    assert result.status == "too_many_redirects"

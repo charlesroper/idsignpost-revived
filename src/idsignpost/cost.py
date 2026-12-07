@@ -280,6 +280,11 @@ class SessionCostTracker:
         self._current_calls.append(record)
         return record
 
+    @property
+    def current_calls(self) -> int:
+        """Number of calls recorded in the current unfinished run."""
+        return len(self._current_calls)
+
     def finish_run(self, command: str) -> RunRecord:
         """Aggregate current calls into a RunRecord, update session, and save."""
         now = isoformat(utcnow())
@@ -329,22 +334,6 @@ class SessionCostTracker:
     @property
     def session_total_calls(self) -> int:
         return sum(run.calls for run in self.runs)
-
-    @property
-    def session_total_prompt_tokens(self) -> int:
-        return sum(run.prompt_tokens for run in self.runs)
-
-    @property
-    def session_total_output_tokens(self) -> int:
-        return sum(run.output_tokens for run in self.runs)
-
-    @property
-    def session_total_thinking_tokens(self) -> int:
-        return sum(run.thinking_tokens for run in self.runs)
-
-    @property
-    def session_total_tool_use_prompt_tokens(self) -> int:
-        return sum(run.tool_use_prompt_tokens for run in self.runs)
 
     @property
     def session_total_billed_input_tokens(self) -> int:

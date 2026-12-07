@@ -73,6 +73,25 @@ def test_deduplicates_additional_web_links() -> None:
     ]
 
 
+def test_extracts_plain_text_www_links_with_https() -> None:
+    html_page = """
+    <html><body><div id="main">
+      <h1>Plain text links</h1>
+      <div class="field field-name-field-web-link">
+        <div class="field-items"><div class="field-item">www.example.com/guide</div></div>
+      </div>
+      <div class="field field-name-field-additional-web-link">
+        <div class="field-items"><div class="field-item">WWW.Example.org/extra</div></div>
+      </div>
+    </div></body></html>
+    """
+
+    entry = parse_entry(html_page, "plain-www.html")
+
+    assert entry.web_link == "https://www.example.com/guide"
+    assert entry.additional_web_links == ["https://www.example.org/extra"]
+
+
 def test_extracts_comment_body_as_markdown() -> None:
     entry = parse_entry(FULL_ENTRY, "full-entry.html")
 

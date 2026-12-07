@@ -119,14 +119,24 @@ def _sanitize_href(href: str) -> str:
     return sanitize_url(html.unescape(href))
 
 
+def _fallback_href(field: Tag) -> str | None:
+    """Extract a plain-text URL, adding https:// to bare www. links."""
+    text = _first_item_text(field)
+    if not text:
+        return None
+    lowered = text.lower()
+    if lowered.startswith("www."):
+        return _sanitize_href(f"https://{text}")
+    if lowered.startswith(("http://", "https://", "/")):
+        return _sanitize_href(text)
+    return None
+
+
 def _first_href(field: Tag) -> str | None:
     anchor = field.find("a", href=True)
     if anchor is not None:
         return _sanitize_href(str(anchor["href"]))
-    text = _first_item_text(field)
-    if text and text.lower().startswith(("http://", "https://", "www.", "/")):
-        return _sanitize_href(text)
-    return None
+    return _fallback_href(field)
 
 
 def _hrefs(field: Tag) -> list[str]:
@@ -134,9 +144,9 @@ def _hrefs(field: Tag) -> list[str]:
         _sanitize_href(str(anchor["href"])) for anchor in field.find_all("a", href=True)
     ]
     if not links:
-        text = _first_item_text(field)
-        if text and text.lower().startswith(("http://", "https://", "www.", "/")):
-            links.append(_sanitize_href(text))
+        fallback = _fallback_href(field)
+        if fallback is not None:
+            links.append(fallback)
     return list(dict.fromkeys(links))
 
 

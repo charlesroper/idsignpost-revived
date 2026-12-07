@@ -69,9 +69,21 @@ def test_sanitize_keeps_meaningful_query_order() -> None:
 
 
 def test_sanitize_preserves_existing_query_encoding() -> None:
-    url = "https://example.org/a?dm_i=IG4%2C3L55N&q=a+b"
+    url = "https://example.org/a?dm_i=IG4%2C3L55N&q=a+b&expr=1%262%3D3%25"
 
     assert sanitize_url(url) == url
+
+
+def test_sanitize_reencodes_reserved_chars_when_stripping_tracking() -> None:
+    url = (
+        "https://example.org/search?utm_source=news"
+        "&q=bats%26owls&expr=a%3Db&pct=100%25&nested=%2520&plus=a%2Bb"
+    )
+
+    assert sanitize_url(url) == (
+        "https://example.org/search"
+        "?q=bats%26owls&expr=a%3Db&pct=100%25&nested=%2520&plus=a%2Bb"
+    )
 
 
 def test_fragment_is_kept_in_stored_url_but_dropped_from_cache_key() -> None:
@@ -127,3 +139,15 @@ def test_public_url_rejects_dns_failure() -> None:
         raise OSError("no such host")
 
     assert not is_public_http_url("https://missing.example/", resolver=failing_resolver)
+
+
+def test_public_url_can_propagate_dns_oserror() -> None:
+    def failing_resolver(host: str, port: object = None) -> list[tuple[object, ...]]:
+        raise OSError("no such host")
+
+    with pytest.raises(OSError, match="no such host"):
+        is_public_http_url(
+            "https://missing.example/",
+            resolver=failing_resolver,
+            raise_on_dns_error=True,
+        )

@@ -276,8 +276,8 @@ def test_tracker_persists_thinking_and_tool_use_tokens_and_loads_legacy_json(
 
     assert run.thinking_tokens == 400
     assert run.tool_use_prompt_tokens == 250
-    assert tracker.session_total_thinking_tokens == 400
-    assert tracker.session_total_tool_use_prompt_tokens == 250
+    assert tracker.session_total_billed_input_tokens == 1_250
+    assert tracker.session_total_billed_output_tokens == 500
 
     payload = json.loads(cost_file.read_text(encoding="utf-8"))
     assert payload["runs"][0]["thinking_tokens"] == 400
@@ -287,8 +287,10 @@ def test_tracker_persists_thinking_and_tool_use_tokens_and_loads_legacy_json(
     assert op_payload["tool_use_prompt_tokens"] == 250
 
     reloaded = SessionCostTracker.load(cost_file)
-    assert reloaded.session_total_thinking_tokens == 400
-    assert reloaded.session_total_tool_use_prompt_tokens == 250
+    assert reloaded.runs[0].thinking_tokens == 400
+    assert reloaded.runs[0].tool_use_prompt_tokens == 250
+    assert reloaded.session_total_billed_input_tokens == 1_250
+    assert reloaded.session_total_billed_output_tokens == 500
 
     # Legacy JSON lacking thinking_tokens and tool_use_prompt_tokens defaults to 0
     legacy_file = tmp_path / "legacy_costs.json"
@@ -350,3 +352,32 @@ def test_format_reports_display_combined_billed_input_and_output(
     table = tracker.format_session_table()
     assert "1,200" in table
     assert "500" in table
+
+
+def test_tracker_omits_unused_raw_token_total_properties(tmp_path: Path) -> None:
+    tracker = SessionCostTracker(path=tmp_path / "costs.json")
+    for prop in (
+        "session_total_prompt_tokens",
+        "session_total_output_tokens",
+        "session_total_thinking_tokens",
+        "session_total_tool_use_prompt_tokens",
+    ):
+        assert not hasattr(tracker, prop)
+
+    assert tracker.current_calls == 0
+    tracker.record_call(
+        operation="candidate_discovery",
+        model="gemini-3.1-flash-lite",
+        prompt_tokens=1_000,
+        output_tokens=150,
+        thinking_tokens=350,
+        tool_use_prompt_tokens=200,
+        search_queries=1,
+    )
+    assert tracker.current_calls == 1
+    tracker.finish_run(command="verify")
+    assert tracker.current_calls == 0
+    assert tracker.session_total_calls == 1
+    assert tracker.session_total_search_queries == 1
+    assert tracker.session_total_billed_input_tokens == 1_200
+    assert tracker.session_total_billed_output_tokens == 500

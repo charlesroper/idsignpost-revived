@@ -8,6 +8,7 @@ import asyncio
 import json
 from pathlib import Path
 import socket
+import time
 from typing import Any
 
 import httpx
@@ -79,9 +80,7 @@ class FakeFinder:
         self.redirect_calls.append(kwargs)
         return self.redirects.pop(0) if self.redirects else None
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None:
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
         self.discovery_calls.append(entry.id)
         return self.candidates.get(entry.id, [])
 
@@ -1478,7 +1477,8 @@ async def test_candidate_checks_use_url_cache_and_increment_stats(
         shared_candidate,
         shared_candidate,
     ]
-    assert checker.checked == [url_a, shared_candidate, url_b]
+    assert len(checker.checked) == 3
+    assert set(checker.checked) == {url_a, url_b, shared_candidate}
     assert verifier.stats.checked == 3
     assert verifier.stats.cache_hits == 1
 
@@ -2174,6 +2174,126 @@ async def test_run_verification_saves_cache_and_closes_on_keyboard_interrupt(
     assert not cost_file.exists()
 
 
+@pytest.mark.parametrize(
+    ("abort_exc", "prompt_tokens", "output_tokens"),
+    [
+        (KeyboardInterrupt, 100, 20),
+        (asyncio.CancelledError, 80, 15),
+    ],
+)
+async def test_run_verification_flushes_costs_on_abort_after_gemini_call(
+    tmp_path: Path,
+    abort_exc: type[BaseException],
+    prompt_tokens: int,
+    output_tokens: int,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    first_url = "https://example.org/moved"
+    second_url = "https://example.org/second"
+
+    class AbortingChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            self.checked.append(url)
+            if url == second_url:
+                raise abort_exc()
+            return self.results[url]
+
+    checker = AbortingChecker(
+        {first_url: live("https://other.example/guide", suspicious=True)}
+    )
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": true, "reasoning": "Moved host."}',
+                prompt_tokens=prompt_tokens,
+                output_tokens=output_tokens,
+            )
+        ]
+    )
+    config = VerifyConfig(
+        command="verify",
+        concurrency=1,
+        cache_file=cache_file,
+        cost_file=cost_file,
+    )
+
+    with pytest.raises(abort_exc):
+        await run_verification(
+            [
+                entry("first", web_link=first_url),
+                entry("second", web_link=second_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                checker=checker,
+                wayback=CloseableArchive(),
+                generator=generator,
+                resolver=public_resolver,
+            ),
+        )
+
+    assert cache_file.exists()
+    assert cost_file.exists()
+    payload = json.loads(cost_file.read_text(encoding="utf-8"))
+    assert len(payload["runs"]) == 1
+    assert payload["runs"][0]["command"] == "verify"
+    assert payload["runs"][0]["calls"] == 1
+    assert payload["runs"][0]["prompt_tokens"] == prompt_tokens
+    assert payload["runs"][0]["output_tokens"] == output_tokens
+    assert payload["runs"][0]["cost_usd"] > 0
+
+
+async def test_run_verification_leaves_existing_cost_file_untouched_on_zero_call_abort(
+    tmp_path: Path,
+) -> None:
+    from idsignpost.cost import SessionCostTracker
+
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    prior_tracker = SessionCostTracker(path=cost_file)
+    prior_tracker.record_call(
+        operation="redirect_verification",
+        model="gemini-3.1-flash-lite",
+        prompt_tokens=100,
+        output_tokens=10,
+    )
+    prior_tracker.finish_run(command="verify")
+    before_text = cost_file.read_text(encoding="utf-8")
+
+    class InterruptingChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        await run_verification(
+            [entry()],
+            VerifyConfig(cache_file=cache_file, cost_file=cost_file),
+            deps=VerifyDeps(
+                checker=InterruptingChecker({}),
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+            ),
+        )
+    assert cost_file.read_text(encoding="utf-8") == before_text
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            [entry()],
+            VerifyConfig(cache_file=cache_file, cost_file=cost_file),
+            deps=VerifyDeps(
+                checker=CloseableChecker({}, abort=True),
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+            ),
+        )
+    assert cost_file.read_text(encoding="utf-8") == before_text
+
+
 async def test_run_verification_skips_cache_save_on_offline_abort(
     tmp_path: Path,
 ) -> None:
@@ -2194,6 +2314,67 @@ async def test_run_verification_skips_cache_save_on_offline_abort(
     assert archive.closed is True
     assert not cache_file.exists()
     assert not cost_file.exists()
+
+
+async def test_run_verification_flushes_costs_on_offline_abort_after_gemini_call(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    first_url = "https://example.org/moved"
+    second_url = "https://example.org/second"
+
+    class AbortingAfterFirstChecker(CloseableChecker):
+        def should_abort(self) -> bool:
+            return second_url in self.checked
+
+    checker = AbortingAfterFirstChecker(
+        {
+            first_url: live("https://other.example/guide", suspicious=True),
+            second_url: CheckResult("connect_error", "broken", cacheable=False),
+        }
+    )
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": true, "reasoning": "Moved host."}',
+                prompt_tokens=120,
+                output_tokens=30,
+            )
+        ]
+    )
+    config = VerifyConfig(
+        command="verify",
+        concurrency=1,
+        cache_file=cache_file,
+        cost_file=cost_file,
+    )
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            [
+                entry("first", web_link=first_url),
+                entry("second", web_link=second_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                checker=checker,
+                wayback=CloseableArchive(),
+                generator=generator,
+                resolver=public_resolver,
+            ),
+        )
+
+    assert checker.closed is True
+    assert not cache_file.exists()
+    assert cost_file.exists()
+    payload = json.loads(cost_file.read_text(encoding="utf-8"))
+    assert len(payload["runs"]) == 1
+    assert payload["runs"][0]["command"] == "verify"
+    assert payload["runs"][0]["calls"] == 1
+    assert payload["runs"][0]["prompt_tokens"] == 120
+    assert payload["runs"][0]["output_tokens"] == 30
+    assert payload["runs"][0]["cost_usd"] > 0
 
 
 async def test_run_verification_wires_models_and_max_searches_to_gemini_finder(
@@ -2284,6 +2465,46 @@ async def test_run_verification_wires_models_and_max_searches_to_gemini_finder(
     cost_payload = json.loads(cost_file.read_text(encoding="utf-8"))
     assert cost_payload["runs"][0]["calls"] == 3
     assert cost_payload["runs"][0]["search_queries"] == 1
+
+
+async def test_garbled_gemini_redirect_flag_preserves_previous_state(
+    tmp_path: Path,
+) -> None:
+    checker = CloseableChecker({URL: live("https://other.example/", suspicious=True)})
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": "uncertain", "reasoning": "ambiguous"}',
+                prompt_tokens=50,
+                output_tokens=10,
+            )
+        ]
+    )
+    cached = entry(
+        web_link_state="ok",
+        web_link_status="200",
+        verified_at="2026-01-01T00:00:00+00:00",
+    )
+    config = VerifyConfig(
+        command="run",
+        concurrency=1,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+        verification_model="gemini-3.1-flash-lite",
+    )
+
+    merged, _ = await run_verification(
+        [cached],
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            wayback=CloseableArchive(),
+            generator=generator,
+            resolver=public_resolver,
+        ),
+    )
+
+    assert merged[0].model_dump() == cached.model_dump()
 
 
 async def test_run_verification_save_archive_requires_ia_keys_by_default(
@@ -2763,7 +2984,7 @@ async def test_pre_resolver_falls_back_to_discover_when_rejected_or_empty(
     verifier.cache.save()
 
     assert pre_resolver.calls == ["e1", "e2"]
-    assert finder.discovery_calls == ["e1", "e2"]
+    assert sorted(finder.discovery_calls) == ["e1", "e2"]
     assert result[0].alternative_link == fallback_alt
     assert result[0].alternative_note == "confirmed: exact guide"
     # When pre-resolved candidate was rejected and finder.discover() returned None,
@@ -2796,3 +3017,555 @@ async def test_run_verification_closes_injected_pre_resolver(tmp_path: Path) -> 
     )
 
     assert pre_resolver.closed is True
+
+
+@pytest.mark.parametrize(
+    "private_target",
+    [
+        "http://127.0.0.1/internal",
+        "http://169.254.169.254/latest/meta-data",
+        "http://10.0.0.5/admin",
+    ],
+)
+@respx.mock
+async def test_run_verification_rejects_candidate_redirect_to_private_ip(
+    tmp_path: Path, private_target: str
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    candidate_url = "https://example.org/move"
+    respx.get(URL).mock(return_value=httpx.Response(404, text="Missing"))
+    respx.get(candidate_url).mock(
+        return_value=httpx.Response(302, headers={"location": private_target})
+    )
+    private_route = respx.get(private_target).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Private Metadata</title>",
+        )
+    )
+    finder = FakeFinder(candidates={"guide": [Candidate(candidate_url, 0.9)]})
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert private_route.call_count == 0
+    assert merged[0].alternative_link is None
+    assert finder.confirm_calls == []
+    reloaded = CatalogCache.load(cache_file)
+    assert reloaded.get_url(private_target) is None
+    candidate_record = reloaded.get_url(candidate_url)
+    assert candidate_record is not None
+    assert candidate_record.resolved_url is None
+    assert candidate_record.page_title is None
+    assert private_target not in cache_file.read_text(encoding="utf-8")
+
+
+@respx.mock
+async def test_run_verification_blocks_primary_redirect_to_private_ip(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    private_target = "http://169.254.169.254/latest/meta-data"
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": private_target})
+    )
+    private_route = respx.get(private_target).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Instance Secret</title>",
+        )
+    )
+    finder = FakeFinder(candidates={"guide": []})
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert private_route.call_count == 0
+    assert finder.redirect_calls == []
+    assert merged[0].web_link_state == "broken"
+    assert merged[0].web_link_status == "invalid_url"
+    assert merged[0].web_link_resolved is None
+    reloaded = CatalogCache.load(cache_file)
+    assert reloaded.get_url(private_target) is None
+    record = reloaded.get_url(URL)
+    assert record is not None
+    assert record.resolved_url is None
+    assert record.page_title is None
+    assert "Instance Secret" not in cache_file.read_text(encoding="utf-8")
+
+
+@respx.mock
+async def test_run_verification_stops_multihop_public_private_public_chain(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    private_hop = "http://127.0.0.1/hop"
+    final_public = "https://example.org/final"
+    respx.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": private_hop})
+    )
+    hop_route = respx.get(private_hop).mock(
+        return_value=httpx.Response(302, headers={"location": final_public})
+    )
+    final_route = respx.get(final_public).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Final Public</title>",
+        )
+    )
+    config = VerifyConfig(cache_file=cache_file, cost_file=cost_file)
+
+    merged, _ = await run_verification(
+        [entry()],
+        config,
+        deps=VerifyDeps(
+            finder=FakeFinder(candidates={"guide": []}),
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert hop_route.call_count == 0
+    assert final_route.call_count == 0
+    assert merged[0].web_link_state == "broken"
+    assert merged[0].web_link_status == "invalid_url"
+    assert merged[0].web_link_resolved is None
+
+
+@respx.mock
+async def test_run_verification_slow_dns_does_not_block_event_loop(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    slow_url = "https://slow-dns.example/guide"
+    fast_url = "https://fast.example/guide"
+    respx.get(slow_url).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Slow Guide</title>",
+        )
+    )
+    respx.get(fast_url).mock(
+        return_value=httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            content=b"<title>Fast Guide</title>",
+        )
+    )
+
+    slow_done_at = 0.0
+    heartbeat_done_at = 0.0
+
+    def slow_resolver(host: str, port: Any) -> list[tuple[Any, ...]]:
+        nonlocal slow_done_at
+        if host == "slow-dns.example":
+            time.sleep(0.25)
+            slow_done_at = time.monotonic()
+        return public_resolver(host, port)
+
+    ticks = 0
+
+    async def heartbeat() -> None:
+        nonlocal ticks, heartbeat_done_at
+        for _ in range(5):
+            await asyncio.sleep(0.02)
+            ticks += 1
+        heartbeat_done_at = time.monotonic()
+
+    config = VerifyConfig(concurrency=4, cache_file=cache_file, cost_file=cost_file)
+    heartbeat_task = asyncio.create_task(heartbeat())
+    try:
+        merged, _ = await run_verification(
+            [
+                entry("slow", web_link=slow_url),
+                entry("fast", web_link=fast_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+                pre_resolver=CloseablePreResolver(),
+                resolver=slow_resolver,
+            ),
+        )
+        assert heartbeat_task.done()
+    finally:
+        await heartbeat_task
+
+    assert ticks == 5
+    assert heartbeat_done_at < slow_done_at
+    assert [entry.web_link_state for entry in merged] == ["ok", "ok"]
+
+
+async def test_run_verification_dns_oserror_triggers_offline_abort(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+
+    def dead_dns(_host: str, _port: Any) -> list[tuple[Any, ...]]:
+        raise OSError("temporary failure in name resolution")
+
+    entries = [
+        entry(f"e{i}", web_link=f"https://example{i}.org/guide") for i in range(10)
+    ]
+    config = VerifyConfig(concurrency=1, cache_file=cache_file, cost_file=cost_file)
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            entries,
+            config,
+            deps=VerifyDeps(
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+                pre_resolver=CloseablePreResolver(),
+                resolver=dead_dns,
+            ),
+        )
+
+    assert not cache_file.exists()
+
+
+async def test_run_verification_http_semaphore_released_during_slow_wayback_and_gemini(
+    tmp_path: Path,
+) -> None:
+    wb_url = "https://example.org/wb-slow"
+    gem_url = "https://example.org/gem-slow"
+    broken_urls = [
+        "https://example.org/broken-1",
+        "https://example.org/broken-2",
+        "https://example.org/broken-3",
+    ]
+    cand_urls = [
+        "https://new.example/cand-1",
+        "https://new.example/cand-2",
+        "https://new.example/cand-3",
+    ]
+
+    wayback_started = asyncio.Event()
+    gemini_started = asyncio.Event()
+    release_slow = asyncio.Event()
+    both_candidates_active = asyncio.Event()
+    active_http = 0
+    max_active_http = 0
+    active_candidates = 0
+
+    class CoordinatedChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            nonlocal active_http, max_active_http, active_candidates
+            active_http += 1
+            max_active_http = max(max_active_http, active_http)
+            try:
+                self.checked.append(url)
+                if url in cand_urls:
+                    active_candidates += 1
+                    if active_candidates >= 2:
+                        both_candidates_active.set()
+                    await both_candidates_active.wait()
+                    return live(url)
+                await asyncio.sleep(0)
+                return self.results[url]
+            finally:
+                active_http -= 1
+
+    class SlowWayback(CloseableArchive):
+        async def save(self, url: str) -> str | None:
+            self.saves.append(url)
+            wayback_started.set()
+            await release_slow.wait()
+            return f"https://web.archive.org/web/2026/{url}"
+
+    class SlowFinder(FakeFinder):
+        async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
+            self.discovery_calls.append(entry.id)
+            gemini_started.set()
+            await release_slow.wait()
+            return []
+
+    class WaitingPreResolver(CloseablePreResolver):
+        async def resolve(self, entry: CatalogEntry) -> list[Candidate]:
+            self.calls.append(entry.id)
+            if entry.id == "gem-slow":
+                return []
+            await wayback_started.wait()
+            await gemini_started.wait()
+            return self.candidates.get(entry.id, [])
+
+    results: dict[str, CheckResult] = {
+        wb_url: live(),
+        gem_url: CheckResult("404", "broken"),
+        **{url: CheckResult("404", "broken") for url in broken_urls},
+    }
+    checker = CoordinatedChecker(results)
+    archive = SlowWayback({wb_url: None})
+    finder = SlowFinder()
+    pre_resolver = WaitingPreResolver(
+        {
+            "b1": [Candidate(cand_urls[0], 0.9)],
+            "b2": [Candidate(cand_urls[1], 0.9)],
+            "b3": [Candidate(cand_urls[2], 0.9)],
+        }
+    )
+
+    async def coordinate_release() -> None:
+        await both_candidates_active.wait()
+        release_slow.set()
+
+    config = VerifyConfig(
+        concurrency=2,
+        save_archive=True,
+        no_ia_keys=True,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+    releaser = asyncio.create_task(coordinate_release())
+    try:
+        merged, _ = await asyncio.wait_for(
+            run_verification(
+                [
+                    entry("wb-slow", web_link=wb_url),
+                    entry("gem-slow", web_link=gem_url),
+                    entry("b1", web_link=broken_urls[0]),
+                    entry("b2", web_link=broken_urls[1]),
+                    entry("b3", web_link=broken_urls[2]),
+                ],
+                config,
+                deps=VerifyDeps(
+                    checker=checker,
+                    finder=finder,
+                    wayback=archive,
+                    pre_resolver=pre_resolver,
+                    resolver=public_resolver,
+                ),
+            ),
+            timeout=1.0,
+        )
+    finally:
+        if not releaser.done():
+            releaser.cancel()
+        await asyncio.gather(releaser, return_exceptions=True)
+
+    assert max_active_http == 2
+    assert merged[0].wayback_link == f"https://web.archive.org/web/2026/{wb_url}"
+    assert [entry.alternative_link for entry in merged[2:]] == cand_urls
+
+
+async def test_run_verification_partial_run_drops_shared_alternative_across_full_catalog(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    entries = [
+        entry("target", web_link="https://example.org/target"),
+        entry(
+            "untouched-1",
+            web_link="https://example.org/1",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            alternative_reasoning="Old match 1.",
+            alternative_note="confirmed: Old match 1.",
+        ),
+        entry(
+            "untouched-2",
+            web_link="https://example.org/2",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            alternative_reasoning="Old match 2.",
+            alternative_note="confirmed: Old match 2.",
+        ),
+    ]
+    checker = CloseableChecker(
+        {
+            "https://example.org/target": CheckResult("404", "broken"),
+            shared_url: live(shared_url),
+        }
+    )
+    finder = FakeFinder(
+        candidates={"target": [Candidate(shared_url, 0.9, "Matches hub.")]},
+        confirmations={shared_url: RedirectVerdict(True, "Matches target.")},
+    )
+    config = VerifyConfig(limit=1, cache_file=cache_file, cost_file=cost_file)
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert checker.checked == ["https://example.org/target", shared_url]
+    assert all(entry.alternative_link is None for entry in merged)
+    assert all(entry.alternative_probability is None for entry in merged)
+    assert all(entry.alternative_reasoning is None for entry in merged)
+    assert all(
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
+    )
+    assert stats.alternatives == 0
+
+    reloaded = CatalogCache.load(cache_file)
+    record = reloaded.get_entry("Bats in flight", "https://example.org/target")
+    assert record is not None
+    assert record.alternative_url is None
+    assert record.alternative_note == "dropped: URL shared by three or more entries"
+
+
+async def test_run_verification_dropping_shared_alternative_preserves_original_wayback(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    original_snapshots = [
+        f"https://web.archive.org/web/2020/https://example.org/{index}"
+        for index in range(3)
+    ]
+    entries = [
+        entry(
+            f"guide-{index}",
+            web_link=f"https://example.org/{index}",
+            wayback_link=original_snapshots[index],
+        )
+        for index in range(3)
+    ]
+    results = {entry.web_link or "": CheckResult("404", "broken") for entry in entries}
+    results[shared_url] = live(shared_url)
+    checker = CloseableChecker(results)
+    finder = FakeFinder(
+        candidates={entry.id: [Candidate(shared_url, 0.8)] for entry in entries},
+        confirmations={shared_url: RedirectVerdict(True, "Matches guide.")},
+    )
+    config = VerifyConfig(
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=CloseableArchive({}),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert all(entry.alternative_link is None for entry in merged)
+    assert all(
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
+    )
+    assert [entry.wayback_link for entry in merged] == original_snapshots
+    assert stats.alternatives == 0
+
+
+async def test_run_verification_dropping_shared_alternative_clears_alternative_wayback(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    alt_snapshot = f"https://web.archive.org/web/2026/{shared_url}"
+    untouched_alt_snapshot = "https://web.archive.org/web/2025/http://hub.example/list"
+    untouched_orig_snapshot = "https://web.archive.org/web/2020/https://example.org/2"
+    entries = [
+        entry("target", web_link="https://example.org/target"),
+        entry(
+            "untouched-alt-wb",
+            web_link="https://example.org/1",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            wayback_link=untouched_alt_snapshot,
+        ),
+        entry(
+            "untouched-orig-wb",
+            web_link="https://example.org/2",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            wayback_link=untouched_orig_snapshot,
+        ),
+    ]
+    checker = CloseableChecker(
+        {
+            "https://example.org/target": CheckResult("404", "broken"),
+            shared_url: live(shared_url),
+        }
+    )
+    finder = FakeFinder(
+        candidates={"target": [Candidate(shared_url, 0.9, "Matches hub.")]},
+        confirmations={shared_url: RedirectVerdict(True, "Matches target.")},
+    )
+    archive = CloseableArchive(
+        {
+            "https://example.org/target": None,
+            shared_url: alt_snapshot,
+        }
+    )
+    config = VerifyConfig(
+        limit=1,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=archive,
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert all(entry.alternative_link is None for entry in merged)
+    assert all(
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
+    )
+    assert merged[0].wayback_link is None
+    assert merged[1].wayback_link is None
+    assert merged[2].wayback_link == untouched_orig_snapshot
+    assert stats.alternatives == 0

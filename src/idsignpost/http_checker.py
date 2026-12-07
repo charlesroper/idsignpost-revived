@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+import inspect
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup, Tag
@@ -106,6 +108,10 @@ def parse_page(body: bytes) -> tuple[str | None, str | None, str | None]:
     return title, h1, text[:SNIPPET_CHARS] if text else None
 
 
+class _BlockedURLError(Exception):
+    """Raised when a URL fails the configured validation hook."""
+
+
 class HTTPChecker:
     """Run bounded streaming checks and flag suspicious redirects."""
 
@@ -114,9 +120,11 @@ class HTTPChecker:
         *,
         timeout: float = DEFAULT_TIMEOUT,
         client: httpx.AsyncClient | None = None,
+        url_validator: Callable[[str], bool | Awaitable[bool]] | None = None,
     ) -> None:
         self.timeout = timeout
         self._client = client
+        self._url_validator = url_validator
         self.checks = 0
         self.network_failures = 0
         self.responses_seen = 0
@@ -126,7 +134,7 @@ class HTTPChecker:
         if self._client is None:
             self._client = httpx.AsyncClient(
                 timeout=self.timeout,
-                follow_redirects=True,
+                follow_redirects=False,
                 max_redirects=MAX_REDIRECTS,
             )
         return self._client
@@ -151,7 +159,7 @@ class HTTPChecker:
             response, body = await self._streaming_get(url, BROWSER_HEADERS)
             if response.status_code in RETRY_CODES:
                 response, body = await self._plain_get(url)
-        except (httpx.HTTPError, httpx.InvalidURL) as exc:
+        except (_BlockedURLError, OSError, httpx.HTTPError, httpx.InvalidURL) as exc:
             return self._from_exception(exc)
 
         code = response.status_code
@@ -197,18 +205,16 @@ class HTTPChecker:
     async def _check_youtube(self, url: str, result: CheckResult) -> CheckResult:
         """Verify YouTube video availability and extract title via oEmbed."""
         try:
-            response = await self.client.get(
+            response, _ = await self._get_following_safe_redirects(
                 YOUTUBE_OEMBED_URL,
-                params={"url": url, "format": "json"},
                 headers=PLAIN_HEADERS,
+                params={"url": url, "format": "json"},
             )
-        except (httpx.HTTPError, httpx.InvalidURL) as exc:
-            transient = self._from_exception(exc)
-            return CheckResult(
-                status=transient.status,
-                state=transient.state,
+        except (_BlockedURLError, OSError, httpx.HTTPError, httpx.InvalidURL) as exc:
+            return self._from_exception(
+                exc,
                 resolved_url=result.resolved_url,
-                cacheable=False,
+                uncacheable_http_errors=True,
             )
 
         if response.status_code in BROKEN_CODES or response.status_code == 400:
@@ -261,27 +267,110 @@ class HTTPChecker:
             cacheable=result.cacheable,
         )
 
-    def _from_exception(self, exc: httpx.HTTPError | httpx.InvalidURL) -> CheckResult:
+    def _from_exception(
+        self,
+        exc: _BlockedURLError | OSError | httpx.HTTPError | httpx.InvalidURL,
+        *,
+        resolved_url: str | None = None,
+        uncacheable_http_errors: bool = False,
+    ) -> CheckResult:
+        if isinstance(exc, _BlockedURLError):
+            return CheckResult("invalid_url", "broken", resolved_url=resolved_url)
         if isinstance(exc, httpx.TimeoutException):
             self.network_failures += 1
-            return CheckResult("timeout", "blocked", cacheable=False)
-        if isinstance(exc, httpx.ConnectError):
+            return CheckResult(
+                "timeout",
+                "blocked",
+                resolved_url=resolved_url,
+                cacheable=False,
+            )
+        if isinstance(exc, (OSError, httpx.ConnectError)):
             self.network_failures += 1
-            return CheckResult("connect_error", "broken", cacheable=False)
+            return CheckResult(
+                "connect_error",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=False,
+            )
+        cacheable = not uncacheable_http_errors
         if isinstance(exc, httpx.TooManyRedirects):
-            return CheckResult("too_many_redirects", "broken")
+            return CheckResult(
+                "too_many_redirects",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
         if isinstance(exc, httpx.RemoteProtocolError):
-            return CheckResult("protocol_error", "broken")
+            return CheckResult(
+                "protocol_error",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
         if isinstance(exc, httpx.InvalidURL):
-            return CheckResult("invalid_url", "broken")
-        return CheckResult("http_error", "blocked", cacheable=False)
+            return CheckResult(
+                "invalid_url",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
+        return CheckResult(
+            "http_error",
+            "blocked",
+            resolved_url=resolved_url,
+            cacheable=False,
+        )
+
+    async def _validate_url(self, url: str) -> bool:
+        if self._url_validator is None:
+            return True
+        verdict = self._url_validator(url)
+        if inspect.isawaitable(verdict):
+            return bool(await verdict)
+        return bool(verdict)
+
+    async def _get_following_safe_redirects(
+        self,
+        url: str,
+        *,
+        headers: dict[str, str],
+        params: dict[str, str] | None = None,
+        read_html: bool = False,
+    ) -> tuple[httpx.Response, bytes]:
+        current_url = url
+        current_params = params
+        for redirects in range(MAX_REDIRECTS + 1):
+            if not await self._validate_url(current_url):
+                raise _BlockedURLError(current_url)
+            async with self.client.stream(
+                "GET",
+                current_url,
+                headers=headers,
+                params=current_params,
+                follow_redirects=False,
+            ) as response:
+                if not response.has_redirect_location:
+                    body = (
+                        await self._read_html(response)
+                        if read_html
+                        else await response.aread()
+                    )
+                    return response, body
+                if redirects >= MAX_REDIRECTS:
+                    raise httpx.TooManyRedirects(
+                        "Exceeded maximum allowed redirects",
+                        request=response.request,
+                    )
+                current_url = urljoin(str(response.url), response.headers["location"])
+                current_params = None
+        raise AssertionError("unreachable")
 
     async def _streaming_get(
         self, url: str, headers: dict[str, str]
     ) -> tuple[httpx.Response, bytes]:
-        async with self.client.stream("GET", url, headers=headers) as response:
-            body = await self._read_html(response)
-        return response, body
+        return await self._get_following_safe_redirects(
+            url, headers=headers, read_html=True
+        )
 
     async def _plain_get(self, url: str) -> tuple[httpx.Response, bytes]:
         return await self._streaming_get(url, PLAIN_HEADERS)
