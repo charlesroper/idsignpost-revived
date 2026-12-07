@@ -387,6 +387,26 @@ Tests run offline by default and mock network calls with `respx`. To run the opt
 uv run pytest -m live
 ```
 
+## Deployment
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys **ID Resource Signpost *Revived*** to [GitHub Pages](https://charlesroper.github.io/idsignpost-revived/) from `main`.
+
+1. Commit all changes to `main`.
+2. Push `main` to GitHub:
+   ```bash
+   git push origin main
+   ```
+
+GitHub Actions deploys GitHub Pages automatically when a push modifies `src/idsignpost/web/**`, `idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.db` or `.github/workflows/pages.yml`.
+
+If a push modifies other files, start the workflow manually:
+
+- Run the workflow with the GitHub CLI:
+  ```bash
+  gh workflow run pages.yml --ref main
+  ```
+- Trigger **Deploy static guide explorer to GitHub Pages** on `main` from the GitHub **Actions** tab.
+
 ## Documentation
 
 - [`SPEC.md`](SPEC.md): Full technical specification covering pipeline architecture, Pydantic schemas, and caching rules.
