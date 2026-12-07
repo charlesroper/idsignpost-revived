@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import sys
 
 MAX_LINE_LENGTH = 72
 SCISSORS_LINE = "# ------------------------ >8 ------------------------"
+_URL_RE = re.compile(r"https?://\S+")
 
 
 def _strip_git_comments(text: str) -> list[str]:
@@ -49,8 +51,10 @@ def validate_commit_message(text: str) -> list[str]:
         if (
             in_fence
             or line.startswith("    ")
-            or "http://" in line
-            or "https://" in line
+            or (
+                _URL_RE.search(line)
+                and len(_URL_RE.sub("", line).strip()) <= MAX_LINE_LENGTH
+            )
         ):
             continue
         if len(line) > MAX_LINE_LENGTH:

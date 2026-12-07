@@ -30,6 +30,6 @@ Activate repository-managed hooks in each clone or worktree:
 git config core.hooksPath .githooks
 ```
 
-- `.githooks/pre-commit` runs `ruff`, `ty` and `uv run pytest -q`, plus `uv run pytest -q -m browser` when files under `src/idsignpost/web/`, `tests/js/` or `tests/test_web_catalogue.py` are staged.
+- `.githooks/pre-commit` runs `ruff`, `ty` and `uv run pytest -q`, plus `uv run pytest -q -m browser` when files under `src/idsignpost/web/`, `tests/js/`, `tests/test_web_catalogue.py` or `idsignpost.json` are staged.
 - `.githooks/commit-msg` validates header length (72 characters), blank separator line, body wrapping (72 characters) and zero em-dashes (`\u2014`) per `docs/agents/commit-policy.md`.
 - During TDD loops, run targeted test files (for example `uv run pytest tests/test_urls.py`) and let `pre-commit` run the full offline suite once at commit time.
