@@ -51,9 +51,10 @@ DISCOVERY_PROMPT = (
     "identification guide is located online right now ({current_date}). "
     "Return at most three candidate URLs from today's Google Search results, "
     "most likely first, each with a confidence probability between 0 and 1 and "
-    "one plain-English sentence for a visitor explaining what this page offers "
-    "and why it replaces the broken link (state where it moved or how it relates "
-    "to the original, without repeating the title or author).\n"
+    "one concise, impersonal third-person sentence explaining what this page "
+    "offers and why it replaces the broken link (state where it moved or how it "
+    "relates to the original, without repeating the title or author, and never "
+    "address the reader with 'we' or 'you').\n"
     "Do not suggest a site homepage (unless it is a dedicated standalone "
     "resource website), a search page, or a general category page.\n"
     "Do not run site: search queries against the broken link's dead host "
@@ -75,9 +76,9 @@ EXTRACTION_PROMPT = (
     "(never invent URLs, and ignore any broken or excluded URLs mentioned only as inactive).\n"
     "Search notes:\n{notes}\n"
     'Reply as JSON: {{"candidates": [{{"url": "...", "probability": 0.0, '
-    '"reasoning": "one plain-English sentence explaining what the page offers '
-    "and why it replaces the broken link, without repeating the title or "
-    'author"}}]}}.\n'
+    '"reasoning": "one concise, impersonal third-person sentence explaining '
+    "what the page offers and why it replaces the broken link, without "
+    'repeating the title or author or using we/you"}}]}}.\n'
     "Use a probability between 0 and 1 for each candidate."
 )
 
@@ -473,12 +474,13 @@ class GeminiFinder:
             f"Page text: {page_snippet or 'unknown'}\n"
             'Reply as JSON: {"is_match": true or false, '
             '"reasoning": "one sentence explaining why it matches or fails", '
-            '"alternative_reasoning": "when is_match is true, one plain-English '
-            "sentence for a website visitor explaining what the replacement page "
-            "offers and how it relates to the broken original link (for example, "
+            '"alternative_reasoning": "when is_match is true, one concise, impersonal '
+            "third-person sentence explaining what the replacement page offers "
+            "and how it relates to the broken original link (for example, "
             "republished by a society, moved to a new host, direct PDF, or "
-            "publisher book page). Do not repeat the title or author or say "
-            "'matches the entry'; null when is_match is false\"}."
+            "publisher book page). Never use 'we' or 'you', do not repeat the "
+            "title or author, and do not say 'matches the entry'; null when "
+            'is_match is false"}.'
         )
         text = await self._generate(
             prompt,
