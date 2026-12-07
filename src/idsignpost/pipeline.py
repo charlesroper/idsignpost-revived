@@ -8,6 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 import inspect
 from pathlib import Path
+import re
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
@@ -51,6 +52,7 @@ from idsignpost.urls import (
     cache_key,
     host_matches,
     is_public_http_url,
+    normalized_url,
     urls_equal,
 )
 from idsignpost.wayback import (
@@ -294,6 +296,31 @@ async def _is_public_url(
     )
 
 
+_WAYBACK_SNAPSHOT_RE = re.compile(
+    r"^https?://web\.archive\.org/web/[^/]+/(.+)$", re.IGNORECASE
+)
+
+
+def _wayback_target(snapshot_url: str) -> str | None:
+    match = _WAYBACK_SNAPSHOT_RE.match(snapshot_url.strip())
+    return match.group(1) if match is not None else None
+
+
+def _same_http_resource(left: str, right: str) -> bool:
+    left_norm = normalized_url(left)
+    right_norm = normalized_url(right)
+    if left_norm == right_norm:
+        return True
+    left_parts = urlsplit(left_norm)
+    right_parts = urlsplit(right_norm)
+    return (
+        {left_parts.scheme, right_parts.scheme} <= {"http", "https"}
+        and left_parts.netloc == right_parts.netloc
+        and left_parts.path == right_parts.path
+        and left_parts.query == right_parts.query
+    )
+
+
 def _url_policy_note(url: str, broken_link: str) -> str | None:
     """Apply pure URL policy checks without DNS or network I/O."""
     try:
@@ -398,6 +425,26 @@ class Verifier:
         )
         return result
 
+    def _is_alternative_wayback(
+        self,
+        wayback_link: str,
+        alt_url: str,
+        *,
+        original_url: str | None = None,
+    ) -> bool:
+        alt_wayback = self.cache.get_wayback(alt_url)
+        try:
+            if alt_wayback is not None and urls_equal(wayback_link, alt_wayback):
+                return True
+            target = _wayback_target(wayback_link)
+            if target is None:
+                return False
+            if original_url and urls_equal(target, original_url):
+                return False
+            return _same_http_resource(target, alt_url)
+        except ValueError:
+            return alt_wayback is not None and wayback_link == alt_wayback
+
     def _drop_shared_alternatives(
         self, entries: list[CatalogEntry]
     ) -> list[CatalogEntry]:
@@ -417,16 +464,25 @@ class Verifier:
             if entry.alternative_link not in shared:
                 cleaned.append(entry)
                 continue
+            dropped_alt = entry.alternative_link
             orig_wayback = (
                 self.cache.get_wayback(entry.web_link) if entry.web_link else None
             )
+            wayback_link = entry.wayback_link
+            if wayback_link is None or (
+                dropped_alt is not None
+                and self._is_alternative_wayback(
+                    wayback_link, dropped_alt, original_url=entry.web_link
+                )
+            ):
+                wayback_link = orig_wayback
             entry = entry.model_copy(
                 update={
                     "alternative_link": None,
                     "alternative_probability": None,
                     "alternative_reasoning": None,
                     "alternative_note": note,
-                    "wayback_link": orig_wayback,
+                    "wayback_link": wayback_link,
                 }
             )
             if entry.web_link:
@@ -456,31 +512,25 @@ class Verifier:
                 if verdict.settled:
                     settled = True
 
-        async with self._http:
-            facts = await self._facts(url, entry.title)
-            await asyncio.gather(
-                *(
-                    run_subgroup(indexed_entries)
-                    for indexed_entries in subgroups.values()
-                )
+        facts = await self._facts(url, entry.title)
+        await asyncio.gather(
+            *(run_subgroup(indexed_entries) for indexed_entries in subgroups.values())
+        )
+        verdicts = [verdicts_by_index[index] for index in range(len(members))]
+        allow_primary_save = self.save_archive and any(
+            verdict.state == "ok" and not verdict.transient for verdict in verdicts
+        )
+        wayback_link = await self._resolve_wayback(url, allow_save=allow_primary_save)
+        wayback_links = [
+            wayback_link
+            if wayback_link is not None
+            or verdict.alternative is None
+            or verdict.transient
+            else await self._resolve_wayback(
+                verdict.alternative.url, allow_save=self.save_archive
             )
-            verdicts = [verdicts_by_index[index] for index in range(len(members))]
-            allow_primary_save = self.save_archive and any(
-                verdict.state == "ok" and not verdict.transient for verdict in verdicts
-            )
-            wayback_link = await self._resolve_wayback(
-                url, allow_save=allow_primary_save
-            )
-            wayback_links = [
-                wayback_link
-                if wayback_link is not None
-                or verdict.alternative is None
-                or verdict.transient
-                else await self._resolve_wayback(
-                    verdict.alternative.url, allow_save=self.save_archive
-                )
-                for verdict in verdicts
-            ]
+            for verdict in verdicts
+        ]
         return [
             self._apply(member, verdict, member_wayback)
             for member, verdict, member_wayback in zip(
@@ -494,7 +544,8 @@ class Verifier:
             self.stats.cache_hits += 1
             return _UrlFacts(result=cached, transient=False, checked=False)
 
-        result = await self.checker.check(url, entry_title=title)
+        async with self._http:
+            result = await self.checker.check(url, entry_title=title)
         self.stats.checked += 1
         if self.checker.should_abort():
             raise OfflineRunError(
@@ -1033,6 +1084,14 @@ async def run_verification(
             pre_resolver=active_pre_resolver,
         )
         verified = await verifier.verify(targets)
+        merged = merge_verified(entries, verified)
+        merged = verifier._drop_shared_alternatives(merged)
+        target_ids = {target.id for target in targets}
+        verifier.stats.alternatives = sum(
+            1
+            for item in merged
+            if item.id in target_ids and item.alternative_link is not None
+        )
     except (KeyboardInterrupt, asyncio.CancelledError, OfflineRunError) as exc:
         if not isinstance(exc, OfflineRunError):
             cache.save()
@@ -1051,4 +1110,4 @@ async def run_verification(
     cache.save()
     run_record = tracker.finish_run(command=config.command)
     verifier.stats.cost_summary = tracker.format_run_summary(run_record)
-    return merge_verified(entries, verified), verifier.stats
+    return merged, verifier.stats

@@ -1477,7 +1477,8 @@ async def test_candidate_checks_use_url_cache_and_increment_stats(
         shared_candidate,
         shared_candidate,
     ]
-    assert checker.checked == [url_a, shared_candidate, url_b]
+    assert len(checker.checked) == 3
+    assert set(checker.checked) == {url_a, url_b, shared_candidate}
     assert verifier.stats.checked == 3
     assert verifier.stats.cache_hits == 1
 
@@ -3298,3 +3299,321 @@ async def test_run_verification_dns_oserror_triggers_offline_abort(
         )
 
     assert not cache_file.exists()
+
+
+async def test_run_verification_http_semaphore_released_during_slow_wayback_and_gemini(
+    tmp_path: Path,
+) -> None:
+    wb_url = "https://example.org/wb-slow"
+    gem_url = "https://example.org/gem-slow"
+    broken_urls = [
+        "https://example.org/broken-1",
+        "https://example.org/broken-2",
+        "https://example.org/broken-3",
+    ]
+    cand_urls = [
+        "https://new.example/cand-1",
+        "https://new.example/cand-2",
+        "https://new.example/cand-3",
+    ]
+
+    wayback_started = asyncio.Event()
+    gemini_started = asyncio.Event()
+    release_slow = asyncio.Event()
+    both_candidates_active = asyncio.Event()
+    active_http = 0
+    max_active_http = 0
+    active_candidates = 0
+
+    class CoordinatedChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            nonlocal active_http, max_active_http, active_candidates
+            active_http += 1
+            max_active_http = max(max_active_http, active_http)
+            try:
+                self.checked.append(url)
+                if url in cand_urls:
+                    active_candidates += 1
+                    if active_candidates >= 2:
+                        both_candidates_active.set()
+                    await both_candidates_active.wait()
+                    return live(url)
+                await asyncio.sleep(0)
+                return self.results[url]
+            finally:
+                active_http -= 1
+
+    class SlowWayback(CloseableArchive):
+        async def save(self, url: str) -> str | None:
+            self.saves.append(url)
+            wayback_started.set()
+            await release_slow.wait()
+            return f"https://web.archive.org/web/2026/{url}"
+
+    class SlowFinder(FakeFinder):
+        async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
+            self.discovery_calls.append(entry.id)
+            gemini_started.set()
+            await release_slow.wait()
+            return []
+
+    class WaitingPreResolver(CloseablePreResolver):
+        async def resolve(self, entry: CatalogEntry) -> list[Candidate]:
+            self.calls.append(entry.id)
+            if entry.id == "gem-slow":
+                return []
+            await wayback_started.wait()
+            await gemini_started.wait()
+            return self.candidates.get(entry.id, [])
+
+    results: dict[str, CheckResult] = {
+        wb_url: live(),
+        gem_url: CheckResult("404", "broken"),
+        **{url: CheckResult("404", "broken") for url in broken_urls},
+    }
+    checker = CoordinatedChecker(results)
+    archive = SlowWayback({wb_url: None})
+    finder = SlowFinder()
+    pre_resolver = WaitingPreResolver(
+        {
+            "b1": [Candidate(cand_urls[0], 0.9)],
+            "b2": [Candidate(cand_urls[1], 0.9)],
+            "b3": [Candidate(cand_urls[2], 0.9)],
+        }
+    )
+
+    async def coordinate_release() -> None:
+        await both_candidates_active.wait()
+        release_slow.set()
+
+    config = VerifyConfig(
+        concurrency=2,
+        save_archive=True,
+        no_ia_keys=True,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+    releaser = asyncio.create_task(coordinate_release())
+    try:
+        merged, _ = await asyncio.wait_for(
+            run_verification(
+                [
+                    entry("wb-slow", web_link=wb_url),
+                    entry("gem-slow", web_link=gem_url),
+                    entry("b1", web_link=broken_urls[0]),
+                    entry("b2", web_link=broken_urls[1]),
+                    entry("b3", web_link=broken_urls[2]),
+                ],
+                config,
+                deps=VerifyDeps(
+                    checker=checker,
+                    finder=finder,
+                    wayback=archive,
+                    pre_resolver=pre_resolver,
+                    resolver=public_resolver,
+                ),
+            ),
+            timeout=1.0,
+        )
+    finally:
+        if not releaser.done():
+            releaser.cancel()
+        await asyncio.gather(releaser, return_exceptions=True)
+
+    assert max_active_http == 2
+    assert merged[0].wayback_link == f"https://web.archive.org/web/2026/{wb_url}"
+    assert [item.alternative_link for item in merged[2:]] == cand_urls
+
+
+async def test_run_verification_partial_run_drops_shared_alternative_across_full_catalog(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    entries = [
+        entry("target", web_link="https://example.org/target"),
+        entry(
+            "untouched-1",
+            web_link="https://example.org/1",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            alternative_reasoning="Old match 1.",
+            alternative_note="confirmed: Old match 1.",
+        ),
+        entry(
+            "untouched-2",
+            web_link="https://example.org/2",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            alternative_reasoning="Old match 2.",
+            alternative_note="confirmed: Old match 2.",
+        ),
+    ]
+    checker = CloseableChecker(
+        {
+            "https://example.org/target": CheckResult("404", "broken"),
+            shared_url: live(shared_url),
+        }
+    )
+    finder = FakeFinder(
+        candidates={"target": [Candidate(shared_url, 0.9, "Matches hub.")]},
+        confirmations={shared_url: RedirectVerdict(True, "Matches target.")},
+    )
+    config = VerifyConfig(limit=1, cache_file=cache_file, cost_file=cost_file)
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=CloseableArchive(),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert checker.checked == ["https://example.org/target", shared_url]
+    assert all(item.alternative_link is None for item in merged)
+    assert all(item.alternative_probability is None for item in merged)
+    assert all(item.alternative_reasoning is None for item in merged)
+    assert all(
+        item.alternative_note == "dropped: URL shared by three or more entries"
+        for item in merged
+    )
+    assert stats.alternatives == 0
+
+    reloaded = CatalogCache.load(cache_file)
+    record = reloaded.get_entry("Bats in flight", "https://example.org/target")
+    assert record is not None
+    assert record.alternative_url is None
+    assert record.alternative_note == "dropped: URL shared by three or more entries"
+
+
+async def test_run_verification_dropping_shared_alternative_preserves_original_wayback(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    original_snapshots = [
+        f"https://web.archive.org/web/2020/https://example.org/{index}"
+        for index in range(3)
+    ]
+    entries = [
+        entry(
+            f"guide-{index}",
+            web_link=f"https://example.org/{index}",
+            wayback_link=original_snapshots[index],
+        )
+        for index in range(3)
+    ]
+    results = {item.web_link or "": CheckResult("404", "broken") for item in entries}
+    results[shared_url] = live(shared_url)
+    checker = CloseableChecker(results)
+    finder = FakeFinder(
+        candidates={item.id: [Candidate(shared_url, 0.8)] for item in entries},
+        confirmations={shared_url: RedirectVerdict(True, "Matches guide.")},
+    )
+    config = VerifyConfig(
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=CloseableArchive({}),
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert all(item.alternative_link is None for item in merged)
+    assert all(
+        item.alternative_note == "dropped: URL shared by three or more entries"
+        for item in merged
+    )
+    assert [item.wayback_link for item in merged] == original_snapshots
+    assert stats.alternatives == 0
+
+
+async def test_run_verification_dropping_shared_alternative_clears_alternative_wayback(
+    tmp_path: Path,
+) -> None:
+    shared_url = "https://hub.example/list"
+    alt_snapshot = f"https://web.archive.org/web/2026/{shared_url}"
+    untouched_alt_snapshot = "https://web.archive.org/web/2025/http://hub.example/list"
+    untouched_orig_snapshot = "https://web.archive.org/web/2020/https://example.org/2"
+    entries = [
+        entry("target", web_link="https://example.org/target"),
+        entry(
+            "untouched-alt-wb",
+            web_link="https://example.org/1",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            wayback_link=untouched_alt_snapshot,
+        ),
+        entry(
+            "untouched-orig-wb",
+            web_link="https://example.org/2",
+            web_link_state="broken",
+            web_link_status="404",
+            alternative_link=shared_url,
+            alternative_probability=0.8,
+            wayback_link=untouched_orig_snapshot,
+        ),
+    ]
+    checker = CloseableChecker(
+        {
+            "https://example.org/target": CheckResult("404", "broken"),
+            shared_url: live(shared_url),
+        }
+    )
+    finder = FakeFinder(
+        candidates={"target": [Candidate(shared_url, 0.9, "Matches hub.")]},
+        confirmations={shared_url: RedirectVerdict(True, "Matches target.")},
+    )
+    archive = CloseableArchive(
+        {
+            "https://example.org/target": None,
+            shared_url: alt_snapshot,
+        }
+    )
+    config = VerifyConfig(
+        limit=1,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+
+    merged, stats = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=archive,
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert all(item.alternative_link is None for item in merged)
+    assert all(
+        item.alternative_note == "dropped: URL shared by three or more entries"
+        for item in merged
+    )
+    assert merged[0].wayback_link is None
+    assert merged[1].wayback_link is None
+    assert merged[2].wayback_link == untouched_orig_snapshot
+    assert stats.alternatives == 0
