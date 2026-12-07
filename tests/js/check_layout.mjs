@@ -178,6 +178,17 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     "rgba(0, 0, 0, 0)",
     `Details summary focus background should stay transparent, got ${focusSummaryBg}`,
   );
+  for (const selector of [".entry-actions__link", ".site-footer a"]) {
+    const focusLinkBg = await page.locator(selector).first().evaluate((el) => {
+      el.focus();
+      return getComputedStyle(el).backgroundColor;
+    });
+    assert.equal(
+      focusLinkBg,
+      "rgba(0, 0, 0, 0)",
+      `${selector} focus background should stay transparent, got ${focusLinkBg}`,
+    );
+  }
 
   const paginationBg = await page.evaluate(() => {
     const li = document.querySelector(".govuk-pagination__item--current");

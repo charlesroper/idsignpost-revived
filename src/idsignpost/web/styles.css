@@ -133,9 +133,26 @@
     text-underline-offset: 3px;
   }
 
+  .govuk-link:focus,
+  .govuk-link:focus:hover {
+    background-color: transparent;
+    color: var(--link);
+  }
+
   .govuk-link:hover {
     color: var(--heading);
     text-decoration-thickness: 2.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s;
+      animation-iteration-count: 1;
+      transition-duration: 0s;
+      scroll-behavior: auto;
+    }
   }
 
   .govuk-skip-link {
