@@ -2174,32 +2174,42 @@ async def test_run_verification_saves_cache_and_closes_on_keyboard_interrupt(
     assert not cost_file.exists()
 
 
-async def test_run_verification_flushes_costs_on_keyboard_interrupt_after_gemini_call(
+@pytest.mark.parametrize(
+    ("abort_exc", "prompt_tokens", "output_tokens"),
+    [
+        (KeyboardInterrupt, 100, 20),
+        (asyncio.CancelledError, 80, 15),
+    ],
+)
+async def test_run_verification_flushes_costs_on_abort_after_gemini_call(
     tmp_path: Path,
+    abort_exc: type[BaseException],
+    prompt_tokens: int,
+    output_tokens: int,
 ) -> None:
     cache_file = tmp_path / "cache.json"
     cost_file = tmp_path / "costs.json"
     first_url = "https://example.org/moved"
     second_url = "https://example.org/second"
 
-    class InterruptingChecker(CloseableChecker):
+    class AbortingChecker(CloseableChecker):
         async def check(
             self, url: str, *, entry_title: str | None = None
         ) -> CheckResult:
             self.checked.append(url)
             if url == second_url:
-                raise KeyboardInterrupt
+                raise abort_exc()
             return self.results[url]
 
-    checker = InterruptingChecker(
+    checker = AbortingChecker(
         {first_url: live("https://other.example/guide", suspicious=True)}
     )
     generator = RunFakeGenerator(
         [
             GenerationResult(
                 text='{"is_match": true, "reasoning": "Moved host."}',
-                prompt_tokens=100,
-                output_tokens=20,
+                prompt_tokens=prompt_tokens,
+                output_tokens=output_tokens,
             )
         ]
     )
@@ -2210,7 +2220,7 @@ async def test_run_verification_flushes_costs_on_keyboard_interrupt_after_gemini
         cost_file=cost_file,
     )
 
-    with pytest.raises(KeyboardInterrupt):
+    with pytest.raises(abort_exc):
         await run_verification(
             [
                 entry("first", web_link=first_url),
@@ -2231,67 +2241,9 @@ async def test_run_verification_flushes_costs_on_keyboard_interrupt_after_gemini
     assert len(payload["runs"]) == 1
     assert payload["runs"][0]["command"] == "verify"
     assert payload["runs"][0]["calls"] == 1
-    assert payload["runs"][0]["prompt_tokens"] == 100
-    assert payload["runs"][0]["output_tokens"] == 20
+    assert payload["runs"][0]["prompt_tokens"] == prompt_tokens
+    assert payload["runs"][0]["output_tokens"] == output_tokens
     assert payload["runs"][0]["cost_usd"] > 0
-
-
-async def test_run_verification_flushes_costs_on_cancelled_error_after_gemini_call(
-    tmp_path: Path,
-) -> None:
-    cache_file = tmp_path / "cache.json"
-    cost_file = tmp_path / "costs.json"
-    first_url = "https://example.org/moved"
-    second_url = "https://example.org/second"
-
-    class CancellingChecker(CloseableChecker):
-        async def check(
-            self, url: str, *, entry_title: str | None = None
-        ) -> CheckResult:
-            self.checked.append(url)
-            if url == second_url:
-                raise asyncio.CancelledError
-            return self.results[url]
-
-    checker = CancellingChecker(
-        {first_url: live("https://other.example/guide", suspicious=True)}
-    )
-    generator = RunFakeGenerator(
-        [
-            GenerationResult(
-                text='{"is_match": true, "reasoning": "Moved host."}',
-                prompt_tokens=80,
-                output_tokens=15,
-            )
-        ]
-    )
-    config = VerifyConfig(
-        command="verify",
-        concurrency=1,
-        cache_file=cache_file,
-        cost_file=cost_file,
-    )
-
-    with pytest.raises(asyncio.CancelledError):
-        await run_verification(
-            [
-                entry("first", web_link=first_url),
-                entry("second", web_link=second_url),
-            ],
-            config,
-            deps=VerifyDeps(
-                checker=checker,
-                wayback=CloseableArchive(),
-                generator=generator,
-                resolver=public_resolver,
-            ),
-        )
-
-    assert cache_file.exists()
-    assert cost_file.exists()
-    payload = json.loads(cost_file.read_text(encoding="utf-8"))
-    assert len(payload["runs"]) == 1
-    assert payload["runs"][0]["calls"] == 1
 
 
 async def test_run_verification_leaves_existing_cost_file_untouched_on_zero_call_abort(
@@ -3269,7 +3221,7 @@ async def test_run_verification_slow_dns_does_not_block_event_loop(
 
     assert ticks == 5
     assert heartbeat_done_at < slow_done_at
-    assert [item.web_link_state for item in merged] == ["ok", "ok"]
+    assert [entry.web_link_state for entry in merged] == ["ok", "ok"]
 
 
 async def test_run_verification_dns_oserror_triggers_offline_abort(
@@ -3424,7 +3376,7 @@ async def test_run_verification_http_semaphore_released_during_slow_wayback_and_
 
     assert max_active_http == 2
     assert merged[0].wayback_link == f"https://web.archive.org/web/2026/{wb_url}"
-    assert [item.alternative_link for item in merged[2:]] == cand_urls
+    assert [entry.alternative_link for entry in merged[2:]] == cand_urls
 
 
 async def test_run_verification_partial_run_drops_shared_alternative_across_full_catalog(
@@ -3481,12 +3433,12 @@ async def test_run_verification_partial_run_drops_shared_alternative_across_full
     )
 
     assert checker.checked == ["https://example.org/target", shared_url]
-    assert all(item.alternative_link is None for item in merged)
-    assert all(item.alternative_probability is None for item in merged)
-    assert all(item.alternative_reasoning is None for item in merged)
+    assert all(entry.alternative_link is None for entry in merged)
+    assert all(entry.alternative_probability is None for entry in merged)
+    assert all(entry.alternative_reasoning is None for entry in merged)
     assert all(
-        item.alternative_note == "dropped: URL shared by three or more entries"
-        for item in merged
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
     )
     assert stats.alternatives == 0
 
@@ -3513,11 +3465,11 @@ async def test_run_verification_dropping_shared_alternative_preserves_original_w
         )
         for index in range(3)
     ]
-    results = {item.web_link or "": CheckResult("404", "broken") for item in entries}
+    results = {entry.web_link or "": CheckResult("404", "broken") for entry in entries}
     results[shared_url] = live(shared_url)
     checker = CloseableChecker(results)
     finder = FakeFinder(
-        candidates={item.id: [Candidate(shared_url, 0.8)] for item in entries},
+        candidates={entry.id: [Candidate(shared_url, 0.8)] for entry in entries},
         confirmations={shared_url: RedirectVerdict(True, "Matches guide.")},
     )
     config = VerifyConfig(
@@ -3537,12 +3489,12 @@ async def test_run_verification_dropping_shared_alternative_preserves_original_w
         ),
     )
 
-    assert all(item.alternative_link is None for item in merged)
+    assert all(entry.alternative_link is None for entry in merged)
     assert all(
-        item.alternative_note == "dropped: URL shared by three or more entries"
-        for item in merged
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
     )
-    assert [item.wayback_link for item in merged] == original_snapshots
+    assert [entry.wayback_link for entry in merged] == original_snapshots
     assert stats.alternatives == 0
 
 
@@ -3608,10 +3560,10 @@ async def test_run_verification_dropping_shared_alternative_clears_alternative_w
         ),
     )
 
-    assert all(item.alternative_link is None for item in merged)
+    assert all(entry.alternative_link is None for entry in merged)
     assert all(
-        item.alternative_note == "dropped: URL shared by three or more entries"
-        for item in merged
+        entry.alternative_note == "dropped: URL shared by three or more entries"
+        for entry in merged
     )
     assert merged[0].wayback_link is None
     assert merged[1].wayback_link is None

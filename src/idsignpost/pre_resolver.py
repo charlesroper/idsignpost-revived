@@ -433,22 +433,23 @@ class PublisherPreResolver:
         # Google Sites /home returns 404 HTML that still carries sidebar nav links.
         if not is_2xx and response.status_code != 404:
             return {}, False
-        return _extract_mikes_links(response.text), is_2xx
+        extracted = _extract_mikes_links(response.text)
+        return extracted, is_2xx and bool(extracted)
 
     async def _load_mikes_index(self) -> list[tuple[str, str]]:
         async with self._mikes_lock:
             if self._mikes_index is not None:
                 return self._mikes_index
 
-            links, _ = await self._fetch_mikes_links(_MIKES_HOME_URL)
+            links, has_2xx_content = await self._fetch_mikes_links(_MIKES_HOME_URL)
             non_root = {
                 url: label
                 for url, label in links.items()
                 if urlsplit(url).path not in _MIKES_ROOT_PATHS
             }
-            root_ok = False
             if not non_root:
                 root_links, root_ok = await self._fetch_mikes_links(_MIKES_ROOT_URL)
+                has_2xx_content = has_2xx_content or root_ok
                 _merge_site_links(links, root_links)
 
             has_leaves = any(
@@ -464,7 +465,8 @@ class PublisherPreResolver:
                     and len(urlsplit(url).path.strip("/").split("/")) == 4
                 ][:_MIKES_MAX_SUBINDEXES]
                 for sub_url in subindexes:
-                    sub_links, _ = await self._fetch_mikes_links(sub_url)
+                    sub_links, sub_ok = await self._fetch_mikes_links(sub_url)
+                    has_2xx_content = has_2xx_content or sub_ok
                     _merge_site_links(links, sub_links)
 
             index = [
@@ -472,7 +474,7 @@ class PublisherPreResolver:
                 for url, label in links.items()
                 if urlsplit(url).path not in _MIKES_ROOT_PATHS
             ]
-            if index or root_ok:
+            if has_2xx_content:
                 self._mikes_index = index
             return index
 
