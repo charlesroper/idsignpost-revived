@@ -79,9 +79,7 @@ class FakeFinder:
         self.redirect_calls.append(kwargs)
         return self.redirects.pop(0) if self.redirects else None
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None:
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
         self.discovery_calls.append(entry.id)
         return self.candidates.get(entry.id, [])
 
@@ -2284,6 +2282,46 @@ async def test_run_verification_wires_models_and_max_searches_to_gemini_finder(
     cost_payload = json.loads(cost_file.read_text(encoding="utf-8"))
     assert cost_payload["runs"][0]["calls"] == 3
     assert cost_payload["runs"][0]["search_queries"] == 1
+
+
+async def test_garbled_gemini_redirect_flag_preserves_previous_state(
+    tmp_path: Path,
+) -> None:
+    checker = CloseableChecker({URL: live("https://other.example/", suspicious=True)})
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": "uncertain", "reasoning": "ambiguous"}',
+                prompt_tokens=50,
+                output_tokens=10,
+            )
+        ]
+    )
+    cached = entry(
+        web_link_state="ok",
+        web_link_status="200",
+        verified_at="2026-01-01T00:00:00+00:00",
+    )
+    config = VerifyConfig(
+        command="run",
+        concurrency=1,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+        verification_model="gemini-3.1-flash-lite",
+    )
+
+    merged, _ = await run_verification(
+        [cached],
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            wayback=CloseableArchive(),
+            generator=generator,
+            resolver=public_resolver,
+        ),
+    )
+
+    assert merged[0].model_dump() == cached.model_dump()
 
 
 async def test_run_verification_save_archive_requires_ia_keys_by_default(

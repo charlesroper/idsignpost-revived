@@ -98,9 +98,7 @@ class Finder(Protocol):
         page_snippet: str | None = None,
     ) -> RedirectVerdict | None: ...
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None: ...
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None: ...
 
     async def confirm_alternative(
         self,

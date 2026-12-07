@@ -64,8 +64,7 @@ DISCOVERY_PROMPT = (
     "Description: {description}\n"
     "Available as: {available_as}\n"
     "Keywords: {keywords}\n"
-    "Broken link: {web_link}\n"
-    "{hint_block}"
+    "Broken link: {web_link}"
 )
 
 EXTRACTION_PROMPT = (
@@ -287,7 +286,13 @@ def parse_redirect_verdict(text: str) -> RedirectVerdict | None:
         return None
     match = payload.get("is_match")
     if isinstance(match, str):
-        match = match.strip().lower() in {"true", "yes", "1"}
+        normalized = match.strip().lower()
+        if normalized in {"true", "yes", "1"}:
+            match = True
+        elif normalized in {"false", "no", "0"}:
+            match = False
+        else:
+            return None
     if not isinstance(match, bool):
         return None
     reasoning = payload.get("reasoning")
@@ -465,21 +470,13 @@ class GeminiFinder:
         )
         return parse_redirect_verdict(text) if text is not None else None
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None:
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
         """Ask for up to three ranked replacement URLs for a broken link."""
         if not entry.web_link:
             return None
         if self.max_searches is not None and self.total_searches >= self.max_searches:
             return None
         broken_host = urlsplit(entry.web_link).hostname or "unknown"
-        hint_block = (
-            f"The page {hint} is an index. Return the specific page inside it "
-            "that matches the entry, not the index itself.\n"
-            if hint
-            else ""
-        )
         prompt = DISCOVERY_PROMPT.format(
             current_date=datetime.now(UTC).strftime("%d %B %Y"),
             broken_host=broken_host,
@@ -489,7 +486,6 @@ class GeminiFinder:
             available_as=", ".join(entry.available_as) or "unknown",
             keywords=entry.keywords or "unknown",
             web_link=entry.web_link,
-            hint_block=hint_block,
         )
         # Keep json_mode=False and thinking_budget=0 on grounded search calls:
         # gemini-3.1-flash-lite skips google_search when JSON output or thinking
