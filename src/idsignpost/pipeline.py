@@ -98,9 +98,7 @@ class Finder(Protocol):
         page_snippet: str | None = None,
     ) -> RedirectVerdict | None: ...
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None: ...
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None: ...
 
     async def confirm_alternative(
         self,
@@ -1035,8 +1033,11 @@ async def run_verification(
             pre_resolver=active_pre_resolver,
         )
         verified = await verifier.verify(targets)
-    except (KeyboardInterrupt, asyncio.CancelledError):
-        cache.save()
+    except (KeyboardInterrupt, asyncio.CancelledError, OfflineRunError) as exc:
+        if not isinstance(exc, OfflineRunError):
+            cache.save()
+        if tracker.current_calls:
+            tracker.finish_run(command=config.command)
         raise
     finally:
         try:

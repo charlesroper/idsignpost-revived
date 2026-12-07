@@ -25,6 +25,7 @@ TRACKING_PARAMS = frozenset(
 
 _PATH_SAFE = "/%~:@!$&'()*+,;=-_"
 _QUERY_SAFE = "/?%~:@!$&'()*+,;=-_"
+_QUERY_VALUE_SAFE = "/?~:@!$'()*,;-_"
 _MARKDOWN_LINK = re.compile(r"^\[.*?\]\(<([^>]+)>\)$|^\[.*?\]\(([^)]+)\)$")
 
 
@@ -50,7 +51,7 @@ def _encode_query(query: str) -> str:
         return quote(query, safe=_QUERY_SAFE + "%")
     kept = [(name, value) for name, value in pairs if not _is_tracking_param(name)]
     return "&".join(
-        f"{quote(name, safe='')}={quote(value, safe=_QUERY_SAFE)}"
+        f"{quote(name, safe='')}={quote(value, safe=_QUERY_VALUE_SAFE)}"
         for name, value in kept
     )
 
