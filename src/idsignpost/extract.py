@@ -120,7 +120,7 @@ def _sanitize_href(href: str) -> str:
 
 
 def _fallback_href(field: Tag) -> str | None:
-    """Extract a plain-text fallback URL, adding https:// to bare www. links."""
+    """Extract a plain-text URL, adding https:// to bare www. links."""
     text = _first_item_text(field)
     if not text:
         return None

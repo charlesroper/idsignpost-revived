@@ -458,7 +458,8 @@ async def test_mikes_insect_keys_resolves_from_404_home_nav_and_ranks_leaf_above
     finally:
         await resolver.aclose()
 
-    assert home_route.call_count == 1
+    # 404-only /home without any 2xx index page fetch remains uncached.
+    assert home_route.call_count == 2
     assert buprestidae[0].url == (
         "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
         "keys-for-the-identification-of-british-beetles-coleoptera/"
@@ -635,3 +636,65 @@ async def test_mikes_insect_keys_retries_index_after_transient_failure(
     assert [c.url for c in third] == expected
     assert home_route.call_count == 2
     assert root_route.call_count == 2
+
+
+@respx.mock
+async def test_mikes_insect_keys_404_home_sections_and_503_subindex_retries_until_200() -> (
+    None
+):
+    home_html = (
+        '<a href="/view/mikes-insect-keys/mikes-insect-keys/coleoptera">'
+        "Coleoptera keys</a>"
+    )
+    sub_html = (
+        '<a href="/view/mikes-insect-keys/mikes-insect-keys/coleoptera/'
+        'key-for-the-identification-of-british-aderidae">'
+        "Key for the identification of British Aderidae</a>"
+    )
+    home_route = respx.get("https://sites.google.com/view/mikes-insect-keys/home").mock(
+        return_value=httpx.Response(404, text=home_html)
+    )
+    sub_route = respx.get(
+        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/coleoptera"
+    ).mock(
+        side_effect=[
+            httpx.Response(503),
+            httpx.Response(200, text=sub_html),
+        ]
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-1",
+            )
+        )
+        second = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-2",
+            )
+        )
+        third = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-3",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    expected = [
+        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
+        "coleoptera/key-for-the-identification-of-british-aderidae"
+    ]
+    assert first == []
+    assert [c.url for c in second] == expected
+    assert [c.url for c in third] == expected
+    assert home_route.call_count == 2
+    assert sub_route.call_count == 2

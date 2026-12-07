@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Sequence, Set as AbstractSet
 from dataclasses import dataclass, field
 import inspect
 from pathlib import Path
@@ -282,16 +282,10 @@ async def _is_public_url(
     resolver: Callable[..., Any] | None = None,
     raise_on_dns_error: bool = False,
 ) -> bool:
-    if resolver is not None:
-        return await asyncio.to_thread(
-            is_public_http_url,
-            url,
-            resolver=resolver,
-            raise_on_dns_error=raise_on_dns_error,
-        )
     return await asyncio.to_thread(
         is_public_http_url,
         url,
+        resolver=resolver,
         raise_on_dns_error=raise_on_dns_error,
     )
 
@@ -370,7 +364,12 @@ class Verifier:
         self._http = asyncio.Semaphore(concurrency)
         self._gemini = asyncio.Semaphore(gemini_concurrency)
 
-    async def verify(self, entries: Sequence[CatalogEntry]) -> list[CatalogEntry]:
+    async def verify(
+        self,
+        entries: Sequence[CatalogEntry],
+        *,
+        drop_shared_alternatives: bool = True,
+    ) -> list[CatalogEntry]:
         """Return the catalog with verification fields refreshed."""
         ensure_unique_ids(entries)
         self.stats = VerifyStats()
@@ -417,13 +416,30 @@ class Verifier:
             raise
 
         result = [updated.get(entry.id, entry) for entry in entries]
-        result = self._drop_shared_alternatives(result)
         counts = Counter(entry.web_link_state or "unverified" for entry in result)
         self.stats.states = dict(counts)
+        if drop_shared_alternatives:
+            return self.finalize_shared_alternatives(result)
         self.stats.alternatives = sum(
             1 for entry in result if entry.alternative_link is not None
         )
         return result
+
+    def finalize_shared_alternatives(
+        self,
+        entries: list[CatalogEntry],
+        *,
+        target_ids: AbstractSet[str] | None = None,
+    ) -> list[CatalogEntry]:
+        """Drop hub alternatives shared across entries and update alternative stats."""
+        cleaned = self._drop_shared_alternatives(entries)
+        self.stats.alternatives = sum(
+            1
+            for entry in cleaned
+            if (target_ids is None or entry.id in target_ids)
+            and entry.alternative_link is not None
+        )
+        return cleaned
 
     def _is_alternative_wayback(
         self,
@@ -1083,14 +1099,10 @@ async def run_verification(
             resolver=active_deps.resolver,
             pre_resolver=active_pre_resolver,
         )
-        verified = await verifier.verify(targets)
+        verified = await verifier.verify(targets, drop_shared_alternatives=False)
         merged = merge_verified(entries, verified)
-        merged = verifier._drop_shared_alternatives(merged)
-        target_ids = {target.id for target in targets}
-        verifier.stats.alternatives = sum(
-            1
-            for item in merged
-            if item.id in target_ids and item.alternative_link is not None
+        merged = verifier.finalize_shared_alternatives(
+            merged, target_ids={target.id for target in targets}
         )
     except (KeyboardInterrupt, asyncio.CancelledError, OfflineRunError) as exc:
         if not isinstance(exc, OfflineRunError):

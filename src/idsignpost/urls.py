@@ -163,7 +163,7 @@ def _socket_addresses(
 def is_public_http_url(
     url: str,
     *,
-    resolver: Callable[..., Iterable[Any]] = socket.getaddrinfo,
+    resolver: Callable[..., Iterable[Any]] | None = None,
     raise_on_dns_error: bool = False,
 ) -> bool:
     """Return True when a URL uses HTTP or HTTPS and resolves only to public IPs."""
@@ -184,7 +184,9 @@ def is_public_http_url(
         return _is_public_ip(literal)
 
     addresses = _socket_addresses(
-        resolver, parts.hostname, raise_on_error=raise_on_dns_error
+        resolver or socket.getaddrinfo,
+        parts.hostname,
+        raise_on_error=raise_on_dns_error,
     )
     if not addresses:
         return False

@@ -159,11 +159,7 @@ class HTTPChecker:
             response, body = await self._streaming_get(url, BROWSER_HEADERS)
             if response.status_code in RETRY_CODES:
                 response, body = await self._plain_get(url)
-        except _BlockedURLError:
-            return CheckResult("invalid_url", "broken")
-        except OSError as exc:
-            return self._from_exception(httpx.ConnectError(str(exc)))
-        except (httpx.HTTPError, httpx.InvalidURL) as exc:
+        except (_BlockedURLError, OSError, httpx.HTTPError, httpx.InvalidURL) as exc:
             return self._from_exception(exc)
 
         code = response.status_code
@@ -214,21 +210,11 @@ class HTTPChecker:
                 headers=PLAIN_HEADERS,
                 params={"url": url, "format": "json"},
             )
-        except _BlockedURLError:
-            return CheckResult(
-                status="invalid_url",
-                state="broken",
+        except (_BlockedURLError, OSError, httpx.HTTPError, httpx.InvalidURL) as exc:
+            return self._from_exception(
+                exc,
                 resolved_url=result.resolved_url,
-                cacheable=True,
-            )
-        except (OSError, httpx.HTTPError, httpx.InvalidURL) as exc:
-            mapped = httpx.ConnectError(str(exc)) if isinstance(exc, OSError) else exc
-            transient = self._from_exception(mapped)
-            return CheckResult(
-                status=transient.status,
-                state=transient.state,
-                resolved_url=result.resolved_url,
-                cacheable=False,
+                uncacheable_http_errors=True,
             )
 
         if response.status_code in BROKEN_CODES or response.status_code == 400:
@@ -281,20 +267,59 @@ class HTTPChecker:
             cacheable=result.cacheable,
         )
 
-    def _from_exception(self, exc: httpx.HTTPError | httpx.InvalidURL) -> CheckResult:
+    def _from_exception(
+        self,
+        exc: _BlockedURLError | OSError | httpx.HTTPError | httpx.InvalidURL,
+        *,
+        resolved_url: str | None = None,
+        uncacheable_http_errors: bool = False,
+    ) -> CheckResult:
+        if isinstance(exc, _BlockedURLError):
+            return CheckResult("invalid_url", "broken", resolved_url=resolved_url)
         if isinstance(exc, httpx.TimeoutException):
             self.network_failures += 1
-            return CheckResult("timeout", "blocked", cacheable=False)
-        if isinstance(exc, httpx.ConnectError):
+            return CheckResult(
+                "timeout",
+                "blocked",
+                resolved_url=resolved_url,
+                cacheable=False,
+            )
+        if isinstance(exc, (OSError, httpx.ConnectError)):
             self.network_failures += 1
-            return CheckResult("connect_error", "broken", cacheable=False)
+            return CheckResult(
+                "connect_error",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=False,
+            )
+        cacheable = not uncacheable_http_errors
         if isinstance(exc, httpx.TooManyRedirects):
-            return CheckResult("too_many_redirects", "broken")
+            return CheckResult(
+                "too_many_redirects",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
         if isinstance(exc, httpx.RemoteProtocolError):
-            return CheckResult("protocol_error", "broken")
+            return CheckResult(
+                "protocol_error",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
         if isinstance(exc, httpx.InvalidURL):
-            return CheckResult("invalid_url", "broken")
-        return CheckResult("http_error", "blocked", cacheable=False)
+            return CheckResult(
+                "invalid_url",
+                "broken",
+                resolved_url=resolved_url,
+                cacheable=cacheable,
+            )
+        return CheckResult(
+            "http_error",
+            "blocked",
+            resolved_url=resolved_url,
+            cacheable=False,
+        )
 
     async def _validate_url(self, url: str) -> bool:
         if self._url_validator is None:
