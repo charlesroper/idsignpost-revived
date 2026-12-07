@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -126,11 +127,32 @@ def test_parse_candidates_returns_empty_for_valid_empty_list() -> None:
     assert parse_candidates('{"candidates": []}') == []
 
 
-def test_parse_redirect_verdict_accepts_boolean_and_string() -> None:
-    assert parse_redirect_verdict('{"is_match": true, "reasoning": "yes"}') == (
-        RedirectVerdict(True, "yes")
-    )
-    assert parse_redirect_verdict('{"is_match": "false"}') == RedirectVerdict(False)
+@pytest.mark.parametrize(
+    ("raw_flag", "expected"),
+    [
+        (True, True),
+        (False, False),
+        ("true", True),
+        ("yes", True),
+        ("1", True),
+        (" Yes ", True),
+        ("false", False),
+        ("no", False),
+        ("0", False),
+        (" NO ", False),
+    ],
+)
+def test_parse_redirect_verdict_accepts_boolean_and_string(
+    raw_flag: bool | str, expected: bool
+) -> None:
+    payload = json.dumps({"is_match": raw_flag, "reasoning": "reason"})
+    assert parse_redirect_verdict(payload) == RedirectVerdict(expected, "reason")
+
+
+@pytest.mark.parametrize("raw_flag", ["uncertain", "", "maybe", "2"])
+def test_parse_redirect_verdict_rejects_unrecognized_string(raw_flag: str) -> None:
+    payload = json.dumps({"is_match": raw_flag, "reasoning": "unclear"})
+    assert parse_redirect_verdict(payload) is None
 
 
 def test_parse_redirect_verdict_rejects_missing_flag() -> None:
@@ -348,13 +370,13 @@ async def test_confirmation_prompt_includes_page_text() -> None:
     assert "Calorific values of plankton" in prompt
 
 
-async def test_discover_hint_names_the_rejected_index() -> None:
-    finder, generator, _ = make_finder(['{"candidates": []}'])
+async def test_discover_rejects_removed_hint_parameter() -> None:
+    assert "{hint_block}" not in DISCOVERY_PROMPT
+    finder, _, _ = make_finder(['{"candidates": []}'])
+    extra_kwargs: dict[str, Any] = {"hint": "https://example.org/keys/"}
 
-    await finder.discover(entry(), hint="https://example.org/keys/")
-
-    prompt = generator.calls[0].prompt
-    assert "https://example.org/keys/ is an index" in prompt
+    with pytest.raises(TypeError):
+        await finder.discover(entry(), **extra_kwargs)
 
 
 async def test_distinct_models_and_search_tool_scoping() -> None:

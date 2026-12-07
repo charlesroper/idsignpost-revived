@@ -155,9 +155,7 @@ class FakeFinder:
     async def verify_redirect(self, **kwargs: object) -> RedirectVerdict | None:
         return RedirectVerdict(True, "matches")
 
-    async def discover(
-        self, entry: CatalogEntry, *, hint: str | None = None
-    ) -> list[Candidate] | None:
+    async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
         return []
 
     async def confirm_alternative(
