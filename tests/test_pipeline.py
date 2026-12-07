@@ -2174,6 +2174,174 @@ async def test_run_verification_saves_cache_and_closes_on_keyboard_interrupt(
     assert not cost_file.exists()
 
 
+async def test_run_verification_flushes_costs_on_keyboard_interrupt_after_gemini_call(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    first_url = "https://example.org/moved"
+    second_url = "https://example.org/second"
+
+    class InterruptingChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            self.checked.append(url)
+            if url == second_url:
+                raise KeyboardInterrupt
+            return self.results[url]
+
+    checker = InterruptingChecker(
+        {first_url: live("https://other.example/guide", suspicious=True)}
+    )
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": true, "reasoning": "Moved host."}',
+                prompt_tokens=100,
+                output_tokens=20,
+            )
+        ]
+    )
+    config = VerifyConfig(
+        command="verify",
+        concurrency=1,
+        cache_file=cache_file,
+        cost_file=cost_file,
+    )
+
+    with pytest.raises(KeyboardInterrupt):
+        await run_verification(
+            [
+                entry("first", web_link=first_url),
+                entry("second", web_link=second_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                checker=checker,
+                wayback=CloseableArchive(),
+                generator=generator,
+                resolver=public_resolver,
+            ),
+        )
+
+    assert cache_file.exists()
+    assert cost_file.exists()
+    payload = json.loads(cost_file.read_text(encoding="utf-8"))
+    assert len(payload["runs"]) == 1
+    assert payload["runs"][0]["command"] == "verify"
+    assert payload["runs"][0]["calls"] == 1
+    assert payload["runs"][0]["prompt_tokens"] == 100
+    assert payload["runs"][0]["output_tokens"] == 20
+    assert payload["runs"][0]["cost_usd"] > 0
+
+
+async def test_run_verification_flushes_costs_on_cancelled_error_after_gemini_call(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    first_url = "https://example.org/moved"
+    second_url = "https://example.org/second"
+
+    class CancellingChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            self.checked.append(url)
+            if url == second_url:
+                raise asyncio.CancelledError
+            return self.results[url]
+
+    checker = CancellingChecker(
+        {first_url: live("https://other.example/guide", suspicious=True)}
+    )
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": true, "reasoning": "Moved host."}',
+                prompt_tokens=80,
+                output_tokens=15,
+            )
+        ]
+    )
+    config = VerifyConfig(
+        command="verify",
+        concurrency=1,
+        cache_file=cache_file,
+        cost_file=cost_file,
+    )
+
+    with pytest.raises(asyncio.CancelledError):
+        await run_verification(
+            [
+                entry("first", web_link=first_url),
+                entry("second", web_link=second_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                checker=checker,
+                wayback=CloseableArchive(),
+                generator=generator,
+                resolver=public_resolver,
+            ),
+        )
+
+    assert cache_file.exists()
+    assert cost_file.exists()
+    payload = json.loads(cost_file.read_text(encoding="utf-8"))
+    assert len(payload["runs"]) == 1
+    assert payload["runs"][0]["calls"] == 1
+
+
+async def test_run_verification_leaves_existing_cost_file_untouched_on_zero_call_abort(
+    tmp_path: Path,
+) -> None:
+    from idsignpost.cost import SessionCostTracker
+
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    prior_tracker = SessionCostTracker(path=cost_file)
+    prior_tracker.record_call(
+        operation="redirect_verification",
+        model="gemini-3.1-flash-lite",
+        prompt_tokens=100,
+        output_tokens=10,
+    )
+    prior_tracker.finish_run(command="verify")
+    before_text = cost_file.read_text(encoding="utf-8")
+
+    class InterruptingChecker(CloseableChecker):
+        async def check(
+            self, url: str, *, entry_title: str | None = None
+        ) -> CheckResult:
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        await run_verification(
+            [entry()],
+            VerifyConfig(cache_file=cache_file, cost_file=cost_file),
+            deps=VerifyDeps(
+                checker=InterruptingChecker({}),
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+            ),
+        )
+    assert cost_file.read_text(encoding="utf-8") == before_text
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            [entry()],
+            VerifyConfig(cache_file=cache_file, cost_file=cost_file),
+            deps=VerifyDeps(
+                checker=CloseableChecker({}, abort=True),
+                finder=FakeFinder(),
+                wayback=CloseableArchive(),
+            ),
+        )
+    assert cost_file.read_text(encoding="utf-8") == before_text
+
+
 async def test_run_verification_skips_cache_save_on_offline_abort(
     tmp_path: Path,
 ) -> None:
@@ -2194,6 +2362,67 @@ async def test_run_verification_skips_cache_save_on_offline_abort(
     assert archive.closed is True
     assert not cache_file.exists()
     assert not cost_file.exists()
+
+
+async def test_run_verification_flushes_costs_on_offline_abort_after_gemini_call(
+    tmp_path: Path,
+) -> None:
+    cache_file = tmp_path / "cache.json"
+    cost_file = tmp_path / "costs.json"
+    first_url = "https://example.org/moved"
+    second_url = "https://example.org/second"
+
+    class AbortingAfterFirstChecker(CloseableChecker):
+        def should_abort(self) -> bool:
+            return second_url in self.checked
+
+    checker = AbortingAfterFirstChecker(
+        {
+            first_url: live("https://other.example/guide", suspicious=True),
+            second_url: CheckResult("connect_error", "broken", cacheable=False),
+        }
+    )
+    generator = RunFakeGenerator(
+        [
+            GenerationResult(
+                text='{"is_match": true, "reasoning": "Moved host."}',
+                prompt_tokens=120,
+                output_tokens=30,
+            )
+        ]
+    )
+    config = VerifyConfig(
+        command="verify",
+        concurrency=1,
+        cache_file=cache_file,
+        cost_file=cost_file,
+    )
+
+    with pytest.raises(OfflineRunError):
+        await run_verification(
+            [
+                entry("first", web_link=first_url),
+                entry("second", web_link=second_url),
+            ],
+            config,
+            deps=VerifyDeps(
+                checker=checker,
+                wayback=CloseableArchive(),
+                generator=generator,
+                resolver=public_resolver,
+            ),
+        )
+
+    assert checker.closed is True
+    assert not cache_file.exists()
+    assert cost_file.exists()
+    payload = json.loads(cost_file.read_text(encoding="utf-8"))
+    assert len(payload["runs"]) == 1
+    assert payload["runs"][0]["command"] == "verify"
+    assert payload["runs"][0]["calls"] == 1
+    assert payload["runs"][0]["prompt_tokens"] == 120
+    assert payload["runs"][0]["output_tokens"] == 30
+    assert payload["runs"][0]["cost_usd"] > 0
 
 
 async def test_run_verification_wires_models_and_max_searches_to_gemini_finder(
