@@ -276,6 +276,149 @@ async def test_royensoc_returns_empty_on_http_and_json_errors() -> None:
 
 
 @respx.mock
+@pytest.mark.parametrize(
+    "failure",
+    [
+        httpx.Response(503),
+        httpx.Response(429),
+        httpx.Response(200, text="not-json"),
+        httpx.ConnectError("connection reset"),
+    ],
+)
+async def test_royensoc_retries_after_transient_failure_and_recovers(
+    failure: httpx.Response | Exception,
+) -> None:
+    media_url = "https://www.royensoc.co.uk/wp-json/wp/v2/media"
+    recovered_payload = [
+        {
+            "slug": "vol01_part10",
+            "title": {"rendered": "Vol01_Part10"},
+            "mime_type": "application/pdf",
+            "source_url": "https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part10.pdf",
+        }
+    ]
+    media_route = respx.get(media_url).mock(
+        side_effect=[
+            failure,
+            httpx.Response(200, json=recovered_payload),
+        ]
+    )
+    product_route = respx.get("https://www.royensoc.co.uk/wp-json/wp/v2/product").mock(
+        return_value=httpx.Response(503)
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Vol01_Part10.pdf",
+                title="RES Handbook Vol 1 Part 10. Odonata",
+                entry_id="res-10-a",
+            )
+        )
+        second = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol01_Part10.pdf",
+                title="RES Handbook Vol 1 Part 10. Odonata",
+                entry_id="res-10-b",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    assert first == []
+    assert [c.url for c in second] == [
+        "https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol01_Part10.pdf"
+    ]
+    assert media_route.call_count == 2
+    assert product_route.call_count == 1
+
+
+@respx.mock
+async def test_royensoc_caches_empty_200_responses_while_retrying_product_errors() -> (
+    None
+):
+    media_route = respx.get("https://www.royensoc.co.uk/wp-json/wp/v2/media").mock(
+        return_value=httpx.Response(200, json=[])
+    )
+    product_route = respx.get("https://www.royensoc.co.uk/wp-json/wp/v2/product").mock(
+        side_effect=[
+            httpx.Response(429),
+            httpx.Response(
+                200,
+                json=[
+                    {
+                        "slug": "thysanoptera",
+                        "title": {"rendered": "Thysanoptera"},
+                        "link": "https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/thysanoptera/",
+                    }
+                ],
+            ),
+        ]
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf",
+                title="RES Handbook Vol 1 Part 11. Thysanoptera",
+                entry_id="res-11-a",
+            )
+        )
+        second = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol01_Part11.pdf",
+                title="RES Handbook Vol 1 Part 11. Thysanoptera",
+                entry_id="res-11-b",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    assert first == []
+    assert [c.url for c in second] == [
+        "https://www.royensoc.co.uk/shop/publications/out-of-print-handbooks/thysanoptera/"
+    ]
+    assert media_route.call_count == 1
+    assert product_route.call_count == 2
+
+
+@respx.mock
+async def test_royensoc_caches_genuine_empty_product_200_response() -> None:
+    media_route = respx.get("https://www.royensoc.co.uk/wp-json/wp/v2/media").mock(
+        return_value=httpx.Response(200, json=[])
+    )
+    product_route = respx.get("https://www.royensoc.co.uk/wp-json/wp/v2/product").mock(
+        return_value=httpx.Response(200, json=[])
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf",
+                title="RES Handbook Vol 1 Part 11. Thysanoptera",
+                entry_id="res-11-a",
+            )
+        )
+        second = await resolver.resolve(
+            make_entry(
+                "https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol01_Part11.pdf",
+                title="RES Handbook Vol 1 Part 11. Thysanoptera",
+                entry_id="res-11-b",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    assert first == []
+    assert second == []
+    assert media_route.call_count == 1
+    assert product_route.call_count == 1
+
+
+@respx.mock
 async def test_mikes_insect_keys_resolves_from_404_home_nav_and_ranks_leaf_above_section() -> (
     None
 ):
@@ -418,3 +561,77 @@ async def test_mikes_insect_keys_ignores_other_sites_and_handles_errors() -> Non
     assert other == []
     assert already_migrated == []
     assert failed == []
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    ("home_first", "root_first"),
+    [
+        (httpx.ConnectError("boom"), httpx.Response(503)),
+        (httpx.Response(429), httpx.Response(429)),
+        (httpx.Response(200, text=""), httpx.Response(200, text="")),
+        (
+            httpx.Response(200, text="<html><body>temporary notice</body></html>"),
+            httpx.Response(503),
+        ),
+    ],
+)
+async def test_mikes_insect_keys_retries_index_after_transient_failure(
+    home_first: httpx.Response | Exception,
+    root_first: httpx.Response | Exception,
+) -> None:
+    root_html = (
+        '<a href="/view/mikes-insect-keys/mikes-insect-keys/coleoptera/'
+        'key-for-the-identification-of-british-aderidae">'
+        "Key for the identification of British Aderidae</a>"
+    )
+    home_route = respx.get("https://sites.google.com/view/mikes-insect-keys/home").mock(
+        side_effect=[
+            home_first,
+            httpx.Response(404, text="<html><body>Not found</body></html>"),
+        ]
+    )
+    root_route = respx.get(
+        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys"
+    ).mock(
+        side_effect=[
+            root_first,
+            httpx.Response(200, text=root_html),
+        ]
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-1",
+            )
+        )
+        second = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-2",
+            )
+        )
+        third = await resolver.resolve(
+            make_entry(
+                "https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae",
+                title="Key to the British Species of Aderidae",
+                entry_id="mikes-aderidae-3",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    expected = [
+        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
+        "coleoptera/key-for-the-identification-of-british-aderidae"
+    ]
+    assert first == []
+    assert [c.url for c in second] == expected
+    assert [c.url for c in third] == expected
+    assert home_route.call_count == 2
+    assert root_route.call_count == 2

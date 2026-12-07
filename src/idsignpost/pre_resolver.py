@@ -369,18 +369,22 @@ class PublisherPreResolver:
             cached = cache.get(key)
             if cached is not None:
                 return cached
-            items: list[dict[str, Any]] = []
             try:
                 response = await self.client.get(
                     endpoint,
                     params={"search": search, "per_page": 10},
                 )
-                if 200 <= response.status_code < 300:
-                    payload = response.json()
-                    if isinstance(payload, list):
-                        items = [item for item in payload if isinstance(item, dict)]
-            except (httpx.HTTPError, ValueError):
-                items = []
+            except httpx.HTTPError:
+                return []
+            if not (200 <= response.status_code < 300):
+                return []
+            try:
+                payload = response.json()
+            except ValueError:
+                return []
+            if not isinstance(payload, list):
+                return []
+            items = [item for item in payload if isinstance(item, dict)]
             cache[key] = items
             return items
 
@@ -418,28 +422,33 @@ class PublisherPreResolver:
         ranked.sort(key=lambda c: c.probability, reverse=True)
         return ranked[:_MAX_CANDIDATES]
 
-    async def _fetch_mikes_links(self, url: str) -> dict[str, str]:
+    async def _fetch_mikes_links(self, url: str) -> tuple[dict[str, str], bool]:
         try:
             response = await self.client.get(url)
         except httpx.HTTPError:
-            return {}
+            return {}, False
         if not response.text:
-            return {}
-        return _extract_mikes_links(response.text)
+            return {}, False
+        is_2xx = 200 <= response.status_code < 300
+        # Google Sites /home returns 404 HTML that still carries sidebar nav links.
+        if not is_2xx and response.status_code != 404:
+            return {}, False
+        return _extract_mikes_links(response.text), is_2xx
 
     async def _load_mikes_index(self) -> list[tuple[str, str]]:
         async with self._mikes_lock:
             if self._mikes_index is not None:
                 return self._mikes_index
 
-            links = await self._fetch_mikes_links(_MIKES_HOME_URL)
+            links, _ = await self._fetch_mikes_links(_MIKES_HOME_URL)
             non_root = {
                 url: label
                 for url, label in links.items()
                 if urlsplit(url).path not in _MIKES_ROOT_PATHS
             }
+            root_ok = False
             if not non_root:
-                root_links = await self._fetch_mikes_links(_MIKES_ROOT_URL)
+                root_links, root_ok = await self._fetch_mikes_links(_MIKES_ROOT_URL)
                 _merge_site_links(links, root_links)
 
             has_leaves = any(
@@ -455,15 +464,17 @@ class PublisherPreResolver:
                     and len(urlsplit(url).path.strip("/").split("/")) == 4
                 ][:_MIKES_MAX_SUBINDEXES]
                 for sub_url in subindexes:
-                    sub_links = await self._fetch_mikes_links(sub_url)
+                    sub_links, _ = await self._fetch_mikes_links(sub_url)
                     _merge_site_links(links, sub_links)
 
-            self._mikes_index = [
+            index = [
                 (url, label)
                 for url, label in links.items()
                 if urlsplit(url).path not in _MIKES_ROOT_PATHS
             ]
-            return self._mikes_index
+            if index or root_ok:
+                self._mikes_index = index
+            return index
 
     async def _resolve_mikes(self, entry: CatalogEntry, url: str) -> list[Candidate]:
         index = await self._load_mikes_index()
