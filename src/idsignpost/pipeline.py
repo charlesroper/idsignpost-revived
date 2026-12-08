@@ -48,6 +48,7 @@ from idsignpost.models import (
 )
 from idsignpost.pre_resolver import PreResolver, PublisherPreResolver
 from idsignpost.sampler import get_stratified_sample
+from idsignpost.tagger import Decider
 from idsignpost.urls import (
     cache_key,
     host_matches,
@@ -216,8 +217,10 @@ class VerifyDeps:
     finder: Finder | None = None
     wayback: Archive | None = None
     generator: Generator | None = None
+    decider: Decider | None = None
     resolver: Callable[..., Any] | None = None
     pre_resolver: PreResolver | None = None
+    tracker: SessionCostTracker | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1051,7 +1054,7 @@ async def run_verification(
 
     active_deps = deps or VerifyDeps()
     targets = config.select_targets(entries)
-    tracker = SessionCostTracker.load(config.cost_file)
+    tracker = active_deps.tracker or SessionCostTracker.load(config.cost_file)
     cache = CatalogCache.load(config.cache_file, ttl_days=config.cache_ttl_days)
 
     active_checker: Checker = (

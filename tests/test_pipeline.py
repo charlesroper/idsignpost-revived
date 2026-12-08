@@ -2073,6 +2073,7 @@ class RunFakeGenerator:
         json_mode: bool,
         search: bool,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> GenerationResult:
         self.calls.append((model, search))
         return self.script.pop(0)
