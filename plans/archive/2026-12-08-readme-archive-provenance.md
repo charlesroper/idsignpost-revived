@@ -7,8 +7,8 @@ Archived: `plans/archive/2026-12-08-readme-archive-provenance.md`
 
 ## Acceptance criteria
 
-- [x] README describes a fixed archive of 736 file-derived Catalog Entries, states that no new entries are added, and limits maintenance to link metadata and Tags. Evidence: README introduction and archive boundary section.
-- [x] README documents the source limits: the 23 July 2024 FSC index lists 764 entries, the local directory has 736 entry HTML files representing 725 distinct Drupal entries, 11 files are URL-variant captures of the same Drupal nodes and 39 indexed entries are absent. Evidence: README data rescue section.
+- [x] README describes a fixed archive of 736 Catalog Entries, states that no new entries are added, and limits maintenance to link metadata and Tags. Evidence: README introduction and archive boundary section.
+- [x] README documents the source limits: the 23 July 2024 FSC index lists 764 entries, the local directory has 736 entry HTML files representing 725 distinct Drupal entries, 11 files are duplicate captures, encoded differently, of the same Drupal nodes and 39 indexed entries are absent. Evidence: README data rescue section.
 - [x] README replaces the disappearance narrative with the Drupal 7 to static archive history, links prominently to the archived project site and original signpost, and links `retired` to the original signpost. Evidence: README introduction and `tests/test_web.py`.
 - [x] README records that the signpost originated during Tomorrow's Biodiversity and was later supported through BioLinks, hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation. Evidence: README introduction; web footer; `GLOSSARY.md`.
 - [x] README makes clear that contributors submitted Catalog Entries to the FSC project site at `fscbiodiversity.uk`, not a separate FSC corporate site. Evidence: README introduction.

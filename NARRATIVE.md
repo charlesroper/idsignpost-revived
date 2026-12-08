@@ -380,6 +380,8 @@ The UKSI group allowlist lived in a test file and the EUNIS habitat map lived in
 
 ## 26. 8 December 2026: README archive provenance revision
 
-The public README described the project as preserving and updating the signpost, implied that the original pages had disappeared and omitted the BioLinks origins and submission site. It also lacked a contents list, a model-use section and complete taxonomy and tagging costs.
+The public README described the project as preserving and updating the signpost, implied that the original pages had disappeared and omitted the BioLinks support and the submission site. It also lacked a contents list, a model-use section and complete taxonomy and tagging costs.
 
-The revision defines a fixed archive of 736 file-derived Catalog Entries from the 23 July 2024 crawl. The FSC index lists 764 entries. Eleven duplicate captures cover the same Drupal nodes, leaving 725 distinct nodes and 39 indexed entries absent from the rescued directory. The README links the Archived Signpost and project site, records the Tomorrow's Biodiversity and BioLinks history, adds model use and complete costs, and aligns the web footer, Datasette metadata and glossary. The data and extraction pipeline are unchanged.
+The revision defines a fixed archive of 736 Catalog Entries extracted from the rescued HTML files from the 23 July 2024 crawl. The FSC index lists 764 entries. 11 duplicate captures cover the same Drupal nodes, leaving 725 distinct nodes and 39 indexed entries absent from the rescued directory. The README links the Archived Signpost and project site, records the Tomorrow's Biodiversity and BioLinks history, adds model use and complete costs, and aligns the web footer, Datasette metadata and glossary. The data and extraction pipeline are unchanged.
+
+Evidence: [README.md](README.md), [archived plan](plans/archive/2026-12-08-readme-archive-provenance.md), commits `13b2039` and `3a8a2dd`.

@@ -2,7 +2,7 @@
 
 This repository is a fixed archive of the **Biodiversity ID Signpost**, a directory of more than 700 field identification resources for British and Irish wildlife originally published by the Field Studies Council (FSC). It is not a live directory.
 
-The archive contains 736 file-derived Catalog Entries. It adds no new identification resources. Maintainers may update link health, Wayback links, Alternatives and Tags by rerunning the pipeline; those changes do not add entries.
+The archive contains 736 Catalog Entries extracted from the rescued HTML files. Each Catalog Entry describes one identification resource. The archive adds no new identification resources. Maintainers may update link health, Wayback links (Internet Archive snapshots), Alternatives (confirmed replacement links) and Tags (controlled subject labels) by rerunning the pipeline. Those changes do not add entries.
 
 **[Open the interactive resource directory](https://charlesroper.github.io/idsignpost-revived/)** (mobile-friendly search, format filters and saved URL state via GitHub Pages; no installation required).
 
@@ -59,9 +59,9 @@ The `explore` command updates `idsignpost.db` when it is stale and opens the cat
 
 ## Why this project exists
 
-Over many years, the Field Studies Council collected recommendations for identification resources. Contributors submitted Catalog Entries to the FSC project site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/), not to a separate FSC corporate website. The site hosted the signpost alongside other FSC biodiversity projects.
+Over many years, the Field Studies Council collected recommendations for identification resources. Contributors submitted Catalog Entries to the FSC project site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/). That site was separate from the FSC corporate website and hosted the signpost alongside other FSC projects.
 
-The signpost originated during Tomorrow's Biodiversity (2013-2017) and was later supported through [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-2022), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
+The signpost originated during Tomorrow's Biodiversity (2013-17) and was later supported through [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-22), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 
 When the project site was [retired](https://www.fscbiodiversity.uk/idsignpost), it was converted from Drupal 7 into static pages. The pages remain available and are no longer updated. Many linked websites have also moved or vanished, a common problem known as link rot.
 
@@ -74,7 +74,7 @@ This project solves two problems:
 
 ### Before and after
 
-The FSC project site's static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory contains 736 entry HTML files, excluding `about.html`. After duplicate captures are removed, those files represent 725 distinct Drupal entries: 11 files are URL-variant captures of the same Drupal nodes. Other same-title files are distinct entries. Another 39 publicly indexed entries are absent from the rescued directory. The local source is therefore neither complete nor deduplicated.
+The FSC project site's static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory contains 736 entry HTML files, excluding `about.html`. After duplicate captures are removed, those files represent 725 distinct Drupal entries: 11 files are duplicate captures, encoded differently, of the same Drupal nodes. Other same-title files are distinct entries. Another 39 publicly indexed entries are absent from the rescued directory. The local source is therefore neither complete nor deduplicated.
 
 An early archive preserved those raw HTML files (`idsignpost/*.html`). Early helper scripts converted HTML to Markdown and JSON across lossy steps, which dropped verification metadata and misparsed structured fields.
 
@@ -82,13 +82,13 @@ Seven core defects degraded the original dataset before this clean-up:
 
 - **Broken types:** Legacy JSON mixed key casings, stored booleans as strings and switched field types between single strings and lists.
 - **Dirty text and URLs:** Double-escaped HTML entities, broken Flickr links and tracking query parameters survived inside titles, descriptions and web links.
-- **Cache collisions:** Twenty-seven shared URLs collided in a flat cache, so discovery outputs for one guide overwrote another.
+- **Cache collisions:** 27 shared URLs collided in a flat cache, so discovery outputs for one guide overwrote another.
 - **Blind redirects:** Any `200 OK` response counted as healthy (`ok`), even when deep links redirected to sign-in screens, error pages or site homepages.
 - **Weak fallback links:** Rate-limited web scrapes proposed eBay auctions, used-book listings, SEO spam and dead signpost aliases.
 - **Duplicate API calls:** Separate Catalog Entries with identical titles and broken URLs triggered duplicate discovery searches and model checks.
-- **Passive archiving:** Seventy-nine live resources had no Wayback Machine snapshot at all.
+- **Passive archiving:** 79 live resources had no Wayback Machine snapshot at all.
 
-The clean-slate Python package (`src/idsignpost/`) started from 736 unverified, file-derived Catalog Entries extracted from the raw archive (`0` live statuses, `0` Wayback snapshots and `0` Alternatives). After initial verification (`93` Alternatives) and two optimisation passes on 24 November 2026, the validated catalogue stands as follows:
+The clean-slate Python package (`src/idsignpost/`) started from 736 unverified Catalog Entries extracted from the raw archive. It began with `0` live statuses, `0` Wayback snapshots and `0` Alternatives. After initial verification (`93` Alternatives) and two optimisation passes on 24 November 2026, the validated catalogue stands as follows:
 
 | Metric | Pre-optimisation baseline | Validated catalogue (24 November 2026) |
 |---|---|---|
@@ -101,9 +101,9 @@ The clean-slate Python package (`src/idsignpost/`) started from 736 unverified, 
 | Broken entries with explanatory notes | 289 | 308 (100% coverage) |
 | Historical Wayback links | 667 (91%) | 680 (92% of total; 95% of linked) |
 
-These file-derived Catalog Entries are not a complete copy of the FSC index. Recovery and deduplication of the missing entries are outside this archive's current scope.
+These Catalog Entries are not a complete copy of the FSC index. Recovery and deduplication of the missing entries are outside this archive's current scope.
 
-Three domain-level **Publisher Pre-Resolver** rules drove most of the Alternative gain without Grounded Search charges:
+Three domain-level **Publisher Pre-Resolver** rules rewrite known publisher migrations before any search. They drove most of the Alternative gain without paid **Grounded Search** calls (Gemini calls with live Google Search):
 
 - **Summerfield Books (`summerfieldbooks.com`):** Rewrites legacy `/<slug>~<id>` links to `/product/<clean-slug>/` and recovered all 16 broken Catalog Entries.
 - **Royal Entomological Society (`royensoc.co.uk`):** Queries cached WordPress media and product endpoints once per term and recovered all 70 broken Catalog Entries.
@@ -111,19 +111,19 @@ Three domain-level **Publisher Pre-Resolver** rules drove most of the Alternativ
 
 ### Exemplar Catalog Entries
 
-Five Catalog Entries show the range of HTML repairs, deterministic checks, pre-resolution rules and Grounded Search recoveries across the dataset:
+Five Catalog Entries show the range of HTML repairs, deterministic checks, publisher rewrite rules and Grounded Search recoveries across the dataset:
 
 1. **HTML anchor repair and metadata normalisation (`photo-gallery-sciomyzidae-snail-killing-or-marsh-flies`):**
    - **Before:** Raw HTML split the Flickr address outside the anchor tag (`<a href=".../63075200">...</a>@N07/collections/...`), escaped apostrophes as `&#039;` and stored free status and submitter date as raw page labels.
    - **After:** Extraction repaired the full `@N07` Flickr URL, converted fields into strict types (`is_free: true`, `available_as: ["Online"]`, ISO `submitted_at`), confirmed HTTP `200` (`ok`) and attached a 2021 Wayback link.
 2. **Hidden sign-in wall caught and migrated (`key-identification-british-histeridae`):**
    - **Before:** Mike Hackston's Classic Google Sites URL redirected with HTTP `200` to `accounts.google.com/v3/signin/...`, so earlier checks wrongly marked the Catalog Entry as `ok`.
-   - **After:** Deterministic auth-wall detection flagged `broken` (`redirect_mismatch`). The **Publisher Pre-Resolver** matched the migrated New Google Sites guide at `sites.google.com/view/mikes-insect-keys/...` (`0.95` confidence), kept a 2020 Wayback link and used zero Grounded Searches.
-3. **Relocated CMS PDF recovered (`res-handbook-vol-1-part-7-psocoptera`):**
+   - **After:** Deterministic authentication-wall detection flagged `broken` (`redirect_mismatch`). The **Publisher Pre-Resolver** matched the migrated New Google Sites guide at `sites.google.com/view/mikes-insect-keys/...` (`0.95` confidence), kept a 2020 Wayback link and used no Grounded Search calls.
+3. **Relocated publisher pdf recovered (`res-handbook-vol-1-part-7-psocoptera`):**
    - **Before:** The Royal Entomological Society link to `/sites/default/files/Archive%204/Vol01_Part07.pdf` failed with HTTP `404` after a site migration.
    - **After:** The **Publisher Pre-Resolver** queried the cached WordPress media endpoint, confirmed `wp-content/uploads/2021/12/Vol01_Part07.pdf` (`0.95` confidence) and preserved a 2021 Wayback snapshot.
 4. **Dedicated website homepage recovered via Grounded Search (`spiders-north-west-europe`):**
-   - **Before:** The legacy host `ednieuw.home.xs4all.nl` failed (`404`), and earlier rules blocked root homepage Candidates (`/`).
+   - **Before:** The legacy host `ednieuw.home.xs4all.nl` failed (`404`), and earlier rules blocked root homepage Candidates (`/`), which are unverified replacement URLs.
    - **After:** Updated policy rules allowed root homepages on standalone guide websites, so **Grounded Search** on `gemini-3.1-flash-lite` confirmed the migrated site at `https://ednieuw.com/` (`0.95` confidence) alongside a 2026 Wayback snapshot.
 5. **Out-of-print handbook resolved to specialist bookseller (`coleoptera-curculionidae-entiminae-broad-nosed-weevils`):**
    - **Before:** The original Field Studies Council shop page returned `404`, and the previous run stopped on `rejected: link returned 403`.
@@ -135,25 +135,25 @@ The rescue ran across six controlled stages on `main`:
 
 1. **Direct extraction (`idsignpost extract`):** Parse `idsignpost/*.html` directly into strict Pydantic v2 `CatalogEntry` models (`idsignpost.json`), decode entities, fix split links and strip tracking parameters.
 2. **Deterministic URL triage (`http_checker.py`):** Stream up to 16 KB per page via bounded HTTP GET checks and classify authentication-wall redirects as `broken` (`redirect_mismatch`).
-3. **Deduplicated caching (`cache.py`):** Store HTTP and Wayback facts in the **URL Tier** and key the **Entry Tier** by normalised title and URL.
+3. **Deduplicated caching (`cache.py`):** Store HTTP and Wayback facts in the URL tier and key the entry tier by normalised title and URL.
 4. **Publisher Pre-Resolver stage (`pre_resolver.py`):** Propose migrated URLs for Summerfield Books, the Royal Entomological Society and Mike's Insect Keys before discovery calls run.
-5. **Grounded Search and confirmation (`gemini_finder.py`):** Run Google Search via `gemini-3.1-flash-lite` (JSON MIME disabled and `thinking_budget=0` so search triggers), extract Candidates cleanly and verify destination text.
+5. **Grounded Search and confirmation (`gemini_finder.py`):** Run Google Search via `gemini-3.1-flash-lite` (JSON output disabled and `thinking_budget=0` so search triggers), extract Candidate URLs and verify destination text.
 6. **Multi-format export (`idsignpost export`) and verification:** Render deterministic CSV, Parquet, Markdown and SQLite files, backed by the offline `pytest` + `respx` suite, `ruff` lint checks and `ty` type checks.
 
 ## What is inside the catalogue
 
-The catalogue contains **736 file-derived Catalog Entries**. Each entry describes an identification resource and includes:
+The catalogue contains **736 Catalog Entries extracted from the rescued HTML files**. Each entry describes an identification resource and includes:
 
 - **Title and author:** the name of the resource and who created it.
 - **Description:** summary notes on what organisms the guide covers and how to use it.
-- **Availability:** whether the resource is available as a physical book, a web page, a downloadable PDF or an app, and whether it is free.
+- **Availability:** whether the resource is available as a physical book, a web page, a downloadable pdf or an app, and whether it is free.
 - **Web link and status:** the original web link, along with its health status:
   - `ok`: the link works and responds directly.
   - `broken`: the link is confirmed dead (such as a 404 Not Found error).
-  - `blocked`: unverified link (the server blocked automated checks or failed with a Transient Failure). Human-facing exports (`idsignpost.csv`, `idsignpost.parquet` and `idsignpost.md`) relabel this state as `unverified`, while `idsignpost.json` keeps `blocked`.
+  - `blocked`: unverified link. The server blocked automated checks, or the check failed with a **Transient Failure** such as a temporary network or server error. Human-facing exports (`idsignpost.csv`, `idsignpost.parquet` and `idsignpost.md`) relabel this state as `unverified`, while `idsignpost.json` keeps `blocked`.
 - **Wayback link:** a direct link to a preserved copy in the Internet Archive's Wayback Machine. Currently, 680 entries (92% of the catalogue, or 95% of entries with a web link) include a working snapshot.
 - **Alternative link and score:** for confirmed broken links, a working replacement found by searching publisher and museum archives, paired with a confidence score between 0.0 and 1.0.
-- **Alternative note:** the reason the replacement was accepted or rejected. Accepted pages carry a confirmation sentence from the model, and failed searches record why each candidate was dropped.
+- **Alternative note:** the reason the replacement was accepted or rejected. Accepted pages carry a confirmation sentence from the model, and failed searches record why each Candidate was dropped.
 - **Taxon and habitat tags:** one to three **Taxon Group** tags and zero to two **Habitat** tags from the committed **Taxonomy**, stored in the `tags` field alongside the original `keywords`.
 
 The status fields describe the primary `web_link` only. `additional_web_links` values are extracted and exported, but they are not verified.
@@ -164,9 +164,9 @@ The catalogue uses a curated two-facet **Taxonomy** of 39 tags (28 **Taxon Group
 
 The **Taxon Group** facet is aligned with the UK Species Inventory (UKSI) taxon groups. UKSI assigns each name to an informal group for filtering and reporting, such as `bird`, `moss`, `flowering plant` or `insect - moth`. The project consolidates these groups into public labels such as Birds, Moths and Bees. Labels are curated so they are easy to browse and are not a verbatim copy of the UKSI list.
 
-The **Habitat** facet is aligned with the EUNIS habitat classification published by the European Environment Agency. The vocabulary uses the terrestrial review 2021 and the marine review 2022, with inland surface waters from the 2012 classification amended in 2019. EUNIS is a hierarchy: level 1 identifies broad habitat types and level 2 defines finer classes. The project consolidates those categories into broad labels such as Woodland, Grassland and Freshwater. `standard_ref` records the UKSI or EUNIS categories that informed each tag. It does not provide an exact or complete mapping between the project's tags and those standards.
+The **Habitat** facet is aligned with the European Nature Information System (EUNIS) habitat classification published by the European Environment Agency. The vocabulary uses the terrestrial review 2021 and the marine review 2022, with inland surface waters from the 2012 classification amended in 2019. EUNIS is a hierarchy: level 1 identifies broad habitat types and level 2 defines finer classes. The project consolidates those categories into broad labels such as Woodland, Grassland and Freshwater. `standard_ref` records the UKSI or EUNIS categories that informed each tag. It does not provide an exact or complete mapping between the project's tags and those standards.
 
-Cite UKSI as Raper, C. (2014). UK Species Inventory - Simplified Copy [Data set]. Natural History Museum. https://doi.org/10.5519/0070624. UKSI data is published under CC BY 4.0: the Simplified Copy page states CC BY without a version, and the GBIF checklist release (https://doi.org/10.15468/rm6pm4) states CC BY 4.0 explicitly. Public taxon labels are adapted from UKSI taxon groups; changes were made. Cite EUNIS as European Environment Agency (EEA), EUNIS habitat classification, terrestrial review 2021 and marine review 2022, CC BY 4.0. https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117. The repository includes short habitat names and level 1 and level 2 references as provenance hints and does not reproduce EUNIS definitions.
+Cite UKSI as Raper, C. (2014). UK Species Inventory - Simplified Copy [Data set]. Natural History Museum. https://doi.org/10.5519/0070624. UKSI data is published under CC BY 4.0: the Simplified Copy page states CC BY without a version, and the Global Biodiversity Information Facility (GBIF) checklist release (https://doi.org/10.15468/rm6pm4) states CC BY 4.0 explicitly. Public taxon labels are adapted from UKSI taxon groups; changes were made. Cite EUNIS as European Environment Agency (EEA), EUNIS habitat classification, terrestrial review 2021 and marine review 2022, CC BY 4.0. https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117. The repository includes short habitat names and level 1 and level 2 references to their source and does not reproduce EUNIS definitions.
 
 Taxonomy generation and tag assignment are AI-assisted. A person reviews the generated taxonomy before it is committed. Tag assignments are a browse aid, not an ecological assessment or a substitute for a habitat survey. To regenerate a draft after a catalogue change:
 
@@ -177,7 +177,7 @@ uv run idsignpost taxonomy
 uv run idsignpost extract
 ```
 
-`extract` uses `.tag_cache.json` for calibrated per-tag probabilities and preserves stored tags when an entry's tag-input fields are unchanged. Pass `--refresh-tags` to force reclassification, `--skip-tags` to extract without Gemini or `--taxonomy PATH` to use another vocabulary.
+`extract` uses `.tag_cache.json` for calibrated per-tag probabilities. It preserves stored Tags when the fields used to classify an entry are unchanged. Pass `--refresh-tags` to force reclassification, `--skip-tags` to extract without Gemini or `--taxonomy PATH` to use another vocabulary.
 
 ## Model costs
 
@@ -216,8 +216,8 @@ GBP conversions use the 24 November 2026 mid-market exchange rate (`$1 USD = £0
 
 Three engineering choices kept verification spend near $2.23 USD (£1.71 GBP) at official list rates (`$0.25/1M` input, `$1.50/1M` output, `$14.00/1k` searches):
 
-- **Deterministic login and pre-resolver gates:** Resolved 176 broken and sign-in entries locally without Grounded Search charges.
-- **Disabled reasoning on checks:** Set `thinking_budget=0` on redirect checks, Candidate discoveries and confirmations, which cut thinking tokens on Pass 2 from 45,519 to two tokens.
+- **Deterministic login and pre-resolver gates:** Resolved 176 broken entries and sign-in walls locally without Grounded Search charges.
+- **Disabled reasoning on checks:** Set `thinking_budget=0` on redirect checks, Candidate discoveries and confirmations. This cut thinking tokens on Pass 2 from 45,519 to two tokens.
 - **Clean Grounded Search invocation:** Pass 1 revealed that `response_mime_type="application/json"` and non-zero `thinking_budget` suppressed `google_search` (`0` queries across 82 calls). Pass 2 restored live search grounding (`141` queries) while ungrounded confirmations cost less than $0.04 USD (£0.03 GBP) across 263 calls.
 
 ## Catalogue formats
@@ -230,22 +230,22 @@ The catalogue is generated from canonical Catalog Entries in `idsignpost.json` a
 | `idsignpost.csv` | Spreadsheets, filtering and sorting | Open in Microsoft Excel, Google Sheets or Apple Numbers |
 | `idsignpost.md` | Reading on screen or browsing on GitHub | Open in any text editor or view directly on GitHub |
 | `idsignpost.json` | Programmatic use and web applications | Open in text editors or import into software scripts. The `tags` field holds the controlled vocabulary labels |
-| `idsignpost.parquet` | Fast data analysis and database queries | Load into Python, R, DuckDB, Polars or Pandas |
+| `idsignpost.parquet` | Fast data analysis and database queries | Apache Parquet. Load into Python, R, DuckDB, Polars or Pandas |
 
 ## Explore interactively in your browser or locally
 
 You can search all 736 identification resources, facet by format (`Online`, `PDF`, `Publication`, `App`), filter link health and run SQL queries:
 
-- **[GitHub Pages resource directory (ID Resource Signpost *Revived*)](https://charlesroper.github.io/idsignpost-revived/):** lightweight static web app (`src/idsignpost/web/`) styled with GOV.UK Frontend and WCAG AAA light and dark themes, reading `idsignpost.json` directly with URL query persistence across reloads and external link hops.
-- **[Query with DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** runs DuckDB-WASM in your browser directly against `idsignpost.parquet` and lists live originals or confirmed Alternatives.
-- **[Datasette Lite (desktop browsers)](https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fidsignpost.db&metadata=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fdatasette.metadata.json):** runs WebAssembly SQLite and `datasette.metadata.json` in desktop browsers (mobile browsers may discard Pyodide tabs and lose loaded databases when following external links).
+- **[GitHub Pages resource directory (ID Resource Signpost *Revived*)](https://charlesroper.github.io/idsignpost-revived/):** lightweight static web app (`src/idsignpost/web/`) styled with GOV.UK Frontend and Web Content Accessibility Guidelines (WCAG) 2.2 AAA light and dark themes, reading `idsignpost.json` directly with URL query persistence across reloads and external link hops.
+- **[Query with DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** runs DuckDB in your browser through WebAssembly directly against `idsignpost.parquet` and lists live originals or confirmed Alternatives.
+- **[Datasette Lite (desktop browsers)](https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fidsignpost.db&metadata=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fdatasette.metadata.json):** runs WebAssembly SQLite and `datasette.metadata.json` in desktop browsers (mobile browsers may discard WebAssembly Python tabs and lose loaded databases when following external links).
 - **Run Datasette locally:** if you cloned the repository and installed `uv`, run:
 
 ```bash
 uv run idsignpost explore --open
 ```
 
-`idsignpost explore` uses `datasette` on your `PATH` or falls back automatically to `uvx --from datasette datasette serve` without adding web server dependencies to `pyproject.toml`. Inside Datasette you can use full-text search on `entries`, facet by **Tag** on `entry_tags`, or run the built-in views (`working_guides`, `broken_without_alternative`, `recovered_alternatives`) and canned queries (`search_working_guides`, `free_online_and_pdf_guides`, `link_health_summary`, `recovered_alternatives_by_domain`, `guides_by_tag`).
+`idsignpost explore` uses `datasette` on your `PATH` or falls back automatically to `uvx --from datasette datasette serve` without adding web server dependencies to `pyproject.toml`. Inside Datasette you can use full-text search on `entries`, facet by **Tag** on `entry_tags` or run the built-in views (`working_guides`, `broken_without_alternative`, `recovered_alternatives`) and canned queries (`search_working_guides`, `free_online_and_pdf_guides`, `link_health_summary`, `recovered_alternatives_by_domain`, `guides_by_tag`).
 
 ## How to find and use identification resources
 
@@ -284,7 +284,7 @@ flowchart LR
 
 1. **Curate the taxonomy (`uv run idsignpost taxonomy`):** drafts a two-facet vocabulary from seed terms and the current catalogue with the taxonomy model. Review the labels in `taxonomy.json` before committing it.
 2. **Extract and classify Catalog Entries (`uv run idsignpost extract`):** reads the original HTML files in `idsignpost/`, strips website clutter, formats links and generates canonical `CatalogEntry` objects in `idsignpost.json`. It then assigns one to three **Taxon Group** tags and zero to two **Habitat** tags with the tagging model, reusing cached probabilities and unchanged tags.
-3. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, queries the verification model with Google Search grounding for working replacements, queries the Internet Archive for historical snapshots and caches results in `.url_cache.json`.
+3. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, uses the verification model for suspicious pages and Grounded Search for working replacements. It queries the Internet Archive for historical snapshots and caches results in `.url_cache.json`.
 4. **Export files (`uv run idsignpost export`):** renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md` and `idsignpost.db` directly from the verified catalogue.
 5. **All-in-one run (`uv run idsignpost run`):** extracts and classifies the corpus, verifies selected entries and exports if verification finishes without aborting.
 6. **Explore interactively (`uv run idsignpost explore`):** builds or refreshes `idsignpost.db` when stale and launches Datasette with `datasette.metadata.json`.
@@ -297,7 +297,7 @@ The pipeline uses three Gemini models for drafting and judgment. Deterministic c
 |---|---|---|---|---|
 | `gemini-4-hydrogen` | `taxonomy` | Drafts the two-facet Taxonomy from seed terms and the current catalogue. A person reviews the draft before committing it. | No | Medium |
 | `gemini-decision-1` | `extract`, `run` | Assigns Tags through the Decisions API, one question per Taxonomy tag. Calibrated probabilities select one to three Taxon Group tags and zero to two Habitat tags. | No | Not applicable |
-| `gemini-3.1-flash-lite` | `verify`, `run` | Judges suspicious redirects and soft 404s, discovers Candidate URLs and confirms Candidate destinations. | Discovery only | 0 |
+| `gemini-3.1-flash-lite` | `verify`, `run` | Judges suspicious redirects and pages that return `200 OK` but say the resource is missing. It discovers Candidate URLs and confirms Candidate destinations. | Discovery only | 0 |
 
 `gemini-3.1-flash-lite` runs redirect checks and confirmations without search. Discovery is the only grounded call. JSON output and non-zero thinking are disabled there because `google_search` is suppressed when either is enabled.
 
@@ -349,7 +349,7 @@ uv sync
 
 The pipeline uses Google Gemini to draft the taxonomy (`gemini-4-hydrogen`), classify entries (`gemini-decision-1`) and verify links (`gemini-3.1-flash-lite` with Grounded Search).
 
-- **Offline tasks:** Rendering exports (`export`), inspecting cost history (`cost`) and running tests (`pytest`) work offline without an API key. Extracting HTML (`extract`) is also offline with `--skip-tags`, or when every entry hits an unchanged stored tag or a tag-cache hit.
+- **Offline tasks:** `export` and `cost` work without an API key. The test suite also runs offline. `extract --skip-tags` is offline. `extract` can run without a key when every entry has an unchanged stored Tag or a tag-cache hit.
 - **Online generation, classification and verification:** To run `taxonomy`, `extract` with uncached entries, `verify` or `run`, obtain an API key from [Google AI Studio](https://ai.google.dev/) and set `GEMINI_API_KEY` in a local `.env` file (recommended across shells) or in your current shell session.
 - **Wayback Save Page Now (`--save-archive`):** When `--save-archive` is enabled, `verify` and `run` default to authenticated Internet Archive Save Page Now 2 (SPN2) captures using `IA_ACCESS_KEY` and `IA_SECRET_KEY` from [archive.org/account/s3.php](https://archive.org/account/s3.php). Pass `--no-ia-keys` to fall back explicitly to unauthenticated `GET` captures when those keys are absent.
 
@@ -379,7 +379,7 @@ On startup (outside `pytest`), `idsignpost` reads `.env` from the working direct
 
 ## Quick start
 
-Run the CLI commands through `uv run`:
+Run the commands through `uv run`:
 
 ```bash
 # Draft taxonomy.json from seed terms and the current catalogue
@@ -408,7 +408,7 @@ uv run idsignpost explore --open
 
 ## Verifying a slice
 
-Verification queries external servers and search endpoints, so verifying all 736 file-derived entries takes time. Select a smaller set with one of these options:
+Verification queries external servers and search endpoints, so verifying all 736 Catalog Entries takes time. Select a smaller set with one of these options:
 
 ```bash
 # A reproducible cross-section of 40 entries, balanced across link states
@@ -438,7 +438,7 @@ Additional options:
 
 ## Inspecting Gemini costs
 
-`taxonomy`, `extract`, `verify` and `run` log token counts and Grounded Search queries to `.idsignpost_costs.json` (gitignored; rolls over after 24 hours of inactivity) and print an itemised cost breakdown when a run finishes.
+`taxonomy`, `extract`, `verify` and `run` log token counts and Grounded Search queries to `.idsignpost_costs.json`. The file is gitignored and rolls over after 24 hours of inactivity. Each command prints an itemised cost breakdown when a run finishes.
 
 Inspect or clear the local session ledger with `idsignpost cost`:
 
@@ -460,13 +460,13 @@ uv run idsignpost cost --cost-file path/to/costs.json
 
 Each entry with a primary `web_link` passes through five stages. `additional_web_links` are not verified.
 
-1. **HTTP status check:** An HTTP GET classifies the link as `ok`, `broken` or `blocked`. `blocked` means unverified (exported as `unverified` in CSV, Parquet and Markdown): the server refused the request or failed with a Transient Failure.
-2. **Redirect and soft-404 inspection:** A suspicious redirect (host change, collapse to site root, soft-404 page or login wall) or a non-redirecting `200 OK` page with a soft-404 title or heading is evaluated by Gemini. A confirmed match stays `ok`. A mismatch becomes `broken` with `web_link_status = "redirect_mismatch"`.
-3. **Alternative discovery:** For broken links, the pipeline tries the **Publisher Pre-Resolver** first (`summerfieldbooks.com`, `royensoc.co.uk` and `sites.google.com/site/mikesinsectkeys`), then queries Gemini with Grounded Search for up to three ranked Candidate URLs. The verifier filters Candidates against blocked hosts (such as general retail marketplaces), image extensions, multi-resource site homepages, the broken URL and private IP addresses before and after redirects, checks live reachability and asks Gemini to confirm the destination page.
-4. **Wayback preservation:** The pipeline queries the Wayback Machine for a snapshot. If a broken link has no historical snapshot, the pipeline checks the confirmed replacement link and captures it via Save Page Now when `--save-archive` is active.
+1. **HTTP status check:** An HTTP GET classifies the link as `ok`, `broken` or `blocked`. `blocked` means unverified, exported as `unverified` in CSV, Parquet and Markdown. The server refused the request, or the check failed with a Transient Failure.
+2. **Redirect and soft 404 inspection:** A soft 404 page returns `200 OK` but says the resource is missing. A suspicious redirect can change host, collapse to the site root, show a soft 404 page or hit a login wall. A non-redirecting `200 OK` page with a soft 404 title or heading is also suspicious. Gemini evaluates both cases. A confirmed match stays `ok`. A mismatch becomes `broken` with `web_link_status = "redirect_mismatch"`.
+3. **Alternative discovery:** For broken links, the pipeline tries the **Publisher Pre-Resolver** first (`summerfieldbooks.com`, `royensoc.co.uk` and `sites.google.com/site/mikesinsectkeys`). It then queries Gemini with Grounded Search for up to three ranked Candidate URLs. The verifier rejects Candidates on blocked hosts (such as general retail marketplaces), image extensions, multi-resource site homepages, the broken URL and private IP addresses. It applies those checks before and after redirects. It checks live reachability and asks Gemini to confirm the destination page.
+4. **Wayback preservation:** The pipeline queries the Wayback Machine for a snapshot. If a broken link has no historical snapshot, the pipeline checks the confirmed replacement link. It captures that link via Save Page Now when `--save-archive` is active.
 5. **State cleanup:** When the final link state is not `broken`, any obsolete alternative fields are cleared.
 
-Transient Failures never overwrite good results. A network timeout, server error (`429` or `5xx`) or model timeout preserves the previous state for retry on the next run and is omitted from the cache. Pressing `Ctrl+C` during a run flushes `.url_cache.json` and exits with status `130`.
+Transient Failures never overwrite good results. A network timeout, server error (`429` or `5xx`) or model timeout preserves the previous state for retry on the next run. The failure is omitted from the cache. Pressing `Ctrl+C` during a run flushes `.url_cache.json` and exits with status `130`.
 
 ## Two-tier cache
 
