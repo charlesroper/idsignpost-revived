@@ -1,3 +1,10 @@
+---
+title: Close out the UKHab remediation audit trail
+date: 2026-12-08
+status: completed
+commit_range: 56b5526..0413c7b
+---
+
 # Plan: Close out the UKHab remediation audit trail
 
 Ticket: #38
