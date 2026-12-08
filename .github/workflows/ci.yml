@@ -29,3 +29,7 @@ jobs:
       - name: Run offline test suite
         # Headless browser checks (-m browser) run in .githooks/pre-commit, not CI, to avoid downloading Chromium.
         run: uv run pytest
+      - name: Check bundled vocabulary data in the wheel
+        run: |
+          uv build --wheel --out-dir dist
+          uv run python scripts/check_wheel_data.py
