@@ -6,6 +6,9 @@
 - Author(s): Barnard & Ross
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/trichoptera-adults/](<https://www.field-studies-council.org/shop/publications/trichoptera-adults/>)
 - Web link status: 404
@@ -23,6 +26,7 @@
   This website aims to support the identification and recording of leaf-miner flies by providing information about Agromyzidae species, their host plants and life cycles. It was launched in December 2016 and is a work in progress.
 - Author(s): Agromyzidae Recording Scheme
 - Free: Yes
+- Tags: Flies
 - Web link: [https://agromyzidae.co.uk/](<https://agromyzidae.co.uk/>)
 - Web link status: 200
 - Web link state: ok
@@ -40,6 +44,10 @@
 - Author(s): Natural History Museum, British Phycological Society
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Algae
+  - Fen, marsh and bog
+  - Freshwater
 - Web link: [http://algaevision.myspecies.info/](<http://algaevision.myspecies.info/>)
 - Additional web link:
   - [https://brphycsoc.org/](<https://brphycsoc.org/>)
@@ -61,6 +69,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Crustaceans
+  - Marine
 - Keywords: FSC Field Studies 7 (1990), 483-484 crabs
 - Web link: [https://www.field-studies-council.org/stay-with-us/](<https://www.field-studies-council.org/stay-with-us/>)
 - Web link status: 200
@@ -79,6 +90,7 @@
 - Author(s): Skinner, Gary J
 - Free: No
 - Available as: Publication
+- Tags: Bees, wasps and ants
 - Keywords: aculeates aculeate hymenoptera
 - Web link: [https://www.nhbs.com/ants-naturalists-handbooks-pelagic-publishing-book](<https://www.nhbs.com/ants-naturalists-handbooks-pelagic-publishing-book>)
 - Web link status: 403
@@ -94,6 +106,10 @@
 - Author(s): Blackman
 - Free: No
 - Available as: Publication
+- Tags:
+  - True bugs
+  - Grassland
+  - Arable and horticulture
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/aphids-aphidinae-macrosiphini/](<https://www.field-studies-council.org/shop/publications/aphids-aphidinae-macrosiphini/>)
 - Web link status: 404
@@ -115,6 +131,10 @@
 - Author(s): Michael Clark
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Arable and horticulture
+  - Gardens and parks
 - Keywords: orchard; tree; fruit; culinary
 - Web link: [http://www.tewinorchard.co.uk/Apple_Field_Guide_Leaflet.pdf](<http://www.tewinorchard.co.uk/Apple_Field_Guide_Leaflet.pdf>)
 - Web link status: 200
@@ -132,6 +152,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1242/311/](<https://www.plantlife.org.uk/download_file/force/1242/311/>)
 - Web link status: 404
@@ -150,6 +171,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1242/311/](<https://www.plantlife.org.uk/download_file/force/1242/311/>)
 - Web link status: 404
@@ -166,6 +188,9 @@
 - Author(s): Editors - Wolfgang Nentwig, Theo Blick, Daniel Gloor, Ambros Hänggi & Christian Kropf
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Spiders and harvestmen
+  - Woodland
 - Web link: [https://araneae.nmbe.ch/](<https://araneae.nmbe.ch/>)
 - Web link status: 200
 - Web link state: ok
@@ -182,6 +207,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Amphibians
+  - Woodland
+  - Freshwater
 - Web link: [https://www.arc-trust.org/Handlers/Download.ashx?IDMF=57678a6e-71d1-41c9-a1a0-062fb4842ace](<https://www.arc-trust.org/Handlers/Download.ashx?IDMF=57678a6e-71d1-41c9-a1a0-062fb4842ace>)
 - Web link status: 200
 - Web link state: ok
@@ -198,6 +227,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Reptiles
+  - Hedgerows and scrub
 - Web link: [http://www.narrs.org.uk/documents/ARC%20reptile%20ID%20Guide.pdf](<http://www.narrs.org.uk/documents/ARC%20reptile%20ID%20Guide.pdf>)
 - Web link status: 504
 - Web link state: unverified
@@ -211,6 +243,9 @@
 - Author(s): Schuchert
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/athecate-hydroids-medusae/](<https://www.field-studies-council.org/shop/publications/athecate-hydroids-medusae/>)
 - Web link status: 404
@@ -230,6 +265,9 @@
 - Author(s): Cham, Nelson, Prentice, Smallshire & Taylor
 - Free: No
 - Available as: Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Freshwater
 - Keywords: FSC Field Studies Council odonata odonates
 - Web link: [https://www.field-studies-council.org/shop/publications/dragonflies-atlas/](<https://www.field-studies-council.org/shop/publications/dragonflies-atlas/>)
 - Web link status: 200
@@ -245,6 +283,7 @@
 - Author(s): Bob George
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: BRC Biological Records Centre FSC Field Studies Council CEH
 - Web link: [https://www.field-studies-council.org/shop/publications/fleas-atlas/](<https://www.field-studies-council.org/shop/publications/fleas-atlas/>)
 - Web link status: 200
@@ -260,6 +299,9 @@
 - Author(s): Foster, Bilton & Nelson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: aquatic freshwater ponds rivers streams
 - Web link: [https://www.field-studies-council.org/shop/publications/predaceous-water-beetles-atlas/](<https://www.field-studies-council.org/shop/publications/predaceous-water-beetles-atlas/>)
 - Web link status: 200
@@ -285,6 +327,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Crustaceans
+  - Freshwater
 - Keywords: Cladocera Waterflea crustacea plankton daphnia distribution maps atlas
 - Web link: [http://www.boxvalley.co.uk/nature/cladocera/dmap.asp](<http://www.boxvalley.co.uk/nature/cladocera/dmap.asp>)
 - Web link status: 404
@@ -301,6 +346,10 @@
 - Author(s): Southwood
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/barnacles/](<https://www.field-studies-council.org/shop/publications/barnacles/>)
 - Web link status: redirect_mismatch
@@ -321,6 +370,7 @@
 - Author(s): Acer Ecology
 - Free: Yes
 - Available as: Online
+- Tags: Bats
 - Keywords: chiroptera bats rhinolophidae vespertilionidae
 - Web link: [https://www.acerecology.co.uk/bat-droppings/](<https://www.acerecology.co.uk/bat-droppings/>)
 - Web link status: 200
@@ -336,6 +386,7 @@
 - Author(s): Bat Conservation Trust
 - Free: No
 - Available as: Publication
+- Tags: Bats
 - Keywords: bats chiroptera echolocation rhinolophidae vespertilionidae
 - Web link: [https://www.bats.org.uk/our-work/national-bat-helpline](<https://www.bats.org.uk/our-work/national-bat-helpline>)
 - Web link status: 200
@@ -353,6 +404,7 @@
 - Author(s): Christian Dietz, Otto von Helverson & Dietmar Nill
 - Free: No
 - Available as: Publication
+- Tags: Bats
 - Keywords: Bat chiroptera rhinolophidae vespertilionidae
 
 ## bats-flight.html
@@ -367,6 +419,7 @@
 - Author(s): Natural History Museum
 - Free: No
 - Available as: PDF
+- Tags: Bats
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/bats-in-flight-id-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/bats-in-flight-id-guide.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -387,6 +440,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Mosses and liverworts
+  - Woodland
+  - Fen, marsh and bog
 - Web link: [http://rbg-web2.rbge.org.uk/bbs/Activities/BBSFGspac.htm](<http://rbg-web2.rbge.org.uk/bbs/Activities/BBSFGspac.htm>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -406,6 +463,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Keywords: Ophrys
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
@@ -424,6 +484,7 @@
 - Author(s): Benisch, C.
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Coleoptera, beetles
 - Web link: [https://www.kerbtier.de/enindex.html](<https://www.kerbtier.de/enindex.html>)
 - Additional web link:
@@ -444,6 +505,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Coleoptera Silphidae Nicrophorus sexton beetles Onthophagus dung beetles Glischrochilus Agriotes Elateridae click beetles Geotrupidae dor beetles longhorn beetles Erotylidae Tetratomidae Broad-nosed weevils Common Mallow
 - Web link: [https://www.amentsoc.org/publications/beetle-news/](<https://www.amentsoc.org/publications/beetle-news/>)
 - Web link status: 200
@@ -459,6 +521,7 @@
 - Author(s): Dan Asaw
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Beetle, Moth trap, Moth trap intruders, Coleoptera, Beetles, Arthropoda
 - Web link: [https://www.60shadesofbrown.uk/beetles-attracted-to-light](<https://www.60shadesofbrown.uk/beetles-attracted-to-light>)
 - Web link status: 200
@@ -476,6 +539,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Mammals
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-mammal-bones-ID-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-mammal-bones-ID-guide.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -494,6 +558,10 @@
 - Author(s): Mike Waller
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-orchids-vegetative-id-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-orchids-vegetative-id-guide.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -509,6 +577,10 @@
 - Author(s): Mike Waller
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-orchids-vegetative-id-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/british-orchids-vegetative-id-guide.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -527,6 +599,10 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Algae
+  - Coastal and estuarine
+  - Marine
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -543,6 +619,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Coastal and estuarine
+  - Marine
 - Keywords: FSC Field Studies (1962), 1, 33-51 bryozoa
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -558,6 +638,10 @@
 - Author(s): birdid.co.uk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
+  - Freshwater
 - Web link: [https://www.birdid.co.uk/default.aspx](<https://www.birdid.co.uk/default.aspx>)
 - Web link status: 403
 - Web link state: unverified
@@ -574,6 +658,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Bostrichidae beetles coleoptera
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MWQ0ZDQ3YjM1ZTBhNDI4Yg](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MWQ0ZDQ3YjM1ZTBhNDI4Yg>)
 - Web link status: 200
@@ -589,6 +676,7 @@
 - Author(s): Kevin Widdowson
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Keywords: botany
 - Web link: [https://www.facebook.com/groups/Howtouseyourwildlflowerfieldguide/](<https://www.facebook.com/groups/Howtouseyourwildlflowerfieldguide/>)
 - Web link status: redirect_mismatch
@@ -609,6 +697,10 @@
 - Author(s): Quentin Groom
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Heathland and moorland
 - Keywords: On Line, Vascular Plants, multi access, BSBI
 - Web link: [http://www.botanicalkeys.co.uk/flora/](<http://www.botanicalkeys.co.uk/flora/>)
 - Web link status: connect_error
@@ -624,6 +716,10 @@
 - Author(s): David-Müzeyyen Merrick
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Hedgerows and scrub
 - Web link: [https://www.facebook.com/groups/562600050579169/](<https://www.facebook.com/groups/562600050579169/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -640,6 +736,7 @@
   The intention is to provide online resource for these groups, starting with links to other information on the internet and further field. Then developing this website to provide a convenient point of access for information pertaining to these groups, both on a world and regional level.
 - Free: Yes
 - Available as: Online
+- Tags: Other invertebrates
 - Keywords: bristletail firebrat silverfish
 - Web link: [http://www.bristletail.net/index.html](<http://www.bristletail.net/index.html>)
 - Web link status: connect_error
@@ -658,6 +755,7 @@
 - Author(s): Richard Wall, University of Bristol
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: ticks Ixodidae arachnids
 - Web link: [https://www.esccapuk.org.uk/page/Tick+ID/48/](<https://www.esccapuk.org.uk/page/Tick+ID/48/>)
 - Web link status: 200
@@ -677,6 +775,9 @@
 - Author(s): Stuart Ball and Roger Morris
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flies
+  - Gardens and parks
 - Keywords: Keys, distributions, ecology
 
 ## britains-insects-field-guide-insects-great-britain-and-ireland-wildguide.html
@@ -696,6 +797,12 @@
 - Author(s): Paul D. Brock
 - Free: No
 - Available as: Publication
+- Tags:
+  - True bugs
+  - Grasshoppers and crickets
+  - Other invertebrates
+  - Woodland
+  - Gardens and parks
 
 ## britains-orchids-field-guide-orchids-great-britain-and-ireland-wildguide.html
 
@@ -712,6 +819,10 @@
   - Special-feature identification keys that can be used on difficult plants
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Heathland and moorland
 
 ## british-birds-prey.html
 
@@ -724,6 +835,7 @@
 - Author(s): Hawk and Owl Trust
 - Free: No
 - Available as: Publication
+- Tags: Birds
 - Keywords: fold-out, fold out, FSC, field studies council, raptors
 - Web link: [https://www.field-studies-council.org/shop/publications/birds-of-prey-guide/](<https://www.field-studies-council.org/shop/publications/birds-of-prey-guide/>)
 - Web link status: 200
@@ -739,6 +851,7 @@
 - Author(s): Dr Joe Botting & Dr Tristan Bantock
 - Free: Yes
 - Available as: Online
+- Tags: True bugs
 - Keywords: Bugs Hemiptera
 - Web link: [http://www.britishbugs.org.uk/](<http://www.britishbugs.org.uk/>)
 - Web link status: 200
@@ -754,6 +867,9 @@
 - Author(s): Steve Ogden (Wildlife Insight)
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Butterflies
+  - Moths
 - Keywords: larvae butterfly moth sawfly
 - Web link: [http://www.wildlifeinsight.com/british-caterpillar-galleries/](<http://www.wildlifeinsight.com/british-caterpillar-galleries/>)
 - Web link status: 200
@@ -769,6 +885,7 @@
 - Author(s): Friend, Hilderic
 - Free: No
 - Available as: Publication
+- Tags: Worms
 
 ## british-freshwater-fishes-and-lampreys.html
 
@@ -778,6 +895,9 @@
 - Author(s): Wheeler
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fish
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/freshwater-fish-aidgap/](<https://www.field-studies-council.org/shop/publications/freshwater-fish-aidgap/>)
 - Web link status: 200
@@ -795,6 +915,7 @@
 - Available as:
   - Online
   - App
+- Tags: True bugs
 - Web link: [https://identikit.fscbiodiversity.uk/howells/fh/l/](<https://identikit.fscbiodiversity.uk/howells/fh/l/>)
 - Web link status: 200
 - Web link state: ok
@@ -809,6 +930,7 @@
 - Author(s): Marshall & Ovenden
 - Free: No
 - Available as: Publication
+- Tags: Grasshoppers and crickets
 - Keywords: fold-out, fold out, FSC, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/grasshoppers-guide/](<https://www.field-studies-council.org/shop/publications/grasshoppers-guide/>)
 - Web link status: 200
@@ -824,6 +946,10 @@
 - Author(s): Alan Stubbs and Steven Falk
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flies
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: hoverfly diptera Syrphidae
 - Web link: [https://www.pemberleybooks.com/product/british-hoverflies-an-illustrated-identification-guide/5057/](<https://www.pemberleybooks.com/product/british-hoverflies-an-illustrated-identification-guide/5057/>)
 - Web link status: 200
@@ -839,6 +965,10 @@
 - Author(s): leafmines.co.uk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Moths
+  - Beetles
+  - Flies
 - Keywords: wasps beetles flies moths leaf-miners
 - Web link: [http://www.leafmines.co.uk/](<http://www.leafmines.co.uk/>)
 - Web link status: 200
@@ -854,6 +984,9 @@
 - Author(s): Mike Sutcliffe
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Lichens
+  - Fungi
 - Web link: [http://www.britishlichens.co.uk/speciesgallery.html](<http://www.britishlichens.co.uk/speciesgallery.html>)
 - Web link status: 200
 - Web link state: ok
@@ -868,6 +1001,7 @@
 - Author(s): MacGowan & Rotheray
 - Free: No
 - Available as: Publication
+- Tags: Flies
 - Keywords: Royal Entomological Society of London FSC entsoc lance flies
 - Web link: [https://www.field-studies-council.org/shop/publications/lonchaeidae/](<https://www.field-studies-council.org/shop/publications/lonchaeidae/>)
 - Web link status: 404
@@ -889,6 +1023,10 @@
 - Author(s): Conchological Society of Britain and Ireland
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Molluscs
+  - Coastal and estuarine
+  - Marine
 - Web link: [https://www.facebook.com/groups/british.marine.mollusca/](<https://www.facebook.com/groups/british.marine.mollusca/>)
 - Additional web link: [https://conchsoc.org/](<https://conchsoc.org/>)
 - Web link status: redirect_mismatch
@@ -906,6 +1044,10 @@
 - Author(s): Redfern & Shirley
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Grassland
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/plant-galls-aidgap/](<https://www.field-studies-council.org/shop/publications/plant-galls-aidgap/>)
 - Web link status: 200
@@ -921,6 +1063,7 @@
 - Author(s): Wright
 - Free: No
 - Available as: Publication
+- Tags: Bees, wasps and ants
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/sawflies-aidgap/](<https://www.field-studies-council.org/shop/publications/sawflies-aidgap/>)
 - Web link status: 200
@@ -937,6 +1080,7 @@
 - Author(s): Levey
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/scraptiidae/](<https://www.field-studies-council.org/shop/publications/scraptiidae/>)
 - Web link status: 404
@@ -956,6 +1100,7 @@
 - Author(s): Jenni Cox
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Web link: [https://www.facebook.com/groups/BritishSpiderIdentificationGroup/](<https://www.facebook.com/groups/BritishSpiderIdentificationGroup/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -974,6 +1119,7 @@
 - Available as:
   - PDF
   - Publication
+- Tags: Spiders and harvestmen
 - Keywords: araneae pisces conservation
 
 ## british-water-plants.html
@@ -984,6 +1130,10 @@
 - Author(s): Haslam, Sinker & Wolseley
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: vascular plants aquatic
 - Web link: [https://www.field-studies-council.org/shop/publications/water-plants-aidgap/](<https://www.field-studies-council.org/shop/publications/water-plants-aidgap/>)
 - Web link status: 200
@@ -999,6 +1149,12 @@
 - Author(s): Quentin Groom
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Ferns
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Web link: [http://www.botanicalkeys.co.uk/flora/content/SEARCH.ASP](<http://www.botanicalkeys.co.uk/flora/content/SEARCH.ASP>)
 - Web link status: connect_error
 - Web link state: broken
@@ -1015,6 +1171,11 @@
 - Author(s): Jermy, AC. Simpson, DA. Foley, MJY. Porter, MS
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Keywords: carex
 
 ## bsbi-handbook-no-10-sea-beans-and-nickar-nuts.html
@@ -1025,6 +1186,9 @@
 - Author(s): E Charles Nelson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Coastal and estuarine
 - Web link: [https://www.summerfieldbooks.com/sea-beans-and-nickar-nuts~263](<https://www.summerfieldbooks.com/sea-beans-and-nickar-nuts~263>)
 - Web link status: 404
 - Web link state: broken
@@ -1045,6 +1209,10 @@
 - Author(s): Lansdown, R. V.
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Fen, marsh and bog
+  - Freshwater
 
 ## bsbi-handbook-no-12-fumitories-britain-and-ireland.html
 
@@ -1059,6 +1227,9 @@
 - Author(s): Rosaline J. Murphy
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Arable and horticulture
 - Keywords: fumaria
 
 ## bsbi-handbook-no-13-grasses-british-isles.html
@@ -1073,6 +1244,10 @@
 - Author(s): Tom Cope & Alan Gray
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Grassland
 
 ## bsbi-handbook-no-15-british-northern-hawkweeds.html
 
@@ -1086,6 +1261,9 @@
 - Author(s): Tim C. G. Rich & Walter Scott
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Heathland and moorland
 
 ## bsbi-handbook-no-2-umbellifers-british-isles.html
 
@@ -1097,6 +1275,7 @@
 - Author(s): T. G .Tutin
 - Free: No
 - Available as: Publication
+- Tags: Flowering plants
 - Keywords: Apiaceae umbelliferae
 
 ## bsbi-handbook-no-3-docks-and-knotweeds-britain-and-ireland.html
@@ -1112,6 +1291,7 @@
 - Author(s): J.R. Akeroyd
 - Free: No
 - Available as: Publication
+- Tags: Flowering plants
 
 ## bsbi-handbook-no-4-willows-and-poplars-great-britain-and-ireland.html
 
@@ -1121,6 +1301,10 @@
 - Author(s): R .D. Meikle
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Hedgerows and scrub
 - Web link: [https://www.summerfieldbooks.com/willows-and-poplars-of-great-britain-and-ireland~235](<https://www.summerfieldbooks.com/willows-and-poplars-of-great-britain-and-ireland~235>)
 - Web link status: 404
 - Web link state: broken
@@ -1139,6 +1323,10 @@
 - Author(s): Jenny A Moore
 - Free: No
 - Available as: Publication
+- Tags:
+  - Algae
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: stoneworts
 - Web link: [https://www.summerfieldbooks.com/charophytes-of-great-britain-and-ireland~236](<https://www.summerfieldbooks.com/charophytes-of-great-britain-and-ireland~236>)
 - Web link status: 404
@@ -1158,6 +1346,7 @@
 - Author(s): T.C.G. Rich
 - Free: No
 - Available as: Publication
+- Tags: Flowering plants
 - Keywords: Brassicaceae crucifers brassicas
 - Web link: [https://www.summerfieldbooks.com/crucifers-of-great-britain-and-ireland~239](<https://www.summerfieldbooks.com/crucifers-of-great-britain-and-ireland~239>)
 - Web link status: 404
@@ -1177,6 +1366,9 @@
 - Author(s): G.G. Graham and A.L. Primavesi
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
 - Keywords: Rosaceae
 - Web link: [https://www.summerfieldbooks.com/roses-of-great-britain-and-ireland~233](<https://www.summerfieldbooks.com/roses-of-great-britain-and-ireland~233>)
 - Web link status: 404
@@ -1196,6 +1388,9 @@
 - Author(s): C. D. Preston
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Freshwater
 - Keywords: water plants
 - Web link: [https://www.summerfieldbooks.com/pondweeds-of-great-britain-and-ireland~238](<https://www.summerfieldbooks.com/pondweeds-of-great-britain-and-ireland~238>)
 - Web link status: 404
@@ -1215,6 +1410,9 @@
 - Author(s): A.A. Dudman and A.J. Richards
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Web link: [https://www.summerfieldbooks.com/dandelions-of-great-britain-and-ireland~232](<https://www.summerfieldbooks.com/dandelions-of-great-britain-and-ireland~232>)
 - Web link status: 404
 - Web link state: broken
@@ -1235,6 +1433,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Keywords: Vascular Plants
 - Web link: [https://bsbi.org/species-accounts](<https://bsbi.org/species-accounts>)
 - Web link status: 200
@@ -1251,6 +1453,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-corvids](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-corvids>)
 - Web link status: 200
 - Web link state: ok
@@ -1266,6 +1469,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, seabirds, waterbirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-goosander-and-red-breasted-merganser](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-goosander-and-red-breasted-merganser>)
 - Web link status: 200
@@ -1282,6 +1486,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: raptors
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-harriers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-harriers>)
 - Web link status: 200
@@ -1298,6 +1503,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-pigeons](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-pigeons>)
 - Web link status: 200
@@ -1314,6 +1520,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: film, wader
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-sanderling-curlew-sandpiper](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-sanderling-curlew-sandpiper>)
 - Web link status: 200
@@ -1330,6 +1539,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: sea shore coast coastal seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-adult-black-backed-gulls?dm_i=IG4%2C3L55N%2CKM61IY%2CCVO2E%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-adult-black-backed-gulls?dm_i=IG4%2C3L55N%2CKM61IY%2CCVO2E%2C1>)
 - Web link status: 200
@@ -1346,6 +1556,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-cattle-egret](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-cattle-egret>)
 - Web link status: 200
 - Web link state: ok
@@ -1361,6 +1572,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-chaffinch-brambling](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-chaffinch-brambling>)
 - Web link status: 200
@@ -1377,6 +1589,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-collared-dove-turtle-dove](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-collared-dove-turtle-dove>)
 - Web link status: 200
 - Web link state: ok
@@ -1392,6 +1605,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: waterbirds waterbird wader
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-common-and-jack-snipe?dm_i=IG4%2C3OFFR%2CKM61IY%2CD8B5B%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-common-and-jack-snipe?dm_i=IG4%2C3OFFR%2CKM61IY%2CD8B5B%2C1>)
 - Web link status: 200
@@ -1408,6 +1622,10 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Fen, marsh and bog
+  - Coastal and estuarine
 - Keywords: film, wader
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-common-shanks](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-common-shanks>)
 - Web link status: 200
@@ -1424,6 +1642,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Gardens and parks
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bird-id-common-sparrows-reed-bunting](<https://www.bto.org/develop-your-skills/bird-identification/videos/bird-id-common-sparrows-reed-bunting>)
 - Web link status: 200
@@ -1440,6 +1661,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: seabird coastal
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-cormorant-and-shag](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-cormorant-and-shag>)
 - Web link status: 200
@@ -1456,6 +1680,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film video
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/cuckoo](<https://www.bto.org/develop-your-skills/bird-identification/videos/cuckoo>)
 - Web link status: 200
@@ -1472,6 +1697,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, wader
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-curlew-and-whimbrel](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-curlew-and-whimbrel>)
 - Web link status: 200
@@ -1488,6 +1714,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Freshwater
 - Keywords: wetland wildfowl lakes
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-diving-ducks?dm_i=IG4%2C4LHGI%2CKM61IY%2CH2VEX%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-diving-ducks?dm_i=IG4%2C4LHGI%2CKM61IY%2CH2VEX%2C1>)
 - Web link status: 200
@@ -1504,6 +1733,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-black-tailed-and-bar-tailed-godwit](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-black-tailed-and-bar-tailed-godwit>)
 - Web link status: 200
@@ -1520,6 +1752,10 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
+  - Gardens and parks
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/goldcrest-firecrest](<https://www.bto.org/develop-your-skills/bird-identification/videos/goldcrest-firecrest>)
 - Web link status: 200
@@ -1536,6 +1772,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, raptor
 - Web link: [https://www.bto.org/id-videos](<https://www.bto.org/id-videos>)
 - Web link status: 200
@@ -1552,6 +1789,10 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
+  - Gardens and parks
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-great-lesser-spotted-woodpeckers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-great-lesser-spotted-woodpeckers>)
 - Web link status: 200
 - Web link state: ok
@@ -1567,6 +1808,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Gardens and parks
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-green-finches-your-garden](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-green-finches-your-garden>)
 - Web link status: 200
@@ -1583,6 +1827,10 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Heathland and moorland
+  - Coastal and estuarine
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-golden-grey-plovers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-golden-grey-plovers>)
 - Web link status: 200
 - Web link state: ok
@@ -1598,6 +1846,10 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
+  - Heathland and moorland
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-grouse](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-grouse>)
 - Web link status: 200
 - Web link state: ok
@@ -1613,6 +1865,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-hirundines-and-swift](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-hirundines-and-swift>)
 - Web link status: 200
@@ -1629,6 +1882,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-hobby-kestrel](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-hobby-kestrel>)
 - Web link status: 200
 - Web link state: ok
@@ -1644,6 +1898,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/eye-iceland-and-glaucous-gulls](<https://www.bto.org/develop-your-skills/bird-identification/videos/eye-iceland-and-glaucous-gulls>)
 - Web link status: 200
@@ -1660,6 +1915,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Heathland and moorland
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-linnet-and-twite?dm_i=IG4%2C4PAPH%2CKM61IY%2CHLGLL%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-linnet-and-twite?dm_i=IG4%2C4PAPH%2CKM61IY%2CHLGLL%2C1>)
 - Web link status: 200
 - Web link state: ok
@@ -1675,6 +1933,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: raptor, birds of prey
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-kestrel-and-merlin](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-kestrel-and-merlin>)
 - Web link status: 200
@@ -1691,6 +1950,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: film, seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-kittiwake-and-other-small-gulls](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-kittiwake-and-other-small-gulls>)
 - Web link status: 200
@@ -1707,6 +1969,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: film, wader
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-knot-and-dunlin](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-knot-and-dunlin>)
 - Web link status: 200
@@ -1723,6 +1988,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-little-egret-and-great-white-egret](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-little-egret-and-great-white-egret>)
 - Web link status: 200
 - Web link state: ok
@@ -1738,6 +2004,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Grassland
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-meadow-pipit-tree-pipit-skylark](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-meadow-pipit-tree-pipit-skylark>)
 - Web link status: 200
@@ -1754,6 +2023,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-nightingale-and-other-night-singers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-nightingale-and-other-night-singers>)
 - Web link status: 200
 - Web link state: ok
@@ -1769,6 +2039,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-peregrine-falcon](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-peregrine-falcon>)
 - Web link status: 200
@@ -1785,6 +2056,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: seabird seabirds marine coastal
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-petrels?dm_i=IG4%2C4N5FU%2CKM61IY%2CHAW2T%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-petrels?dm_i=IG4%2C4N5FU%2CKM61IY%2CHAW2T%2C1>)
 - Web link status: 200
@@ -1801,6 +2075,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-redwing-and-fieldfare](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-redwing-and-fieldfare>)
 - Web link status: 200
@@ -1817,6 +2092,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-ring-ouzel-and-blackbird](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-ring-ouzel-and-blackbird>)
 - Web link status: 200
 - Web link state: ok
@@ -1832,6 +2108,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-ringed-plovers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-ringed-plovers>)
 - Web link status: 200
@@ -1848,6 +2125,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: film, seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-scoters](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-scoters>)
 - Web link status: 200
@@ -1864,6 +2144,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-skuas](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-skuas>)
 - Web link status: 200
@@ -1880,6 +2163,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-skylark-woodlark](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-skylark-woodlark>)
 - Web link status: 200
 - Web link state: ok
@@ -1895,6 +2179,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-small-black-headed-gulls](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-small-black-headed-gulls>)
 - Web link status: 200
@@ -1911,6 +2196,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Freshwater
 - Keywords: grebe
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-small-breeding-grebes?dm_i=IG4%2C43OCY%2CKM61IY%2CEVOLU%2C1](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-small-breeding-grebes?dm_i=IG4%2C43OCY%2CKM61IY%2CEVOLU%2C1>)
 - Web link status: 200
@@ -1927,6 +2215,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-summer-buzzards-common-buzzard-and-honey-buzzard](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-summer-buzzards-common-buzzard-and-honey-buzzard>)
 - Web link status: 200
@@ -1943,6 +2232,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-water-pipit-and-rock-pipit](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-water-pipit-and-rock-pipit>)
 - Web link status: 200
@@ -1959,6 +2249,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-wild-swans](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-wild-swans>)
 - Web link status: 200
 - Web link state: ok
@@ -1974,6 +2265,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-auks](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-auks>)
 - Web link status: 200
@@ -1990,6 +2284,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Marine
 - Keywords: film, seabirds, waterbirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-divers](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-divers>)
 - Web link status: 200
@@ -2006,6 +2303,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Freshwater
 - Keywords: waterbirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-grebes](<https://www.bto.org/develop-your-skills/bird-identification/videos/bto-bird-id-winter-grebes>)
 - Web link status: 200
@@ -2022,6 +2322,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: waterbirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/wood-and-green-sandpiper](<https://www.bto.org/develop-your-skills/bird-identification/videos/wood-and-green-sandpiper>)
 - Web link status: 200
@@ -2041,6 +2342,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-yellow-coloured-wagtails](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-yellow-coloured-wagtails>)
 - Web link status: 200
@@ -2057,6 +2359,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Freshwater
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-female-dabbling-ducks](<https://www.bto.org/develop-your-skills/bird-identification/videos/identifying-female-dabbling-ducks>)
 - Web link status: 200
@@ -2075,6 +2380,10 @@
 - Author(s): Bebbington & Bebbington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flies
+  - Other invertebrates
+  - Hedgerows and scrub
 - Keywords: fold-out, fold out, FSC, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/bugs-on-bushes/](<https://www.field-studies-council.org/shop/publications/bugs-on-bushes/>)
 - Web link status: 200
@@ -2090,6 +2399,7 @@
 - Author(s): NatureGuides, Bumblebee Conservation Trust, Habitat Aid, Richard Lewington
 - Free: No
 - Available as: App
+- Tags: Bees, wasps and ants
 - Web link: [https://apps.apple.com/us/app/british-irish-bumblebees/id657077156](<https://apps.apple.com/us/app/british-irish-bumblebees/id657077156>)
 - Web link status: 200
 - Web link state: ok
@@ -2112,6 +2422,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: Hymenoptera
 - Web link: [http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Bumblebees.pdf](<http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Bumblebees.pdf>)
 - Web link status: 404
@@ -2135,6 +2446,7 @@
 - Author(s): Bebbington & Lewington
 - Free: No
 - Available as: Publication
+- Tags: Butterflies
 - Keywords: fold-out, fold out, FSC, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/butterflies-guide/](<https://www.field-studies-council.org/shop/publications/butterflies-guide/>)
 - Web link status: 200
@@ -2150,6 +2462,7 @@
 - Author(s): Nature Guides Ltd
 - Free: No
 - Available as: App
+- Tags: Butterflies
 - Keywords: Butterflies caterpillars lepidoptera
 - Web link: [https://apps.apple.com/gb/app/british-irish-butterflies/id310574311](<https://apps.apple.com/gb/app/british-irish-butterflies/id310574311>)
 - Web link status: 200
@@ -2165,6 +2478,10 @@
 - Author(s): Jeremy Thomas & Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Butterflies
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: BWP Briitish Wildlife Publishing Lepidoptera
 - Web link: [https://www.britishwildlife.com/shop/?bookid=30](<https://www.britishwildlife.com/shop/?bookid=30>)
 - Web link status: 200
@@ -2182,6 +2499,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Butterflies
 - Web link: [https://norfolknaturalists.org.uk/wp/sites/nnns.org.uk/files/imce/user11/speciesguides/Butterflies.pdf](<https://norfolknaturalists.org.uk/wp/sites/nnns.org.uk/files/imce/user11/speciesguides/Butterflies.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -2200,6 +2518,9 @@
 - Author(s): iSpiny
 - Free: No
 - Available as: App
+- Tags:
+  - Butterflies
+  - Hedgerows and scrub
 - Web link: [https://apps.apple.com/gb/app/butterfly-guide-europe/id567698092](<https://apps.apple.com/gb/app/butterfly-guide-europe/id567698092>)
 - Web link status: 200
 - Web link state: ok
@@ -2214,6 +2535,7 @@
 - Author(s): Luff
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/carabidae-ground-beetles/](<https://www.field-studies-council.org/shop/publications/carabidae-ground-beetles/>)
 - Web link status: 404
@@ -2233,6 +2555,7 @@
 - Author(s): Lewington & Bebbington
 - Free: No
 - Available as: Publication
+- Tags: Butterflies
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/caterpillars-guide/](<https://www.field-studies-council.org/shop/publications/caterpillars-guide/>)
 - Web link status: 200
@@ -2248,6 +2571,10 @@
 - Author(s): Barber
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Woodland
+  - Grassland
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/centipedes/](<https://www.field-studies-council.org/shop/publications/centipedes/>)
 - Web link status: 200
@@ -2263,6 +2590,7 @@
 - Author(s): Bellinger, P.F., Christiansen, K.A. & Janssens, F
 - Free: Yes
 - Available as: Online
+- Tags: Other invertebrates
 - Keywords: Springtails
 - Web link: [http://www.collembola.org/](<http://www.collembola.org/>)
 - Web link status: 200
@@ -2278,6 +2606,7 @@
 - Author(s): Chandler
 - Free: No
 - Available as: Publication
+- Tags: Flies
 - Keywords: Royal Entomological Society of London FSC entsoc true flies
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
 - Web link status: 200
@@ -2293,6 +2622,7 @@
 - Author(s): Fitton et al
 - Free: No
 - Available as: Publication
+- Tags: Bees, wasps and ants
 - Keywords: Royal Entomological Society of London FSC entsoc wasps bees and ants
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
 - Web link status: 200
@@ -2308,6 +2638,9 @@
 - Author(s): Agassiz, Beavan & Heckford
 - Free: No
 - Available as: Publication
+- Tags:
+  - Butterflies
+  - Moths
 - Keywords: Royal Entomological Society of London FSC entsoc butterflies and moths
 - Web link: [https://www.field-studies-council.org/shop/publications/lepidoptera-checklist/](<https://www.field-studies-council.org/shop/publications/lepidoptera-checklist/>)
 - Web link status: 404
@@ -2330,6 +2663,7 @@
 - Author(s): British Myriapod and Isopod Group (BMIG)
 - Free: Yes
 - Available as: Online
+- Tags: Other invertebrates
 - Keywords: millipede, myriapod, checklist
 - Web link: [https://bmig.org.uk/page/millipede-checklist](<https://bmig.org.uk/page/millipede-checklist>)
 - Web link status: 404
@@ -2346,6 +2680,10 @@
 - Author(s): Hayward & Ryland
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/cheilostomatous-bryozoa-1/](<https://www.field-studies-council.org/shop/publications/cheilostomatous-bryozoa-1/>)
 - Web link status: 200
@@ -2361,6 +2699,10 @@
 - Author(s): Hayward & Ryland
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/cheilostomatous-bryozoa-2/](<https://www.field-studies-council.org/shop/publications/cheilostomatous-bryozoa-2/>)
 - Web link status: 200
@@ -2376,6 +2718,7 @@
 - Author(s): Gerald Legg
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://www.chelifer.com/?page_id=61](<https://www.chelifer.com/?page_id=61>)
 - Web link status: 200
@@ -2391,6 +2734,10 @@
 - Author(s): Dobson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Gardens and parks
 - Web link: [https://www.field-studies-council.org/shop/publications/churchyard-lichens-identification-chart/](<https://www.field-studies-council.org/shop/publications/churchyard-lichens-identification-chart/>)
 - Web link status: 200
 - Web link state: ok
@@ -2410,6 +2757,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Crustaceans
+  - Freshwater
 - Keywords: WaterFleas Ephippia Daphnia Haplopoda Ctenopoda Anomopoda Onychopoda Plankton
 - Web link: [http://www.boxvalley.co.uk/nature/cladocera/cindex.asp](<http://www.boxvalley.co.uk/nature/cladocera/cindex.asp>)
 - Web link status: 404
@@ -2431,6 +2781,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Crustaceans
+  - Freshwater
 - Keywords: Cladocer Key
 - Web link: [https://www.persee.fr/doc/linly_0366-1326_1984_num_53_3_10627](<https://www.persee.fr/doc/linly_0366-1326_1984_num_53_3_10627>)
 - Web link status: 200
@@ -2450,6 +2803,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Lichens
+  - Fungi
+  - Heathland and moorland
 - Keywords: Lichen Lichens
 - Web link: [https://jncc.gov.uk/](<https://jncc.gov.uk/>)
 - Web link status: 200
@@ -2467,6 +2824,7 @@
 - Author(s): Swain &Walker
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/cloud-name-trail/](<https://www.field-studies-council.org/shop/publications/cloud-name-trail/>)
 - Web link status: 200
@@ -2482,6 +2840,7 @@
 - Author(s): Johnson
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc minute or fringe-winged beetles
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
 - Web link status: 200
@@ -2497,6 +2856,7 @@
 - Author(s): Morris
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/broad-nosed-weevils/](<https://www.field-studies-council.org/shop/publications/broad-nosed-weevils/>)
 - Web link status: 404
@@ -2516,6 +2876,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Coleoptera, Beetle, Families, Arthropoda
 - Web link: [https://sites.google.com/view/mikes-insect-keys](<https://sites.google.com/view/mikes-insect-keys>)
 - Web link status: 200
@@ -2531,6 +2892,9 @@
 - Author(s): Kirk-Spriggs
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Arable and horticulture
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/pollen-beetles/](<https://www.field-studies-council.org/shop/publications/pollen-beetles/>)
 - Web link status: 404
@@ -2549,6 +2913,7 @@
 - Author(s): Peter Shaw/Steve Hopkin
 - Free: Yes
 - Available as: Online
+- Tags: Other invertebrates
 - Keywords: Springtails, soil, mesofauna
 - Web link: [http://urweb.roehampton.ac.uk/collembola//taxonomy/](<http://urweb.roehampton.ac.uk/collembola//taxonomy/>)
 - Web link status: 404
@@ -2570,6 +2935,11 @@
 - Author(s): Owen Johnson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: conifers
 - Web link: [https://www.summerfieldbooks.com/collins-tree-guide-paperback-version~969](<https://www.summerfieldbooks.com/collins-tree-guide-paperback-version~969>)
 - Web link status: 404
@@ -2589,6 +2959,11 @@
 - Author(s): Francis Rose
 - Free: No
 - Available as: Publication
+- Tags:
+  - Ferns
+  - Grasses, sedges and rushes
+  - Grassland
+  - Fen, marsh and bog
 - Web link: [https://www.summerfieldbooks.com/colour-identification-guide-to-grasses%2C-sedges%2C-rushes-and-ferns~207](<https://www.summerfieldbooks.com/colour-identification-guide-to-grasses%2C-sedges%2C-rushes-and-ferns~207>)
 - Web link status: 404
 - Web link state: broken
@@ -2607,6 +2982,10 @@
 - Author(s): Gotto
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/commensal-and-parasitic-copepods/](<https://www.field-studies-council.org/shop/publications/commensal-and-parasitic-copepods/>)
 - Web link status: 200
@@ -2622,6 +3001,9 @@
 - Author(s): www.orthoptera.org.uk//
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Grasshoppers and crickets
+  - Grassland
 - Keywords: Orthoptera, invertebrates
 - Web link: [https://orthoptera.org.uk/](<https://orthoptera.org.uk/>)
 - Web link status: 200
@@ -2639,6 +3021,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Moths
+  - Grassland
 - Keywords: lepidoptera, micro moths, micro-moths
 - Web link: [https://sites.google.com/site/berksmoths/resources/CrambinaeEd2March09.pdf](<https://sites.google.com/site/berksmoths/resources/CrambinaeEd2March09.pdf>)
 - Additional web link: [https://sites.google.com/site/berksmoths/resources/CrambinaeEd2March09HiRes.pdf](<https://sites.google.com/site/berksmoths/resources/CrambinaeEd2March09HiRes.pdf>)
@@ -2655,6 +3040,7 @@
 - Author(s): Berkshire Moth Group
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: lepidoptera, micro moths
 - Web link: [https://sites.google.com/site/berksmoths/Home/resource_list/microbook](<https://sites.google.com/site/berksmoths/Home/resource_list/microbook>)
 - Web link status: 200
@@ -2670,6 +3056,10 @@
 - Author(s): FSC & Shields
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Coastal and estuarine
+  - Marine
 - Keywords: fold-out, fold out, FSC, field studies council, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/seashells-guide/](<https://www.field-studies-council.org/shop/publications/seashells-guide/>)
 - Web link status: 200
@@ -2685,6 +3075,10 @@
 - Author(s): Morrell & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Algae
+  - Coastal and estuarine
+  - Marine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/seaweeds-guide/](<https://www.field-studies-council.org/shop/publications/seaweeds-guide/>)
 - Web link status: 200
@@ -2702,6 +3096,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Molluscs
+  - Rocky shore
+  - Coastal and estuarine
 - Keywords: FSC Field Studies, 10 , (2001) 115 - 160
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -2722,6 +3120,9 @@
 - Author(s): Orton, Bebbington & Bebbington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Freshwater
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/water-plants-guide/](<https://www.field-studies-council.org/shop/publications/water-plants-guide/>)
 - Web link status: 200
@@ -2740,6 +3141,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Ferns
+  - Gardens and parks
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -2754,6 +3158,10 @@
 - Author(s): Conchological Society of Britain and Ireland
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Molluscs
+  - Coastal and estuarine
+  - Marine
 - Keywords: Mollusca Bivalves Snails Chitons Cephalopods
 - Web link: [https://conchsoc.org/encyclopedia](<https://conchsoc.org/encyclopedia>)
 - Web link status: 200
@@ -2769,6 +3177,7 @@
 - Author(s): Martin Townsend & Paul Waring, illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: BWP Briitish Wildlife Publishing Lepidoptera
 - Web link: [https://www.britishwildlife.com/shop/?bookid=6](<https://www.britishwildlife.com/shop/?bookid=6>)
 - Web link status: 200
@@ -2784,6 +3193,9 @@
 - Author(s): Matt Parratt
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Conifers
+  - Woodland
 - Keywords: conifers trees fsc identikit
 - Web link: [https://conifers.fscbiodiversity.uk/](<https://conifers.fscbiodiversity.uk/>)
 - Web link status: 200
@@ -2799,6 +3211,9 @@
 - Author(s): Alan F. Mitchell
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Woodland
 - Keywords: Forestry Commission booklet 33
 - Web link: [https://books.google.co.uk/books?id=l6YsAQAAMAAJ&q=Conifers+in+the+British+Isles&dq=Conifers+in+the+British+Isles&hl=en&sa=X&ei=IA-VVdXDF-ud7gbE-J7QAg&ved=0CCoQ6AEwAA](<https://books.google.co.uk/books?id=l6YsAQAAMAAJ&q=Conifers+in+the+British+Isles&dq=Conifers+in+the+British+Isles&hl=en&sa=X&ei=IA-VVdXDF-ud7gbE-J7QAg&ved=0CCoQ6AEwAA>)
 - Web link status: 429
@@ -2813,6 +3228,7 @@
 - Author(s): David Clements
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Web link: [https://www.facebook.com/groups/british.conopids/](<https://www.facebook.com/groups/british.conopids/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -2828,6 +3244,9 @@
 - Author(s): Kabata
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/copepods-parastic-on-fishes/](<https://www.field-studies-council.org/shop/publications/copepods-parastic-on-fishes/>)
 - Web link status: 200
@@ -2843,6 +3262,7 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Web link: [https://www.youtube.com/watch?v=NE1m-oDf7ks](<https://www.youtube.com/watch?v=NE1m-oDf7ks>)
 - Web link status: 200
 - Web link state: ok
@@ -2857,6 +3277,9 @@
 - Author(s): Hayward & Ryland
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/cyclostome-bryozoans/](<https://www.field-studies-council.org/shop/publications/cyclostome-bryozoans/>)
 - Web link status: redirect_mismatch
@@ -2877,6 +3300,7 @@
 - Author(s): David-Müzeyyen Merrick
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Web link: [https://www.facebook.com/groups/1008799279201801/](<https://www.facebook.com/groups/1008799279201801/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -2893,6 +3317,7 @@
 - Author(s): Lewington
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/moths-guide/](<https://www.field-studies-council.org/shop/publications/moths-guide/>)
 - Web link status: 200
@@ -2908,6 +3333,7 @@
 - Author(s): Hay Wijnhoven
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: opiliones, opilionids
 - Web link: [https://www.pemberleybooks.com/product/de-nederlandse-hooiwagens-opiliones/19081/](<https://www.pemberleybooks.com/product/de-nederlandse-hooiwagens-opiliones/19081/>)
 - Additional web link: [http://srs.britishspiders.org.uk/portal.php/p/Harvestman+Resources](<http://srs.britishspiders.org.uk/portal.php/p/Harvestman+Resources>)
@@ -2924,6 +3350,7 @@
 - Author(s): Bebbington & Bebbington
 - Free: No
 - Available as: Publication
+- Tags: Flowering plants
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/describing-flowers/](<https://www.field-studies-council.org/shop/publications/describing-flowers/>)
 - Web link status: 200
@@ -2941,6 +3368,10 @@
 - Author(s): Jüttner I., Bennion H., Carter C., Cox E.J., Ector L., Flower R., Jones V., Kelly M.G., Mann D.G., Sayer C., Turner, J. A., Williams D.M.
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Algae
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: microscopic microorganism aquatic phytoplankton plankton algae algal
 - Web link: [http://naturalhistory.museumwales.ac.uk/Diatoms/](<http://naturalhistory.museumwales.ac.uk/Diatoms/>)
 - Web link status: 200
@@ -2956,6 +3387,10 @@
 - Author(s): Ian Wallace
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Molluscs
+  - Coastal and estuarine
+  - Marine
 - Keywords: Shells shell seashell Liverpool
 - Web link: [http://www.record-lrc.co.uk/Downloads/Shell%20identification%20February%202012%20version2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Shell%20identification%20February%202012%20version2%5B18042012%5D.pdf>)
 - Additional web link: [http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf>)
@@ -2974,6 +3409,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: PDF
+- Tags: Flies
 - Keywords: veterinary forensic forensics vet sheep strike bluebottle
 - Web link: [http://www.stevenfalk.co.uk/files/21577/testkeytobritishblowflies132016.pdf](<http://www.stevenfalk.co.uk/files/21577/testkeytobritishblowflies132016.pdf>)
 - Web link status: 200
@@ -2992,6 +3428,10 @@
 - Author(s): Brooks & Askew
 - Free: No
 - Available as: Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/dragonflies-guide/](<https://www.field-studies-council.org/shop/publications/dragonflies-guide/>)
 - Web link status: 200
@@ -3007,6 +3447,10 @@
 - Author(s): Nature Guides Ltd
 - Free: No
 - Available as: App
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: dragonfly damselfly odonata odonate
 - Web link: [https://apps.apple.com/gb/app/dragonflies-damselflies/id436991286](<https://apps.apple.com/gb/app/dragonflies-damselflies/id436991286>)
 - Web link status: 200
@@ -3024,6 +3468,7 @@
 - Author(s): Tony Davis
 - Free: Yes
 - Available as: Online
+- Tags: Moths
 - Keywords: micro-moths micro moths micros
 - Web link: [http://bmg.b-i-s.org/upload/library/The_Scopariinae.pdf](<http://bmg.b-i-s.org/upload/library/The_Scopariinae.pdf>)
 - Web link status: connect_error
@@ -3041,6 +3486,7 @@
 - Author(s): Tony Davis
 - Free: Yes
 - Available as: Online
+- Tags: Moths
 - Keywords: micro-moths micro moths micros
 - Web link: [http://bmg.b-i-s.org/upload/library/The_Scopariinae.pdf](<http://bmg.b-i-s.org/upload/library/The_Scopariinae.pdf>)
 - Web link status: connect_error
@@ -3056,6 +3502,9 @@
 - Author(s): Norman & Langman
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Freshwater
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/ducks-geese-and-swans-guide/](<https://www.field-studies-council.org/shop/publications/ducks-geese-and-swans-guide/>)
 - Web link status: 200
@@ -3071,6 +3520,7 @@
 - Author(s): Jan van Duine
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.janvanduinen.nl/opilionesengels.php](<https://www.janvanduinen.nl/opilionesengels.php>)
 - Web link status: 200
@@ -3086,6 +3536,7 @@
 - Author(s): Jan J van Duinen
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: Opilionids
 - Web link: [http://www.janvanduinen.nl/opilionesengels.php](<http://www.janvanduinen.nl/opilionesengels.php>)
 - Web link status: 200
@@ -3105,6 +3556,7 @@
 - Author(s): Sherlock, Burkmar, Bell
 - Free: Yes
 - Available as: Online
+- Tags: Worms
 - Keywords: Lumbricidae fsc identikit
 - Comment Body: This tool can now be found at http://www.earthwormsoc.org.uk/fullscreen/earthwormkey
 - Web link: [https://www.earthwormsoc.org.uk/fullscreen/earthwormkey](<https://www.earthwormsoc.org.uk/fullscreen/earthwormkey>)
@@ -3121,6 +3573,7 @@
 - Author(s): Sims & Gerard
 - Free: No
 - Available as: Publication
+- Tags: Worms
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/earthworms-synopsis/](<https://www.field-studies-council.org/shop/publications/earthworms-synopsis/>)
 - Web link status: 200
@@ -3136,6 +3589,7 @@
 - Author(s): www.orthoptera.org.uk//
 - Free: Yes
 - Available as: Online
+- Tags: Grasshoppers and crickets
 - Keywords: invertebrates
 - Web link: [https://orthoptera.org.uk/](<https://orthoptera.org.uk/>)
 - Web link status: 200
@@ -3151,6 +3605,10 @@
 - Author(s): Southwood & Campbell
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/echinoderms/](<https://www.field-studies-council.org/shop/publications/echinoderms/>)
 - Web link status: redirect_mismatch
@@ -3171,6 +3629,7 @@
 - Author(s): J. Wallace
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Web link: [https://www.coleoptera.org.uk/home](<https://www.coleoptera.org.uk/home>)
 - Web link status: 200
 - Web link state: ok
@@ -3192,6 +3651,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Spiders and harvestmen
 - Keywords: Opilionids
 - Web link: [http://srs.britishspiders.org.uk/resource/De_Hooiwagens_1st_revision140615.pdf](<http://srs.britishspiders.org.uk/resource/De_Hooiwagens_1st_revision140615.pdf>)
 - Additional web link:
@@ -3212,6 +3672,9 @@
 - Author(s): Nielson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/entoprocts/](<https://www.field-studies-council.org/shop/publications/entoprocts/>)
 - Web link status: 200
@@ -3227,6 +3690,9 @@
 - Author(s): Mauchline
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/euphausiid-crustaceans/](<https://www.field-studies-council.org/shop/publications/euphausiid-crustaceans/>)
 - Web link status: 200
@@ -3242,6 +3708,10 @@
 - Author(s): Allen J. Coombes
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
 - Keywords: conifers
 - Web link: [https://books.google.co.uk/books?id=bESknQEACAAJ&dq=Trees+%28Eyewitness+Handbooks%29&hl=en&sa=X&ei=dRCVVev-OaWE7gbZv4DYAg&ved=0CCoQ6AEwAA](<https://books.google.co.uk/books?id=bESknQEACAAJ&dq=Trees+%28Eyewitness+Handbooks%29&hl=en&sa=X&ei=dRCVVev-OaWE7gbZv4DYAg&ved=0CCoQ6AEwAA>)
 - Web link status: 200
@@ -3258,6 +3728,9 @@
 - Author(s): RSPB, GWCT
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Birds
+  - Arable and horticulture
 - Web link: [http://www.gwct.org.uk/farming/big-farmland-bird-count/farmland-bird-id-guide/](<http://www.gwct.org.uk/farming/big-farmland-bird-count/farmland-bird-id-guide/>)
 - Web link status: 200
 - Web link state: ok
@@ -3275,6 +3748,11 @@
 - Author(s): Field Studies Council
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Mammals
+  - General
+  - Heathland and moorland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/pennine-way/](<https://www.field-studies-council.org/shop/publications/pennine-way/>)
 - Web link status: 404
@@ -3294,6 +3772,10 @@
 - Author(s): Middleton
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - General
+  - Heathland and moorland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/serpent-trail/](<https://www.field-studies-council.org/shop/publications/serpent-trail/>)
 - Web link status: 200
@@ -3312,6 +3794,9 @@
 - Author(s): Boardman
 - Free: No
 - Available as: Publication
+- Tags:
+  - General
+  - Heathland and moorland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/shropshire-hills/](<https://www.field-studies-council.org/shop/publications/shropshire-hills/>)
 - Web link status: 200
@@ -3327,6 +3812,11 @@
 - Author(s): South Downs National Park & FSC
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Butterflies
+  - General
+  - Arable and horticulture
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/south-downs-way/](<https://www.field-studies-council.org/shop/publications/south-downs-way/>)
 - Web link status: redirect_mismatch
@@ -3347,6 +3837,9 @@
 - Author(s): Merryweather
 - Free: No
 - Available as: Publication
+- Tags:
+  - Ferns
+  - Heathland and moorland
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/ferns-aidgap/](<https://www.field-studies-council.org/shop/publications/ferns-aidgap/>)
 - Web link status: 200
@@ -3365,6 +3858,9 @@
 - Author(s): Steven Falk
 - Free: No
 - Available as: Publication
+- Tags:
+  - Bees, wasps and ants
+  - Grassland
 - Keywords: Field Guide, user-friendly keys, Richard Lewington, bumble bees, solitary bees
 - Web link: [https://www.nhbs.com/field-guide-to-the-bees-of-great-britain-and-ireland-book](<https://www.nhbs.com/field-guide-to-the-bees-of-great-britain-and-ireland-book>)
 - Web link status: 403
@@ -3380,6 +3876,10 @@
 - Author(s): Klaas-Douwe B Dijkstra, illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: BWP Briitish Wildlife Publishing Odonata Odonates
 - Web link: [https://www.britishwildlife.com/shop/?bookid=3](<https://www.britishwildlife.com/shop/?bookid=3>)
 - Web link status: 200
@@ -3395,6 +3895,10 @@
 - Author(s): Steve Brooks & Steve Cham, illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: BWP Briitish Wildlife Publishing Odonata Odonates
 - Web link: [https://www.nhbs.com/field-guide-to-the-dragonflies-damselflies-of-great-britain-and-ireland-book](<https://www.nhbs.com/field-guide-to-the-dragonflies-damselflies-of-great-britain-and-ireland-book>)
 - Web link status: 403
@@ -3412,6 +3916,12 @@
 - Author(s): Olaf Booy, Helen Roy, Max Wade
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fish
+  - Flowering plants
+  - General
+  - Woodland
+  - Freshwater
 - Keywords: non-native
 - Web link: [https://www.bloomsbury.com/uk/field-guide-to-invasive-plants-and-animals-in-britain-9781408123188/](<https://www.bloomsbury.com/uk/field-guide-to-invasive-plants-and-animals-in-britain-9781408123188/>)
 - Web link status: 403
@@ -3429,6 +3939,10 @@
 - Author(s): Steve Cham
 - Free: No
 - Available as: Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: freshwater
 - Web link: [https://www.nhbs.com/field-guide-to-the-larvae-and-exuviae-of-british-dragonflies-book](<https://www.nhbs.com/field-guide-to-the-larvae-and-exuviae-of-british-dragonflies-book>)
 - Web link status: 403
@@ -3444,6 +3958,7 @@
 - Author(s): Phil Sterling and Mark Parsons, illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: BWP Briitish Wildlife Publishing Lepidoptera
 - Web link: [https://www.nhbs.com/field-guide-to-the-micro-moths-of-great-britain-and-ireland-book](<https://www.nhbs.com/field-guide-to-the-micro-moths-of-great-britain-and-ireland-book>)
 - Web link status: 403
@@ -3459,6 +3974,10 @@
 - Author(s): Paul Waring & Martin Townsend, illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Moths
+  - Woodland
+  - Heathland and moorland
 - Keywords: BWP British Wildlife Lepidoptera Moths
 - Web link: [https://www.nhbs.com/field-guide-to-the-moths-of-great-britain-and-ireland-book](<https://www.nhbs.com/field-guide-to-the-moths-of-great-britain-and-ireland-book>)
 - Web link status: 403
@@ -3474,6 +3993,10 @@
 - Author(s): Bernard E. Picton
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: starfish marine conservation society
 - Web link: [https://www.pemberleybooks.com/product/a-field-guide-to-the-shallow-water-echinoderms-of-the-british-isles/11790/](<https://www.pemberleybooks.com/product/a-field-guide-to-the-shallow-water-echinoderms-of-the-british-isles/11790/>)
 - Web link status: 200
@@ -3491,6 +4014,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Web link: [https://repository.naturalis.nl/document/499305](<https://repository.naturalis.nl/document/499305>)
 - Web link status: 200
 - Web link state: ok
@@ -3508,6 +4032,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -3525,6 +4053,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: FSC Field Studies AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -3542,6 +4074,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Molluscs
 - Keywords: FSC Field Studies 5 (1983), 807-824
 - Comment Body: Good to have access to this key, but it needs to be used with caution - slug taxonomy has changed quite a lot since 1983, and several new species have been added to the British list (some of them now common and widespread). Ideally this should be used alongside the magnificent 2014 FSC key to slugs ([http://www.field-studies-council.org/publications/pubs/slugs-of-britain-...](<http://www.field-studies-council.org/publications/pubs/slugs-of-britain-and-ireland.aspx>)).
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
@@ -3558,6 +4091,7 @@
 - Author(s): Whitaker
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/](<https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/>)
 - Web link status: 404
@@ -3577,6 +4111,7 @@
 - Author(s): Whitaker
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/](<https://www.field-studies-council.org/shop/publications/fleas-siphonaptera/>)
 - Web link status: 404
@@ -3599,6 +4134,10 @@
 - Author(s): Tomasz Cofta
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Woodland
+  - Hedgerows and scrub
 
 ## flora-and-vegetation-shropshire.html
 
@@ -3613,6 +4152,12 @@
 - Author(s): Alex Lockton and Sarah Whild
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mosses and liverworts
+  - Ferns
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Keywords: Atlas, Distribution Maps, Vascular Plants, Change, Vegetation Communities, NVC, Shropshire
 - Web link: [https://bsbi.org/shropshire](<https://bsbi.org/shropshire>)
 - Web link status: 200
@@ -3629,6 +4174,7 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Web link: [https://www.youtube.com/watch?v=xmSAacVdRiM](<https://www.youtube.com/watch?v=xmSAacVdRiM>)
 - Web link status: 200
 - Web link state: ok
@@ -3647,6 +4193,9 @@
   (4) local geology information provided by the British Geological Survey
 - Free: Yes
 - Available as: App
+- Tags:
+  - Molluscs
+  - Crustaceans
 - Web link: [https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html.html](<https://www.nhm.ac.uk/take-part/identify-nature/fossil-explorer-app.html.html>)
 - Web link status: 404
 - Web link state: broken
@@ -3665,6 +4214,10 @@
 - Author(s): Platt & Warwick
 - Free: No
 - Available as: Publication
+- Tags:
+  - Worms
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/chromadorids-marine-nematodes-2/](<https://www.field-studies-council.org/shop/publications/chromadorids-marine-nematodes-2/>)
 - Web link status: 200
@@ -3680,6 +4233,9 @@
 - Author(s): Killeen, Aldridge & Oliver
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/freshwater-bivalves-aidgap/](<https://www.field-studies-council.org/shop/publications/freshwater-bivalves-aidgap/>)
 - Web link status: 200
@@ -3695,6 +4251,11 @@
 - Author(s): Orton & Bebbington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Crustaceans
+  - Worms
+  - Freshwater
 - Keywords: fold-out, fold out, FSC, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/freshwater-name-trail/](<https://www.field-studies-council.org/shop/publications/freshwater-name-trail/>)
 - Web link status: 200
@@ -3710,6 +4271,10 @@
 - Author(s): FSC
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Grasshoppers and crickets
+  - Other invertebrates
+  - General
 - Web link: [https://www.facebook.com/groups/fsc.identify/](<https://www.facebook.com/groups/fsc.identify/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -3725,6 +4290,10 @@
 - Author(s): Holden & Hamper
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fungi
+  - Woodland
+  - Grassland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/fungi-name-trail/](<https://www.field-studies-council.org/shop/publications/fungi-name-trail/>)
 - Web link status: 200
@@ -3740,6 +4309,10 @@
 - Author(s): Laessoe, T. and Petersen, J. H.
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Fungi
+  - Woodland
+  - Grassland
 - Keywords: Mycology Docker
 - Web link: [https://www.mycokey.com/](<https://www.mycokey.com/>)
 - Web link status: 454
@@ -3758,6 +4331,11 @@
 - Author(s): Farley Brown, Shields & Langman
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - True bugs
+  - Molluscs
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/garden-bugs-and-beasties/](<https://www.field-studies-council.org/shop/publications/garden-bugs-and-beasties/>)
 - Web link status: 200
@@ -3775,6 +4353,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Bees, wasps and ants
+  - Gardens and parks
 - Keywords: Bumblebee, bee
 - Web link: [https://www.bto.org/sites/default/files/u23/downloads/pdfs/bbees-645kb.pdf](<https://www.bto.org/sites/default/files/u23/downloads/pdfs/bbees-645kb.pdf>)
 - Web link status: 200
@@ -3790,6 +4371,7 @@
 - Author(s): Malcolm Greaves
 - Free: Yes
 - Available as: Online
+- Tags: Fungi
 - Keywords: fsc identikit
 - Web link: [https://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/geoglossum.html](<https://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/geoglossum.html>)
 - Web link status: 404
@@ -3811,6 +4393,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6NTZiNDYwZDkwNzU4ODY4OQ](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6NTZiNDYwZDkwNzU4ODY4OQ>)
 - Web link status: 200
 - Web link state: ok
@@ -3825,6 +4408,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: video
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/reed-warbler-sedge-warbler](<https://www.bto.org/develop-your-skills/bird-identification/videos/reed-warbler-sedge-warbler>)
 - Web link status: 200
@@ -3841,6 +4425,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/blackcap-garden-warbler](<https://www.bto.org/develop-your-skills/bird-identification/videos/blackcap-garden-warbler>)
 - Web link status: 200
@@ -3857,6 +4442,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/willow-warbler-chiffchaff](<https://www.bto.org/develop-your-skills/bird-identification/videos/willow-warbler-chiffchaff>)
 - Web link status: 200
@@ -3873,6 +4461,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/whitethroat-lesser-whitethroat](<https://www.bto.org/develop-your-skills/bird-identification/videos/whitethroat-lesser-whitethroat>)
 - Web link status: 200
@@ -3891,6 +4480,7 @@
 - Author(s): Dillon, Holly
 - Free: Yes
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: arachnids, spiders
 
 ## grass-structure-identification-uses-and-distribution-british-isles.html
@@ -3901,6 +4491,10 @@
 - Author(s): Hubbard, C. E.
 - Free: No
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Grassland
 - Keywords: Poaceae graminoids
 
 ## grasses.html
@@ -3911,6 +4505,9 @@
 - Author(s): Gardener & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/grasses-guide/](<https://www.field-studies-council.org/shop/publications/grasses-guide/>)
 - Web link status: 200
@@ -3928,6 +4525,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Grasshoppers and crickets
+  - Grassland
+  - Heathland and moorland
 - Keywords: Orthoptera Crickets
 - Web link: [http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Grasshoppers.pdf](<http://norfolknaturalists.org.uk/wp/wp-content/uploads/2016/12/Grasshoppers.pdf>)
 - Web link status: 404
@@ -3947,6 +4548,7 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags: Ferns
 - Web link: [https://www.youtube.com/watch?v=JazZ9PmBJ9E#t=11](<https://www.youtube.com/watch?v=JazZ9PmBJ9E#t=11>)
 - Web link status: 200
 - Web link state: ok
@@ -3961,6 +4563,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/grey-geese](<https://www.bto.org/develop-your-skills/bird-identification/videos/grey-geese>)
 - Web link status: 200
 - Web link state: ok
@@ -3976,6 +4579,9 @@
 - Author(s): Barnard and Ross
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/caddis-adults-aidgap/](<https://www.field-studies-council.org/shop/publications/caddis-adults-aidgap/>)
 - Web link status: 200
@@ -3991,6 +4597,9 @@
 - Author(s): FSC, Natural History Museum, ARC Trust & OPAL
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Amphibians
+  - Freshwater
 - Keywords: frogs toads newts freshwater dipping
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/amphibians-id-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/amphibians-id-guide.pdf>)
 - Web link status: 404
@@ -4016,6 +4625,7 @@
 - Author(s): Grogan
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/schedule-9-animals-guide/](<https://www.field-studies-council.org/shop/publications/schedule-9-animals-guide/>)
 - Web link status: 200
@@ -4034,6 +4644,9 @@
 - Author(s): Buglife, O'Toole & Shields
 - Free: No
 - Available as: Publication
+- Tags:
+  - Bees, wasps and ants
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/bees-identification-guide/](<https://www.field-studies-council.org/shop/publications/bees-identification-guide/>)
 - Web link status: 200
@@ -4049,6 +4662,9 @@
 - Author(s): David Bodenham
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Amphibians
+  - Freshwater
 - Keywords: film frog toad newt spring
 - Web link: [https://www.ecosapien.org/](<https://www.ecosapien.org/>)
 - Web link status: 404
@@ -4068,6 +4684,7 @@
 - Author(s): Jones & Walsh
 - Free: No
 - Available as: Publication
+- Tags: Bats
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/bats-guide/](<https://www.field-studies-council.org/shop/publications/bats-guide/>)
 - Web link status: 200
@@ -4085,6 +4702,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: FSC Field Studies (1977), 4, 575-595
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -4105,6 +4726,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Web link: [https://dungbeetlemap.files.wordpress.com/2017/01/geotrupidae_lr_web.pdf](<https://dungbeetlemap.files.wordpress.com/2017/01/geotrupidae_lr_web.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -4128,6 +4750,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: beetle
 - Web link: [https://dungbeetlemap.files.wordpress.com/2017/01/onthophagus_lr_web.pdf](<https://dungbeetlemap.files.wordpress.com/2017/01/onthophagus_lr_web.pdf>)
 - Web link status: 200
@@ -4144,6 +4767,9 @@
 - Author(s): Croft & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fish
+  - Freshwater
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/fish-guide/](<https://www.field-studies-council.org/shop/publications/fish-guide/>)
 - Web link status: 200
@@ -4159,6 +4785,10 @@
 - Author(s): Bullion
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mammals
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/mammal-tracks-and-signs-guide/](<https://www.field-studies-council.org/shop/publications/mammal-tracks-and-signs-guide/>)
 - Web link status: 200
@@ -4179,6 +4809,9 @@
 - Author(s): Pryce, Macadam & Brooks
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/stoneflies-aidgap/](<https://www.field-studies-council.org/shop/publications/stoneflies-aidgap/>)
 - Web link status: 200
@@ -4194,6 +4827,11 @@
 - Author(s): Bell & Shields
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fish
+  - Molluscs
+  - General
+  - Freshwater
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/chalk-rivers-guide/](<https://www.field-studies-council.org/shop/publications/chalk-rivers-guide/>)
 - Web link status: 200
@@ -4209,6 +4847,7 @@
 - Author(s): Bumblebee Conservation Trust
 - Free: Yes
 - Available as: PDF
+- Tags: Bees, wasps and ants
 - Web link: [https://bumblebeeconservation.org/images/uploads/Resources/BBCT_Bumblebee_ID_sheet_(big_8).pdf](<https://bumblebeeconservation.org/images/uploads/Resources/BBCT_Bumblebee_ID_sheet_(big_8).pdf>)
 - Web link status: 403
 - Web link state: unverified
@@ -4223,6 +4862,7 @@
 - Author(s): Pellant & Pellant
 - Free: No
 - Available as: Publication
+- Tags: Molluscs
 - Web link: [https://www.field-studies-council.org/shop/publications/fossils-guide/](<https://www.field-studies-council.org/shop/publications/fossils-guide/>)
 - Web link status: 200
 - Web link state: ok
@@ -4240,6 +4880,7 @@
 - Author(s): Pellant & Pellant
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/minerals-guide/](<https://www.field-studies-council.org/shop/publications/minerals-guide/>)
 - Web link status: 200
@@ -4255,6 +4896,7 @@
 - Author(s): Townsend, M.C., CLifton, J., and Goodey, B.
 - Free: Yes
 - Available as: PDF
+- Tags: Moths
 - Web link: [https://butterfly-conservation.org/moths/text/105/guide_to_difficult_species_online.html](<https://butterfly-conservation.org/moths/text/105/guide_to_difficult_species_online.html>)
 - Web link status: 404
 - Web link state: broken
@@ -4276,6 +4918,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Dragonflies and damselflies
+  - Freshwater
 - Keywords: odonata odonates
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
@@ -4294,6 +4939,10 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Flowering plants
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: Lemna Spirodela Wolffia
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
@@ -4312,6 +4961,10 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Arable and horticulture
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -4329,6 +4982,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Mosses and liverworts
+  - Arable and horticulture
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -4343,6 +4999,9 @@
 - Author(s): Gowing, Wallace, Rothero & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/floodplain-meadows-guide/](<https://www.field-studies-council.org/shop/publications/floodplain-meadows-guide/>)
 - Web link status: 200
@@ -4358,6 +5017,10 @@
 - Author(s): Cremona & Harper
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
+  - Gardens and parks
 - Web link: [https://www.field-studies-council.org/shop/publications/foraging-guide/](<https://www.field-studies-council.org/shop/publications/foraging-guide/>)
 - Web link status: 200
 - Web link state: ok
@@ -4374,6 +5037,12 @@
 - Author(s): Michael Dobson, Simon Pawley, Melanie Fletcher, Anne Powell
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Other invertebrates
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: FBA Aquatic
 - Web link: [https://www.fba.org.uk/shop/p/book-42](<https://www.fba.org.uk/shop/p/book-42>)
 - Web link status: 200
@@ -4389,6 +5058,12 @@
 - Author(s): Written and illustrated by Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Reptiles
+  - Amphibians
+  - General
+  - Hedgerows and scrub
+  - Gardens and parks
 - Keywords: BWP Briitish Wildlife Publishing
 - Web link: [https://www.britishwildlife.com/shop/?bookid=2](<https://www.britishwildlife.com/shop/?bookid=2>)
 - Web link status: 200
@@ -4404,6 +5079,9 @@
 - Author(s): Gulliver, Gulliver & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/grassland-plants-1-guide/](<https://www.field-studies-council.org/shop/publications/grassland-plants-1-guide/>)
 - Web link status: 200
@@ -4419,6 +5097,9 @@
 - Author(s): Bebbington & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/grassland-plants-2-guide/](<https://www.field-studies-council.org/shop/publications/grassland-plants-2-guide/>)
 - Web link status: 200
@@ -4434,6 +5115,11 @@
 - Author(s): Crane & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mammals
+  - Flowering plants
+  - General
+  - Hedgerows and scrub
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/hedgerows-guide/](<https://www.field-studies-council.org/shop/publications/hedgerows-guide/>)
 - Web link status: 200
@@ -4452,6 +5138,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Lichens
+  - Fungi
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -4466,6 +5155,10 @@
 - Author(s): Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Grasshoppers and crickets
+  - Flies
+  - Other invertebrates
 - Keywords: fold-out, fold out, FSC, field studies council, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/insects-of-the-british-isles-guide/](<https://www.field-studies-council.org/shop/publications/insects-of-the-british-isles-guide/>)
 - Web link status: 200
@@ -4484,6 +5177,7 @@
 - Author(s): Majerus et al.
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/ladybirds-guide/](<https://www.field-studies-council.org/shop/publications/ladybirds-guide/>)
 - Web link status: 200
@@ -4501,6 +5195,12 @@
 - Author(s): Ian Wallace Kathryn Turner
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - General
+  - Coastal and estuarine
+  - Marine
 - Keywords: Shells shell seashell Liverpool seashore
 - Web link: [http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf>)
 - Additional web link: [http://www.record-lrc.co.uk/Downloads/Other%20than%20shells%20identification%20version%20Feb%202012_2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Other%20than%20shells%20identification%20version%20Feb%202012_2%5B18042012%5D.pdf>)
@@ -4522,6 +5222,11 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Other invertebrates
+  - Freshwater
 - Keywords: ponds freshwater water
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
@@ -4537,6 +5242,9 @@
 - Author(s): Godfrey
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mosses and liverworts
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/garden-mosses/](<https://www.field-studies-council.org/shop/publications/garden-mosses/>)
 - Web link status: 200
@@ -4552,6 +5260,9 @@
 - Author(s): Godfrey
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mosses and liverworts
+  - Woodland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/woodland-mosses/](<https://www.field-studies-council.org/shop/publications/woodland-mosses/>)
 - Web link status: 200
@@ -4567,6 +5278,7 @@
 - Author(s): Scagell & Penston
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/night-sky-guide/](<https://www.field-studies-council.org/shop/publications/night-sky-guide/>)
 - Web link status: 200
@@ -4585,6 +5297,10 @@
 - Author(s): Gulliver & Gulliver
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Heathland and moorland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/orchids-guide/](<https://www.field-studies-council.org/shop/publications/orchids-guide/>)
 - Web link status: 200
@@ -4603,6 +5319,10 @@
 - Author(s): Redfern & Shirley
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flies
+  - Flowering plants
+  - Woodland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/plant-galls-guide/](<https://www.field-studies-council.org/shop/publications/plant-galls-guide/>)
 - Web link status: redirect_mismatch
@@ -4620,6 +5340,10 @@
 - Author(s): RAUK
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Reptiles
+  - Amphibians
+  - Freshwater
 - Keywords: frogs toads newts lizards snakes
 - Web link: [http://www.herpetofauna.co.uk/identification.asp](<http://www.herpetofauna.co.uk/identification.asp>)
 - Web link status: 403
@@ -4637,6 +5361,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Grasshoppers and crickets
 - Keywords: Grasshoppers Crickets Earwigs
 - Web link: [https://www.fscbiodiversity.uk/sites/default/files/Guide_to_Shrops_Orthops_version%203.pdf](<https://www.fscbiodiversity.uk/sites/default/files/Guide_to_Shrops_Orthops_version%203.pdf>)
 - Web link status: 200
@@ -4652,6 +5377,9 @@
 - Author(s): Farley-Brown & Langman
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/summer-coastal-birds-guide/](<https://www.field-studies-council.org/shop/publications/summer-coastal-birds-guide/>)
 - Web link status: 200
@@ -4667,6 +5395,9 @@
 - Author(s): Simmonds & Molleson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mammals
+  - Marine
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/cetaceans-and-seals-guide/](<https://www.field-studies-council.org/shop/publications/cetaceans-and-seals-guide/>)
 - Web link status: 200
@@ -4682,6 +5413,10 @@
 - Author(s): CEH, NHM & University of Nottingham
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Woodland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/lichen-based-index-to-nitrogen-air-quality/](<https://www.field-studies-council.org/shop/publications/lichen-based-index-to-nitrogen-air-quality/>)
 - Web link status: 200
@@ -4700,6 +5435,10 @@
 - Author(s): Caring for God's Acre
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - General
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/wildlife-of-burial-grounds-guide/](<https://www.field-studies-council.org/shop/publications/wildlife-of-burial-grounds-guide/>)
 - Web link status: 200
@@ -4717,6 +5456,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Web link: [http://johnwalters.co.uk/publications/guide-to-british-beetles.php](<http://johnwalters.co.uk/publications/guide-to-british-beetles.php>)
 - Web link status: 200
 - Web link state: ok
@@ -4731,6 +5473,10 @@
 - Author(s): Green & Macquitty
 - Free: No
 - Available as: Publication
+- Tags:
+  - Spiders and harvestmen
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/halacarid-mites/](<https://www.field-studies-council.org/shop/publications/halacarid-mites/>)
 - Web link status: 200
@@ -4746,6 +5492,10 @@
 - Author(s): George R Else and Mike Edwards
 - Free: No
 - Available as: Publication
+- Tags:
+  - Bees, wasps and ants
+  - Hedgerows and scrub
+  - Heathland and moorland
 - Keywords: aculeates aculeate hymenoptera
 - Web link: [https://www.atroposbooks.co.uk/handbook-of-the-bees-of-the-british-isles-2-volume-set](<https://www.atroposbooks.co.uk/handbook-of-the-bees-of-the-british-isles-2-volume-set>)
 - Web link status: 200
@@ -4761,6 +5511,9 @@
 - Author(s): Mike Wall
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Moths
+  - Hedgerows and scrub
 - Web link: [https://www.hantsmoths.org.uk/](<https://www.hantsmoths.org.uk/>)
 - Web link status: 200
 - Web link state: ok
@@ -4778,6 +5531,7 @@
 - Author(s): Richards
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: fold-out, fold out, FSC, field studies council, invertebrates, opiliones
 - Web link: [https://www.field-studies-council.org/shop/publications/harvestmen-guide/](<https://www.field-studies-council.org/shop/publications/harvestmen-guide/>)
 - Web link status: 404
@@ -4800,6 +5554,7 @@
 - Author(s): Paul Richards; FSC Publications
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/harvestmen-guide/](<https://www.field-studies-council.org/shop/publications/harvestmen-guide/>)
 - Web link status: 404
@@ -4819,6 +5574,7 @@
 - Author(s): Trevor and Dilys Pendleton
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: opiliones
 - Web link: [http://www.eakringbirds.com/eakringbirds3/harvestmen.htm](<http://www.eakringbirds.com/eakringbirds3/harvestmen.htm>)
 - Web link status: 200
@@ -4837,6 +5593,7 @@
 - Author(s): Bebbington & Lewington
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/hawkmoths-guide/](<https://www.field-studies-council.org/shop/publications/hawkmoths-guide/>)
 - Web link status: 200
@@ -4852,6 +5609,9 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
 - Web link: [https://www.youtube.com/watch?v=2XL3MDt4QKM](<https://www.youtube.com/watch?v=2XL3MDt4QKM>)
 - Web link status: 200
 - Web link state: ok
@@ -4868,6 +5628,11 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Birds
+  - Reptiles
+  - Flowering plants
+  - Heathland and moorland
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -4882,6 +5647,11 @@
 - Author(s): ARC
 - Free: No
 - Available as: App
+- Tags:
+  - Reptiles
+  - Amphibians
+  - Heathland and moorland
+  - Freshwater
 - Keywords: frogs toads newts lizards snakes
 - Web link: [https://apps.apple.com/gb/app/reptile-id-uk-field-guide/id382036693](<https://apps.apple.com/gb/app/reptile-id-uk-field-guide/id382036693>)
 - Web link status: 404
@@ -4902,6 +5672,9 @@
 - Author(s): Bee & Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Spiders and harvestmen
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/spiders-guide/](<https://www.field-studies-council.org/shop/publications/spiders-guide/>)
 - Web link status: 200
@@ -4917,6 +5690,7 @@
 - Author(s): Andy Slater
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Keywords: flies diptera
 - Web link: [https://andyunderscorecom.files.wordpress.com/2017/09/hoverfly-poster-a3.pdf](<https://andyunderscorecom.files.wordpress.com/2017/09/hoverfly-poster-a3.pdf>)
 - Web link status: 200
@@ -4933,6 +5707,7 @@
 - Author(s): Peter Marren, Felicity Rose Cole
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Keywords: season, seasonal, autumn
 - Web link: [http://www.discoverwildlife.com/index.php%3Fp%3D3355](<http://www.discoverwildlife.com/index.php%3Fp%3D3355>)
 - Web link status: 404
@@ -4953,6 +5728,7 @@
 - Author(s): BBC Wildlife Magazine/Felicity Rose Cole
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Comment Body: This doesn't tell you how to identify hoverflies. It has some pictures of some of the common hoverflies, but the illustrations are not very accurate and there is no information given on how to tell the illustrated species apart from some equally common look-alikes. Really doesn't live up to its title!
 - Web link: [http://www.discoverwildlife.com/index.php%3Fp%3D2990](<http://www.discoverwildlife.com/index.php%3Fp%3D2990>)
 - Web link status: 404
@@ -4973,6 +5749,12 @@
 - Author(s): C.A. Stace, C.D. Preston & D.A. Pearman
 - Free: No
 - Available as: Publication
+- Tags:
+  - Ferns
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Heathland and moorland
 - Web link: [https://www.summerfieldbooks.com/hybrid-flora-of-the-british-isles.~4789](<https://www.summerfieldbooks.com/hybrid-flora-of-the-british-isles.~4789>)
 - Web link status: 404
 - Web link state: broken
@@ -4991,6 +5773,9 @@
 - Author(s): Ken Adams
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Conifers
+  - Woodland
 - Keywords: Tree forest conifer pinecone pine needle needles evergreen evergreens
 - Web link: [http://www.tombio.uk/sites/default/files/Pinus.pdf](<http://www.tombio.uk/sites/default/files/Pinus.pdf>)
 - Web link status: 200
@@ -5008,6 +5793,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Spiders and harvestmen
 - Keywords: Porrhomma Tegenaria Zelotes Alopecosa Dysdera Clubiona Neon Tetragnatha Bathyphantes Entelecara
 - Web link: [http://srs.britishspiders.org.uk/portal/p/Difficult+species](<http://srs.britishspiders.org.uk/portal/p/Difficult+species>)
 - Web link status: 404
@@ -5025,6 +5811,9 @@
 - Author(s): Kelly
 - Free: No
 - Available as: Publication
+- Tags:
+  - Algae
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/diatoms-aidgap/](<https://www.field-studies-council.org/shop/publications/diatoms-aidgap/>)
 - Web link status: 200
@@ -5045,6 +5834,11 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Other invertebrates
+  - Freshwater
 - Keywords: Freshwater Invertebrates
 - Comment Body:
   Are the resources for this online course still available? - interested as a personal development opportunity / "homework" for myself.
@@ -5064,6 +5858,10 @@
 - Author(s): Peter Henderson (author), Robin Somes (Editor)
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fish
+  - Coastal and estuarine
+  - Marine
 - Keywords: marine fish, fish id
 - Web link: [http://www.britishseafish.com/](<http://www.britishseafish.com/>)
 - Additional web link:
@@ -5083,6 +5881,12 @@
 - Author(s): Bishop, J.
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Crustaceans
+  - Other invertebrates
+  - Algae
+  - Coastal and estuarine
+  - Marine
 - Keywords: invasive
 - Web link: [http://www.mba.ac.uk/sites/default/files/downloads/IDNNS%20English.pdf](<http://www.mba.ac.uk/sites/default/files/downloads/IDNNS%20English.pdf>)
 - Additional web link: [https://www.mba.ac.uk/fellows/bishop-group-associate-fellow](<https://www.mba.ac.uk/fellows/bishop-group-associate-fellow>)
@@ -5106,6 +5910,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Web link: [http://nocturnalichs.myspecies.info/files/Ich_subfamily_key_April_2015.pdf](<http://nocturnalichs.myspecies.info/files/Ich_subfamily_key_April_2015.pdf>)
 - Web link status: 404
 - Web link state: broken
@@ -5128,6 +5933,7 @@
   - Online
   - PDF
   - Publication
+- Tags: Flies
 - Keywords: Diptera Soldierflies Stratiomyidae
 - Web link: [http://sars.brc.ac.uk/resources](<http://sars.brc.ac.uk/resources>)
 - Web link status: connect_error
@@ -5145,6 +5951,7 @@
 - Author(s): Butterfly Conservation
 - Free: Yes
 - Available as: Online
+- Tags: Butterflies
 - Keywords: Butterfly Butterflies Lepidoptera
 - Web link: [https://butterfly-conservation.org/butterflies/identify-a-butterfly](<https://butterfly-conservation.org/butterflies/identify-a-butterfly>)
 - Web link status: 200
@@ -5160,6 +5967,9 @@
 - Author(s): BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Grassland
 - Web link: [http://www.botanicalkeys.co.uk/flora/euphrasia/eucontent/EuSearch.ASP](<http://www.botanicalkeys.co.uk/flora/euphrasia/eucontent/EuSearch.ASP>)
 - Web link status: connect_error
 - Web link state: broken
@@ -5174,6 +5984,9 @@
 - Author(s): Mark Telfer
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Web link: [http://www.markgtelfer.co.uk/beetles/](<http://www.markgtelfer.co.uk/beetles/>)
 - Web link status: 520
 - Web link state: unverified
@@ -5190,6 +6003,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: mayflies mayfly ephemeroptera riverflies riverfly freshwater aquatic
 - Web link: [https://mostlyaboutmayflies.files.wordpress.com/2016/01/notes-on-the-identification-of-leptophlebiidae-nymphs1.pdf](<https://mostlyaboutmayflies.files.wordpress.com/2016/01/notes-on-the-identification-of-leptophlebiidae-nymphs1.pdf>)
 - Additional web link: [https://mostlyaboutmayflies.wordpress.com/2016/01/03/identifying-the-british-species-of-leptophlebiidae/](<https://mostlyaboutmayflies.wordpress.com/2016/01/03/identifying-the-british-species-of-leptophlebiidae/>)
@@ -5208,6 +6024,7 @@
 - Available as:
   - Online
   - App
+- Tags: Beetles
 - Keywords: Beetle Coleoptera Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Web link status: 200
@@ -5225,6 +6042,7 @@
 - Available as:
   - Online
   - App
+- Tags: Fungi
 - Keywords: Fungi Mushroom Mycology Toadstool Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Web link status: 200
@@ -5240,6 +6058,7 @@
 - Author(s): Professor Lyn Jones, University of Dundee
 - Free: Yes
 - Available as: Online
+- Tags: Mosses and liverworts
 - Keywords: Moss, Mosses, multi access
 - Web link: [https://visual-flora.org.uk/tombiovis-web/identikit/vis.html](<https://visual-flora.org.uk/tombiovis-web/identikit/vis.html>)
 - Additional web link: [https://visual-flora.org.uk/tombiovis-web/identikit/vism.html](<https://visual-flora.org.uk/tombiovis-web/identikit/vism.html>)
@@ -5258,6 +6077,7 @@
 - Available as:
   - Online
   - App
+- Tags: Flowering plants
 - Keywords: Angiosperm Botany Flower Plant Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Web link status: 200
@@ -5273,6 +6093,10 @@
 - Author(s): Professor Lyn Jones, University of Dundee
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Mosses and liverworts
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Web link: [https://visual-flora.org.uk/tombiovis-web/identikit/vis-sphagnum.html](<https://visual-flora.org.uk/tombiovis-web/identikit/vis-sphagnum.html>)
 - Additional web link: [https://visual-flora.org.uk/tombiovis-web/identikit/vism-sphagnum.html](<https://visual-flora.org.uk/tombiovis-web/identikit/vism-sphagnum.html>)
 - Web link status: 200
@@ -5290,6 +6114,10 @@
 - Available as:
   - Online
   - App
+- Tags:
+  - Birds
+  - Fen, marsh and bog
+  - Coastal and estuarine
 - Keywords: Birds Charadriiformes Docker Shore Waders
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Additional web link: [https://wader-species.netlify.app/](<https://wader-species.netlify.app/>)
@@ -5308,6 +6136,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Algae
+  - Coastal and estuarine
+  - Marine
 - Keywords: FSC Field Studies 5 (1981), 425-468 AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -5326,6 +6158,7 @@
 - Author(s): Legg & Farr-Cox
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: arachnids false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://www.field-studies-council.org/shop/publications/false-scorpions-aidgap/](<https://www.field-studies-council.org/shop/publications/false-scorpions-aidgap/>)
 - Web link status: 200
@@ -5345,6 +6178,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: wasp cuckoo-wasp jewel-wasp
 - Web link: [https://zookeys.pensoft.net/articles.php?id=6164](<https://zookeys.pensoft.net/articles.php?id=6164>)
 - Web link status: 200
@@ -5360,6 +6194,7 @@
 - Author(s): Dallimore & Shaw
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: foldout fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/springtail-families-aidgap/](<https://www.field-studies-council.org/shop/publications/springtail-families-aidgap/>)
 - Web link status: 200
@@ -5377,6 +6212,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Flies
 - Keywords: FSC Field Studies 1991 AIDGAP Out of print
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -5396,6 +6234,11 @@
 - Author(s): Pier Luigi Nimis, Bob Press, Stefano Martellos & Andrea Moro
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: Key to nature, Project Dryades, Trees
 - Web link: [http://dbiodbs.units.it/carso/chiavi_pub21?sc=308](<http://dbiodbs.units.it/carso/chiavi_pub21?sc=308>)
 - Web link status: timeout
@@ -5414,6 +6257,10 @@
 - Author(s): Naylor & Brandt
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: sea coastal beach crustaceans
 - Web link: [https://www.field-studies-council.org/shop/publications/intertidal-marine-isopods/](<https://www.field-studies-council.org/shop/publications/intertidal-marine-isopods/>)
 - Web link status: 200
@@ -5432,6 +6279,9 @@
 - Author(s): Helen Roy and Peter Brown
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Gardens and parks
 - Web link: [https://youtu.be/bcUrBmZ-DS4](<https://youtu.be/bcUrBmZ-DS4>)
 - Web link status: 200
 - Web link state: ok
@@ -5448,6 +6298,10 @@
 - Author(s): Paul Richards
 - Free: No
 - Available as: Online
+- Tags:
+  - Crustaceans
+  - Other invertebrates
+  - Woodland
 - Web link: [https://www.naturebureau.co.uk/an-introduction-to-centipedes-millipedes-and-woodlice](<https://www.naturebureau.co.uk/an-introduction-to-centipedes-millipedes-and-woodlice>)
 - Additional web link: [https://www.naturebureau.co.uk/bookshop/a-introduction-to-centipedes-millipedes-and-woodlice-detail](<https://www.naturebureau.co.uk/bookshop/a-introduction-to-centipedes-millipedes-and-woodlice-detail>)
 - Web link status: 404
@@ -5467,6 +6321,7 @@
 - Author(s): Natural Apptitude Ltd.
 - Free: Yes
 - Available as: App
+- Tags: Butterflies
 - Keywords: invertebrates, lepidoptera
 - Web link: [https://apps.apple.com/gb/app/irecord-butterflies/id815539116](<https://apps.apple.com/gb/app/irecord-butterflies/id815539116>)
 - Additional web link: [https://play.google.com/store/apps/details?id=com.natural_apptitude.butterfly](<https://play.google.com/store/apps/details?id=com.natural_apptitude.butterfly>)
@@ -5488,6 +6343,9 @@
 - Author(s): CEH
 - Free: Yes
 - Available as: App
+- Tags:
+  - Grasshoppers and crickets
+  - Grassland
 - Web link: [https://apps.apple.com/gb/app/irecord-grasshoppers/id946228299](<https://apps.apple.com/gb/app/irecord-grasshoppers/id946228299>)
 - Additional web link: [https://play.google.com/store/apps/details?id=com.natural_apptitude.grasshopper](<https://play.google.com/store/apps/details?id=com.natural_apptitude.grasshopper>)
 - Web link status: 200
@@ -5503,6 +6361,12 @@
 - Author(s): Open University
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Other invertebrates
+  - Flowering plants
+  - General
+  - Fen, marsh and bog
+  - Rocky shore
 - Keywords: Opal Open University
 - Web link: [https://www.ispotnature.org/communities/uk-and-ireland](<https://www.ispotnature.org/communities/uk-and-ireland>)
 - Web link status: redirect_mismatch
@@ -5520,6 +6384,12 @@
 - Author(s): Various
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Flowering plants
+  - General
+  - Woodland
+  - Gardens and parks
 - Keywords: Opal Open University
 - Web link: [https://www.ispotnature.org/webkeys/](<https://www.ispotnature.org/webkeys/>)
 - Web link status: redirect_mismatch
@@ -5537,6 +6407,7 @@
 - Author(s): Plantlife
 - Free: Yes
 - Available as: PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer
 - Web link: [https://www.plantlife.org.uk/download_file/force/1238/311/](<https://www.plantlife.org.uk/download_file/force/1238/311/>)
 - Web link status: 404
@@ -5555,6 +6426,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1237/311/](<https://www.plantlife.org.uk/download_file/force/1237/311/>)
 - Web link status: 404
@@ -5573,6 +6445,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1237/311/](<https://www.plantlife.org.uk/download_file/force/1237/311/>)
 - Web link status: 404
@@ -5592,6 +6465,9 @@
 - Author(s): Oxford & Sutton
 - Free: No
 - Available as: Publication
+- Tags:
+  - Amphibians
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/keeping-frog-tadpoles/](<https://www.field-studies-council.org/shop/publications/keeping-frog-tadpoles/>)
 - Web link status: 200
@@ -5607,6 +6483,7 @@
 - Author(s): Plant
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/lacewings-aidgap/](<https://www.field-studies-council.org/shop/publications/lacewings-aidgap/>)
 - Web link status: 200
@@ -5622,6 +6499,10 @@
 - Author(s): Foster & Friday
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/water-beetles-1/](<https://www.field-studies-council.org/shop/publications/water-beetles-1/>)
 - Web link status: 404
@@ -5638,6 +6519,7 @@
 - Author(s): Archer, M.A.
 - Free: Yes
 - Available as: PDF
+- Tags: Bees, wasps and ants
 - Keywords: Hymenoptera
 - Web link: [https://bwars.com/sites/www.bwars.com/files/diary_downloads/Archer_Mason&Potter_wasp_key.pdf](<https://bwars.com/sites/www.bwars.com/files/diary_downloads/Archer_Mason&Potter_wasp_key.pdf>)
 - Additional web link: [https://bwars.com/](<https://bwars.com/>)
@@ -5655,6 +6537,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: leaf beetles Arthropoda Coleoptera
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjU1OWFmNjcxNDg1NDdmYTU](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjU1OWFmNjcxNDg1NDdmYTU>)
 - Web link status: 200
@@ -5672,6 +6557,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Coleoptera, Aderidae, Beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/aderidae>)
 - Web link status: redirect_mismatch
@@ -5704,6 +6590,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Coleoptera, Buprestidae, Beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae>)
 - Additional web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae>)
@@ -5725,6 +6612,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Eucnemidae false click beetles polyphagan
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-eucnemidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-eucnemidae>)
 - Web link status: redirect_mismatch
@@ -5745,6 +6635,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Arthropoda Insecta Brentidae
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjM3YjFjNTFmMTU5ZGQwNTY](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjM3YjFjNTFmMTU5ZGQwNTY>)
 - Web link status: 200
@@ -5760,6 +6651,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Piezotrachelini Protapion Polyphaga
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjYyNzBhMzlmYTE5ODNiYTY](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXMzfGd4OjYyNzBhMzlmYTE5ODNiYTY>)
 - Web link status: 200
@@ -5775,6 +6667,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: PDF
+- Tags: Beetles
 - Keywords: Silphidae, Coleoptera
 - Web link: [https://www.record-lrc.co.uk/downloads/KeytotheBritishspeciesofgenusNicrophorus%5b07052011%5d.pdf](<https://www.record-lrc.co.uk/downloads/KeytotheBritishspeciesofgenusNicrophorus%5b07052011%5d.pdf>)
 - Web link status: 404
@@ -5791,6 +6684,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: shining flower beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-phalacridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-phalacridae>)
 - Web link status: redirect_mismatch
@@ -5811,6 +6705,7 @@
 - Author(s): Hopkin
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/springtails-aidgap/](<https://www.field-studies-council.org/shop/publications/springtails-aidgap/>)
 - Web link status: 200
@@ -5826,6 +6721,7 @@
 - Author(s): Merryweather
 - Free: No
 - Available as: Publication
+- Tags: Ferns
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/ferns-guide/](<https://www.field-studies-council.org/shop/publications/ferns-guide/>)
 - Web link status: 200
@@ -5845,6 +6741,10 @@
 - Author(s): Pier Luigi Nimis, Pat Wolseley & Stefano Martellos
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Lichens
+  - Fungi
+  - Woodland
 - Web link: [http://dbiodbs.univ.trieste.it/carso/chiavi_pub21?sc=351](<http://dbiodbs.univ.trieste.it/carso/chiavi_pub21?sc=351>)
 - Web link status: 504
 - Web link state: unverified
@@ -5858,6 +6758,10 @@
 - Author(s): Crothers & Crothers
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/crabs-aidgap/](<https://www.field-studies-council.org/shop/publications/crabs-aidgap/>)
 - Web link status: 200
@@ -5889,6 +6793,10 @@
 - Author(s): Sherlock
 - Free: No
 - Available as: Publication
+- Tags:
+  - Worms
+  - Woodland
+  - Grassland
 - Web link: [https://www.field-studies-council.org/shop/publications/earthworms-aidgap/](<https://www.field-studies-council.org/shop/publications/earthworms-aidgap/>)
 - Additional web link: [https://www.earthwormsoc.org.uk/OPALkey](<https://www.earthwormsoc.org.uk/OPALkey>)
 - Web link status: 200
@@ -5906,6 +6814,7 @@
 - Author(s): Sherlock
 - Free: No
 - Available as: Publication
+- Tags: Worms
 - Keywords: fsc
 
 ## key-families-british-bugs-insecta-hemiptera.html
@@ -5916,6 +6825,7 @@
 - Author(s): Unwin
 - Free: No
 - Available as: Publication
+- Tags: True bugs
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/bugs-aidgap/](<https://www.field-studies-council.org/shop/publications/bugs-aidgap/>)
 - Web link status: 200
@@ -5931,6 +6841,7 @@
 - Author(s): Unwin
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Web link: [https://www.field-studies-council.org/shop/publications/beetles-aidgap/](<https://www.field-studies-council.org/shop/publications/beetles-aidgap/>)
 - Web link status: 200
 - Web link state: ok
@@ -5947,6 +6858,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: FSC Field Studies (1981) 513-533 AIDGAP true flies
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -5964,6 +6876,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: FSC Field Studies (1962), 1, 1-32
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -5979,6 +6895,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Fungus weevils Platyrhinus resinosus
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-anthribidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-anthribidae>)
 - Web link status: redirect_mismatch
@@ -5999,6 +6918,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: larvae Attelabidae Leaf-rolling weevils
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/attelabidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/attelabidae>)
 - Web link status: redirect_mismatch
@@ -6019,6 +6941,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Biphyllidae False Skin Beetles Polyphaga Arthropoda
 - Web link: [https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-biphyllidae?authuser=0](<https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/keys-for-the-identification-of-british-beetles-coleoptera/key-for-the-identification-of-british-biphyllidae?authuser=0>)
 - Web link status: 200
@@ -6034,6 +6959,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Bostrichidae Arthropoda auger beetles false powderpost beetles Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bostrichidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bostrichidae>)
 - Web link status: redirect_mismatch
@@ -6054,6 +6982,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Polyphaga cocoon-forming beetles dry bark beetles Insecta Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bothrideridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/bothrideridae>)
 - Web link status: redirect_mismatch
@@ -6083,6 +7014,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Buprestidae jewel beetles flatheaded borers Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/buprestidae>)
 - Web link status: redirect_mismatch
@@ -6103,6 +7035,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Byrrhidae Coleoptera Polyphaga pill beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byrrhidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byrrhidae>)
 - Web link status: redirect_mismatch
@@ -6123,6 +7056,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Byturidae Fruitworms Polyphaga Platydascillinae Coleoptera Insecta
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byturidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/byturidae>)
 - Web link status: redirect_mismatch
@@ -6143,6 +7077,10 @@
 - Author(s): Barber
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Woodland
+  - Gardens and parks
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/centipedes-aidgap/](<https://www.field-studies-council.org/shop/publications/centipedes-aidgap/>)
 - Web link status: 200
@@ -6164,6 +7102,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: longhorn beetles Insecta Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerambycidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerambycidae>)
 - Web link status: redirect_mismatch
@@ -6184,6 +7125,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Coleoptera Insecta
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerylonidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cerylonidae>)
 - Web link status: redirect_mismatch
@@ -6204,6 +7146,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Ciidae minute tree-fungus beetles Insecta Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/ciidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/ciidae>)
 - Web link status: redirect_mismatch
@@ -6224,6 +7169,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Clambidae fringe-winged beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/clambidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/clambidae>)
 - Web link status: redirect_mismatch
@@ -6244,6 +7190,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Cleridae Cleroidea checkered beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-cleridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-cleridae>)
 - Web link status: redirect_mismatch
@@ -6264,6 +7211,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Coccinellidae ladybirds
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-coccinellidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-coccinellidae>)
 - Web link status: redirect_mismatch
@@ -6284,6 +7232,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Colydiidae wood-boring beetles Cerylonidae, Salpingidae and Bothrideridae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/colydiidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/colydiidae>)
 - Web link status: redirect_mismatch
@@ -6304,6 +7255,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Cucujidae Arthropoda flat bark beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cucujidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cucujidae>)
 - Web link status: redirect_mismatch
@@ -6324,6 +7278,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Dasytidae Soft-winged flower beetles Melyridae Aplocnemus impressus
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dasytidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dasytidae>)
 - Web link status: redirect_mismatch
@@ -6344,6 +7299,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Dermestidae Coleoptera skin beetles khapra beetles Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dermestidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dermestidae>)
 - Web link status: redirect_mismatch
@@ -6364,6 +7320,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: weevils Dryophthoridae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryophthoridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryophthoridae>)
 - Web link status: redirect_mismatch
@@ -6384,6 +7343,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: long-toed water beetle Byrrhoidea Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryopidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/dryopidae>)
 - Web link status: redirect_mismatch
@@ -6404,6 +7366,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Dytiscidae water beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-dytiscidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-dytiscidae>)
 - Web link status: redirect_mismatch
@@ -6424,6 +7389,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Elmidae riffle beetles Byrrhoidea
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Web link status: redirect_mismatch
@@ -6446,6 +7414,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Elmidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-elmidae>)
 - Web link status: redirect_mismatch
@@ -6466,6 +7437,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Endomychidae handsome fungus beetles Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-endomychidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-endomychidae>)
 - Web link status: redirect_mismatch
@@ -6486,6 +7460,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: fungus beetles Dacninae, Encaustinae, Erotylinae, Megalodacninae, and Tritominae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/erotylidae---key-to-british-genera-and-species](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/erotylidae---key-to-british-genera-and-species>)
 - Web link status: redirect_mismatch
@@ -6506,6 +7483,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Geotrupidae Odonteus armiger Coleoptera earth-boring dung beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/geotrupidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/geotrupidae>)
 - Web link status: redirect_mismatch
@@ -6526,6 +7504,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Gyrinidae whirligig beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/gyrinidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/gyrinidae>)
 - Web link status: redirect_mismatch
@@ -6546,6 +7527,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Haliplidae Brychius Peltodytes Haliplus water beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/haliplidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/haliplidae>)
 - Web link status: redirect_mismatch
@@ -6566,6 +7550,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Heteroceridae variegated mud-loving beetles Byrrhoidea
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/heteroceridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/heteroceridae>)
 - Web link status: redirect_mismatch
@@ -6586,6 +7571,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Histeridae clown beetles Hister beetles Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/histeridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/histeridae>)
 - Web link status: redirect_mismatch
@@ -6606,6 +7592,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Hydrochidae water scavenger beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-hydrochidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-hydrochidae>)
 - Web link status: redirect_mismatch
@@ -6626,6 +7615,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Kateretidae short-winged flower beetles Polyphaga Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae>)
 - Web link status: redirect_mismatch
@@ -6646,6 +7636,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Kateretidae, free
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/kateretidae>)
 - Web link status: redirect_mismatch
@@ -6666,6 +7657,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Laemophloeidae lined flat bark beetles Cucujoidea
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae>)
 - Web link status: redirect_mismatch
@@ -6688,6 +7680,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/laemophloeidae>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -6707,6 +7700,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: glow worms Firefly Animalia Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lampyridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lampyridae>)
 - Web link status: redirect_mismatch
@@ -6737,6 +7731,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: minute brown scavenger beetles fungus beetle Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/latridiidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/latridiidae>)
 - Web link status: redirect_mismatch
@@ -6757,6 +7752,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Leiodidae Agathidium Choleva Colon Round fungus beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-identify-the-british-species-of-leiodidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-identify-the-british-species-of-leiodidae>)
 - Web link status: redirect_mismatch
@@ -6777,6 +7773,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Lucanidae Stag beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lucanidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lucanidae>)
 - Web link status: redirect_mismatch
@@ -6797,6 +7796,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Net-winged beetles Coleoptera Elateroidea
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lycidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lycidae>)
 - Web link status: redirect_mismatch
@@ -6817,6 +7819,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: ship-timber beetles wood-boring beetles Polyphaga
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lymexylidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/lymexylidae>)
 - Web link status: redirect_mismatch
@@ -6837,6 +7842,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: soft-wing flower beetle Melyridae Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Web link status: redirect_mismatch
@@ -6859,6 +7865,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Beetles, Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-malachiidae>)
 - Web link status: redirect_mismatch
@@ -6879,6 +7886,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: leaf beetle Chrysomelidae Zeugophorinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/megalopodidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/megalopodidae>)
 - Web link status: redirect_mismatch
@@ -6909,6 +7917,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: false darkling beetles Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/melandryidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/melandryidae>)
 - Web link status: redirect_mismatch
@@ -6929,6 +7940,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Blister beetles Meloidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/meloidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/meloidae>)
 - Web link status: redirect_mismatch
@@ -6949,6 +7961,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Polyphaga Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/monotomidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/monotomidae>)
 - Web link status: redirect_mismatch
@@ -6969,6 +7984,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: tumbling flower beetles Mordellidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mordellidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mordellidae>)
 - Web link status: redirect_mismatch
@@ -6989,6 +8005,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: hairy fungus beetles Polyphaga fungi Mycetophagidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mycetophagidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/mycetophagidae>)
 - Web link status: redirect_mismatch
@@ -7011,6 +8030,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Apionidae Nanophyes marmoratus Goeze Dieckmanniellus gracilis Redtenbacher
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nanophyidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nanophyidae>)
 - Web link status: redirect_mismatch
@@ -7031,6 +8051,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: water beetles Dytiscidae,
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/noteridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/noteridae>)
 - Web link status: redirect_mismatch
@@ -7058,6 +8081,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Oedemeridae false blister beetles pollen-feeding beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/oedemeridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/oedemeridae>)
 - Web link status: redirect_mismatch
@@ -7078,6 +8102,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: leaf beetles Chrysomelidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/orsodacnidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/orsodacnidae>)
 - Web link status: redirect_mismatch
@@ -7098,6 +8123,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Spider beetles Ptininae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-ptinidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-to-the-british-species-of-family-ptinidae>)
 - Web link status: redirect_mismatch
@@ -7118,6 +8144,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Fire-coloured beetle eyelash bugs
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/pyrochroidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/pyrochroidae>)
 - Web link status: redirect_mismatch
@@ -7138,6 +8167,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: tooth-nosed snout weevils
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/rhychitidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/rhychitidae>)
 - Web link status: redirect_mismatch
@@ -7155,6 +8185,10 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: narrow waisted bark beetles Polyphaga
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/salpingidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/salpingidae>)
 - Web link status: redirect_mismatch
@@ -7177,6 +8211,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Fen, marsh and bog
 - Keywords: marsh beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scirtidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scirtidae>)
 - Web link status: redirect_mismatch
@@ -7197,6 +8234,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Hedgerows and scrub
 - Keywords: false flower beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scraptiidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/scraptiidae>)
 - Web link status: redirect_mismatch
@@ -7217,6 +8257,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Carrion beetles Carrion beetles Silphinae and Nicrophorinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silphidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silphidae>)
 - Web link status: redirect_mismatch
@@ -7238,6 +8279,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: silvan flat bark beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silvanidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/silvanidae>)
 - Web link status: redirect_mismatch
@@ -7256,6 +8298,7 @@
 - Submitted: Anonymous (not verified); 2020-06-16T10:27:00
 - Description: The species of this family are weevils and were formerly treated as a subfamily of Curculionidae. There are 13 British species placed in seven genera.
 - Free: No
+- Tags: Beetles
 - Keywords: weevils Curculionidae Erirhinidae Brachyceridae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/key-for-the-identification-of-british-species-of-erirhinidae>)
 - Web link status: redirect_mismatch
@@ -7276,6 +8319,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Polyphaga Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/sphindidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/sphindidae>)
 - Web link status: redirect_mismatch
@@ -7296,6 +8340,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Darkling beetle Tenebrionidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tenebrionidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tenebrionidae>)
 - Web link status: redirect_mismatch
@@ -7316,6 +8361,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: polypore fungus beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tetratomidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/tetratomidae>)
 - Web link status: redirect_mismatch
@@ -7336,6 +8384,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: false click beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/throscidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/throscidae>)
 - Web link status: redirect_mismatch
@@ -7356,6 +8405,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: hide beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogidae>)
 - Web link status: redirect_mismatch
@@ -7376,6 +8426,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: bark-gnawing beetles Polyphaga
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogossitidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/trogossitidae>)
 - Web link status: redirect_mismatch
@@ -7398,6 +8451,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Molluscs
 - Keywords: FSC Field Studies 1 (1959), 57-71
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -7413,6 +8467,12 @@
 - Author(s): Croft
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Other invertebrates
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/freshwater-invertebrates-aidgap/](<https://www.field-studies-council.org/shop/publications/freshwater-invertebrates-aidgap/>)
 - Web link status: 200
@@ -7428,6 +8488,12 @@
 - Author(s): Tilling
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Other invertebrates
+  - General
+  - Woodland
+  - Heathland and moorland
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/terrestrial-invertebrates-aidgap/](<https://www.field-studies-council.org/shop/publications/terrestrial-invertebrates-aidgap/>)
 - Web link status: 200
@@ -7443,6 +8509,7 @@
 - Author(s): Matthew Shepherd and Felicity Crotty
 - Free: No
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Comment Body:
   Hi Steve. It's still a work in progress, but if you email Matthew Shepherd he may be willing to send you the latest PDF in return for your feedback. Contact him here: [[email protected]](https://www.fscbiodiversity.uk/cdn-cgi/l/email-protection.html)
   Rich
@@ -7457,6 +8524,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: Narcissus
 - Web link: [http://www.botanicalkeys.co.uk/flora/content/daffodilkey.pdf](<http://www.botanicalkeys.co.uk/flora/content/daffodilkey.pdf>)
 - Web link status: connect_error
@@ -7475,6 +8543,7 @@
 - Author(s): Hopkin
 - Free: No
 - Available as: Publication
+- Tags: Crustaceans
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/woodlice-aidgap/](<https://www.field-studies-council.org/shop/publications/woodlice-aidgap/>)
 - Web link status: 200
@@ -7490,6 +8559,9 @@
 - Author(s): Foster, Bilton & Friday
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/water-beetles-2/](<https://www.field-studies-council.org/shop/publications/water-beetles-2/>)
 - Web link status: 404
@@ -7509,6 +8581,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Flower beetles Ant
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6NmVmM2U5ZGZmNDIwZmI4ZA](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6NmVmM2U5ZGZmNDIwZmI4ZA>)
 - Web link status: 200
@@ -7524,6 +8597,7 @@
 - Author(s): Jones-Walters
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/spiders-aidgap/](<https://www.field-studies-council.org/shop/publications/spiders-aidgap/>)
 - Web link status: 200
@@ -7539,6 +8613,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: weevils Brentidae Apioninae Coleoptera
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/apionidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/apionidae>)
 - Web link status: redirect_mismatch
@@ -7561,6 +8636,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Coleoptera, Apionidae, Beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/apionidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/apionidae>)
 - Web link status: redirect_mismatch
@@ -7581,6 +8657,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Soldier beetles sailor beetles Podabrus alpinus Cantharinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cantharidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cantharidae>)
 - Web link status: redirect_mismatch
@@ -7601,6 +8678,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Agonum Bembidion Demetrias Lebia Syntomus
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/carabidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/carabidae>)
 - Web link status: redirect_mismatch
@@ -7621,6 +8699,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: leaf beetles Bruchinae Donaciinae Criocerinae Cryptocepahalinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/chrysomelidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/chrysomelidae>)
 - Web link status: redirect_mismatch
@@ -7641,6 +8720,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Cryptophagidae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cryptophagidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/cryptophagidae>)
 - Web link status: redirect_mismatch
@@ -7663,6 +8743,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Curculionidae weevils morphology Entiminae Baridinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-british-species-of-family-curculionidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-to-british-species-of-family-curculionidae>)
 - Web link status: redirect_mismatch
@@ -7683,6 +8764,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: ELATERIDAE DENTICOLLINAE Click beetles spring beetles Arthropoda
 - Web link: [https://sites.google.com/site/mikesinsectkeys2/home/nematocera/keys-for-the-identification-of-british-elateridae](<https://sites.google.com/site/mikesinsectkeys2/home/nematocera/keys-for-the-identification-of-british-elateridae>)
 - Web link status: redirect_mismatch
@@ -7703,6 +8785,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Helophoridae Water scavenger beetles Helophorus
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-helophoridae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-helophoridae>)
 - Web link status: redirect_mismatch
@@ -7723,6 +8808,9 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: Hydrophilidae Cercyon Enochrus
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/hydrophilidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/hydrophilidae>)
 - Web link status: redirect_mismatch
@@ -7749,6 +8837,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Epuraea Nitidulidae Meligethinae Sap beetle
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nitidulidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/nitidulidae>)
 - Web link status: redirect_mismatch
@@ -7771,6 +8860,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Featherwing beetles
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-ptiliidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-ptiliidae>)
 - Web link status: redirect_mismatch
@@ -7796,6 +8886,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: scarabs scarab beetles Aphodius
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-scarabaeidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/keys-for-the-identification-of-british-scarabaeidae>)
 - Web link status: redirect_mismatch
@@ -7823,6 +8914,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: Euaesthetinae Habrocerinae Habrocerus capillaricornis Micropeplinae Micropeplus Omaliinae
 - Web link: [https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/staphylinidae](<https://sites.google.com/site/mikesinsectkeys/Home/keys-to-coleoptera/staphylinidae>)
 - Web link status: redirect_mismatch
@@ -7843,6 +8935,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/know-your-chats](<https://www.bto.org/develop-your-skills/bird-identification/videos/know-your-chats>)
 - Web link status: 200
@@ -7859,6 +8952,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Gardens and parks
 - Keywords: video, film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/know-your-thrushes-song-and-mistle](<https://www.bto.org/develop-your-skills/bird-identification/videos/know-your-thrushes-song-and-mistle>)
 - Web link status: 200
@@ -7875,6 +8971,7 @@
 - Author(s): Brown et al.
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: fold-out, fold out, FSC, field studies council, invertebrates
 - Web link: [https://www.field-studies-council.org/shop/publications/ladybird-larvae-guide/](<https://www.field-studies-council.org/shop/publications/ladybird-larvae-guide/>)
 - Web link status: 200
@@ -7892,6 +8989,7 @@
 - Author(s): Helen E Roy, Peter MJ Brown, Richard F Comont, Remy L Poland, John J Sloggett, Sophie Allington, Chris Shields
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: coleoptera
 - Web link: [https://www.nhbs.com/ladybirds-book-2](<https://www.nhbs.com/ladybirds-book-2>)
 - Web link status: 403
@@ -7907,6 +9005,7 @@
 - Author(s): Roy, Brown, Frost & Poland
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: BRC Biological Records Centre FSC Field Studies Council CEH
 - Web link: [https://www.field-studies-council.org/shop/publications/ladybirds-atlas/](<https://www.field-studies-council.org/shop/publications/ladybirds-atlas/>)
 - Web link status: 200
@@ -7922,6 +9021,7 @@
 - Author(s): Farley-Brown & Roberts
 - Free: No
 - Available as: Publication
+- Tags: Mammals
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/land-mammals-guide/](<https://www.field-studies-council.org/shop/publications/land-mammals-guide/>)
 - Web link status: 200
@@ -7937,6 +9037,7 @@
 - Author(s): Cameron and Riley
 - Free: No
 - Available as: Publication
+- Tags: Molluscs
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/land-snails-aidgap/](<https://www.field-studies-council.org/shop/publications/land-snails-aidgap/>)
 - Web link status: 200
@@ -7954,6 +9055,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Gardens and parks
 - Web link: [https://www.plantlife.org.uk/download_file/force/1396/311/](<https://www.plantlife.org.uk/download_file/force/1396/311/>)
 - Web link status: 404
 - Web link state: broken
@@ -7974,6 +9079,10 @@
 - Author(s): Natural Apptitude Ltd.
 - Free: Yes
 - Available as: App
+- Tags:
+  - Moths
+  - Flowering plants
+  - Gardens and parks
 - Web link: [https://play.google.com/store/apps/details?id=uk.ac.bris.ilrt.leafwatch&hl=en_GB](<https://play.google.com/store/apps/details?id=uk.ac.bris.ilrt.leafwatch&hl=en_GB>)
 - Additional web link: [https://apps.apple.com/gb/app/conker-tree-science-leaf-watch/id445371129](<https://apps.apple.com/gb/app/conker-tree-science-leaf-watch/id445371129>)
 - Web link status: 404
@@ -7990,6 +9099,7 @@
 - Author(s): Lepidoptera Dissection Group
 - Free: Yes
 - Available as: Online
+- Tags: Moths
 - Keywords: moth, moths
 - Web link: [http://123-reg-suspended.co.uk/](<http://123-reg-suspended.co.uk/>)
 - Web link status: protocol_error
@@ -8009,6 +9119,7 @@
 - Author(s): Pierre Oger
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: araneae
 - Web link: [https://arachno.piwigo.com/](<https://arachno.piwigo.com/>)
 - Web link status: 489
@@ -8024,6 +9135,7 @@
 - Author(s): Pierre Oger
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: araneae
 - Web link: [https://arachno.piwigo.com/](<https://arachno.piwigo.com/>)
 - Web link status: 489
@@ -8042,6 +9154,9 @@
 - Author(s): Poulain, Michel, Marianne Meyer et Jean Bozonnet
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fungi
+  - Woodland
 - Keywords: slime moulds slimemoulds
 - Web link: [https://www.summerfieldbooks.com/les-myxomyc%C3%A8tes~3341](<https://www.summerfieldbooks.com/les-myxomyc%C3%A8tes~3341>)
 - Web link status: 404
@@ -8064,6 +9179,9 @@
 - Author(s): Poulain, Michel, Marianne Meyer et Jean Bozonnet
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fungi
+  - Woodland
 - Keywords: slime moulds slimemoulds
 - Web link: [https://www.summerfieldbooks.com/les-myxomyc%C3%A8tes~3341](<https://www.summerfieldbooks.com/les-myxomyc%C3%A8tes~3341>)
 - Web link status: 404
@@ -8085,6 +9203,10 @@
 - Available as:
   - Online
   - App
+- Tags:
+  - Lichens
+  - Fungi
+  - Woodland
 - Web link: [https://www.apis.ac.uk/lichen-app/main](<https://www.apis.ac.uk/lichen-app/main>)
 - Web link status: 404
 - Web link state: broken
@@ -8103,6 +9225,10 @@
 - Author(s): Dobson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Heathland and moorland
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/lichens-of-heaths-and-moors-guide/](<https://www.field-studies-council.org/shop/publications/lichens-of-heaths-and-moors-guide/>)
 - Web link status: 200
@@ -8121,6 +9247,10 @@
 - Author(s): Wolseley, James & Alexander
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Hedgerows and scrub
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/lichens-on-twigs-guide/](<https://www.field-studies-council.org/shop/publications/lichens-on-twigs-guide/>)
 - Web link status: 200
@@ -8143,6 +9273,10 @@
 - Author(s): Pat Wolseley; Diccon Alexander; Peter James; Anne Hume; Harry Taylor
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Lichens
+  - Fungi
+  - Hedgerows and scrub
 - Web link: [https://doi.org/10.5519/homkz3ty](<https://doi.org/10.5519/homkz3ty>)
 - Web link status: 403
 - Web link state: unverified
@@ -8156,6 +9290,7 @@
 - Author(s): Ashley Wood
 - Free: Yes
 - Available as: Online
+- Tags: True bugs
 - Web link: [http://www.britishbugs.org.uk/heteroptera/idcards/life_stages.html](<http://www.britishbugs.org.uk/heteroptera/idcards/life_stages.html>)
 - Web link status: 200
 - Web link state: ok
@@ -8170,6 +9305,7 @@
 - Author(s): Mike Hackston
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Keywords: British species Food Plants
 - Web link: [https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MWQ2ZGE4NWIyNThlYTM5ZA](<https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnxtaWtlc2luc2VjdGtleXN8Z3g6MWQ2ZGE4NWIyNThlYTM5ZA>)
 - Web link status: 200
@@ -8187,6 +9323,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Coastal and estuarine
+  - Marine
 - Keywords: FSC Field Studies (1971), 3, 455-480
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -8202,6 +9342,10 @@
 - Author(s): Ingle & Christiansen
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/lobsters-mud-shrimps-and-anomuran-crabs/](<https://www.field-studies-council.org/shop/publications/lobsters-mud-shrimps-and-anomuran-crabs/>)
 - Web link status: redirect_mismatch
@@ -8222,6 +9366,9 @@
 - Author(s): Wil j. Heeney; Katy Potts; Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: Longhorn beetles ‎Cerambycidae
 - Web link: [https://www.field-studies-council.org/shop/publications/longhorn-beetles-guide/](<https://www.field-studies-council.org/shop/publications/longhorn-beetles-guide/>)
 - Web link status: 200
@@ -8237,6 +9384,12 @@
 - Author(s): C J Dixon
 - Free: No
 - Available as: App
+- Tags:
+  - Ferns
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Grassland
 - Keywords: Flora, key, identification, vascular plants, flowering plants, trees, flowers, multiaccess
 - Web link: [http://www.makaques.com/](<http://www.makaques.com/>)
 - Additional web link: [https://play.google.com/store/apps/details?id=com.makaques.makaques](<https://play.google.com/store/apps/details?id=com.makaques.makaques>)
@@ -8255,6 +9408,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring, winter
 - Web link: [https://www.plantlife.org.uk/download_file/force/1245/311/](<https://www.plantlife.org.uk/download_file/force/1245/311/>)
 - Web link status: 404
@@ -8273,6 +9427,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring, winter
 - Web link: [https://www.plantlife.org.uk/download_file/force/1245/311/](<https://www.plantlife.org.uk/download_file/force/1245/311/>)
 - Web link status: 404
@@ -8289,6 +9444,10 @@
 - Author(s): Huys et al
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/harpacticoid-copepods-1/](<https://www.field-studies-council.org/shop/publications/harpacticoid-copepods-1/>)
 - Web link status: 200
@@ -8304,6 +9463,9 @@
 - Author(s): Angel
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/marine-planktonic-ostracods/](<https://www.field-studies-council.org/shop/publications/marine-planktonic-ostracods/>)
 - Web link status: 200
@@ -8319,6 +9481,9 @@
 - Author(s): BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Ferns
+  - Fen, marsh and bog
 - Web link: [https://www.youtube.com/watch?v=bYwNalYALUY](<https://www.youtube.com/watch?v=bYwNalYALUY>)
 - Web link status: 200
 - Web link state: ok
@@ -8335,6 +9500,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1244/311/](<https://www.plantlife.org.uk/download_file/force/1244/311/>)
 - Web link status: 404
@@ -8353,6 +9519,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1244/311/](<https://www.plantlife.org.uk/download_file/force/1244/311/>)
 - Web link status: 404
@@ -8371,6 +9538,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: beach strandings Cnidaria Scyphozoa Hydrozoa
 - Web link: [https://www.mcsuk.org/downloads/wildlife/Jellyfishguide.pdf](<https://www.mcsuk.org/downloads/wildlife/Jellyfishguide.pdf>)
 - Web link status: 404
@@ -8387,6 +9557,10 @@
 - Author(s): Boardman & Daniels
 - Free: No
 - Available as: Publication
+- Tags:
+  - General
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/meres-and-mosses/](<https://www.field-studies-council.org/shop/publications/meres-and-mosses/>)
 - Web link status: 200
@@ -8405,6 +9579,10 @@
 - Author(s): Jones & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/moorland-plants-guide/](<https://www.field-studies-council.org/shop/publications/moorland-plants-guide/>)
 - Web link status: 404
@@ -8420,6 +9598,11 @@
 - Author(s): Moors for the Future, Natural Apptitude Ltd
 - Free: Yes
 - Available as: App
+- Tags:
+  - Lichens
+  - Mosses and liverworts
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Web link: [https://www.moorsforthefuture.org.uk/our-work/our-projects/moorlife/moorapps/moorapps](<https://www.moorsforthefuture.org.uk/our-work/our-projects/moorlife/moorapps/moorapps>)
 - Additional web link: [https://apps.apple.com/us/app/moormoss/id965179918](<https://apps.apple.com/us/app/moormoss/id965179918>)
 - Web link status: 403
@@ -8437,6 +9620,11 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Mosses and liverworts
+  - Flowering plants
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Web link: [https://www.moorsforthefuture.org.uk/__data/assets/pdf_file/0008/1459547/MoorPlants.pdf](<https://www.moorsforthefuture.org.uk/__data/assets/pdf_file/0008/1459547/MoorPlants.pdf>)
 - Web link status: 403
 - Web link state: unverified
@@ -8455,6 +9643,12 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Birds
+  - Mammals
+  - Reptiles
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Web link: [https://www.moorsforthefuture.org.uk/our-resources/file-preview?id=1421604](<https://www.moorsforthefuture.org.uk/our-resources/file-preview?id=1421604>)
 - Web link status: 403
 - Web link state: unverified
@@ -8471,6 +9665,10 @@
 - Author(s): Atherton, Bosanquet , & Lawley
 - Free: No
 - Available as: Publication
+- Tags:
+  - Mosses and liverworts
+  - Woodland
+  - Fen, marsh and bog
 - Web link: [http://rbg-web2.rbge.org.uk/bbs/Activities/Field_Guide_order.htm](<http://rbg-web2.rbge.org.uk/bbs/Activities/Field_Guide_order.htm>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -8490,6 +9688,9 @@
 - Author(s): Nature Guides Ltd
 - Free: No
 - Available as: App
+- Tags:
+  - Butterflies
+  - Moths
 - Keywords: caterpillar
 - Web link: [https://apps.apple.com/gb/app/moths-butterflies-britain/id401118010](<https://apps.apple.com/gb/app/moths-butterflies-britain/id401118010>)
 - Web link status: 404
@@ -8508,6 +9709,7 @@
 - Author(s): Leif Karlsson
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Comment Body: The link for this site is not working (at November 2017) and I can't find a replacement link anywhere.
 - Web link: [https://www.000webhost.com/migrate?static=true](<https://www.000webhost.com/migrate?static=true>)
 - Web link status: 403
@@ -8523,6 +9725,9 @@
 - Author(s): Bruce Ing
 - Free: No
 - Available as: Publication
+- Tags:
+  - Fungi
+  - Woodland
 - Keywords: slime moulds slimemoulds
 - Web link: [https://www.summerfieldbooks.com/myxomycetes-of-britain-and-ireland:-an-identification-handbook~504](<https://www.summerfieldbooks.com/myxomycetes-of-britain-and-ireland:-an-identification-handbook~504>)
 - Web link status: 404
@@ -8544,6 +9749,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Spiders and harvestmen
 - Keywords: false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://repository.naturalis.nl/document/94041](<https://repository.naturalis.nl/document/94041>)
 - Web link status: 200
@@ -8562,6 +9768,12 @@
 - Author(s): Clive Stace
 - Free: No
 - Available as: Publication
+- Tags:
+  - Ferns
+  - Conifers
+  - Flowering plants
+  - Grassland
+  - Heathland and moorland
 - Keywords: Botany, keys, identification, comprehensive
 - Web link: [https://www.summerfieldbooks.com/new-flora-of-the-british-isles-4th-edition~6595](<https://www.summerfieldbooks.com/new-flora-of-the-british-isles-4th-edition~6595>)
 - Web link status: 404
@@ -8581,6 +9793,12 @@
 - Author(s): Ian Wallace
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Crustaceans
+  - Worms
+  - Other invertebrates
+  - Coastal and estuarine
+  - Marine
 - Keywords: shore seaweeds, bryozoans, barnacles, Liverpool seashore Crabs and mobile Crustacea, Barnacles, Tube worms, Oysters, Hydroids and Bryozoa, Sponges, Urchins, Brittle Starfish, seaweeds, eggs aegg capsules, Sea Squirts Sea Slugs borers
 - Web link: [http://www.record-lrc.co.uk/Downloads/Other%20than%20shells%20identification%20version%20Feb%202012_2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Other%20than%20shells%20identification%20version%20Feb%202012_2%5B18042012%5D.pdf>)
 - Additional web link: [http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf](<http://www.record-lrc.co.uk/Downloads/Complete%20Beach%20Guide%20March%202012%20compressed2%5B18042012%5D.pdf>)
@@ -8599,6 +9817,9 @@
 - Author(s): Cornelius
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/thecate-hydroids-and-their-medusae-1/](<https://www.field-studies-council.org/shop/publications/thecate-hydroids-and-their-medusae-1/>)
 - Web link status: 200
@@ -8614,6 +9835,9 @@
 - Author(s): Cornelius
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/thecate-hydroids-and-their-medusae-2/](<https://www.field-studies-council.org/shop/publications/thecate-hydroids-and-their-medusae-2/>)
 - Web link status: 200
@@ -8629,6 +9853,7 @@
 - Author(s): Trevor and Dilys Pendleton
 - Free: Yes
 - Available as: Online
+- Tags: True bugs
 - Keywords: hemiptera
 - Web link: [http://www.eakringbirds.com/eakringbirds2/insectsshieldbugs.htm](<http://www.eakringbirds.com/eakringbirds2/insectsshieldbugs.htm>)
 - Web link status: 200
@@ -8644,6 +9869,7 @@
 - Author(s): Plantlife
 - Free: Yes
 - Available as: PDF
+- Tags: Fungi
 - Keywords: mushroooms, toadstools, fungus, seasons, seasonal, autumn, toadstools
 - Web link: [https://www.plantlife.org.uk/download_file/force/1243/311/](<https://www.plantlife.org.uk/download_file/force/1243/311/>)
 - Web link status: 404
@@ -8660,6 +9886,7 @@
 - Author(s): Plantlife
 - Free: Yes
 - Available as: PDF
+- Tags: Fungi
 - Keywords: mushroooms, toadstools, fungus, seasons, seasonal, autumn, toadstools
 - Web link: [https://www.plantlife.org.uk/download_file/force/1243/311/](<https://www.plantlife.org.uk/download_file/force/1243/311/>)
 - Web link status: 404
@@ -8676,6 +9903,10 @@
 - Author(s): surfbirds.com
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
+  - Heathland and moorland
 - Web link: [http://www.surfbirds.com/ukbirdid.html](<http://www.surfbirds.com/ukbirdid.html>)
 - Web link status: 403
 - Web link state: unverified
@@ -8690,6 +9921,7 @@
 - Author(s): Mark van Veen
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Keywords: beefly beeflies
 - Web link: [http://home.hccnet.nl/mp.van.veen/bombyliidae/index.html](<http://home.hccnet.nl/mp.van.veen/bombyliidae/index.html>)
 - Web link status: 404
@@ -8707,6 +9939,10 @@
 - Author(s): Pier Luigi Nimis, Pat Wolseley & Stefano Martellos
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Lichens
+  - Fungi
+  - Woodland
 - Web link: [http://dbiodbs.univ.trieste.it/carso/chiavi_pub21?sc=351](<http://dbiodbs.univ.trieste.it/carso/chiavi_pub21?sc=351>)
 - Web link status: 504
 - Web link state: unverified
@@ -8726,6 +9962,10 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Worms
+  - Grassland
+  - Gardens and parks
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Additional web link: [https://www.earthwormsoc.org.uk/OPALkey](<https://www.earthwormsoc.org.uk/OPALkey>)
 - Web link status: 200
@@ -8744,6 +9984,9 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Flowering plants
+  - Woodland
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Web link status: 200
 - Web link state: ok
@@ -8758,6 +10001,7 @@
 - Author(s): Gordon Spears
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Web link: [https://sites.google.com/site/opilionesuk/](<https://sites.google.com/site/opilionesuk/>)
 - Web link status: 200
 - Web link state: ok
@@ -8772,6 +10016,7 @@
 - Author(s): Wikia
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://opiliones.fandom.com/wiki/Special:Images](<https://opiliones.fandom.com/wiki/Special:Images>)
 - Web link status: 403
@@ -8786,6 +10031,10 @@
 - Author(s): Isoperla
 - Free: No
 - Available as: App
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Fen, marsh and bog
 - Web link: [https://apps.apple.com/gb/app/orchid-id-british-orchids/id436218888](<https://apps.apple.com/gb/app/orchid-id-british-orchids/id436218888>)
 - Web link status: 404
 - Web link state: broken
@@ -8807,6 +10056,7 @@
 - Author(s): Trevor and Dilys Pendleton
 - Free: Yes
 - Available as: Online
+- Tags: Moths
 - Web link: [http://www.eakringbirds.com/eakringbirds4/quakermothid.htm](<http://www.eakringbirds.com/eakringbirds4/quakermothid.htm>)
 - Web link status: 200
 - Web link state: ok
@@ -8821,6 +10071,9 @@
 - Author(s): The Wild Outside
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Amphibians
+  - Freshwater
 - Keywords: amphibians
 - Web link: [https://www.domainmarket.com/buynow/thewildoutside.com](<https://www.domainmarket.com/buynow/thewildoutside.com>)
 - Web link status: 403
@@ -8841,6 +10094,7 @@
 - Author(s): Thomas & Shields
 - Free: No
 - Available as: Publication
+- Tags: Birds
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/owls-and-owl-pellets-guide/](<https://www.field-studies-council.org/shop/publications/owls-and-owl-pellets-guide/>)
 - Web link status: 200
@@ -8856,6 +10110,10 @@
 - Author(s): Ruth Ripley and Camilla Lambrick
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Grassland
 - Keywords: poaceae gramineae grasses fsc identikit
 - Web link: [http://portal.stats.ox.ac.uk/userdata/ruth/tombiovis-1.3.2ruths/grasses.html](<http://portal.stats.ox.ac.uk/userdata/ruth/tombiovis-1.3.2ruths/grasses.html>)
 - Web link status: 200
@@ -8872,6 +10130,10 @@
 - Author(s): Ruth Ripley and Camilla Lambrick
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Fen, marsh and bog
 - Keywords: Cyperaceae sedges fsc identikit
 - Web link: [http://portal.stats.ox.ac.uk/userdata/ruth/tombiovis-1.3.2ruths/sedges.html](<http://portal.stats.ox.ac.uk/userdata/ruth/tombiovis-1.3.2ruths/sedges.html>)
 - Web link status: 200
@@ -8888,6 +10150,7 @@
 - Author(s): Silphidae recording Scheme
 - Free: Yes
 - Available as: PDF
+- Tags: Beetles
 - Keywords: carrion
 - Web link: [http://www.coleoptera.org.uk/sites/www.coleoptera.org.uk/files/Silphidae%20Key_2019%20version.pdf](<http://www.coleoptera.org.uk/sites/www.coleoptera.org.uk/files/Silphidae%20Key_2019%20version.pdf>)
 - Additional web link: [http://www.coleoptera.org.uk/silphidae/home](<http://www.coleoptera.org.uk/silphidae/home>)
@@ -8909,6 +10172,11 @@
 - Author(s): Wallace, Duffell & Harper
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Grassland
+  - Fen, marsh and bog
 - Keywords: botany
 - Web link: [https://www.field-studies-council.org/shop/publications/phase-1-survey-guide-grassland-and-marsh/](<https://www.field-studies-council.org/shop/publications/phase-1-survey-guide-grassland-and-marsh/>)
 - Web link status: 200
@@ -8924,6 +10192,10 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: diptera flies snails
 - Web link: [https://www.flickr.com/photos/63075200@N07/collections/72157679787840986/](<https://www.flickr.com/photos/63075200@N07/collections/72157679787840986/>)
 - Web link status: 200
@@ -8941,6 +10213,9 @@
 - Author(s): Adrian Chalkley
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: aquatic freshwater ponds rivers streams coleoptera
 - Web link: [https://sns.org.uk/files/Downloads/Dytiscus%20key%203.pdf](<https://sns.org.uk/files/Downloads/Dytiscus%20key%203.pdf>)
 - Web link status: 404
@@ -8957,6 +10232,9 @@
 - Author(s): Adrian Chalkley
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - True bugs
+  - Freshwater
 - Keywords: aquatic freshwater ponds rivers streams hemiptera heteroptera
 - Comment Body: What an excellent couple of guides from Adrian Chalkey. Looking forward to yet more - well done to all
 - Web link: [https://www.fscbiodiversity.uk/photokeysand%20paddling.html](<https://www.fscbiodiversity.uk/photokeysand%20paddling.html>)
@@ -8973,6 +10251,7 @@
 - Author(s): Fritz Geller-Grimm
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Keywords: robberflies robberfly
 - Web link: [https://www.robberflies.info/keyger/htmle/vorwort.html](<https://www.robberflies.info/keyger/htmle/vorwort.html>)
 - Web link status: 200
@@ -8988,6 +10267,9 @@
 - Author(s): Macadam & Bennett
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: fsc aidgap
 - Web link: [https://www.field-studies-council.org/shop/publications/mayflies-aidgap/](<https://www.field-studies-council.org/shop/publications/mayflies-aidgap/>)
 - Web link status: 200
@@ -9006,6 +10288,12 @@
   - Online
   - PDF
   - Publication
+- Tags:
+  - Ferns
+  - Conifers
+  - Flowering plants
+  - Hedgerows and scrub
+  - Grassland
 - Keywords: BSBI difficult vascular plants
 - Web link: [https://bsbi.org/](<https://bsbi.org/>)
 - Web link status: 200
@@ -9023,6 +10311,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Conifers
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: BSBI difficult vascular plants
 - Web link: [https://bsbi.org/download/2265](<https://bsbi.org/download/2265>)
 - Web link status: 404
@@ -9041,6 +10333,10 @@
 - Author(s): Plantlife
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Fungi
+  - Flowering plants
+  - Woodland
 - Keywords: flowers, mushrooms, toadstools, fungus
 - Web link: [https://www.plantlife.org.uk/uk/discover-wild-plants-nature/plant-fungi-species](<https://www.plantlife.org.uk/uk/discover-wild-plants-nature/plant-fungi-species>)
 - Web link status: 200
@@ -9057,6 +10353,7 @@
 - Author(s): Wilson, M., Stewart, A., Biederman, R., Nickel, H., Niedringhaus, R.
 - Free: No
 - Available as: Publication
+- Tags: True bugs
 - Keywords: Fulgoromorpha Cicadellidae bugs hemiptera
 - Web link: [https://www.pemberleybooks.com/product/the-planthoppers-and-leafhoppers-of-britain-and-ireland-identification-keys-to-all-families-and-genera-and-all-british-and-irish-species-not-recorded-from-germany/23335/](<https://www.pemberleybooks.com/product/the-planthoppers-and-leafhoppers-of-britain-and-ireland-identification-keys-to-all-families-and-genera-and-all-british-and-irish-species-not-recorded-from-germany/23335/>)
 - Web link status: 200
@@ -9075,6 +10372,9 @@
 - Author(s): Edmondson & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Coastal and estuarine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/sand-dune-guide/](<https://www.field-studies-council.org/shop/publications/sand-dune-guide/>)
 - Web link status: 404
@@ -9096,6 +10396,9 @@
 - Available as:
   - Online
   - App
+- Tags:
+  - Flowering plants
+  - Freshwater
 - Web link: [https://www.planttracker.org.uk/](<https://www.planttracker.org.uk/>)
 - Web link status: 403
 - Web link state: unverified
@@ -9115,6 +10418,10 @@
 - Author(s): Farley & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Grassland
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/playing-field-plants-guide/](<https://www.field-studies-council.org/shop/publications/playing-field-plants-guide/>)
 - Web link status: 200
@@ -9130,6 +10437,7 @@
 - Author(s): Richard Lewington
 - Free: No
 - Available as: Publication
+- Tags: Butterflies
 - Keywords: BWP Briitish Wildlife Publishing Lepidoptera
 - Web link: [https://www.britishwildlife.com/shop/?bookid=33](<https://www.britishwildlife.com/shop/?bookid=33>)
 - Web link status: 200
@@ -9145,6 +10453,10 @@
 - Author(s): George & Hartmann-Schröder
 - Free: No
 - Available as: Publication
+- Tags:
+  - Worms
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/polychaetes-british-amphinomida-spintherida-and-eunicida/](<https://www.field-studies-council.org/shop/publications/polychaetes-british-amphinomida-spintherida-and-eunicida/>)
 - Web link status: 404
@@ -9161,6 +10473,10 @@
 - Author(s): Westheide
 - Free: No
 - Available as: Publication
+- Tags:
+  - Worms
+  - Coastal and estuarine
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/polychaetes-interstitial-families/](<https://www.field-studies-council.org/shop/publications/polychaetes-interstitial-families/>)
 - Web link status: 200
@@ -9176,6 +10492,9 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Arable and horticulture
 - Web link: [https://www.youtube.com/watch?v=Dg75zA2dH10&feature=youtu.be](<https://www.youtube.com/watch?v=Dg75zA2dH10&feature=youtu.be>)
 - Web link status: 200
 - Web link state: ok
@@ -9195,6 +10514,10 @@
 - Author(s): Nigel Jones and Ian Cheeseborough
 - Free: No
 - Available as: Publication
+- Tags:
+  - Bees, wasps and ants
+  - Woodland
+  - Heathland and moorland
 - Keywords: Aculeate hymenoptera, distribution maps, Shropshire, Invertebrate Challenge, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/shropshire-bees-wasps-ants/](<https://www.field-studies-council.org/shop/publications/shropshire-bees-wasps-ants/>)
 - Web link status: 404
@@ -9216,6 +10539,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: Ptychoptera true flies
 - Web link: [http://nora.nerc.ac.uk/7509/1/Ptychopterid_Craneflies.pdf](<http://nora.nerc.ac.uk/7509/1/Ptychopterid_Craneflies.pdf>)
 - Web link status: 200
@@ -9237,6 +10564,7 @@
 - Author(s): Pete Boardman
 - Free: No
 - Available as: Publication
+- Tags: True bugs
 - Keywords: Distribution maps, invertebrate challenge, FSC, Shropshire
 - Web link: [https://www.field-studies-council.org/shop/publications/shieldbugs-shieldbugs/](<https://www.field-studies-council.org/shop/publications/shieldbugs-shieldbugs/>)
 - Web link status: 200
@@ -9252,6 +10580,7 @@
 - Author(s): Liam Andrews
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://www.facebook.com/groups/479900348856287/](<https://www.facebook.com/groups/479900348856287/>)
 - Web link status: redirect_mismatch
@@ -9268,6 +10597,7 @@
 - Author(s): Gerald Legg, Richard Evan Jones
 - Free: No
 - Available as: Publication
+- Tags: Spiders and harvestmen
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 
 ## pseudoscorpions-europe.html
@@ -9278,6 +10608,7 @@
 - Author(s): Jørgen Lissner
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: photographs Pseudoscorpionida Pseudoscorpiones Chelonethida false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://jorgenlissner.dk/pseudoscorpions.aspx](<https://jorgenlissner.dk/pseudoscorpions.aspx>)
 - Web link status: 403
@@ -9293,6 +10624,7 @@
 - Author(s): Western Australian Museum
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: false scorpions pseudoscorpiones pseudoscorpion pseudoscorpions
 - Web link: [https://museum.wa.gov.au/catalogues/pseudoscorpions](<https://museum.wa.gov.au/catalogues/pseudoscorpions>)
 - Web link status: 200
@@ -9308,6 +10640,7 @@
 - Author(s): New
 - Free: No
 - Available as: Publication
+- Tags: Other invertebrates
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/psocoptera/](<https://www.field-studies-council.org/shop/publications/psocoptera/>)
 - Web link status: 404
@@ -9326,6 +10659,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: hymenoptera aculeates
 - Web link: [https://s3.eu-west-2.amazonaws.com/richard-becker-photography/AntquickIDchart_V1.pdf](<https://s3.eu-west-2.amazonaws.com/richard-becker-photography/AntquickIDchart_V1.pdf>)
 - Web link status: 200
@@ -9341,6 +10675,9 @@
 - Author(s): Stephen Docker
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: Birds Charadriiformes Docker Shore Waders
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Web link status: 200
@@ -9356,6 +10693,10 @@
 - Author(s): Roberts, Froglife & Ovenden
 - Free: No
 - Available as: Publication
+- Tags:
+  - Reptiles
+  - Amphibians
+  - Freshwater
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/reptiles-and-amphibians-guide/](<https://www.field-studies-council.org/shop/publications/reptiles-and-amphibians-guide/>)
 - Web link status: 200
@@ -9373,6 +10714,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: res handbooks out of print dragonflies damselflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part10.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part10.pdf>)
 - Web link status: 404
@@ -9394,6 +10739,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Other invertebrates
 - Keywords: res handbooks out of print thrips
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part11.pdf>)
 - Web link status: 404
@@ -9415,6 +10761,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: caddisflies res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part14a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part14a.pdf>)
 - Web link status: 404
@@ -9436,6 +10785,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Other invertebrates
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part16.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part16.pdf>)
 - Web link status: 404
@@ -9457,6 +10807,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Other invertebrates
 - Keywords: res handbooks out of print silverfish bristletails
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part02.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part02.pdf>)
 - Web link status: 404
@@ -9478,6 +10829,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Grasshoppers and crickets
+  - Grassland
 - Keywords: res handbooks out of print grasshoppers earwigs
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part05.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part05.pdf>)
 - Web link status: 404
@@ -9499,6 +10853,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: res handbooks out of print stoneflies stonefly
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part06.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part06.pdf>)
 - Web link status: 404
@@ -9520,6 +10877,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Other invertebrates
 - Keywords: booklice barklice barkflies res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol01_Part07.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol01_Part07.pdf>)
 - Web link status: 404
@@ -9541,6 +10899,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: res handbooks out of print Mayflies Dayflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part09.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part09.pdf>)
 - Web link status: 404
@@ -9562,6 +10923,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Other invertebrates
 - Keywords: scorpionflies alderflies lacewings res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol01_Part12+13.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol01_Part12+13.pdf>)
 - Web link status: 404
@@ -9583,6 +10945,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part01.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part01.pdf>)
 - Web link status: 404
@@ -9604,6 +10967,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_MainText.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_MainText.pdf>)
 - Web link status: 404
@@ -9625,6 +10989,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Freshwater
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_FigsIndex.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part14_FigsIndex.pdf>)
 - Web link status: 404
@@ -9646,6 +11013,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: big-headed flies big headed flies res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part02c.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part02c.pdf>)
 - Web link status: 404
@@ -9667,6 +11035,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print thick-headed flies thick headed flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part03a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part03a.pdf>)
 - Web link status: 404
@@ -9688,6 +11057,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_1_Tachinidae.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_1_Tachinidae.pdf>)
 - Web link status: 404
@@ -9709,6 +11079,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print blow flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_2_Calliphoridae.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part04a_2_Calliphoridae.pdf>)
 - Web link status: 404
@@ -9730,6 +11101,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print house flies stable flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol10_Part04b.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol10_Part04b.pdf>)
 - Web link status: 404
@@ -9751,6 +11123,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print picture winged flies picture-winged flies fruit flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part05a_White.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part05a_White.pdf>)
 - Web link status: 404
@@ -9772,6 +11145,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print blood-feeding flies parasitic flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol10_Part07_Hutson.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol10_Part07_Hutson.pdf>)
 - Web link status: 404
@@ -9793,6 +11167,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: True bugs
 - Keywords: Homoptera cicadas leafhoppers treehoppers spittlebugs res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol02_Part02a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol02_Part02a.pdf>)
 - Web link status: 404
@@ -9814,6 +11189,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - True bugs
+  - Grassland
 - Keywords: res handbooks out of print leafhoppers
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol02_Part02b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol02_Part02b.pdf>)
 - Web link status: 404
@@ -9835,6 +11213,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: True bugs
 - Keywords: res handbooks out of print leafhoppers
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol02_Part02c.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol02_Part02c.pdf>)
 - Web link status: 404
@@ -9856,6 +11235,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: True bugs
 - Keywords: res handbooks out of print Planthoppers
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol02_Part03.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol02_Part03.pdf>)
 - Web link status: 404
@@ -9874,6 +11254,7 @@
 - Description: For a number of years there has been no single and comprehensive work available for the identification of the aphid species occurring in the British Isles. The books of Buckton and Theobald, for many years the standard reference works on the British fauna, are now of mainly historical interest, and their use leads only to frustration because of the great advances made in the study of aphid systematics and nomenclature over the last 45 years, mainly as a result of improved techniques for the handling of aphids as subjects for microscopy. The treatment now offered is intended as the first part of a handbook for the determination of the British aphid fauna by means of dichotomous keys illustrated by black and white figures.
 - Author(s): H. L. G. Stroyan
 - Free: No
+- Tags: True bugs
 - Keywords: res handbooks out of print aphids
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol02_Part04a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol02_Part04a.pdf>)
 - Web link status: 404
@@ -9895,6 +11276,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: True bugs
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol02_Part05a.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%204/Vol02_Part05a.pdf>)
 - Web link status: 404
@@ -9916,6 +11298,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print beetles families key
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol04_Part01.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol04_Part01.pdf>)
 - Web link status: 404
@@ -9937,6 +11320,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Clown Beetles Hister Beetles res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol04_Part10.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol04_Part10.pdf>)
 - Web link status: 404
@@ -9958,6 +11342,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print ground beetles tiger
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol04_Part02.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol04_Part02.pdf>)
 - Web link status: 404
@@ -9979,6 +11364,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Fen, marsh and bog
+  - Freshwater
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol04_Part03.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol04_Part03.pdf>)
 - Web link status: 404
@@ -10000,6 +11389,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print rove beetles
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol04_Part08a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol04_Part08a.pdf>)
 - Web link status: 404
@@ -10021,6 +11411,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: Pselaphina rove beetles res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol04_Part09.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol04_Part09.pdf>)
 - Web link status: 404
@@ -10042,6 +11433,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part10.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part10.pdf>)
 - Web link status: 404
@@ -10063,6 +11455,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part11.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part11.pdf>)
 - Web link status: 404
@@ -10084,6 +11477,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part11_ed1.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part11_ed1.pdf>)
 - Web link status: 404
@@ -10105,6 +11499,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part12.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part12.pdf>)
 - Web link status: 404
@@ -10126,6 +11523,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: res handbooks out of print bark beetles
 - Web link: [https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part15.pdf](<https://www.royensoc.co.uk/wp-content/uploads/2021/12/Vol05_Part15.pdf>)
 - Web link status: 200
@@ -10143,6 +11543,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: res handbooks out of print jewel beetles metallic wood-boring beetles
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part01b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part01b.pdf>)
 - Web link status: 404
@@ -10164,6 +11567,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Freshwater
 - Keywords: res handbooks out of print water beetles
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part02c.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part02c.pdf>)
 - Web link status: 404
@@ -10185,6 +11591,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part03_MainText.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part03_MainText.pdf>)
 - Web link status: 404
@@ -10206,6 +11613,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print Rhizophagid beetles
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part05a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part05a.pdf>)
 - Web link status: 404
@@ -10227,6 +11635,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print shining flower beetles
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part05b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part05b.pdf>)
 - Web link status: 404
@@ -10248,6 +11657,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: ladybirds cryptic slime mold beetles res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part07.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part07.pdf>)
 - Web link status: 404
@@ -10269,6 +11679,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol05_Part09.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol05_Part09.pdf>)
 - Web link status: 404
@@ -10290,6 +11701,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print ants bees wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part01_ed2.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part01_ed2.pdf>)
 - Web link status: 404
@@ -10311,6 +11723,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Bees, wasps and ants
+  - Woodland
 - Keywords: res handbooks out of print sawflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part02a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part02a.pdf>)
 - Web link status: 404
@@ -10332,6 +11747,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print sawflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol06_Part02b.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol06_Part02b.pdf>)
 - Web link status: 404
@@ -10353,6 +11769,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print sawflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part02c.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part02c.pdf>)
 - Web link status: 404
@@ -10374,6 +11791,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part03a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part03a.pdf>)
 - Web link status: 404
@@ -10395,6 +11813,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: scoliid wasps digger wasps mud daubers thread-waisted wasps res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part03b_Richards.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part03b_Richards.pdf>)
 - Web link status: 404
@@ -10416,6 +11835,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print ants
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part03c.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part03c.pdf>)
 - Web link status: 404
@@ -10437,6 +11857,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print spider-hunting wasps spider hunting wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part04.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part04.pdf>)
 - Web link status: 404
@@ -10458,6 +11879,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol06_Part05.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol06_Part05.pdf>)
 - Web link status: 404
@@ -10479,6 +11901,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol07_Part01.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol07_Part01.pdf>)
 - Web link status: 404
@@ -10500,6 +11923,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol07_Part11.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol07_Part11.pdf>)
 - Web link status: 404
@@ -10521,6 +11945,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print ichneumonid wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol07_Part02a_i.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol07_Part02a_i.pdf>)
 - Web link status: 404
@@ -10542,6 +11967,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print ichneumonid wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol07_Part02a_ii.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%203/Vol07_Part02a_ii.pdf>)
 - Web link status: 404
@@ -10563,6 +11989,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print ichneumonid wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol07_Part02b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol07_Part02b.pdf>)
 - Web link status: 404
@@ -10584,6 +12011,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print gall wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part01a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part01a.pdf>)
 - Web link status: 404
@@ -10605,6 +12033,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part01b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part01b.pdf>)
 - Web link status: 404
@@ -10626,6 +12055,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print chalcid wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part02a.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part02a.pdf>)
 - Web link status: 404
@@ -10647,6 +12077,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part02b.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part02b.pdf>)
 - Web link status: 404
@@ -10668,6 +12099,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_i.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_i.pdf>)
 - Web link status: 404
@@ -10689,6 +12121,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Bees, wasps and ants
 - Keywords: res handbooks out of print wasps
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_ii.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol08_Part03d_ii.pdf>)
 - Web link status: 404
@@ -10710,6 +12143,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: true flies res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part01.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part01.pdf>)
 - Web link status: 404
@@ -10731,6 +12165,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print craneflies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_1_Tipulidae.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_1_Tipulidae.pdf>)
 - Web link status: 404
@@ -10752,6 +12187,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Freshwater
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_2_Trichoceridae-Culicidae.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_2_Trichoceridae-Culicidae.pdf>)
 - Web link status: 404
@@ -10773,6 +12211,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Freshwater
 - Keywords: res handbooks out of print
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_3_Chironomidae.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part02_3_Chironomidae.pdf>)
 - Web link status: 404
@@ -10794,6 +12235,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Woodland
 - Keywords: res handbooks out of print fungus gnats
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part03.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part03.pdf>)
 - Web link status: 404
@@ -10815,6 +12259,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print
 - Comment Body: Some useful information in this 1969 key, but it is known to contain some errors and there are more accurate recent keys available. For information on identifying this group of flies see: <http://www.brc.ac.uk/soldierflies-and-allies/resources>
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol09_Part04a.pdf](<https://www.royensoc.co.uk/sites/default/files/Archive%202/Vol09_Part04a.pdf>)
@@ -10837,6 +12282,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flies
 - Keywords: res handbooks out of print long-legged flies long legged flies
 - Web link: [https://www.royensoc.co.uk/sites/default/files/Vol09_Part05.pdf](<https://www.royensoc.co.uk/sites/default/files/Vol09_Part05.pdf>)
 - Web link status: 404
@@ -10858,6 +12304,11 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flies
+  - Crustaceans
+  - Other invertebrates
+  - Freshwater
 - Keywords: FSC Field Studies (1975), 4, 105—115 freshwater invertebrates
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -10873,6 +12324,7 @@
 - Author(s): Pellant & Pellant
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/rocks-guide/](<https://www.field-studies-council.org/shop/publications/rocks-guide/>)
 - Web link status: 200
@@ -10888,6 +12340,11 @@
 - Author(s): Dobson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Rocky shore
+  - Coastal and estuarine
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/rocky-shore-lichens-guide/](<https://www.field-studies-council.org/shop/publications/rocky-shore-lichens-guide/>)
 - Web link status: 200
@@ -10903,6 +12360,12 @@
 - Author(s): Simms, Cremona & Ward
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/rocky-shore-name-trail/](<https://www.field-studies-council.org/shop/publications/rocky-shore-name-trail/>)
 - Web link status: 200
@@ -10925,6 +12388,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Molluscs
+  - Rocky shore
+  - Marine
 - Keywords: FSC Field Studies, 10 , (2003) 601 - 634
 - Web link: [https://www.field-studies-council.org/stay-with-us/](<https://www.field-studies-council.org/stay-with-us/>)
 - Web link status: 200
@@ -10940,6 +12407,9 @@
 - Author(s): Roger Phillips
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Fungi
+  - Woodland
 - Web link: [https://server4.ghostly.top/](<https://server4.ghostly.top/>)
 - Web link status: connect_error
 - Web link state: broken
@@ -10957,6 +12427,10 @@
 - Author(s): Francis Rose and Clare O'Reilly
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
+  - Grassland
 - Keywords: Vascular Plants, Botanical Keys
 - Web link: [https://www.summerfieldbooks.com/the-wild-flower-key%3A-how-to-identify-wild-flowers-trees-and-shrubs-in-britain-and-ireland~1578](<https://www.summerfieldbooks.com/the-wild-flower-key%3A-how-to-identify-wild-flowers-trees-and-shrubs-in-britain-and-ireland~1578>)
 - Web link status: 404
@@ -10979,6 +12453,10 @@
 - Author(s): Oldham & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Fen, marsh and bog
+  - Coastal and estuarine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/saltmarsh-guide/](<https://www.field-studies-council.org/shop/publications/saltmarsh-guide/>)
 - Web link status: 200
@@ -10994,6 +12472,9 @@
 - Author(s): Petra Vergunst
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Lichens
+  - Fungi
 - Keywords: Lichen, photo gallery
 - Web link: [https://scottishlichens.co.uk/species-descriptions/](<https://scottishlichens.co.uk/species-descriptions/>)
 - Web link status: 200
@@ -11009,6 +12490,7 @@
 - Author(s): Malcolm Greaves
 - Free: Yes
 - Available as: Online
+- Tags: Fungi
 - Keywords: eyelash fungi fsc identikit
 - Web link: [https://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/scutellinia.html](<https://www.myfg.org.uk/tombiovis/tombiovis-1.7.2/scutellinia.html>)
 - Web link status: 404
@@ -11025,6 +12507,9 @@
 - Author(s): Bamber
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/sea-spiders/](<https://www.field-studies-council.org/shop/publications/sea-spiders/>)
 - Web link status: 200
@@ -11042,6 +12527,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: FSC Field Studies 6 (1986), 493-516 AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
 - Web link status: 200
@@ -11071,6 +12560,9 @@
 - Author(s): Dr Joanne Porter
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Web link: [https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=53](<https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=53>)
 - Additional web link: [https://www.seasearch.org.uk/](<https://www.seasearch.org.uk/>)
 - Web link status: 404
@@ -11090,6 +12582,10 @@
 - Author(s): Chris Wood
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: Cnidaria Anthozoa
 - Web link: [https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=69](<https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=69>)
 - Additional web link: [https://www.seasearch.org.uk/](<https://www.seasearch.org.uk/>)
@@ -11107,6 +12603,10 @@
 - Author(s): Francis Bunker, Juliet Brodie, Christine Maggs, Anne Bunker
 - Free: No
 - Available as: Publication
+- Tags:
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: Macroalgae
 - Web link: [https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=60](<https://www.mcsuk.org/shop/index.php?route=product/product&path=60&product_id=60>)
 - Additional web link: [https://www.seasearch.org.uk/](<https://www.seasearch.org.uk/>)
@@ -11127,6 +12627,12 @@
 - Author(s): Seasearch
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Crustaceans
+  - Other invertebrates
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: marine
 - Web link: [https://www.facebook.com/groups/seasearch.identifications/](<https://www.facebook.com/groups/seasearch.identifications/>)
 - Additional web link: [https://www.seasearch.org.uk/](<https://www.seasearch.org.uk/>)
@@ -11145,6 +12651,12 @@
 - Author(s): Chris Wood
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Algae
+  - General
+  - Rocky shore
+  - Marine
 - Web link: [https://www.summerfieldbooks.com/seasearch%2C-observer%27s-guide-to-marine-life-of-britain-and-ireland%2C--2nd-edition~5960](<https://www.summerfieldbooks.com/seasearch%2C-observer%27s-guide-to-marine-life-of-britain-and-ireland%2C--2nd-edition~5960>)
 - Additional web link: [https://www.seasearch.org.uk/](<https://www.seasearch.org.uk/>)
 - Web link status: 404
@@ -11164,6 +12676,7 @@
 - Author(s): Farley-Brown & Norman
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/seasons-guide/](<https://www.field-studies-council.org/shop/publications/seasons-guide/>)
 - Web link status: 404
@@ -11183,6 +12696,9 @@
 - Author(s): Hubble
 - Free: No
 - Available as: Publication
+- Tags:
+  - Beetles
+  - Arable and horticulture
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/seed-and-leaf-beetles-aidgap/](<https://www.field-studies-council.org/shop/publications/seed-and-leaf-beetles-aidgap/>)
 - Web link status: 200
@@ -11201,6 +12717,7 @@
 - Author(s): Nau
 - Free: No
 - Available as: Publication
+- Tags: True bugs
 - Web link: [https://www.field-studies-council.org/shop/publications/shieldbugs-guide/](<https://www.field-studies-council.org/shop/publications/shieldbugs-guide/>)
 - Web link status: 200
 - Web link state: ok
@@ -11215,6 +12732,7 @@
 - Author(s): P Boardman
 - Free: No
 - Available as: Publication
+- Tags: Flies
 - Keywords: FSC cranefly Tipulidae Diptera
 - Web link: [https://www.field-studies-council.org/shop/publications/shropshire-craneflies/](<https://www.field-studies-council.org/shop/publications/shropshire-craneflies/>)
 - Web link status: 200
@@ -11230,6 +12748,7 @@
 - Author(s): David W. Williams
 - Free: Yes
 - Available as: PDF
+- Tags: Grasshoppers and crickets
 - Web link: [https://www.fscbiodiversity.uk/index.html](<https://www.fscbiodiversity.uk/index.html>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -11247,6 +12766,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Conifers
+  - Woodland
 - Keywords: weevil coleptera beetles weevils Curculionoidea
 - Web link: [http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF2.pdf](<http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF2.pdf>)
 - Web link status: 200
@@ -11264,6 +12787,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: weevil coleptera beetles weevils Curculionoidea
 - Web link: [http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF3.pdf](<http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF3.pdf>)
 - Web link status: 200
@@ -11281,6 +12807,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: weevil coleptera beetles weevils Curculionoidea
 - Web link: [http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF4.pdf](<http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF4.pdf>)
 - Web link status: 200
@@ -11298,6 +12827,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: weevil coleptera beetles weevils Curculionoidea
 - Web link: [http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF5.pdf](<http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF5.pdf>)
 - Web link status: 200
@@ -11315,6 +12848,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Woodland
 - Keywords: weevil coleptera beetles weevils Curculionoidea
 - Web link: [http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF1.pdf](<http://www.tombio.uk/sites/default/files/resources/Shropshire%20Weevils%20PDF1.pdf>)
 - Web link status: 200
@@ -11331,6 +12867,9 @@
 - Author(s): Ian Wallace
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Freshwater
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/caddis-larvae-aidgap/](<https://www.field-studies-council.org/shop/publications/caddis-larvae-aidgap/>)
 - Web link status: 200
@@ -11346,6 +12885,9 @@
 - Author(s): Kirkpatrick & Pugh
 - Free: No
 - Available as: Publication
+- Tags:
+  - Other invertebrates
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/siphonophores-and-velellids/](<https://www.field-studies-council.org/shop/publications/siphonophores-and-velellids/>)
 - Web link status: 200
@@ -11361,6 +12903,9 @@
 - Author(s): Gibbs
 - Free: No
 - Available as: Publication
+- Tags:
+  - Worms
+  - Marine
 - Keywords: Synopses of the British Fauna linsoc Linnean Society FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/sipunculans/](<https://www.field-studies-council.org/shop/publications/sipunculans/>)
 - Web link status: 200
@@ -11376,6 +12921,7 @@
 - Author(s): Rowson, Turner, Anderson & Symondson
 - Free: No
 - Available as: Publication
+- Tags: Molluscs
 - Keywords: Gastropod gastropoda fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/slugs-aidgap/](<https://www.field-studies-council.org/shop/publications/slugs-aidgap/>)
 - Web link status: 200
@@ -11398,6 +12944,7 @@
 - Author(s): Godfrey Blunt
 - Free: No
 - Available as: Publication
+- Tags: Moths
 - Keywords: Atlas, Invertebrate Challenge, lepidoptera, moths, distibution maps, status, ecology, FSC, Shropshire
 - Web link: [https://www.field-studies-council.org/shop/publications/shropshire-smaller-moths/](<https://www.field-studies-council.org/shop/publications/shropshire-smaller-moths/>)
 - Web link status: 200
@@ -11413,6 +12960,9 @@
 - Author(s): Matthew Shepherd
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Spiders and harvestmen
+  - Other invertebrates
 - Keywords: collembola acari
 - Web link: [https://www.facebook.com/groups/438740999565613/?fref=nf](<https://www.facebook.com/groups/438740999565613/?fref=nf>)
 - Web link status: redirect_mismatch
@@ -11429,6 +12979,7 @@
 - Author(s): Trudgill
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/soil-types-aidgap/](<https://www.field-studies-council.org/shop/publications/soil-types-aidgap/>)
 - Web link status: 200
@@ -11448,6 +12999,9 @@
 - Author(s): Aaron Bhambra
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Bees, wasps and ants
+  - Gardens and parks
 - Web link: [https://youtu.be/Yh5eoqdMlAE](<https://youtu.be/Yh5eoqdMlAE>)
 - Web link status: 200
 - Web link state: ok
@@ -11464,6 +13018,7 @@
 - Author(s): Peter F Yeo, Sarah A Corbet, Anthony J Hopkins
 - Free: No
 - Available as: Publication
+- Tags: Bees, wasps and ants
 - Keywords: aculeates aculeate hymenoptera
 - Web link: [https://www.nhbs.com/solitary-wasps-book-2](<https://www.nhbs.com/solitary-wasps-book-2>)
 - Web link status: 403
@@ -11479,6 +13034,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, raptor, birds of prey
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/sorting-short-eared-and-long-eared-owls](<https://www.bto.org/develop-your-skills/bird-identification/videos/sorting-short-eared-and-long-eared-owls>)
 - Web link status: 200
@@ -11495,6 +13051,7 @@
 - Author(s): Hoverfly Recording Scheme
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Keywords: syrphidae
 - Web link: [http://www.hoverfly.org.uk/portal.php/?page=5](<http://www.hoverfly.org.uk/portal.php/?page=5>)
 - Web link status: 503
@@ -11511,6 +13068,11 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Lichens
+  - Mosses and liverworts
+  - Heathland and moorland
+  - Fen, marsh and bog
 - Web link: [https://www.moorsforthefuture.org.uk/__data/assets/pdf_file/0028/87436/Sphagnum-guide-MoorMOSS-Factsheet.pdf](<https://www.moorsforthefuture.org.uk/__data/assets/pdf_file/0028/87436/Sphagnum-guide-MoorMOSS-Factsheet.pdf>)
 - Web link status: 403
 - Web link state: unverified
@@ -11525,6 +13087,9 @@
 - Author(s): Dick Jones
 - Free: No
 - Available as: Publication
+- Tags:
+  - Spiders and harvestmen
+  - Woodland
 - Keywords: Hamlyn Country Life Guide araneae
 
 ## spiders-britain-northern-europe.html
@@ -11535,6 +13100,10 @@
 - Author(s): Michael Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Spiders and harvestmen
+  - Hedgerows and scrub
+  - Grassland
 - Keywords: 1995 Harper Collins
 
 ## spiders-europe-and-greenland.html
@@ -11545,6 +13114,7 @@
 - Author(s): Jørgen Lissner
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: photographs
 - Web link: [https://jorgenlissner.dk/](<https://jorgenlissner.dk/>)
 - Web link status: 403
@@ -11560,6 +13130,10 @@
 - Author(s): Michael Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Spiders and harvestmen
+  - Woodland
+  - Heathland and moorland
 - Keywords: Compact Edition Vols 1-3 Harley Books 1993 1987 araneae
 
 ## spiders-north-west-europe.html
@@ -11570,6 +13144,7 @@
 - Author(s): Anon
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: araneae
 - Web link: [https://ednieuw.home.xs4all.nl/Spiders/spidhome.htm](<https://ednieuw.home.xs4all.nl/Spiders/spidhome.htm>)
 - Web link status: 404
@@ -11591,6 +13166,9 @@
 - Author(s): Holly Dillon
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Spiders and harvestmen
+  - Gardens and parks
 - Web link: [https://youtu.be/aN9I_fDme6k](<https://youtu.be/aN9I_fDme6k>)
 - Web link status: 200
 - Web link state: ok
@@ -11605,6 +13183,7 @@
 - Author(s): Natural History Museum & OPAL
 - Free: Yes
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Keywords: arachnids urban
 - Web link: [https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/spiders-in-your-home-id-guide.pdf](<https://www.nhm.ac.uk/content/dam/nhmwww/take-part/identify-nature/spiders-in-your-home-id-guide.pdf>)
 - Web link status: 404
@@ -11624,6 +13203,7 @@
 - Author(s): Jochen Martens
 - Free: Yes
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf](<https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%201%20-%20pag%201-229.pdf>)
 - Web link status: connect_error
@@ -11642,6 +13222,7 @@
 - Author(s): Jochen Martens
 - Free: Yes
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf](<https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%202%20-%20pag%20228-321.pdf>)
 - Web link status: connect_error
@@ -11660,6 +13241,7 @@
 - Author(s): Jochen Martens
 - Free: Yes
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf](<https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Martens/Martens%201978%20-%20part%203%20-%20pag%20322-464.pdf>)
 - Web link status: connect_error
@@ -11680,6 +13262,10 @@
 - Author(s): Ackers, R.G., Moss, D. & Picton, B. E.
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: Porifera sponges
 - Web link: [http://www.habitas.org.uk/marinelife/sponge_guide/](<http://www.habitas.org.uk/marinelife/sponge_guide/>)
 - Additional web link: [http://www.habitas.org.uk/](<http://www.habitas.org.uk/>)
@@ -11697,6 +13283,10 @@
 - Author(s): Ackers, R.G., Moss, D. & Picton, B. E.
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Other invertebrates
+  - Rocky shore
+  - Marine
 - Keywords: Porifera
 - Web link: [http://www.habitas.org.uk/marinelife/sponge_guide/sponge5.pdf](<http://www.habitas.org.uk/marinelife/sponge_guide/sponge5.pdf>)
 - Additional web link: [http://www.habitas.org.uk/](<http://www.habitas.org.uk/>)
@@ -11714,6 +13304,7 @@
 - Author(s): Paul Palmer
 - Free: Yes
 - Available as: Online
+- Tags: Moths
 - Keywords: moths spring
 - Web link: [https://kb-moths.tech-trends.co.uk/index.html](<https://kb-moths.tech-trends.co.uk/index.html>)
 - Web link status: connect_error
@@ -11728,6 +13319,7 @@
 - Author(s): M. J. Crawley
 - Free: Yes
 - Available as: PDF
+- Tags: Flowering plants
 - Keywords: winter spring season Galanthus snowdrops
 - Web link: [https://bsbi.org/download/1613](<https://bsbi.org/download/1613>)
 - Web link status: 200
@@ -11743,6 +13335,7 @@
 - Author(s): Lott
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-part-5/](<https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-part-5/>)
 - Web link status: 404
@@ -11762,6 +13355,7 @@
 - Author(s): Lott & Anderson
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-parts-7-and-8/](<https://www.field-studies-council.org/shop/publications/staphylinidae-rove-beetles-parts-7-and-8/>)
 - Web link status: 404
@@ -11778,6 +13372,9 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Amphibians
+  - Freshwater
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629273458864/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629273458864/>)
 - Web link status: 200
 - Web link state: ok
@@ -11792,6 +13389,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157631875078693/](<https://www.flickr.com/photos/63075200%40N07/collections/72157631875078693/>)
 - Web link status: 200
 - Web link state: ok
@@ -11806,6 +13404,9 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157651936867957/](<https://www.flickr.com/photos/63075200%40N07/collections/72157651936867957/>)
 - Web link status: 200
 - Web link state: ok
@@ -11820,6 +13421,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Keywords: true flies two-winged flies
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629586945825/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629586945825/>)
 - Web link status: 200
@@ -11835,6 +13437,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: True bugs
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157631681890925/](<https://www.flickr.com/photos/63075200%40N07/collections/72157631681890925/>)
 - Web link status: 200
 - Web link state: ok
@@ -11849,6 +13452,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Bees, wasps and ants
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629294459686/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629294459686/>)
 - Web link status: 200
 - Web link state: ok
@@ -11863,6 +13467,9 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Bats
+  - Mammals
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629545925335/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629545925335/>)
 - Web link status: 200
 - Web link state: ok
@@ -11877,6 +13484,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Molluscs
 - Keywords: snails slugs bivalves
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157632294575034/](<https://www.flickr.com/photos/63075200%40N07/collections/72157632294575034/>)
 - Web link status: 200
@@ -11892,6 +13500,10 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Dragonflies and damselflies
+  - Fen, marsh and bog
+  - Freshwater
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629587472171/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629587472171/>)
 - Web link status: 200
 - Web link state: ok
@@ -11906,6 +13518,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157631637889685/](<https://www.flickr.com/photos/63075200%40N07/collections/72157631637889685/>)
 - Web link status: 200
 - Web link state: ok
@@ -11920,6 +13533,9 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Grasshoppers and crickets
+  - Grassland
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157631291968800/](<https://www.flickr.com/photos/63075200%40N07/collections/72157631291968800/>)
 - Web link status: 200
 - Web link state: ok
@@ -11934,6 +13550,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Reptiles
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629207224086/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629207224086/>)
 - Web link status: 200
 - Web link state: ok
@@ -11948,6 +13565,7 @@
 - Author(s): Steven Falk
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Web link: [https://www.flickr.com/photos/63075200%40N07/collections/72157629587478333/](<https://www.flickr.com/photos/63075200%40N07/collections/72157629587478333/>)
 - Web link status: 200
 - Web link state: ok
@@ -11962,6 +13580,10 @@
 - Author(s): Hillyard & Sankey
 - Free: Yes
 - Available as: PDF
+- Tags:
+  - Spiders and harvestmen
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Hillyard%20&%20Sankey%201989%20British%20Opiliones.pdf](<https://www.museunacional.ufrj.br/mndi/Aracnologia/pdfliteratura/Hillyard%20&%20Sankey%201989%20British%20Opiliones.pdf>)
 - Web link status: connect_error
@@ -11980,6 +13602,7 @@
 - Author(s): Dipterists Forum
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Web link: [https://www.facebook.com/people/Tachinid-Recording-Scheme/100064520626926/](<https://www.facebook.com/people/Tachinid-Recording-Scheme/100064520626926/>)
 - Web link status: 400
 - Web link state: unverified
@@ -11993,6 +13616,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: film, seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/roseate-sandwich-and-little-tern](<https://www.bto.org/develop-your-skills/bird-identification/videos/roseate-sandwich-and-little-tern>)
 - Web link status: 200
@@ -12009,6 +13633,7 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags: Birds
 - Keywords: seabirds
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/common-and-arctic-tern](<https://www.bto.org/develop-your-skills/bird-identification/videos/common-and-arctic-tern>)
 - Web link status: 200
@@ -12025,6 +13650,9 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Flowering plants
+  - Coastal and estuarine
 - Web link: [https://www.youtube.com/watch?v=8md0RMkPhV4](<https://www.youtube.com/watch?v=8md0RMkPhV4>)
 - Web link status: 200
 - Web link state: ok
@@ -12039,6 +13667,9 @@
 - Author(s): BTO
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Woodland
 - Keywords: film
 - Web link: [https://www.bto.org/develop-your-skills/bird-identification/videos/telling-apart-marsh-and-willow-tits](<https://www.bto.org/develop-your-skills/bird-identification/videos/telling-apart-marsh-and-willow-tits>)
 - Web link status: 200
@@ -12057,6 +13688,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Grasses, sedges and rushes
+  - Grassland
 - Keywords: Poaceae
 - Web link: [https://bsbi.org/](<https://bsbi.org/>)
 - Web link status: 200
@@ -12072,6 +13707,7 @@
 - Author(s): Laurence Mound, Dom Collins, Anne Hastings
 - Free: Yes
 - Available as: Online
+- Tags: Other invertebrates
 - Web link: [https://keys.lucidcentral.org/keys/v3/british_thrips/authors.html](<https://keys.lucidcentral.org/keys/v3/british_thrips/authors.html>)
 - Web link status: 200
 - Web link state: ok
@@ -12089,6 +13725,9 @@
 - Author(s): Jackson, Simms & Shields
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/park-and-garden-birds/](<https://www.field-studies-council.org/shop/publications/park-and-garden-birds/>)
 - Web link status: 200
@@ -12107,6 +13746,10 @@
 - Author(s): Oldham & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/tree-name-trail/](<https://www.field-studies-council.org/shop/publications/tree-name-trail/>)
 - Web link status: 200
@@ -12122,6 +13765,11 @@
 - Author(s): Keith Rushforth
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
+  - Gardens and parks
 - Keywords: conifers
 - Web link: [https://books.google.co.uk/books?id=hBh0QgAACAAJ&dq=Trees+of+Britain+and+Europe&hl=en&sa=X&ei=qxGVVanSO6TA7AbdlbGgAw&ved=0CCoQ6AEwAA](<https://books.google.co.uk/books?id=hBh0QgAACAAJ&dq=Trees+of+Britain+and+Europe&hl=en&sa=X&ei=qxGVVanSO6TA7AbdlbGgAw&ved=0CCoQ6AEwAA>)
 - Web link status: 200
@@ -12137,6 +13785,10 @@
 - Author(s): Alan Mitchell
 - Free: No
 - Available as: Publication
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Woodland
 - Keywords: conifers
 - Web link: [https://books.google.co.uk/books?id=-2b1GgAACAAJ&dq=Trees+of+Britain+and+Northern+Europe&hl=en&sa=X&ei=XQ6VVcOWNeKu7Aaklbn4Ag&ved=0CCcQ6AEwAQ](<https://books.google.co.uk/books?id=-2b1GgAACAAJ&dq=Trees+of+Britain+and+Northern+Europe&hl=en&sa=X&ei=XQ6VVcOWNeKu7Aaklbn4Ag&ved=0CCcQ6AEwAQ>)
 - Web link status: 200
@@ -12152,6 +13804,7 @@
 - Author(s): Morris
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/true-weevils-1/](<https://www.field-studies-council.org/shop/publications/true-weevils-1/>)
 - Web link status: 404
@@ -12168,6 +13821,7 @@
 - Author(s): Morris
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/true-weevils-ii/](<https://www.field-studies-council.org/shop/publications/true-weevils-ii/>)
 - Web link status: 404
@@ -12187,6 +13841,7 @@
 - Author(s): Morris
 - Free: No
 - Available as: Publication
+- Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc curculionidae
 - Web link: [https://www.field-studies-council.org/shop/publications/true-weevils-3/](<https://www.field-studies-council.org/shop/publications/true-weevils-3/>)
 - Web link status: 404
@@ -12203,6 +13858,7 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags: Flowering plants
 - Web link: [https://www.youtube.com/watch?v=rnSR1biwwTs](<https://www.youtube.com/watch?v=rnSR1biwwTs>)
 - Web link status: 200
 - Web link state: ok
@@ -12217,6 +13873,7 @@
 - Author(s): Matt Smith
 - Free: Yes
 - Available as: Online
+- Tags: Bees, wasps and ants
 - Web link: [https://www.facebook.com/groups/1590641777855221/](<https://www.facebook.com/groups/1590641777855221/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -12234,6 +13891,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Butterflies
 - Keywords: Butterfly Butterflies
 - Web link: [https://www.ukbutterflies.co.uk/identification.php](<https://www.ukbutterflies.co.uk/identification.php>)
 - Web link status: 200
@@ -12248,6 +13906,9 @@
 - Description: This Facebook group is to enjoy and share information about those species of Dragonflies & Damselflies which are found in the British Isles.
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Dragonflies and damselflies
+  - Freshwater
 - Web link: [https://www.facebook.com/groups/561222590593478/](<https://www.facebook.com/groups/561222590593478/>)
 - Web link status: redirect_mismatch
 - Web link state: broken
@@ -12264,6 +13925,7 @@
 - Author(s): Various
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs
 - Web link: [https://www.facebook.com/groups/1460150090961032/](<https://www.facebook.com/groups/1460150090961032/>)
 - Web link status: redirect_mismatch
@@ -12281,6 +13943,7 @@
 - Author(s): Paul Richards
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: Opiliones harvestman daddy long-legs photos
 - Web link: [https://www.flickr.com/photos/invertimages/albums/72157632884119929](<https://www.flickr.com/photos/invertimages/albums/72157632884119929>)
 - Web link status: 200
@@ -12296,6 +13959,10 @@
 - Author(s): Ian Kimber
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Moths
+  - Hedgerows and scrub
+  - Heathland and moorland
 - Web link: [https://www.ukmoths.org.uk/](<https://www.ukmoths.org.uk/>)
 - Web link status: 200
 - Web link state: ok
@@ -12313,6 +13980,12 @@
 - Author(s): Cremona
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Algae
+  - Rocky shore
+  - Marine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
 - Web link status: 200
@@ -12333,6 +14006,7 @@
 - Author(s): Sutton
 - Free: No
 - Available as: Publication
+- Tags: General
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/resources/16-18-geography/route-to-enquiry/data-analysis/](<https://www.field-studies-council.org/resources/16-18-geography/route-to-enquiry/data-analysis/>)
 - Web link status: 200
@@ -12348,6 +14022,7 @@
 - Author(s): Warn & Holmes
 - Free: No
 - Available as: Publication
+- Tags: Lichens
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/central-business-district/](<https://www.field-studies-council.org/shop/publications/central-business-district/>)
 - Web link status: 200
@@ -12366,6 +14041,9 @@
 - Author(s): Holmes & Warn
 - Free: No
 - Available as: Publication
+- Tags:
+  - General
+  - Freshwater
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/river-environment/](<https://www.field-studies-council.org/shop/publications/river-environment/>)
 - Web link status: 200
@@ -12383,6 +14061,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Reptiles
+  - Marine
 - Web link: [https://s3.eu-west-1.amazonaws.com/media.mcsuk.org/documents/UK_Turtle_Code_2024.pdf](<https://s3.eu-west-1.amazonaws.com/media.mcsuk.org/documents/UK_Turtle_Code_2024.pdf>)
 - Web link status: 200
 - Web link state: ok
@@ -12400,6 +14081,10 @@
 - Author(s): Dobson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/urban-lichens-1-guide/](<https://www.field-studies-council.org/shop/publications/urban-lichens-1-guide/>)
 - Web link status: 200
@@ -12418,6 +14103,10 @@
 - Author(s): Dobson
 - Free: No
 - Available as: Publication
+- Tags:
+  - Lichens
+  - Fungi
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC, field studies council
 - Web link: [https://www.field-studies-council.org/shop/publications/urban-lichens-2-guide/](<https://www.field-studies-council.org/shop/publications/urban-lichens-2-guide/>)
 - Web link status: 200
@@ -12433,6 +14122,7 @@
 - Author(s): F. Geller-Grimm
 - Free: Yes
 - Available as: Online
+- Tags: Flies
 - Web link: [https://www.geller-grimm.de/key.htm](<https://www.geller-grimm.de/key.htm>)
 - Web link status: 200
 - Web link state: ok
@@ -12449,6 +14139,10 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Conifers
+  - Flowering plants
+  - Gardens and parks
 - Keywords: Trees
 - Web link: [https://www.arboretumwespelaar.be/EN/Identification_keys_and_illustrations/Identification_keys/](<https://www.arboretumwespelaar.be/EN/Identification_keys_and_illustrations/Identification_keys/>)
 - Web link status: 200
@@ -12464,6 +14158,9 @@
 - Author(s): Archer
 - Free: No
 - Available as: Publication
+- Tags:
+  - Bees, wasps and ants
+  - Hedgerows and scrub
 - Keywords: Royal Entomological Society of London FSC entsoc
 - Web link: [https://www.field-studies-council.org/shop/publications/vespoid-wasps/](<https://www.field-studies-council.org/shop/publications/vespoid-wasps/>)
 - Web link status: 404
@@ -12485,6 +14182,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Beetles
+  - Freshwater
 - Web link: [https://www.environmentjob.co.uk/jobs/84587-senior-land-advisor](<https://www.environmentjob.co.uk/jobs/84587-senior-land-advisor>)
 - Web link status: 404
 - Web link state: broken
@@ -12500,6 +14200,10 @@
 - Author(s): Lliam Rooney/BSBI
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Ferns
+  - Fen, marsh and bog
+  - Freshwater
 - Web link: [https://www.youtube.com/watch?v=qNhqgqYLxCs](<https://www.youtube.com/watch?v=qNhqgqYLxCs>)
 - Web link status: 200
 - Web link state: ok
@@ -12514,6 +14218,7 @@
 - Author(s): Watford Coleoptera Group
 - Free: Yes
 - Available as: Online
+- Tags: Beetles
 - Keywords: beetle, beetles
 - Web link: [http://www.thewcg.org.uk/](<http://www.thewcg.org.uk/>)
 - Web link status: 200
@@ -12534,6 +14239,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Beetles
 - Keywords: beetles weevil weevils
 - Web link: [https://drive.google.com/folderview?id=0B008cp9g-Pm8fmx2aE5JUXpkX0czQ2F1bWtJZWZJb1JxM2JLM0djMi1Ea2RWUzluMHNGVGc&usp=drive_web](<https://drive.google.com/folderview?id=0B008cp9g-Pm8fmx2aE5JUXpkX0czQ2F1bWtJZWZJb1JxM2JLM0djMi1Ea2RWUzluMHNGVGc&usp=drive_web>)
 - Web link status: 200
@@ -12551,6 +14257,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer
 - Web link: [https://www.plantlife.org.uk/download_file/force/1238/311/](<https://www.plantlife.org.uk/download_file/force/1238/311/>)
 - Web link status: 404
@@ -12569,6 +14276,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1237/311/](<https://www.plantlife.org.uk/download_file/force/1237/311/>)
 - Web link status: 404
@@ -12587,6 +14295,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer, spring
 - Web link: [https://www.plantlife.org.uk/download_file/force/1237/311/](<https://www.plantlife.org.uk/download_file/force/1237/311/>)
 - Web link status: 404
@@ -12604,6 +14313,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
 - Keywords: hedge, hedges
 - Web link: [https://www.plantlife.org.uk/download_file/force/1248/311/](<https://www.plantlife.org.uk/download_file/force/1248/311/>)
 - Web link status: 404
@@ -12621,6 +14333,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
 - Keywords: hedge, hedges
 - Web link: [https://www.plantlife.org.uk/download_file/force/1248/311/](<https://www.plantlife.org.uk/download_file/force/1248/311/>)
 - Web link status: 404
@@ -12637,6 +14352,10 @@
 - Author(s): Isoperla
 - Free: No
 - Available as: App
+- Tags:
+  - Flowering plants
+  - Hedgerows and scrub
+  - Grassland
 - Keywords: vascular plants
 - Web link: [https://apps.apple.com/gb/app/wild-flower-id-british-isles/id671592368](<https://apps.apple.com/gb/app/wild-flower-id-british-isles/id671592368>)
 - Web link status: 200
@@ -12654,6 +14373,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - General
 - Keywords: corrections addenda Rose
 - Web link: [https://bsbi.org/download/2875](<https://bsbi.org/download/2875>)
 - Web link status: 404
@@ -12671,6 +14393,9 @@
 - Available as:
   - Online
   - PDF
+- Tags:
+  - Flowering plants
+  - Woodland
 - Keywords: woods, shaded
 - Web link: [https://www.plantlife.org.uk/download_file/force/1246/311/](<https://www.plantlife.org.uk/download_file/force/1246/311/>)
 - Web link status: 404
@@ -12689,6 +14414,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer
 - Web link: [https://www.plantlife.org.uk/download_file/force/1239/311/](<https://www.plantlife.org.uk/download_file/force/1239/311/>)
 - Web link status: 404
@@ -12710,6 +14436,7 @@
 - Available as:
   - Online
   - PDF
+- Tags: Flowering plants
 - Keywords: season, seasonal, summer, autumn
 - Web link: [https://www.plantlife.org.uk/download_file/force/1241/311/](<https://www.plantlife.org.uk/download_file/force/1241/311/>)
 - Web link status: 404
@@ -12726,6 +14453,9 @@
 - Author(s): Stephen Docker and Keith Offord
 - Free: No
 - Available as: Publication
+- Tags:
+  - Birds
+  - Coastal and estuarine
 - Keywords: Birds Charadriiformes Docker Shore Waders
 - Web link: [https://www.field-studies-council.org/product-category/publications/?fwp_publication_type=fold-out-guide](<https://www.field-studies-council.org/product-category/publications/?fwp_publication_type=fold-out-guide>)
 - Additional web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
@@ -12742,6 +14472,10 @@
 - Author(s): Price & Bersweden
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Woodland
+  - Hedgerows and scrub
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/shop/publications/winter-trees-aidgap/](<https://www.field-studies-council.org/shop/publications/winter-trees-aidgap/>)
 - Web link status: 200
@@ -12757,6 +14491,7 @@
 - Author(s): Holly Dillon
 - Free: Yes
 - Available as: PDF
+- Tags: Spiders and harvestmen
 - Web link: [https://www.fscbiodiversity.uk/sites/default/files/winter-webs.pdf](<https://www.fscbiodiversity.uk/sites/default/files/winter-webs.pdf>)
 - Web link status: 200
 - Web link state: ok
@@ -12771,6 +14506,11 @@
 - Author(s): Bebbington et al
 - Free: No
 - Available as: Publication
+- Tags:
+  - Molluscs
+  - Crustaceans
+  - Other invertebrates
+  - Woodland
 - Web link: [https://www.field-studies-council.org/shop/publications/woodland-name-trail-minibeasts-class-set/](<https://www.field-studies-council.org/shop/publications/woodland-name-trail-minibeasts-class-set/>)
 - Web link status: 404
 - Web link state: broken
@@ -12789,6 +14529,9 @@
 - Author(s): Gulliver, Gulliver & Roberts
 - Free: No
 - Available as: Publication
+- Tags:
+  - Flowering plants
+  - Woodland
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/woodland-plants-guide/](<https://www.field-studies-council.org/shop/publications/woodland-plants-guide/>)
 - Web link status: 200
@@ -12804,6 +14547,9 @@
 - Author(s): Gregory
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Freshwater
 - Keywords: BRC Biological Records Centre FSC Field Studies Council CEH
 - Web link: [https://www.field-studies-council.org/shop/publications/woodlice-waterlice-atlas/](<https://www.field-studies-council.org/shop/publications/woodlice-waterlice-atlas/>)
 - Web link status: 200
@@ -12819,6 +14565,9 @@
 - Author(s): Hopkin
 - Free: No
 - Available as: Publication
+- Tags:
+  - Crustaceans
+  - Gardens and parks
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/shop/publications/woodlouse-name-trail/](<https://www.field-studies-council.org/shop/publications/woodlouse-name-trail/>)
 - Web link status: 200
@@ -12834,6 +14583,7 @@
 - Author(s): Natural History Museum of Bern
 - Free: Yes
 - Available as: Online
+- Tags: Spiders and harvestmen
 - Keywords: spiders
 - Web link: [https://wsc.nmbe.ch/](<https://wsc.nmbe.ch/>)
 - Web link status: 200
@@ -12849,6 +14599,9 @@
 - Author(s): Citizen Science
 - Free: Yes
 - Available as: Online
+- Tags:
+  - Birds
+  - Amphibians
 - Keywords: Bioacoustic Soundscape Sound Call Birdsong Vocalisation Acoustic Docker
 - Web link: [https://xeno-canto.org/](<https://xeno-canto.org/>)
 - Web link status: 200
