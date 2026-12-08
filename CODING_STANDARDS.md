@@ -23,7 +23,7 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 ## Review
 
 - State each finding's severity as `blocker`, `major` or `minor`, and say whether it produced wrong output or only a maintenance risk.
-- Keep breaches of documented standards separate from judgement calls and baseline smells.
+- Keep hard violations separate from judgement calls and baseline smells.
 
 ## Tests
 
