@@ -87,11 +87,11 @@ def write_taxonomy(taxonomy: Taxonomy, path: str | Path) -> Path:
     return atomic_write(path, lambda handle: handle.write(payload))
 
 
-_EUNIS = load_eunis_habitat_map()
+_EUNIS_MAP = load_eunis_habitat_map()
 
 SEED_PROVENANCE = TaxonomyProvenance(
     taxon="UKSI taxonGroup_s informal groups",
-    habitat=f"EUNIS habitat classification {_EUNIS.version}",
+    habitat=f"EUNIS habitat classification {_EUNIS_MAP.version}",
 )
 
 
@@ -109,12 +109,18 @@ _UKSI = "UKSI taxonGroup_s"
 EUNIS_REFERENCE_FORMAT = (
     "EUNIS: <level 1 codes> (<level 1 names>); Level 2: <level 2 codes>"
 )
-EUNIS_REFERENCE_EXAMPLE = _EUNIS.habitats[0].standard_ref
+EUNIS_REFERENCE_EXAMPLE = _EUNIS_MAP.habitats[0].standard_ref
 
 
 _EUNIS_HABITAT_SEEDS: tuple[TaxonomyTag, ...] = tuple(
     _seed(habitat.label, "habitat", habitat.description, habitat.standard_ref)
-    for habitat in _EUNIS.habitats
+    for habitat in _EUNIS_MAP.habitats
+)
+_EUNIS_RANGE_EXAMPLE = next(
+    code.code
+    for habitat in _EUNIS_MAP.habitats
+    for code in habitat.level_2
+    if "-" in code.code
 )
 
 
@@ -244,7 +250,7 @@ def build_taxonomy_prompt(entries: Sequence[CatalogEntry]) -> str:
         f'"{EUNIS_REFERENCE_EXAMPLE}". Separate multiple level 1 codes and '
         'level 2 codes with ", ", separate multiple level 1 names with "; ", '
         "and use a hyphen for a contiguous code range, for example "
-        '"MB1-MG6".\n\n'
+        f'"{_EUNIS_RANGE_EXAMPLE}".\n\n'
         f"Seed terms:\n{seed_lines}\n\n"
         f"Catalog entries:\n{entry_lines}\n"
     )

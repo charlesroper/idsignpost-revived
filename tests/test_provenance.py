@@ -115,6 +115,19 @@ def test_eunis_data_file_records_version_codes_and_references() -> None:
     for habitat in eunis.habitats:
         assert habitat.level_1 and habitat.level_2, habitat.label
         assert habitat.standard_ref.startswith("EUNIS: "), habitat.label
+        for code in (*habitat.level_1, *habitat.level_2):
+            assert code.code.strip() and code.name.strip(), habitat.label
+
+
+def test_eunis_data_file_matches_the_register_decision() -> None:
+    entry = next(entry for entry in load_register() if entry["key"] == "EUNIS")
+    eunis = load_eunis_habitat_map()
+    assert eunis.source_url == entry["url"]
+    assert eunis.licence == entry["licence"]
+    assert eunis.attribution == entry["attribution"]
+    for year in ("2021", "2022"):
+        assert year in eunis.version
+        assert year in entry["version"]
 
 
 def test_taxon_standard_refs_cite_known_uksi_groups() -> None:

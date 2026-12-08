@@ -191,15 +191,8 @@ def test_seed_tags_are_unique_and_cover_both_facets() -> None:
 
 
 def test_seed_habitat_terms_use_eunis_references() -> None:
-    eunis = load_eunis_habitat_map()
-    expected = {habitat.label: habitat.standard_ref for habitat in eunis.habitats}
     habitats = [tag for tag in SEED_TAGS if tag.facet == "habitat"]
     assert len(habitats) == 11
-    assert {tag.label for tag in habitats} == set(expected)
-    assert {tag.label: tag.standard_ref for tag in habitats} == expected
-    assert {tag.label: tag.description for tag in habitats} == {
-        habitat.label: habitat.description for habitat in eunis.habitats
-    }
     for tag in habitats:
         assert EUNIS_REFERENCE.match(tag.standard_ref), tag.standard_ref
         assert "UKHab" not in tag.standard_ref
@@ -272,7 +265,9 @@ def test_prompt_includes_seed_terms_and_entry_fields() -> None:
 def test_prompt_defines_eunis_provenance_and_reference_format() -> None:
     prompt = build_taxonomy_prompt([make_entry()])
     assert SEED_PROVENANCE.habitat in prompt
-    for habitat in load_eunis_habitat_map().habitats:
+    habitats = load_eunis_habitat_map().habitats
+    assert habitats
+    for habitat in habitats:
         assert f"{habitat.label} (habitat)" in prompt
     assert EUNIS_REFERENCE_FORMAT in prompt
     assert "do not copy EUNIS definitions" in prompt

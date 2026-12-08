@@ -6,7 +6,7 @@ import json
 from importlib import resources
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 
 class StandardCode(BaseModel):
@@ -27,7 +27,20 @@ class EunisHabitat(BaseModel):
     description: str
     level_1: list[StandardCode]
     level_2: list[StandardCode]
+    reference_level_2: str | None = None
     standard_ref: str
+
+    @model_validator(mode="after")
+    def _require_consistent_reference(self) -> EunisHabitat:
+        codes = ", ".join(code.code for code in self.level_1)
+        names = "; ".join(code.name for code in self.level_1)
+        level_two = self.reference_level_2 or ", ".join(
+            code.code for code in self.level_2
+        )
+        expected = f"EUNIS: {codes} ({names}); Level 2: {level_two}"
+        if self.standard_ref != expected:
+            raise ValueError(f"{self.label}: standard_ref does not match its codes")
+        return self
 
 
 class EunisHabitatMap(BaseModel):

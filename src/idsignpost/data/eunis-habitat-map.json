@@ -296,7 +296,8 @@
           "name": "pelagic water column"
         }
       ],
-      "standard_ref": "EUNIS: M, MH (Marine benthic habitats; Pelagic water column); Level 2: MB1-MG6, MH1-MHA"
+      "standard_ref": "EUNIS: M, MH (Marine benthic habitats; Pelagic water column); Level 2: MB1-MG6, MH1-MHA",
+      "reference_level_2": "MB1-MG6, MH1-MHA"
     }
   ]
 }

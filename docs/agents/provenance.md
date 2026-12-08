@@ -13,6 +13,7 @@ Each entry records:
 - `attribution`: the required credit.
 - `permitted_use`: what this repository may do, including AI and database use.
 - `licence_status`: `approved`, `pending` or `restricted`.
+- `data_file`: the repository path to a bundled machine-readable vocabulary, when one exists.
 - `checked_at`: the date the licence was reviewed.
 
 A source that is not approved also records `licence_note` and the `follow_up_issue` that will resolve it. Sources that are pending or restricted may not be used in new work.

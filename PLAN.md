@@ -9,7 +9,7 @@ Issue: #40
 - [x] The EUNIS mapping moves out of the Python seed definitions and records all 11 Habitat labels, level 1 and level 2 codes and names, the reference strings and the EUNIS version.
   Evidence: `src/idsignpost/data/eunis-habitat-map.json`; `SEED_TAGS` builds its habitat entries with `load_eunis_habitat_map()`.
 - [x] The generator and tests read one source of truth for each standard.
-  Evidence: `src/idsignpost/standards.py` loads both files; `src/idsignpost/taxonomy.py` and both provenance tests use those loaders.
+  Evidence: `src/idsignpost/standards.py` loads both files; `src/idsignpost/taxonomy.py` builds habitat seeds from the EUNIS map, and `tests/test_provenance.py` validates UKSI references against the snapshot.
 - [x] The register and research note point to the data files.
   Evidence: `data_file` entries in `docs/provenance/standards.json`; links in `docs/research/nbn-jncc-eunis-licence-review.md`.
 - [x] Tests validate the committed `taxonomy.json` against the EUNIS map.
@@ -17,7 +17,7 @@ Issue: #40
 - [x] No full external dataset is stored, and no UKHab-derived values return.
   Evidence: the data files hold only the 100 UKSI group values and 11 EUNIS habitat mappings; both are in the UKHab runtime-data guard.
 - [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check` and `uv run pytest -q` pass.
-  Evidence: 760 passed, 2 deselected on 8 December 2026.
+  Evidence: 761 passed, 2 deselected on 8 December 2026.
 
 ## Verification
 
