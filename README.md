@@ -16,7 +16,6 @@ If you need to find an identification key, chart or guide for plants, insects, f
 
 ## Contents
 
-- [Browse in Datasette locally](#browse-in-datasette-locally)
 - [Why this project exists](#why-this-project-exists)
 - [Data rescue and clean-up summary](#data-rescue-and-clean-up-summary)
 - [What is inside the catalogue](#what-is-inside-the-catalogue)
@@ -29,6 +28,7 @@ If you need to find an identification key, chart or guide for plants, insects, f
 - [How models are used](#how-models-are-used)
 - [Installation and setup](#installation-and-setup)
 - [Quick start](#quick-start)
+- [Browse in Datasette locally](#browse-in-datasette-locally)
 - [Verifying a slice](#verifying-a-slice)
 - [Inspecting Gemini costs](#inspecting-gemini-costs)
 - [How verification decides](#how-verification-decides)
@@ -37,25 +37,6 @@ If you need to find an identification key, chart or guide for plants, insects, f
 - [Deployment](#deployment)
 - [Licence and reuse](#licence-and-reuse)
 - [Documentation](#documentation)
-
-## Browse in Datasette locally
-
-To browse in Datasette locally (prerequisite: [Python 3.12 or newer and `uv`](#prerequisites)):
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/charlesroper/idsignpost-revived.git
-   ```
-2. Enter the repository directory:
-   ```bash
-   cd idsignpost-revived
-   ```
-3. Start the local Datasette server:
-   ```bash
-   uv run idsignpost explore --open
-   ```
-
-The `explore` command updates `idsignpost.db` when it is stale and opens the catalogue in your browser.
 
 ## Why this project exists
 
@@ -405,6 +386,25 @@ uv run idsignpost explore --open
 `extract --limit 5` prints a sample to stdout instead of writing the catalogue. Use `--output` to write a file explicitly.
 
 `run` extracts the whole corpus, verifies the selected entries and exports only if verification finishes without aborting.
+
+## Browse in Datasette locally
+
+To browse in Datasette locally (prerequisite: [Python 3.12 or newer and `uv`](#prerequisites)):
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/charlesroper/idsignpost-revived.git
+   ```
+2. Enter the repository directory:
+   ```bash
+   cd idsignpost-revived
+   ```
+3. Start the local Datasette server:
+   ```bash
+   uv run idsignpost explore --open
+   ```
+
+The `explore` command updates `idsignpost.db` when it is stale and opens the catalogue in your browser.
 
 ## Verifying a slice
 
