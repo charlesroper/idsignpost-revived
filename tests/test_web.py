@@ -250,7 +250,8 @@ def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None
         "taxonomy.json",
     ):
         assert name in workflow
-    assert 'branches: ["main"]' in workflow
-    assert "paths:" not in workflow
+    trigger = workflow.split("on:", 1)[1].split("permissions:", 1)[0]
+    assert 'branches: ["main"]' in trigger
+    assert "paths" not in trigger
     assert "cp taxonomy.json _site/" in workflow
     assert "actions/deploy-pages@v5" in workflow
