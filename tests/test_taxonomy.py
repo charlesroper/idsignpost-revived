@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from idsignpost.gemini_finder import GenerationResult
 from idsignpost.models import CatalogEntry
+from idsignpost.standards import load_eunis_habitat_map
 from idsignpost.taxonomy import (
     EUNIS_REFERENCE_FORMAT,
     FALLBACK_TAXON_LABEL,
@@ -180,46 +181,6 @@ EUNIS_REFERENCE = re.compile(
     r"^EUNIS: [A-Z]{1,2}(?:, [A-Z]{1,2})* \([^()]+(?:; [^()]+)*\); "
     r"Level 2: [A-Z0-9]+(?:-[A-Z0-9]+)?(?:, [A-Z0-9]+(?:-[A-Z0-9]+)?)*$"
 )
-HABITAT_LABELS = {
-    "Woodland",
-    "Hedgerows and scrub",
-    "Grassland",
-    "Heathland and moorland",
-    "Arable and horticulture",
-    "Gardens and parks",
-    "Fen, marsh and bog",
-    "Freshwater",
-    "Rocky shore",
-    "Coastal and estuarine",
-    "Marine",
-}
-EXPECTED_HABITAT_REFS = {
-    "Woodland": "EUNIS: T (Forest and other wooded land); Level 2: T1, T3, T4",
-    "Hedgerows and scrub": (
-        "EUNIS: S, V (Heathland, scrub and tundra; Vegetated man-made "
-        "habitats); Level 2: S3, S9, V4"
-    ),
-    "Grassland": (
-        "EUNIS: R (Grasslands and lands dominated by forbs, mosses or "
-        "lichens); Level 2: R1, R2, R3"
-    ),
-    "Heathland and moorland": ("EUNIS: S (Heathland, scrub and tundra); Level 2: S4"),
-    "Arable and horticulture": (
-        "EUNIS: V (Vegetated man-made habitats); Level 2: V1, V6"
-    ),
-    "Gardens and parks": ("EUNIS: V (Vegetated man-made habitats); Level 2: V2"),
-    "Fen, marsh and bog": "EUNIS: Q (Wetlands); Level 2: Q1, Q2, Q4, Q5",
-    "Freshwater": "EUNIS: C (Inland surface waters); Level 2: C1, C2, C3",
-    "Rocky shore": "EUNIS: M (Marine benthic habitats); Level 2: MA1",
-    "Coastal and estuarine": (
-        "EUNIS: N, M (Coastal habitats; Marine benthic habitats); "
-        "Level 2: N1, N2, N3, MA2, MA5, MA6"
-    ),
-    "Marine": (
-        "EUNIS: M, MH (Marine benthic habitats; Pelagic water column); "
-        "Level 2: MB1-MG6, MH1-MHA"
-    ),
-}
 
 
 def test_seed_tags_are_unique_and_cover_both_facets() -> None:
@@ -232,21 +193,24 @@ def test_seed_tags_are_unique_and_cover_both_facets() -> None:
 def test_seed_habitat_terms_use_eunis_references() -> None:
     habitats = [tag for tag in SEED_TAGS if tag.facet == "habitat"]
     assert len(habitats) == 11
-    assert {tag.label for tag in habitats} == HABITAT_LABELS
-    assert {tag.label: tag.standard_ref for tag in habitats} == EXPECTED_HABITAT_REFS
     for tag in habitats:
         assert EUNIS_REFERENCE.match(tag.standard_ref), tag.standard_ref
         assert "UKHab" not in tag.standard_ref
         assert "UKHab" not in tag.description
 
 
-def test_committed_taxonomy_habitat_refs_use_eunis_format() -> None:
+def test_committed_taxonomy_habitat_refs_match_eunis_map() -> None:
     path = Path(__file__).resolve().parent.parent / "taxonomy.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    expected = {
+        habitat.label: habitat.standard_ref
+        for habitat in load_eunis_habitat_map().habitats
+    }
     habitats = [tag for tag in data["tags"] if tag["facet"] == "habitat"]
     assert len(habitats) == 11
-    for tag in habitats:
-        assert EUNIS_REFERENCE.match(tag["standard_ref"]), tag["standard_ref"]
+    assert {tag["label"]: tag["standard_ref"] for tag in habitats} == expected
+    for standard_ref in expected.values():
+        assert EUNIS_REFERENCE.match(standard_ref), standard_ref
 
 
 def test_seed_habitat_provenance_names_eunis() -> None:
@@ -301,8 +265,10 @@ def test_prompt_includes_seed_terms_and_entry_fields() -> None:
 def test_prompt_defines_eunis_provenance_and_reference_format() -> None:
     prompt = build_taxonomy_prompt([make_entry()])
     assert SEED_PROVENANCE.habitat in prompt
-    for label in HABITAT_LABELS:
-        assert f"{label} (habitat)" in prompt
+    habitats = load_eunis_habitat_map().habitats
+    assert habitats
+    for habitat in habitats:
+        assert f"{habitat.label} (habitat)" in prompt
     assert EUNIS_REFERENCE_FORMAT in prompt
     assert "do not copy EUNIS definitions" in prompt
     assert "contiguous code range" in prompt

@@ -1,0 +1,303 @@
+{
+  "standard": "EUNIS",
+  "name": "EUNIS habitat classification",
+  "version": "2021/2022 (terrestrial and marine reviews), with inland surface waters from the 2012 classification amended 2019",
+  "source_url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "European Environment Agency (EEA), EUNIS habitat classification",
+  "habitats": [
+    {
+      "label": "Woodland",
+      "description": "Broadleaved, coniferous and mixed woodland and deadwood habitats.",
+      "level_1": [
+        {
+          "code": "T",
+          "name": "Forest and other wooded land"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "T1",
+          "name": "Deciduous broadleaved forest"
+        },
+        {
+          "code": "T3",
+          "name": "Coniferous forest"
+        },
+        {
+          "code": "T4",
+          "name": "Lines of trees, small anthropogenic forests, recently felled forest, early-stage forest and coppice"
+        }
+      ],
+      "standard_ref": "EUNIS: T (Forest and other wooded land); Level 2: T1, T3, T4"
+    },
+    {
+      "label": "Hedgerows and scrub",
+      "description": "Hedgerows, scrub, woodland edges and fruiting shrubs.",
+      "level_1": [
+        {
+          "code": "S",
+          "name": "Heathland, scrub and tundra"
+        },
+        {
+          "code": "V",
+          "name": "Vegetated man-made habitats"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "S3",
+          "name": "Temperate and mediterranean-montane scrub"
+        },
+        {
+          "code": "S9",
+          "name": "Riverine and fen scrubs"
+        },
+        {
+          "code": "V4",
+          "name": "Hedgerows"
+        }
+      ],
+      "standard_ref": "EUNIS: S, V (Heathland, scrub and tundra; Vegetated man-made habitats); Level 2: S3, S9, V4"
+    },
+    {
+      "label": "Grassland",
+      "description": "Neutral, calcareous, acid and floodplain grasslands and meadows.",
+      "level_1": [
+        {
+          "code": "R",
+          "name": "Grasslands and lands dominated by forbs, mosses or lichens"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "R1",
+          "name": "Dry grasslands"
+        },
+        {
+          "code": "R2",
+          "name": "Mesic grasslands"
+        },
+        {
+          "code": "R3",
+          "name": "Seasonally wet and wet grasslands"
+        }
+      ],
+      "standard_ref": "EUNIS: R (Grasslands and lands dominated by forbs, mosses or lichens); Level 2: R1, R2, R3"
+    },
+    {
+      "label": "Heathland and moorland",
+      "description": "Lowland and upland heathland, moorland and dwarf-shrub habitats.",
+      "level_1": [
+        {
+          "code": "S",
+          "name": "Heathland, scrub and tundra"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "S4",
+          "name": "Temperate shrub heathland"
+        }
+      ],
+      "standard_ref": "EUNIS: S (Heathland, scrub and tundra); Level 2: S4"
+    },
+    {
+      "label": "Arable and horticulture",
+      "description": "Farmland, arable crops, orchards and cultivated land.",
+      "level_1": [
+        {
+          "code": "V",
+          "name": "Vegetated man-made habitats"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "V1",
+          "name": "Arable land and market gardens"
+        },
+        {
+          "code": "V6",
+          "name": "Orchards and small planted woodlands"
+        }
+      ],
+      "standard_ref": "EUNIS: V (Vegetated man-made habitats); Level 2: V1, V6"
+    },
+    {
+      "label": "Gardens and parks",
+      "description": "Urban green spaces, domestic gardens, lawns and churchyards.",
+      "level_1": [
+        {
+          "code": "V",
+          "name": "Vegetated man-made habitats"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "V2",
+          "name": "Cultivated areas of gardens and parks"
+        }
+      ],
+      "standard_ref": "EUNIS: V (Vegetated man-made habitats); Level 2: V2"
+    },
+    {
+      "label": "Fen, marsh and bog",
+      "description": "Peat-forming bogs, fens, marshes, swamps and reedbeds.",
+      "level_1": [
+        {
+          "code": "Q",
+          "name": "Wetlands"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "Q1",
+          "name": "Raised and blanket bogs"
+        },
+        {
+          "code": "Q2",
+          "name": "Valley mires, poor fens and transition mires"
+        },
+        {
+          "code": "Q4",
+          "name": "Base-rich fens and calcareous spring mires"
+        },
+        {
+          "code": "Q5",
+          "name": "Helophyte beds"
+        }
+      ],
+      "standard_ref": "EUNIS: Q (Wetlands); Level 2: Q1, Q2, Q4, Q5"
+    },
+    {
+      "label": "Freshwater",
+      "description": "Standing and running freshwater habitats including ponds, lakes, canals, rivers and streams.",
+      "level_1": [
+        {
+          "code": "C",
+          "name": "Inland surface waters"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "C1",
+          "name": "Surface standing waters"
+        },
+        {
+          "code": "C2",
+          "name": "Surface running waters"
+        },
+        {
+          "code": "C3",
+          "name": "Littoral zone of inland surface waterbodies"
+        }
+      ],
+      "standard_ref": "EUNIS: C (Inland surface waters); Level 2: C1, C2, C3"
+    },
+    {
+      "label": "Rocky shore",
+      "description": "Rocky intertidal shores and rockpools.",
+      "level_1": [
+        {
+          "code": "M",
+          "name": "Marine benthic habitats"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "MA1",
+          "name": "Littoral rock"
+        }
+      ],
+      "standard_ref": "EUNIS: M (Marine benthic habitats); Level 2: MA1"
+    },
+    {
+      "label": "Coastal and estuarine",
+      "description": "Coastal sand dunes, saltmarsh, intertidal mud and sand flats, cliffs and shingle.",
+      "level_1": [
+        {
+          "code": "N",
+          "name": "Coastal habitats"
+        },
+        {
+          "code": "M",
+          "name": "Marine benthic habitats"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "N1",
+          "name": "Coastal dunes and sandy shores"
+        },
+        {
+          "code": "N2",
+          "name": "Coastal shingle"
+        },
+        {
+          "code": "N3",
+          "name": "Rock cliffs, ledges and shores, including the supralittoral"
+        },
+        {
+          "code": "MA2",
+          "name": "Littoral biogenic habitat"
+        },
+        {
+          "code": "MA5",
+          "name": "Littoral sand"
+        },
+        {
+          "code": "MA6",
+          "name": "Littoral mud"
+        }
+      ],
+      "standard_ref": "EUNIS: N, M (Coastal habitats; Marine benthic habitats); Level 2: N1, N2, N3, MA2, MA5, MA6"
+    },
+    {
+      "label": "Marine",
+      "description": "Subtidal, inshore and open marine habitats.",
+      "level_1": [
+        {
+          "code": "M",
+          "name": "Marine benthic habitats"
+        },
+        {
+          "code": "MH",
+          "name": "Pelagic water column"
+        }
+      ],
+      "level_2": [
+        {
+          "code": "MB1-MB6",
+          "name": "infralittoral"
+        },
+        {
+          "code": "MC1-MC6",
+          "name": "circalittoral"
+        },
+        {
+          "code": "MD1-MD6",
+          "name": "offshore circalittoral"
+        },
+        {
+          "code": "ME1-ME6",
+          "name": "upper bathyal"
+        },
+        {
+          "code": "MF1-MF6",
+          "name": "lower bathyal"
+        },
+        {
+          "code": "MG1-MG6",
+          "name": "abyssal"
+        },
+        {
+          "code": "MH1-MHA",
+          "name": "pelagic water column"
+        }
+      ],
+      "standard_ref": "EUNIS: M, MH (Marine benthic habitats; Pelagic water column); Level 2: MB1-MG6, MH1-MHA",
+      "reference_level_2": "MB1-MG6, MH1-MHA"
+    }
+  ]
+}

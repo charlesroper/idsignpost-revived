@@ -23,5 +23,6 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 | [Gemini Model Optimisation and Cost Tracking](archive/2026-10-29-gemini-model-optimisation-and-cost-tracking.md) | 2026-10-29 | Completed | `cf514ac` | Scope search grounding to discovery, split models, add session cost tracking and on-demand cost command |
 | [AI Taxonomy Generation and Classifier](archive/2026-12-07-ai-taxonomy-tagging.md) | 2026-12-07 | Completed | `ec371df..8b3528f` | Add UKSI and EUNIS taxonomy, Decisions classifier, tag cache, exports and web facets |
 | [Remediation Audit Close-out](archive/2026-12-08-remediation-audit-closeout.md) | 2026-12-08 | Completed | `56b5526..0413c7b` | Record the UKHab retrospective, confirm the provenance gate and close the remediation tickets |
+| [UKSI and EUNIS Vocabulary Data](archive/2026-12-08-uksi-eunis-vocabulary-data.md) | 2026-12-08 | Completed | `0005ced..a673d6f` | Move the UKSI and EUNIS vocabularies into bundled JSON files read through `importlib.resources` |
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.
