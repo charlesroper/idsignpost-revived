@@ -27,3 +27,4 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 | [Wheel Vocabulary Data Check](archive/2026-12-08-wheel-vocabulary-data-check.md) | 2026-12-08 | Completed | `89cd856..4ee5ff9` | Add a CI check that the built wheel contains the bundled UKSI and EUNIS data |
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.
+| [README Archive and Provenance Revision](archive/2026-12-08-readme-archive-provenance.md) | 2026-12-08 | Completed | `68aea55..3a8a2dd` | Correct archive provenance and source limits, add model use and complete model costs, align public copy |

@@ -1,8 +1,9 @@
 # Plan: README archive and provenance revision
 
 Date: 2026-12-08
-Status: In progress
+Status: Complete
 Branch: `docs/readme-archive-provenance`
+Archived: `plans/archive/2026-12-08-readme-archive-provenance.md`
 
 ## Acceptance criteria
 
@@ -38,3 +39,4 @@ Branch: `docs/readme-archive-provenance`
 - Implementation and web regression tests committed (commit 13b2039).
 - Full offline suite passed: 768 tests, 2 deselected. Browser layout test passed. `ruff check`, `ruff format --check` and `ty check` passed.
 - Code review tracked; fixes applied on top of 13b2039: domain vocabulary, source-link label, duplicate-capture wording, model-role duplication and November cost provenance.
+- Review fixes committed (commit 3a8a2dd). Full offline suite, browser layout test, ruff and ty passed again in the pre-commit gate.
