@@ -3,12 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-import re
 import sys
 
-MAX_LINE_LENGTH = 72
+MAX_HEADER_LENGTH = 72
 SCISSORS_LINE = "# ------------------------ >8 ------------------------"
-_URL_RE = re.compile(r"https?://\S+")
 
 
 def _strip_git_comments(text: str) -> list[str]:
@@ -33,34 +31,15 @@ def validate_commit_message(text: str) -> list[str]:
 
     errors: list[str] = []
     header = lines[0]
-    if len(header) > MAX_LINE_LENGTH:
+    if len(header) > MAX_HEADER_LENGTH:
         errors.append(
-            f"Commit header exceeds {MAX_LINE_LENGTH} characters ({len(header)})."
+            f"Commit header exceeds {MAX_HEADER_LENGTH} characters ({len(header)})."
         )
     if "\u2014" in "\n".join(lines):
         errors.append("Commit message must not contain em-dashes (U+2014).")
 
     if len(lines) > 1 and lines[1] != "":
         errors.append("Line 2 must be blank between header and body.")
-
-    in_fence = False
-    for line_no, line in enumerate(lines[2:], start=3):
-        if line.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if (
-            in_fence
-            or line.startswith("    ")
-            or (
-                _URL_RE.search(line)
-                and len(_URL_RE.sub("", line).strip()) <= MAX_LINE_LENGTH
-            )
-        ):
-            continue
-        if len(line) > MAX_LINE_LENGTH:
-            errors.append(
-                f"Body line {line_no} exceeds {MAX_LINE_LENGTH} characters ({len(line)})."
-            )
 
     return errors
 

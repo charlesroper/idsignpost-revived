@@ -16,7 +16,7 @@ has a distinct job, not the whole file.
 | Overview, motivation, conceptual explanation, release notes, web copy, UX microcopy | `on-writing-well` |
 | Installation, configuration, migration, rollback, runbook, CLI or API reference, troubleshooting, error tables, pull request descriptions | `ste-80` |
 | `NARRATIVE.md` and project history | `project-narrative` |
-| Commit messages | `docs/agents/commit-policy.md`, not this policy |
+| Commit messages | `/root/.config/agent/commit-policy.md`, not this policy |
 
 A README can use `on-writing-well` for its introduction and `ste-80` for its
 Install, Update and Troubleshooting sections. Keep one specialist per
