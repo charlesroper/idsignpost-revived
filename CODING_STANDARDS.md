@@ -11,6 +11,7 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 - Record every external taxonomy, classification, dataset or controlled vocabulary in `docs/provenance/standards.json` before naming it in a spec, ADR, code, test, prompt or data file.
 - A source whose `licence_status` is not `approved` may not be used in new work. The register records the reason and the follow-up issue.
 - A change that introduces or changes an external standard without a complete register entry is a blocking review finding.
+- A provenance or hierarchy finding must cite the register entry, research note or ADR that supports it. Check level and code claims against the mapping table before reporting them.
 
 ## Module depth and seams
 
