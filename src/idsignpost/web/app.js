@@ -1,8 +1,10 @@
 import {
   DEFAULT_FILTERS,
+  FACETS,
   FORMATS,
   STATUSES,
   classify,
+  facetCounts,
   filterEntries,
   filtersFromQuery,
   filtersToQuery,
@@ -10,8 +12,10 @@ import {
   pageWindow,
   paginate,
   primaryLink,
+  pruneFacetFilters,
   sortEntries,
   statusLabel,
+  taxonomyGroups,
   toCsv,
 } from "./catalogue.js";
 import { THEME_KEY, effectiveTheme, nextOverride } from "./theme.js";
@@ -21,10 +25,13 @@ const DATA_URLS = [
   "../../../idsignpost.json",
   "https://raw.githubusercontent.com/charlesroper/idsignpost-revived/main/idsignpost.json",
 ];
+const TAXONOMY_URLS = ["./taxonomy.json", "../../../taxonomy.json"];
 const FILTERS_KEY = "idsignpost-filters";
 const MOBILE_QUERY = "(max-width: 960px)";
 
 let entries = [];
+let taxonomy = { taxon: [], habitat: [] };
+let taxonomyByTag = new Map();
 let filters = initialFilters();
 let currentMatches = [];
 
@@ -82,7 +89,12 @@ function saveFilters() {
 }
 
 function resetFilters() {
-  filters = { ...DEFAULT_FILTERS, statuses: [...DEFAULT_FILTERS.statuses] };
+  filters = {
+    ...DEFAULT_FILTERS,
+    statuses: [...DEFAULT_FILTERS.statuses],
+    taxon: [],
+    habitat: [],
+  };
   render();
 }
 
@@ -145,12 +157,36 @@ function metaItem(label, value) {
   return item;
 }
 
+function buildTagBadges(entry) {
+  const tags = Array.isArray(entry.tags) ? entry.tags : [];
+  const badges = tags
+    .filter((label) => taxonomyByTag.has(label))
+    .map((label) => {
+      const facet = taxonomyByTag.get(label);
+      const button = make("button", "tag-badge");
+      button.type = "button";
+      button.dataset.facet = facet;
+      button.dataset.tag = label;
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(filters[facet].includes(label)));
+      button.setAttribute("aria-label", `Filter by ${label}`);
+      return button;
+    });
+  if (badges.length === 0) return null;
+  const row = make("div", "entry-tags");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Tags");
+  row.append(...badges);
+  return row;
+}
 function buildEntryCard(entry) {
   const key = classify(entry);
   const card = make("li", "entry-card");
 
   const header = make("div", "entry-card__header");
   header.append(make("h2", "entry-card__title", entry.title));
+  const tagBadges = buildTagBadges(entry);
+  if (tagBadges) header.append(tagBadges);
 
   const content = make("div", "entry-card__content");
   const meta = make("dl", "entry-meta");
@@ -199,6 +235,11 @@ function chipDefinitions() {
   for (const format of filters.formats) {
     chips.push({ kind: "format", value: format, label: `Format: ${format}` });
   }
+  for (const facet of FACETS) {
+    for (const label of filters[facet.key]) {
+      chips.push({ kind: facet.key, value: label, label: `${facet.label}: ${label}` });
+    }
+  }
   if (filters.freeOnly) chips.push({ kind: "free", value: "", label: "Cost: Free to use" });
   return chips;
 }
@@ -220,6 +261,46 @@ function renderChips() {
   document.getElementById("active-filter-list").replaceChildren(...items);
 }
 
+function renderTaxonomy() {
+  for (const facet of FACETS) {
+    const group = document.getElementById(`${facet.key}-facet`);
+    const options = document.getElementById(`${facet.key}-options`);
+    const labels = taxonomy[facet.key];
+    if (labels.length === 0) {
+      group.hidden = true;
+      options.replaceChildren();
+      continue;
+    }
+    const list = make("div", "govuk-checkboxes govuk-checkboxes--small");
+    labels.forEach((label, index) => {
+      const id = `${facet.key}-tag-${index}`;
+      const item = make("div", "govuk-checkboxes__item");
+      const input = make("input", "govuk-checkboxes__input");
+      input.type = "checkbox";
+      input.name = facet.key;
+      input.value = label;
+      input.id = id;
+      input.checked = filters[facet.key].includes(label);
+      const labelNode = make("label", "govuk-label govuk-checkboxes__label");
+      labelNode.htmlFor = id;
+      const count = make("span", "count");
+      count.dataset.facetCount = facet.key;
+      count.dataset.tag = label;
+      labelNode.append(label, " ", count);
+      item.append(input, labelNode);
+      list.append(item);
+    });
+    options.replaceChildren(list);
+    group.hidden = false;
+  }
+}
+function renderFacetCounts() {
+  const counts = facetCounts(entries, filters, taxonomy);
+  for (const node of document.querySelectorAll("[data-facet-count]")) {
+    const facet = node.dataset.facetCount;
+    node.textContent = `(${counts[facet]?.[node.dataset.tag] ?? 0})`;
+  }
+}
 function syncControls() {
   document.getElementById("search-input").value = filters.q;
   document.getElementById("sort-select").value = filters.sort;
@@ -228,6 +309,11 @@ function syncControls() {
   }
   for (const box of document.querySelectorAll('input[name="format"]')) {
     box.checked = filters.formats.includes(box.value);
+  }
+  for (const facet of FACETS) {
+    for (const box of document.querySelectorAll(`input[name="${facet.key}"]`)) {
+      box.checked = filters[facet.key].includes(box.value);
+    }
   }
   document.getElementById("cost-free").checked = filters.freeOnly;
 }
@@ -286,6 +372,7 @@ function render() {
   saveFilters();
   syncControls();
   renderChips();
+  renderFacetCounts();
 
   const empty = paging.total === 0;
   document.getElementById("results-list").hidden = empty;
@@ -327,6 +414,8 @@ function wireFilters() {
       ...filters,
       statuses: checkedValues("status").filter((value) => statusKeys.includes(value)),
       formats: checkedValues("format").filter((value) => FORMATS.includes(value)),
+      taxon: checkedValues("taxon"),
+      habitat: checkedValues("habitat"),
       freeOnly: document.getElementById("cost-free").checked,
       page: 1,
     };
@@ -349,6 +438,9 @@ function wireFilters() {
     if (kind === "q") next.q = "";
     if (kind === "status") next.statuses = filters.statuses.filter((key) => key !== value);
     if (kind === "format") next.formats = filters.formats.filter((format) => format !== value);
+    if (FACETS.some((facet) => facet.key === kind)) {
+      next[kind] = filters[kind].filter((label) => label !== value);
+    }
     if (kind === "free") next.freeOnly = false;
     filters = next;
     render();
@@ -363,6 +455,21 @@ function wireFilters() {
     document.getElementById("results-count").focus();
   });
 
+  document.getElementById("results-list").addEventListener("click", (event) => {
+    const badge = event.target.closest(".tag-badge");
+    if (!badge) return;
+    const { facet, tag } = badge.dataset;
+    if (!FACETS.some((item) => item.key === facet)) return;
+    const selected = filters[facet];
+    filters = {
+      ...filters,
+      [facet]: selected.includes(tag)
+        ? selected.filter((label) => label !== tag)
+        : [...selected, tag],
+      page: 1,
+    };
+    render();
+  });
   document.getElementById("export-button").addEventListener("click", downloadCsv);
 }
 
@@ -447,6 +554,27 @@ async function loadCatalogue() {
   }
   throw lastError ?? new Error("No catalogue data found");
 }
+async function loadTaxonomy() {
+  for (const url of TAXONOMY_URLS) {
+    try {
+      const response = await fetch(url, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+      const data = await response.json();
+      if (!data || !Array.isArray(data.tags)) throw new Error(`Invalid taxonomy at ${url}`);
+      return data;
+    } catch {
+      // Try the next candidate. The page works without a Taxonomy.
+    }
+  }
+  return null;
+}
+function tagFacetMap(groups) {
+  const map = new Map();
+  for (const facet of FACETS) {
+    for (const label of groups[facet.key]) map.set(label, facet.key);
+  }
+  return map;
+}
 
 function showError(error) {
   document.getElementById("error-message").textContent =
@@ -461,12 +589,19 @@ async function start() {
   wireFilterToggle();
   wireFilters();
   syncControls();
+  let loadedEntries;
+  let taxonomyData;
   try {
-    entries = await loadCatalogue();
+    [loadedEntries, taxonomyData] = await Promise.all([loadCatalogue(), loadTaxonomy()]);
   } catch (error) {
     showError(error);
     return;
   }
+  entries = loadedEntries;
+  taxonomy = taxonomyGroups(taxonomyData);
+  taxonomyByTag = tagFacetMap(taxonomy);
+  filters = pruneFacetFilters(filters, taxonomy);
+  renderTaxonomy();
   renderCounts();
   render();
 }

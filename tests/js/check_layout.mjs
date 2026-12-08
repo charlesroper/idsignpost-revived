@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Headless Chromium layout & interaction check (mobile 390x844 + desktop 1280x800).
+// Headless Chromium layout & interaction check (320x568 reflow floor, mobile
+// 390x844 and desktop 1280x800).
 // Resolves CHROME_PATH -> PRoot-safe Chromium 153 cache -> Playwright default -> system Chromium.
 import assert from "node:assert/strict";
 import { accessSync, constants, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -13,6 +14,39 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const WEB_DIR = path.join(REPO_ROOT, "src", "idsignpost", "web");
 const requireFromWeb = createRequire(path.join(WEB_DIR, "package.json"));
 const { chromium } = requireFromWeb("playwright-core");
+const LAYOUT_TAXONOMY = {
+  version: 1,
+  provenance: { taxon: "layout fixture", habitat: "layout fixture" },
+  tags: [
+    { label: "Birds", facet: "taxon", description: "Birds", standard_ref: "layout fixture" },
+    { label: "Beetles", facet: "taxon", description: "Beetles", standard_ref: "layout fixture" },
+    {
+      label: "Broadleaved woodland",
+      facet: "habitat",
+      description: "Woodland",
+      standard_ref: "layout fixture",
+    },
+    {
+      label: "Standing water",
+      facet: "habitat",
+      description: "Water",
+      standard_ref: "layout fixture",
+    },
+  ],
+};
+let layoutCatalogue = null;
+function layoutCatalogueJson() {
+  if (!layoutCatalogue) {
+    layoutCatalogue = JSON.parse(readFileSync(path.join(REPO_ROOT, "idsignpost.json"), "utf8"));
+    layoutCatalogue.forEach((entry, index) => {
+      entry.tags =
+        index % 2 === 0
+          ? ["Birds", "Broadleaved woodland"]
+          : ["Beetles", "Standing water"];
+    });
+  }
+  return JSON.stringify(layoutCatalogue);
+}
 
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -76,7 +110,17 @@ function startStaticServer() {
   return http.createServer((req, res) => {
     const cleanPath = (req.url || "/").split("?")[0];
     const rel = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
-    const target = rel === "idsignpost.json" ? path.join(REPO_ROOT, rel) : path.join(WEB_DIR, rel);
+    if (rel === "taxonomy.json") {
+      res.writeHead(200, { "Content-Type": CONTENT_TYPES[".json"] });
+      res.end(JSON.stringify(LAYOUT_TAXONOMY));
+      return;
+    }
+    if (rel === "idsignpost.json") {
+      res.writeHead(200, { "Content-Type": CONTENT_TYPES[".json"] });
+      res.end(layoutCatalogueJson());
+      return;
+    }
+    const target = path.join(WEB_DIR, rel);
     if (!existsSync(target) || !statSync(target).isFile()) {
       res.writeHead(404);
       res.end("Not found");
@@ -315,6 +359,8 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       hint: px(".govuk-hint"),
       metaTerm: px(".entry-meta__term"),
       statusTag: px(".status-tag"),
+      tagBadge: px(".tag-badge"),
+      facetSummary: px("#taxon-facet .govuk-details__summary"),
       subtitle: px(".brand__subtitle"),
       footerAbout: px(".footer-about"),
     };
@@ -329,7 +375,7 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       `Primary font size ${key}=${fontSizes[key]}px is below 19px GOV.UK minimum`,
     );
   }
-  for (const key of ["hint", "metaTerm", "statusTag", "subtitle", "footerAbout"]) {
+  for (const key of ["hint", "metaTerm", "statusTag", "tagBadge", "facetSummary", "subtitle", "footerAbout"]) {
     assert.ok(
       fontSizes[key] !== null && fontSizes[key] >= 16,
       `Secondary font size ${key}=${fontSizes[key]}px is below 16px floor`,
@@ -421,6 +467,148 @@ async function checkAlternativeDetails(browser, baseUrl) {
   await context.close();
 }
 
+async function checkTaxonomyFacets(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  await page.click("#filter-toggle");
+  const taxonGroup = page.locator("#taxon-facet");
+  const habitatGroup = page.locator("#habitat-facet");
+  assert.ok(await taxonGroup.isVisible(), "Taxon group facet did not render");
+  assert.ok(await habitatGroup.isVisible(), "Habitat facet did not render");
+  assert.equal(await taxonGroup.getAttribute("open"), null, "Taxon group should start collapsed");
+  const summaryBox = await taxonGroup.locator("summary").boundingBox();
+  assert.ok(summaryBox && summaryBox.height >= 44, "Taxon group summary target < 44px");
+  await taxonGroup.locator("summary").click();
+  assert.equal(await taxonGroup.getAttribute("open"), "");
+  const taxonBoxes = taxonGroup.locator('input[name="taxon"]');
+  assert.equal(await taxonBoxes.count(), 2, "Expected two Taxon group options");
+  assert.match((await taxonGroup.locator(".count").first().textContent()).trim(), /^\(\d+\)$/);
+  const badgeMetrics = await page.evaluate(() =>
+    [...document.querySelectorAll(".tag-badge")].map((badge) => {
+      const rect = badge.getBoundingClientRect();
+      const card = badge.closest(".entry-card").getBoundingClientRect();
+      const row = badge.closest(".entry-tags");
+      const rowGap = parseFloat(getComputedStyle(row).rowGap);
+      return { height: rect.height, right: rect.right, cardRight: card.right, rowGap };
+    }),
+  );
+  assert.ok(badgeMetrics.length > 0, "Expected Tag badges on guide cards");
+  for (const badge of badgeMetrics) {
+    assert.ok(badge.height >= 32, `Tag badge target < 32px (${badge.height})`);
+    assert.ok(badge.rowGap >= 10, `Tag badge row gap < 10px (${badge.rowGap})`);
+    assert.ok(badge.right <= badge.cardRight + 1, "Tag badge overflowed its card");
+  }
+  const firstBox = taxonBoxes.first();
+  const taxonLabel = await firstBox.getAttribute("value");
+  await firstBox.check();
+  await page.waitForFunction(() => window.location.search.includes("taxon="));
+  assert.deepEqual(
+    await page.evaluate(() => new URLSearchParams(window.location.search).getAll("taxon")),
+    [taxonLabel],
+  );
+  assert.equal(await page.locator('#active-filter-list .filter-chip[data-kind="taxon"]').count(), 1);
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  assert.deepEqual(
+    await page.evaluate(() => new URLSearchParams(window.location.search).getAll("taxon")),
+    [taxonLabel],
+    "Session storage should restore the Taxon filter",
+  );
+  assert.equal(
+    await page.evaluate(
+      (value) =>
+        [...document.querySelectorAll('input[name="taxon"]')].find((box) => box.value === value)
+          ?.checked,
+      taxonLabel,
+    ),
+    true,
+  );
+  if (!(await page.locator("#filter-panel").isVisible())) await page.click("#filter-toggle");
+  await page.click("#reset-filters");
+  assert.equal(await page.evaluate(() => window.location.search), "");
+  assert.equal(
+    await page.evaluate(() => sessionStorage.getItem("idsignpost-filters")),
+    null,
+    "Reset should clear session storage",
+  );
+  const firstBadge = page.locator("#results-list .tag-badge").first();
+  const badgeLabel = (await firstBadge.textContent()).trim();
+  await firstBadge.click();
+  await page.waitForFunction(
+    () => window.location.search.includes("taxon=") || window.location.search.includes("habitat="),
+  );
+  assert.deepEqual(
+    await page.evaluate(() => new URLSearchParams(window.location.search).getAll("taxon")),
+    [badgeLabel],
+    "Card Tag badge should toggle the matching Taxon group filter",
+  );
+  assert.equal(
+    await page.locator("#results-list .tag-badge").first().getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.click('#active-filter-list .filter-chip[data-kind="taxon"]');
+  assert.equal(await page.evaluate(() => window.location.search), "");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+async function checkUnavailableTaxonomy(browser, baseUrl, response) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.route("**/taxonomy.json", (route) => route.fulfill(response));
+  await page.goto(`${baseUrl}?taxon=Birds`, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  await page.waitForFunction(() => window.location.search === "");
+  assert.equal(await page.locator("#taxon-facet").isVisible(), false);
+  assert.equal(await page.locator("#habitat-facet").isVisible(), false);
+  assert.equal(await page.locator("#results-list .tag-badge").count(), 0);
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+async function checkTaxonomyFallbacks(browser, baseUrl) {
+  await checkUnavailableTaxonomy(browser, baseUrl, {
+    status: 404,
+    contentType: "text/plain",
+    body: "Not found",
+  });
+  await checkUnavailableTaxonomy(browser, baseUrl, {
+    status: 200,
+    contentType: "application/json",
+    body: "{not json",
+  });
+}
+async function checkReflowFloor(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 568 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  await page.click("#filter-toggle");
+  await page.click("#taxon-facet summary");
+  await page.click("#habitat-facet summary");
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  assert.ok(scrollWidth <= innerWidth, `Horizontal overflow at 320px: ${scrollWidth} > ${innerWidth}`);
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
 async function main() {
   const executablePath = findChromiumExecutable();
   if (!executablePath) {
@@ -435,12 +623,15 @@ async function main() {
     readBrowsersConfig()?.launchArgs ?? (process.platform === "linux" ? ["--no-sandbox"] : []);
   const browser = await chromium.launch({ executablePath, headless: true, args: launchArgs });
   try {
+    await checkReflowFloor(browser, baseUrl);
     await checkViewport(browser, baseUrl, { width: 390, height: 844 }, true);
     await checkViewport(browser, baseUrl, { width: 768, height: 1024 }, true);
     await checkViewport(browser, baseUrl, { width: 980, height: 800 }, false);
     await checkViewport(browser, baseUrl, { width: 1280, height: 800 }, false);
     await checkReloadScroll(browser, baseUrl);
     await checkAlternativeDetails(browser, baseUrl);
+    await checkTaxonomyFacets(browser, baseUrl);
+    await checkTaxonomyFallbacks(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {
     await browser.close();

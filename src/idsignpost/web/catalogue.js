@@ -10,6 +10,10 @@ export const STATUSES = Object.freeze([
 ]);
 
 export const FORMATS = Object.freeze(["Online", "PDF", "Publication", "App"]);
+export const FACETS = Object.freeze([
+  { key: "taxon", label: "Taxon group" },
+  { key: "habitat", label: "Habitat" },
+]);
 
 export const SORTS = Object.freeze([
   { key: "relevance", label: "Best match" },
@@ -24,6 +28,8 @@ export const DEFAULT_FILTERS = Object.freeze({
   q: "",
   statuses: ["live", "alternative"],
   formats: [],
+  taxon: [],
+  habitat: [],
   freeOnly: false,
   sort: "relevance",
   page: 1,
@@ -31,7 +37,16 @@ export const DEFAULT_FILTERS = Object.freeze({
 
 const STATUS_KEYS = STATUSES.map((status) => status.key);
 const SORT_KEYS = SORTS.map((sort) => sort.key);
-const CSV_HEADER = ["Title", "Authors", "Cost", "Formats", "Status", "Guide link", "Wayback archive"];
+const CSV_HEADER = [
+  "Title",
+  "Authors",
+  "Cost",
+  "Formats",
+  "Tags",
+  "Status",
+  "Guide link",
+  "Wayback archive",
+];
 
 export function classify(entry) {
   if (entry.web_link_state === "ok") return "live";
@@ -47,6 +62,19 @@ export function statusLabel(key) {
 
 export function isHttpUrl(value) {
   return typeof value === "string" && /^https?:\/\//i.test(value);
+}
+export function taxonomyGroups(raw) {
+  const groups = { taxon: [], habitat: [] };
+  const seen = new Set();
+  for (const tag of Array.isArray(raw?.tags) ? raw.tags : []) {
+    if (!tag || typeof tag.label !== "string") continue;
+    const label = tag.label.trim();
+    const key = label.toLowerCase();
+    if (!label || seen.has(key) || !Object.hasOwn(groups, tag.facet)) continue;
+    seen.add(key);
+    groups[tag.facet].push(label);
+  }
+  return groups;
 }
 
 export function primaryLink(entry) {
@@ -73,11 +101,15 @@ function hostOf(value) {
   }
 }
 
+function tagsOf(entry) {
+  return Array.isArray(entry.tags) ? entry.tags : [];
+}
 function searchText(entry) {
   return [
     entry.title,
     entry.authors,
     entry.keywords,
+    tagsOf(entry).join(" "),
     entry.description,
     entry.comment_body,
     (entry.available_as ?? []).join(" "),
@@ -93,19 +125,42 @@ function tokensOf(query) {
   return query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 }
 
-export function filterEntries(entries, filters) {
+function matchesFacet(entry, selected) {
+  if (selected.length === 0) return true;
+  const tags = tagsOf(entry);
+  return selected.some((label) => tags.includes(label));
+}
+function matchesFilters(entry, filters, skipFacet = null) {
   const tokens = tokensOf(filters.q);
-  return entries.filter((entry) => {
-    if (filters.statuses.length > 0 && !filters.statuses.includes(classify(entry))) return false;
-    if (filters.freeOnly && !entry.is_free) return false;
-    if (filters.formats.length > 0) {
-      const offered = entry.available_as ?? [];
-      if (!filters.formats.some((format) => offered.includes(format))) return false;
-    }
-    if (tokens.length === 0) return true;
-    const text = searchText(entry);
-    return tokens.every((token) => text.includes(token));
-  });
+  if (filters.statuses.length > 0 && !filters.statuses.includes(classify(entry))) return false;
+  if (filters.freeOnly && !entry.is_free) return false;
+  if (filters.formats.length > 0) {
+    const offered = entry.available_as ?? [];
+    if (!filters.formats.some((format) => offered.includes(format))) return false;
+  }
+  for (const facet of FACETS) {
+    if (facet.key === skipFacet) continue;
+    if (!matchesFacet(entry, filters[facet.key] ?? [])) return false;
+  }
+  if (tokens.length === 0) return true;
+  const text = searchText(entry);
+  return tokens.every((token) => text.includes(token));
+}
+export function filterEntries(entries, filters) {
+  return entries.filter((entry) => matchesFilters(entry, filters));
+}
+export function facetCounts(entries, filters, groups) {
+  const counts = {};
+  for (const facet of FACETS) {
+    const eligible = entries.filter((entry) => matchesFilters(entry, filters, facet.key));
+    counts[facet.key] = Object.fromEntries(
+      (groups[facet.key] ?? []).map((label) => [
+        label,
+        eligible.filter((entry) => tagsOf(entry).includes(label)).length,
+      ]),
+    );
+  }
+  return counts;
 }
 
 function relevance(entry, tokens) {
@@ -182,6 +237,7 @@ export function toCsv(entries) {
     entry.authors,
     entry.is_free ? "Free" : "Paid",
     (entry.available_as ?? []).join("; "),
+    tagsOf(entry).join("; "),
     statusLabel(classify(entry)),
     primaryLink(entry)?.url,
     entry.wayback_link,
@@ -201,12 +257,17 @@ export function filtersToQuery(filters) {
     for (const status of filters.statuses) params.append("status", status);
   }
   for (const format of filters.formats) params.append("format", format);
+  for (const label of filters.taxon) params.append("taxon", label);
+  for (const label of filters.habitat) params.append("habitat", label);
   if (filters.freeOnly) params.set("free", "1");
   if (filters.sort !== DEFAULT_FILTERS.sort) params.set("sort", filters.sort);
   if (filters.page > 1) params.set("page", String(filters.page));
   return params.toString();
 }
 
+function queryLabels(params, name) {
+  return [...new Set(params.getAll(name).map((value) => value.trim()).filter(Boolean))];
+}
 export function filtersFromQuery(search) {
   const params = new URLSearchParams(search);
   const requested = params.getAll("status");
@@ -223,8 +284,18 @@ export function filtersFromQuery(search) {
     q: params.get("q") ?? "",
     statuses,
     formats,
+    taxon: queryLabels(params, "taxon"),
+    habitat: queryLabels(params, "habitat"),
     freeOnly: params.get("free") === "1",
     sort: SORT_KEYS.includes(sort) ? sort : DEFAULT_FILTERS.sort,
     page: page >= 1 ? page : 1,
   };
+}
+export function pruneFacetFilters(filters, groups) {
+  const next = { ...filters };
+  for (const facet of FACETS) {
+    const allowed = new Set(groups[facet.key] ?? []);
+    next[facet.key] = (filters[facet.key] ?? []).filter((label) => allowed.has(label));
+  }
+  return next;
 }

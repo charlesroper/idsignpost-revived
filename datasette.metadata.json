@@ -30,18 +30,30 @@
         "entry_additional_links": {
           "sort": "entry_id",
           "description": "Extra links extracted from resource descriptions."
+        },
+        "entry_tags": {
+          "facets": [
+            "tag"
+          ],
+          "sort": "tag",
+          "description": "Normalised Taxon Group and Habitat Tags linked to entries by title."
         }
       },
       "queries": {
         "search_working_guides": {
           "title": "Search live and recovered guides",
           "description": "Full-text search across working original guides and confirmed Alternatives (leave q blank to list all).",
-          "sql": "SELECT wg.title, wg.authors, wg.formats, CASE wg.is_free WHEN 1 THEN 'Free' WHEN 0 THEN 'Paid' ELSE 'Unknown' END AS price, wg.best_link, wg.link_source, wg.wayback_link, wg.keywords FROM working_guides AS wg WHERE COALESCE(NULLIF(trim(:q), ''), '') = '' OR wg.id IN (SELECT id FROM entries_fts WHERE entries_fts MATCH :q) ORDER BY wg.title;"
+          "sql": "SELECT wg.title, wg.authors, wg.formats, wg.tags, CASE wg.is_free WHEN 1 THEN 'Free' WHEN 0 THEN 'Paid' ELSE 'Unknown' END AS price, wg.best_link, wg.link_source, wg.wayback_link, wg.keywords FROM working_guides AS wg WHERE COALESCE(NULLIF(trim(:q), ''), '') = '' OR wg.id IN (SELECT id FROM entries_fts WHERE entries_fts MATCH :q) ORDER BY wg.title;"
+        },
+        "guides_by_tag": {
+          "title": "Working guides by Tag",
+          "description": "Browse working original guides and confirmed Alternatives by Taxon Group or Habitat Tag (leave tag blank to list all).",
+          "sql": "SELECT wg.tags, wg.title, wg.authors, wg.formats, wg.best_link, wg.link_source, wg.wayback_link FROM working_guides AS wg WHERE COALESCE(NULLIF(trim(:tag), ''), '') = '' OR wg.id IN (SELECT et.entry_id FROM entry_tags AS et WHERE et.tag = :tag) ORDER BY wg.tags, wg.title;"
         },
         "free_online_and_pdf_guides": {
           "title": "Free Online and PDF identification guides",
           "description": "Zero-cost resources available directly online or as PDF downloads with verified live links.",
-          "sql": "SELECT DISTINCT wg.title, wg.authors, wg.formats, wg.best_link, wg.link_source, wg.wayback_link, wg.keywords FROM working_guides AS wg JOIN entry_formats AS ef ON ef.entry_id = wg.id WHERE wg.is_free = 1 AND ef.format IN ('Online', 'PDF') ORDER BY wg.title;"
+          "sql": "SELECT DISTINCT wg.title, wg.authors, wg.formats, wg.tags, wg.best_link, wg.link_source, wg.wayback_link, wg.keywords FROM working_guides AS wg JOIN entry_formats AS ef ON ef.entry_id = wg.id WHERE wg.is_free = 1 AND ef.format IN ('Online', 'PDF') ORDER BY wg.title;"
         },
         "link_health_summary": {
           "title": "Link health and recovery summary",

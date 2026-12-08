@@ -8,15 +8,19 @@ const catalogue = await import(new URL("catalogue.js", webDir));
 const theme = await import(new URL("theme.js", webDir));
 const {
   DEFAULT_FILTERS,
+  FACETS,
   STATUSES,
   classify,
+  facetCounts,
   filterEntries,
   filtersFromQuery,
   filtersToQuery,
   pageWindow,
   paginate,
   primaryLink,
+  pruneFacetFilters,
   sortEntries,
+  taxonomyGroups,
   toCsv,
 } = catalogue;
 
@@ -65,7 +69,45 @@ const broken = entry({
 const unverified = entry({ id: "unverified", title: "Unverified guide", web_link_state: "blocked" });
 const noLink = entry({ id: "nolink", title: "No link guide", web_link: null, web_link_state: null });
 const all = [live, alternative, broken, unverified, noLink];
+const taxonomy = {
+  version: 1,
+  provenance: { taxon: "test", habitat: "test" },
+  tags: [
+    { label: "Birds", facet: "taxon", description: "Birds", standard_ref: "UKSI" },
+    { label: "Beetles", facet: "taxon", description: "Beetles", standard_ref: "UKSI" },
+    {
+      label: "Woodland",
+      facet: "habitat",
+      description: "Woodland",
+      standard_ref: "EUNIS",
+    },
+    { label: "Fen, marsh and bog", facet: "habitat", description: "Fen, marsh and bog", standard_ref: "EUNIS" },
+  ],
+};
+const groups = taxonomyGroups(taxonomy);
 
+test("taxonomyGroups keeps valid labels per facet and ignores malformed data", () => {
+  assert.deepEqual(FACETS.map((facet) => facet.label), ["Taxon group", "Habitat"]);
+  assert.deepEqual(groups, {
+    taxon: ["Birds", "Beetles"],
+    habitat: ["Woodland", "Fen, marsh and bog"],
+  });
+  assert.deepEqual(taxonomyGroups(null), { taxon: [], habitat: [] });
+  assert.deepEqual(
+    taxonomyGroups({
+      tags: [
+        { label: "  ", facet: "taxon" },
+        { label: "Unknown", facet: "kingdom" },
+        { label: "Birds", facet: "taxon" },
+        { label: "birds", facet: "taxon" },
+        { label: "Beetles", facet: "taxon" },
+        { label: "Beetles", facet: "habitat" },
+        null,
+      ],
+    }),
+    { taxon: ["Birds", "Beetles"], habitat: [] },
+  );
+});
 test("classify names the five availability states", () => {
   assert.deepEqual(all.map(classify), ["live", "alternative", "broken", "unverified", "no-link"]);
 });
@@ -127,6 +169,11 @@ test("search matches the host of a link", () => {
   const hit = entry({ id: "hit", web_link: "https://bsbi.org/keys" });
   assert.deepEqual(filterEntries([hit, live], filters).map((e) => e.id), ["hit"]);
 });
+test("search matches assigned tags", () => {
+  const tagged = entry({ id: "tagged", tags: ["Birds", "Woodland"] });
+  const filters = { ...DEFAULT_FILTERS, statuses: [], q: "woodland" };
+  assert.deepEqual(filterEntries([tagged, live], filters).map((e) => e.id), ["tagged"]);
+});
 
 test("format filter keeps entries offered in any chosen format", () => {
   const pdf = entry({ id: "pdf", available_as: ["PDF"] });
@@ -140,6 +187,37 @@ test("free filter hides paid guides", () => {
   const paid = entry({ id: "paid", is_free: false });
   const filters = { ...DEFAULT_FILTERS, freeOnly: true };
   assert.deepEqual(filterEntries([live, paid], filters).map((e) => e.id), ["live"]);
+});
+test("taxon tags match any selected label and combine with status filters", () => {
+  const birds = entry({ id: "birds", tags: ["Birds", "Woodland"] });
+  const beetles = entry({ id: "beetles", tags: ["Beetles", "Fen, marsh and bog"] });
+  const both = entry({ id: "both", tags: ["Birds", "Fen, marsh and bog"] });
+  const brokenBirds = entry({ id: "broken-birds", tags: ["Birds"], web_link_state: "broken" });
+  const filters = { ...DEFAULT_FILTERS, taxon: ["Birds", "Beetles"] };
+  assert.deepEqual(
+    filterEntries([birds, beetles, both, brokenBirds], filters).map((e) => e.id),
+    ["birds", "beetles", "both"],
+  );
+});
+test("taxon and habitat facets combine with AND logic", () => {
+  const birds = entry({ id: "birds", tags: ["Birds", "Woodland"] });
+  const beetles = entry({ id: "beetles", tags: ["Beetles", "Fen, marsh and bog"] });
+  const both = entry({ id: "both", tags: ["Birds", "Fen, marsh and bog"] });
+  const filters = { ...DEFAULT_FILTERS, taxon: ["Birds"], habitat: ["Fen, marsh and bog"] };
+  assert.deepEqual(filterEntries([birds, beetles, both], filters).map((e) => e.id), ["both"]);
+  assert.deepEqual(
+    filterEntries([birds, beetles, both], { ...filters, habitat: [] }).map((e) => e.id),
+    ["birds", "both"],
+  );
+});
+test("facet counts ignore their own facet but honour the other filters", () => {
+  const birds = entry({ id: "birds", tags: ["Birds", "Woodland"] });
+  const beetles = entry({ id: "beetles", tags: ["Beetles", "Fen, marsh and bog"] });
+  const both = entry({ id: "both", tags: ["Birds", "Fen, marsh and bog"] });
+  const filters = { ...DEFAULT_FILTERS, taxon: ["Birds"], habitat: ["Fen, marsh and bog"] };
+  const counts = facetCounts([birds, beetles, both], filters, groups);
+  assert.deepEqual(counts.taxon, { Birds: 1, Beetles: 1 });
+  assert.deepEqual(counts.habitat, { "Woodland": 1, "Fen, marsh and bog": 1 });
 });
 
 test("relevance puts a title that starts with the search first", () => {
@@ -201,13 +279,14 @@ test("toCsv quotes commas, quotes and line breaks", () => {
     title: 'Keys, "new" edition',
     authors: "A\nB",
     available_as: ["Online", "PDF"],
+    tags: ["Birds", "Fen, marsh and bog"],
     wayback_link: "https://web.archive.org/web/1/x",
   });
   const rows = toCsv([tricky]).split("\r\n");
-  assert.equal(rows[0], "Title,Authors,Cost,Formats,Status,Guide link,Wayback archive");
+  assert.equal(rows[0], "Title,Authors,Cost,Formats,Tags,Status,Guide link,Wayback archive");
   assert.equal(
     rows.slice(1).join("\r\n"),
-    '"Keys, ""new"" edition","A\nB",Free,Online; PDF,Live,https://example.org/guide,https://web.archive.org/web/1/x',
+    '"Keys, ""new"" edition","A\nB",Free,Online; PDF,"Birds; Fen, marsh and bog",Live,https://example.org/guide,https://web.archive.org/web/1/x',
   );
 });
 
@@ -227,11 +306,31 @@ test("filters survive a round trip through the URL", () => {
     q: "water beetles",
     statuses: ["broken", "no-link"],
     formats: ["PDF", "App"],
+    taxon: ["Birds", "Woodland"],
+    habitat: ["Fen, marsh and bog"],
     freeOnly: true,
     sort: "newest",
     page: 3,
   };
   assert.deepEqual(filtersFromQuery(filtersToQuery(filters)), filters);
+});
+test("facet URL values are deduplicated and blanks dropped", () => {
+  const parsed = filtersFromQuery("?taxon=Birds&taxon=Birds&taxon=%20&habitat=Fen%2C%20marsh%20and%20bog");
+  assert.deepEqual(parsed.taxon, ["Birds"]);
+  assert.deepEqual(parsed.habitat, ["Fen, marsh and bog"]);
+});
+test("unknown facet labels are dropped against a loaded taxonomy", () => {
+  const stale = {
+    ...DEFAULT_FILTERS,
+    taxon: ["Birds", "Extinct"],
+    habitat: ["Fen, marsh and bog", "Volcano"],
+  };
+  assert.deepEqual(pruneFacetFilters(stale, groups), {
+    ...DEFAULT_FILTERS,
+    taxon: ["Birds"],
+    habitat: ["Fen, marsh and bog"],
+  });
+  assert.deepEqual(pruneFacetFilters(stale, { taxon: [], habitat: [] }).taxon, []);
 });
 
 test("an empty status list survives a round trip", () => {
