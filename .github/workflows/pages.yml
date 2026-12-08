@@ -3,14 +3,6 @@ name: Deploy static guide explorer to GitHub Pages
 on:
   push:
     branches: ["main"]
-    paths:
-      - "src/idsignpost/web/**"
-      - "idsignpost.json"
-      - "idsignpost.csv"
-      - "idsignpost.parquet"
-      - "idsignpost.db"
-      - "taxonomy.json"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:

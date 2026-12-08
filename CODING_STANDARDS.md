@@ -20,6 +20,11 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 - Keep seams justified by real adapters (for example, production HTTP or Gemini clients paired with offline test fakes); avoid speculative single-adapter wrappers.
 - Test observable behaviour through public module interfaces (`Verifier.verify`, `run_verification`, `CatalogCache` methods, `main`) rather than reading private fields or monkeypatching internal hooks.
 
+## Review
+
+- State each finding's severity as `blocker`, `major` or `minor`, and say whether it produced wrong output or only a maintenance risk.
+- Keep hard violations separate from judgement calls and baseline smells.
+
 ## Tests
 
 - A test that loops over a filtered subset asserts the subset is non-empty before the loop.

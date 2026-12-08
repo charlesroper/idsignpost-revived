@@ -419,15 +419,9 @@ uv run pytest -m live
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys **ID Resource Signpost *Revived*** to [GitHub Pages](https://charlesroper.github.io/idsignpost-revived/) from `main`.
 
-1. Commit all changes to `main`.
-2. Push `main` to GitHub:
-   ```bash
-   git push origin main
-   ```
+GitHub Actions deploys GitHub Pages automatically on every push to `main`.
 
-GitHub Actions deploys GitHub Pages automatically when a push modifies `src/idsignpost/web/**`, `idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.db`, `taxonomy.json` or `.github/workflows/pages.yml`.
-
-If a push modifies other files, start the workflow manually:
+To re-run the deployment manually:
 
 - Run the workflow with the GitHub CLI:
   ```bash
