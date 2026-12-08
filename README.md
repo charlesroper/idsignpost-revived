@@ -134,6 +134,28 @@ The catalogue contains **736 entries**. Each entry describes an identification r
 - **Wayback link:** a direct link to a preserved copy in the Internet Archive's Wayback Machine. Currently, 680 entries (92% of the catalogue, or 95% of entries with a web link) include a working snapshot.
 - **Alternative link and score:** for confirmed broken links, a working replacement found by searching publisher and museum archives, paired with a confidence score between 0.0 and 1.0.
 - **Alternative note:** the reason the replacement was accepted or rejected. Accepted pages carry a confirmation sentence from the model, and failed searches record why each candidate was dropped.
+- **Taxon and habitat tags:** one to three **Taxon Group** tags and zero to two **Habitat** tags from the committed **Taxonomy**, stored in the `tags` field alongside the original `keywords`.
+
+### Taxonomy and tagging
+
+The catalogue uses a curated two-facet **Taxonomy** of 39 tags (28 **Taxon Group** and 11 **Habitat**) so visitors and data users can browse by subject. The file `taxonomy.json` is the canonical vocabulary. It records the facet, label, description and standard reference for each tag.
+
+The **Taxon Group** facet is aligned with the UK Species Inventory (UKSI) taxon groups. UKSI assigns each name to an informal group for filtering and reporting, such as `bird`, `moss`, `flowering plant` or `insect - moth`. The project consolidates these groups into public labels such as Birds, Moths and Bees. Labels are curated so they are easy to browse and are not a verbatim copy of the UKSI list.
+
+The **Habitat** facet is aligned with the EUNIS habitat classification published by the European Environment Agency. The vocabulary uses the terrestrial review 2021 and the marine review 2022, with inland surface waters from the 2012 classification amended in 2019. EUNIS is a hierarchy: level 1 identifies broad habitat types and level 2 defines finer classes. The project consolidates those categories into broad labels such as Woodland, Grassland and Freshwater. The `standard_ref` field is a provenance hint, not a formal crosswalk.
+
+Cite UKSI as Raper, C. (2014). UK Species Inventory - Simplified Copy [Data set]. Natural History Museum. https://doi.org/10.5519/0070624. UKSI data is published under CC BY 4.0: the Simplified Copy page states CC BY without a version, and the GBIF checklist release (https://doi.org/10.15468/rm6pm4) states CC BY 4.0 explicitly. Public taxon labels are adapted from UKSI taxon groups; changes were made. Cite EUNIS as European Environment Agency (EEA), EUNIS habitat classification, terrestrial review 2021 and marine review 2022, CC BY 4.0. https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117. The repository includes short habitat names and level 1 and level 2 references as provenance hints and does not reproduce EUNIS definitions.
+
+Taxonomy generation and tag assignment are AI-assisted. A person reviews the generated taxonomy before it is committed. Tag assignments are a browse aid, not an ecological assessment or a substitute for a habitat survey. To regenerate a draft after a catalogue change:
+
+```bash
+# Draft a revised taxonomy for human review
+uv run idsignpost taxonomy
+# Classify entries, reusing unchanged tags from the canonical catalog
+uv run idsignpost extract
+```
+
+`extract` uses `.tag_cache.json` for calibrated per-tag probabilities and preserves stored tags when an entry's tag-input fields are unchanged. Pass `--refresh-tags` to force reclassification, `--skip-tags` to extract without Gemini or `--taxonomy PATH` to use another vocabulary.
 
 ### Catalogue formats
 
@@ -144,7 +166,7 @@ The catalogue is generated from canonical records in `idsignpost.json` and expor
 | `idsignpost.db` | Interactive search, facets, and SQL views | Open in Datasette (`idsignpost explore`), Datasette Lite, DB Browser for SQLite, or `sqlite3` |
 | `idsignpost.csv` | Spreadsheets, filtering, and sorting | Open in Microsoft Excel, Google Sheets, or Apple Numbers |
 | `idsignpost.md` | Reading on screen or browsing on GitHub | Open in any text editor or view directly on GitHub |
-| `idsignpost.json` | Programmatic use and web applications | Open in text editors or import into software scripts |
+| `idsignpost.json` | Programmatic use and web applications | Open in text editors or import into software scripts. The `tags` field holds the controlled vocabulary labels |
 | `idsignpost.parquet` | Fast data analysis and database queries | Load into Python, R, DuckDB, Polars, or Pandas |
 
 ### Explore interactively in your browser or locally
@@ -160,14 +182,14 @@ You can search all 736 identification guides, facet by format (`Online`, `PDF`, 
 uv run idsignpost explore --open
 ```
 
-`idsignpost explore` uses `datasette` on your `PATH` or falls back automatically to `uvx --from datasette datasette serve` without adding web server dependencies to `pyproject.toml`. Inside Datasette you can use full-text search on `entries` or run the built-in views (`working_guides`, `broken_without_alternative`, `recovered_alternatives`) and canned queries (`search_working_guides`, `free_online_and_pdf_guides`, `link_health_summary`, `recovered_alternatives_by_domain`).
+`idsignpost explore` uses `datasette` on your `PATH` or falls back automatically to `uvx --from datasette datasette serve` without adding web server dependencies to `pyproject.toml`. Inside Datasette you can use full-text search on `entries`, facet by **Tag** on `entry_tags`, or run the built-in views (`working_guides`, `broken_without_alternative`, `recovered_alternatives`) and canned queries (`search_working_guides`, `free_online_and_pdf_guides`, `link_health_summary`, `recovered_alternatives_by_domain`, `guides_by_tag`).
 
 ### How to find and use identification guides
 
 #### Browse in a spreadsheet
 1. Open `idsignpost.csv` in Excel or Google Sheets.
 2. Turn on filters (**Data** → **Filter**).
-3. Filter the `keywords` or `title` column by the group you are studying (for example, "spiders", "lichens" or "grasses").
+3. Filter the `tags`, `keywords` or `title` column by the group you are studying (for example, "Spiders and harvestmen", "Lichens" or "Grasses, sedges and rushes").
 4. Filter `is_free` to `True` to show only free resources.
 5. Click the URL in the `web_link` column to open the resource.
 
@@ -188,7 +210,8 @@ The repository contains an automated package (`src/idsignpost`) that maintains t
 
 ```mermaid
 flowchart LR
-    HTML["1. idsignpost/*.html\n(Raw source files)"] --> EXTRACT["2. idsignpost extract\n(Direct HTML parser)"]
+    HTML["1. idsignpost/*.html\n(Raw source files)"] --> EXTRACT["2. idsignpost extract\n(HTML parser + Tag classifier)"]
+    TAX["taxonomy.json\n(Curated taxonomy)"] --> EXTRACT
     EXTRACT --> JSON[("idsignpost.json\n(Canonical catalog)")]
     JSON --> VERIFY["3. idsignpost verify\n(HTTP, Gemini, Wayback)"]
     VERIFY --> JSON
@@ -196,11 +219,12 @@ flowchart LR
     EXPORT --> EXPORTS["idsignpost.csv, .parquet, .md, .db"]
 ```
 
-1. **Extract records (`uv run idsignpost extract`):** reads the original HTML files in `idsignpost/`, strips website clutter, formats links, and generates canonical `CatalogEntry` records in `idsignpost.json`.
-2. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, queries `gemini-3.1-flash-lite` with Google Search grounding for working replacements, queries the Internet Archive for historical snapshots, and caches results in `.url_cache.json`.
-3. **Export files (`uv run idsignpost export`):** renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md`, and `idsignpost.db` directly from the verified catalog.
-4. **All-in-one run (`uv run idsignpost run`):** extracts the corpus, verifies selected entries, and exports if verification finishes without aborting.
-5. **Explore interactively (`uv run idsignpost explore`):** builds or refreshes `idsignpost.db` when stale and launches Datasette with `datasette.metadata.json`.
+1. **Curate the taxonomy (`uv run idsignpost taxonomy`):** drafts a two-facet vocabulary from seed terms and the current catalog with `gemini-4-hydrogen`. Review the labels in `taxonomy.json` before committing it.
+2. **Extract and classify Catalog Entries (`uv run idsignpost extract`):** reads the original HTML files in `idsignpost/`, strips website clutter, formats links and generates canonical `CatalogEntry` objects in `idsignpost.json`. It then assigns one to three **Taxon Group** tags and zero to two **Habitat** tags with `gemini-decision-1`, reusing cached probabilities and unchanged tags.
+3. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, queries `gemini-3.1-flash-lite` with Google Search grounding for working replacements, queries the Internet Archive for historical snapshots and caches results in `.url_cache.json`.
+4. **Export files (`uv run idsignpost export`):** renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md` and `idsignpost.db` directly from the verified catalog.
+5. **All-in-one run (`uv run idsignpost run`):** extracts and classifies the corpus, verifies selected entries and exports if verification finishes without aborting.
+6. **Explore interactively (`uv run idsignpost explore`):** builds or refreshes `idsignpost.db` when stale and launches Datasette with `datasette.metadata.json`.
 
 ## Installation and setup
 
@@ -246,10 +270,10 @@ uv sync
 
 ### API key configuration
 
-The verification pipeline uses Google Gemini (`gemini-3.1-flash-lite` with Grounded Search) to inspect ambiguous redirects and find replacements for broken links.
+The pipeline uses Google Gemini to draft the taxonomy (`gemini-4-hydrogen`), classify entries (`gemini-decision-1`) and verify links (`gemini-3.1-flash-lite` with Grounded Search).
 
-- **Offline tasks:** Extracting HTML (`extract`), rendering exports (`export`), inspecting cost history (`cost`) and running tests (`pytest`) work offline without an API key.
-- **Online verification:** To run `verify` or `run`, obtain an API key from [Google AI Studio](https://ai.google.dev/) and set `GEMINI_API_KEY` in a local `.env` file (recommended across shells) or in your current shell session.
+- **Offline tasks:** Rendering exports (`export`), inspecting cost history (`cost`) and running tests (`pytest`) work offline without an API key. Extracting HTML (`extract`) is also offline with `--skip-tags`, or when every entry hits an unchanged stored tag or a tag-cache hit.
+- **Online generation, classification and verification:** To run `taxonomy`, `extract` with uncached entries, `verify` or `run`, obtain an API key from [Google AI Studio](https://ai.google.dev/) and set `GEMINI_API_KEY` in a local `.env` file (recommended across shells) or in your current shell session.
 - **Wayback Save Page Now (`--save-archive`):** When `--save-archive` is enabled, `verify` and `run` default to authenticated Internet Archive Save Page Now 2 (SPN2) captures using `IA_ACCESS_KEY` and `IA_SECRET_KEY` from [archive.org/account/s3.php](https://archive.org/account/s3.php). Pass `--no-ia-keys` to fall back explicitly to unauthenticated `GET` captures when those keys are absent.
 
 ```dotenv
@@ -281,8 +305,12 @@ On startup (outside `pytest`), `idsignpost` reads `.env` from the working direct
 Run the CLI commands through `uv run`:
 
 ```bash
-# Parse legacy HTML into idsignpost.json
+# Draft taxonomy.json from seed terms and the current catalogue
+uv run idsignpost taxonomy
+# Parse legacy HTML into idsignpost.json and classify entries
 uv run idsignpost extract
+# Extract without Gemini, for example on a machine without a key
+uv run idsignpost extract --skip-tags
 
 # Check links, look up snapshots, and find replacements
 uv run idsignpost verify
@@ -397,7 +425,7 @@ uv run pytest -m live
    git push origin main
    ```
 
-GitHub Actions deploys GitHub Pages automatically when a push modifies `src/idsignpost/web/**`, `idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.db` or `.github/workflows/pages.yml`.
+GitHub Actions deploys GitHub Pages automatically when a push modifies `src/idsignpost/web/**`, `idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.db`, `taxonomy.json` or `.github/workflows/pages.yml`.
 
 If a push modifies other files, start the workflow manually:
 
