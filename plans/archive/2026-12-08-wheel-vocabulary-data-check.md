@@ -1,3 +1,10 @@
+---
+title: Check bundled vocabulary data in the built wheel
+date: 2026-12-08
+status: completed
+commit_range: 89cd856..4ee5ff9
+---
+
 # Plan: Check bundled vocabulary data in the built wheel
 
 Issue: #42
@@ -5,7 +12,7 @@ Issue: #42
 ## Acceptance criteria
 
 - [x] CI builds a wheel on Ubuntu and Windows.
-  Evidence: `.github/workflows/ci.yml` runs `uv build --wheel --out-dir dist` in the existing Ubuntu and Windows matrix; verified locally.
+  Evidence: CI run 48096197423 passed on both operating systems; the Windows log printed `dist\idsignpost-0.1.0-py3-none-any.whl: bundled vocabulary data present`.
 - [x] The check fails if either `idsignpost/data/uksi-taxon-groups.json` or `idsignpost/data/eunis-habitat-map.json` is missing from the wheel.
   Evidence: `tests/test_wheel_data.py` covers complete and incomplete wheels; `.github/scripts/check_wheel_data.py` returns 1 and names each absent file.
 - [x] No new dependency is added.
