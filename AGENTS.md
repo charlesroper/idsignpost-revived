@@ -19,5 +19,6 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 ## Git and project conventions
 
 - **Commit policy:** Read and follow `/root/.config/agent/commit-policy.md` for every commit, or apply `cbeams-git-commit-messages` and `git-commit` if that file is absent. One logical change per commit. Run targeted tests while iterating and let `.githooks/pre-commit` run the full offline gate once at commit time.
+- **History rewrites:** Before rewriting an unpushed branch, read the procedure in `docs/agents/tooling.md`.
 - **Issue tracker & labels:** `charlesroper/idsignpost-revived` via `gh`. See `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
 - **Domain glossary:** Single-context glossary in `GLOSSARY.md` (`docs/adr/` when ADRs exist). See `docs/agents/domain.md`.
