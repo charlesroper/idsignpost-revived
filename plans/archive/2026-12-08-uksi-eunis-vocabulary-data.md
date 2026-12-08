@@ -1,3 +1,10 @@
+---
+title: Store UKSI and EUNIS vocabulary data in machine-readable files
+date: 2026-12-08
+status: completed
+commit_range: 0005ced..a673d6f
+---
+
 # Plan: Store UKSI and EUNIS vocabulary data in machine-readable files
 
 Issue: #40
