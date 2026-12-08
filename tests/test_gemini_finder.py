@@ -56,6 +56,7 @@ class FakeGenerator:
         json_mode: bool,
         search: bool,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> GenerationResult:
         self.calls.append(
             RecordedCall(
@@ -527,6 +528,42 @@ async def test_cost_tracker_captures_gemini_usage(tmp_path: Path) -> None:
     assert run.search_queries == 2
     assert "redirect_verification" in run.by_operation
     assert "candidate_discovery" in run.by_operation
+
+
+async def test_genai_generator_configures_thinking_level() -> None:
+    from types import SimpleNamespace
+
+    from google.genai import types
+
+    from idsignpost.gemini_finder import _GenAIGenerator
+
+    configs: list[Any] = []
+
+    class FakeModels:
+        async def generate_content(
+            self, *, model: str, contents: str, config: Any
+        ) -> Any:
+            configs.append(config)
+            return SimpleNamespace(text="", usage_metadata=None, candidates=[])
+
+    generator = _GenAIGenerator(
+        client=SimpleNamespace(aio=SimpleNamespace(models=FakeModels()))
+    )
+    await generator.generate(
+        "prompt", model="m", json_mode=True, search=False, thinking_level="medium"
+    )
+    assert configs[0].thinking_config == types.ThinkingConfig(
+        thinking_level=types.ThinkingLevel.MEDIUM
+    )
+    with pytest.raises(ValueError, match="not both"):
+        await generator.generate(
+            "prompt",
+            model="m",
+            json_mode=True,
+            search=False,
+            thinking_budget=0,
+            thinking_level="medium",
+        )
 
 
 async def test_genai_generator_configures_thinking_and_extracts_usage(

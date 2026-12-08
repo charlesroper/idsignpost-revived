@@ -42,6 +42,28 @@ def test_defaults_are_empty_not_shared() -> None:
     assert second.web_link_state is None
 
 
+def test_tags_default_to_empty_and_strip_valid_labels() -> None:
+    assert make_entry().tags == []
+    entry = make_entry(tags=[" Bats ", "Moths"])
+    assert entry.tags == ["Bats", "Moths"]
+
+
+@pytest.mark.parametrize(
+    "tags",
+    [[""], ["  "], ["Bats", "bats"], ["Moths", "MOTHS"]],
+)
+def test_tags_reject_empty_and_duplicate_labels(tags: list[str]) -> None:
+    with pytest.raises(ValidationError):
+        make_entry(tags=tags)
+
+
+def test_merge_does_not_clobber_tags() -> None:
+    previous = make_entry("bats", tags=["Old tag"])
+    fresh = make_entry("bats", tags=["Bats", "Woodland"])
+    merged = merge_verification([fresh], [previous])
+    assert merged[0].tags == ["Bats", "Woodland"]
+
+
 def test_unknown_field_is_rejected() -> None:
     with pytest.raises(ValidationError):
         make_entry(filename_typo="bats-flight.html")

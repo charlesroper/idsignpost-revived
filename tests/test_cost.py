@@ -21,6 +21,8 @@ def test_operation_labels_cover_gemini_operation_literal() -> None:
         "redirect_verification",
         "candidate_discovery",
         "candidate_confirmation",
+        "taxonomy_generation",
+        "entry_tagging",
     }
     assert set(get_args(GeminiOperation)) == expected
     assert set(OPERATION_LABELS) == expected
@@ -34,6 +36,10 @@ def test_get_model_rates_matches_prefixes() -> None:
     assert get_model_rates("gemini-2.5-flash-lite") == (0.10, 0.40, 0.01, 35.0)
     assert get_model_rates("gemini-2.5-flash") == (0.30, 2.50, 0.03, 35.0)
     assert get_model_rates("gemini-2.5-pro") == (1.25, 10.00, 0.125, 35.0)
+    assert get_model_rates("gemini-4-hydrogen") == (1.50, 7.50, 0.075, 14.0)
+    assert get_model_rates("gemini-3.5-flash-lite") == (0.30, 2.50, 0.03, 14.0)
+    assert get_model_rates("gemini-3.8-flash") == (0.75, 3.75, 0.075, 14.0)
+    assert get_model_rates("gemini-decision-1") == (0.10, 0.00, 0.0, 0.0)
     assert get_model_rates("gemini-unknown-future") == (0.25, 1.50, 0.025, 14.0)
     assert get_model_rates("gemini-2.5-unknown") == (0.25, 1.50, 0.025, 35.0)
 
@@ -110,6 +116,41 @@ def test_calculate_cost_bills_thinking_and_tool_use_tokens() -> None:
         search_queries=0,
     )
     assert abs(cost - 0.081) < 1e-12
+
+
+def test_calculate_cost_for_taxonomy_and_decisions_models() -> None:
+    assert (
+        calculate_cost(
+            "gemini-4-hydrogen",
+            prompt_tokens=1_000_000,
+            output_tokens=0,
+        )
+        == 1.50
+    )
+    assert (
+        calculate_cost(
+            "gemini-3.5-flash-lite",
+            prompt_tokens=1_000_000,
+            output_tokens=0,
+        )
+        == 0.30
+    )
+    assert (
+        calculate_cost(
+            "gemini-3.8-flash",
+            prompt_tokens=1_000_000,
+            output_tokens=0,
+        )
+        == 0.75
+    )
+    assert (
+        calculate_cost(
+            "gemini-decision-1",
+            prompt_tokens=1_000_000,
+            output_tokens=1_000_000,
+        )
+        == 0.10
+    )
 
 
 def test_session_cost_tracker_lifecycle(tmp_path: Path) -> None:
