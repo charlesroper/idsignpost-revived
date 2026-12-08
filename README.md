@@ -59,7 +59,7 @@ The `explore` command updates `idsignpost.db` when it is stale and opens the cat
 
 ## Why this project exists
 
-Over many years, the Field Studies Council collected recommendations for identification resources. Contributors submitted Catalog Entries to the FSC project site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/). That site was separate from the FSC corporate website and hosted the signpost alongside other FSC projects.
+Over several years, the Field Studies Council collected recommendations for identification resources. Contributors submitted Catalog Entries to the FSC Biodiversity Projects site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/).
 
 The signpost originated during Tomorrow's Biodiversity (2013-17) and was later supported through [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-22), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 
