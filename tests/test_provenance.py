@@ -7,16 +7,21 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from idsignpost.standards import load_eunis_habitat_map, load_uksi_taxon_groups
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTER = ROOT / "docs" / "provenance" / "standards.json"
 TAXONOMY = ROOT / "taxonomy.json"
 CATALOG = ROOT / "idsignpost.json"
+DATA = ROOT / "src" / "idsignpost" / "data"
 CURRENT_DOCS = (ROOT / "README.md", ROOT / "SPEC.md", ROOT / "GLOSSARY.md")
 # Runtime data checked by the UKHab guard. The narrative, ADRs, research notes
 # and archived plans are historical records and may name rejected standards.
 RUNTIME_DATA = (
     TAXONOMY,
     CATALOG,
+    DATA / "eunis-habitat-map.json",
+    DATA / "uksi-taxon-groups.json",
     ROOT / "idsignpost.csv",
     ROOT / "idsignpost.md",
     ROOT / "idsignpost.parquet",
@@ -36,113 +41,6 @@ REQUIRED_FIELDS = {
     "checked_at",
 }
 LICENCE_STATUSES = {"approved", "pending", "restricted"}
-# Values of the NBN species-search taxonGroup_s facet, which is derived from
-# UKSI. Captured live on 7 December 2026. These are NBN spellings of the UKSI
-# groups, not a UKSI release.
-NBN_TAXON_GROUP_VALUES = frozenset(
-    {
-        "acarine (Acari)",
-        "acorn worm (Hemichordata)",
-        "alga",
-        "amphibian",
-        "annelid",
-        "arrow worm (Chaetognatha)",
-        "bacterium",
-        "beardworm (Pogonophora)",
-        "bird",
-        "bony fish (Actinopterygii)",
-        "bryozoan",
-        "cartilagenous fish (Chondrichthyes)",
-        "centipede",
-        "chromist",
-        "clubmoss",
-        "coelenterate (=cnidarian)",
-        "comb jelly (Ctenophora)",
-        "conifer",
-        "crustacean",
-        "cyanobacterium",
-        "diatom",
-        "echinoderm",
-        "entoproct",
-        "false scorpion (Pseudoscorpiones)",
-        "fern",
-        "flatworm (Turbellaria)",
-        "flowering plant",
-        "foraminiferan",
-        "fungoid",
-        "fungus",
-        "gastrotrich",
-        "gnathostomulid",
-        "hairworm (Nematomorpha)",
-        "harvestman (Opiliones)",
-        "hornwort",
-        "horseshoe worm (Phoronida)",
-        "horsetail",
-        "insect - beetle (Coleoptera)",
-        "insect - booklouse (Psocoptera)",
-        "insect - bristletail (Archaeognatha)",
-        "insect - butterfly",
-        "insect - caddis fly (Trichoptera)",
-        "insect - cockroach (Blattodea)",
-        "insect - dragonfly (Odonata)",
-        "insect - earwig (Dermaptera)",
-        "insect - flea (Siphonaptera)",
-        "insect - hymenopteran",
-        "insect - lacewing (Neuroptera)",
-        "insect - louse (Phthiraptera)",
-        "insect - mayfly (Ephemeroptera)",
-        "insect - moth",
-        "insect - orthopteran",
-        "insect - scorpion fly (Mecoptera)",
-        "insect - silverfish (Thysanura)",
-        "insect - snakefly (Raphidioptera)",
-        "insect - stick insect (Phasmida)",
-        "insect - stonefly (Plecoptera)",
-        "insect - stylops (Strepsiptera)",
-        "insect - thrips (Thysanoptera)",
-        "insect - true bug (Hemiptera)",
-        "insect - true fly (Diptera)",
-        "jawless fish (Agnatha)",
-        "lampshell (Brachiopoda)",
-        "lichen",
-        "liverwort",
-        "loriciferan",
-        "marine mammal",
-        "mesozoan",
-        "millipede",
-        "mollusc",
-        "monogenean",
-        "moss",
-        "mud dragon (Kinorhyncha)",
-        "pauropod",
-        "peanut worm (Sipuncula)",
-        "priapulid",
-        "protozoan",
-        "proturan",
-        "quillwort",
-        "reptile",
-        "ribbon worm (Nemertea)",
-        "rotifer",
-        "roundworm (Nematoda)",
-        "sea spider (Pycnogonida)",
-        "slime mould",
-        "spider (Araneae)",
-        "sponge (Porifera)",
-        "spoon worm (Echiura)",
-        "springtail (Collembola)",
-        "stonewort",
-        "symphylan",
-        "tapeworm (Cestoda)",
-        "terrestrial mammal",
-        "thorny-headed worm (Acanthocephala)",
-        "trematode",
-        "tunicate (Urochordata)",
-        "two-tailed bristletail (Diplura)",
-        "unassigned",
-        "undetermined",
-        "waterbear (Tardigrada)",
-    }
-)
 
 
 def load_register() -> list[dict[str, Any]]:
@@ -189,15 +87,46 @@ def test_unapproved_sources_record_a_follow_up_decision() -> None:
     assert follow_ups == {"JNCC": 29, "UKHab": 29}
 
 
+def test_register_points_to_the_vocabulary_data_files() -> None:
+    paths = {entry["key"]: entry.get("data_file") for entry in load_register()}
+    assert paths["UKSI"] == "src/idsignpost/data/uksi-taxon-groups.json"
+    assert paths["EUNIS"] == "src/idsignpost/data/eunis-habitat-map.json"
+    for path in (paths["UKSI"], paths["EUNIS"]):
+        assert (ROOT / path).is_file(), path
+
+
+def test_uksi_data_file_records_the_api_capture() -> None:
+    snapshot = load_uksi_taxon_groups()
+    assert snapshot.source_url.startswith("https://species-ws.nbnatlas.org/")
+    assert snapshot.captured_at == "2026-12-07"
+    assert "NBN Atlas" in snapshot.note
+    assert "UKSI" in snapshot.note
+    assert len(snapshot.values) == len(set(snapshot.values)) == 100
+    assert snapshot.values == sorted(snapshot.values)
+
+
+def test_eunis_data_file_records_version_codes_and_references() -> None:
+    eunis = load_eunis_habitat_map()
+    assert eunis.licence == "CC BY 4.0"
+    assert "2021/2022" in eunis.version
+    assert len(eunis.habitats) == 11
+    labels = [habitat.label for habitat in eunis.habitats]
+    assert len(labels) == len(set(labels))
+    for habitat in eunis.habitats:
+        assert habitat.level_1 and habitat.level_2, habitat.label
+        assert habitat.standard_ref.startswith("EUNIS: "), habitat.label
+
+
 def test_taxon_standard_refs_cite_known_uksi_groups() -> None:
     prefix = "UKSI taxonGroup_s: "
+    allowed = set(load_uksi_taxon_groups().values)
     taxon_tags = [tag for tag in load_taxonomy()["tags"] if tag["facet"] == "taxon"]
     assert taxon_tags, "taxonomy has no taxon tags to validate"
     for tag in taxon_tags:
         standard_ref = str(tag["standard_ref"])
         assert standard_ref.startswith(prefix), f"{tag['label']}: {standard_ref!r}"
         for value in standard_ref.removeprefix(prefix).split(" + "):
-            assert value in NBN_TAXON_GROUP_VALUES, f"{tag['label']}: unknown {value!r}"
+            assert value in allowed, f"{tag['label']}: unknown {value!r}"
 
 
 def test_taxonomy_standard_refs_do_not_name_unregistered_sources() -> None:

@@ -12,6 +12,7 @@
       "permitted_use": "Taxonomy labels and AI-assisted classification, with attribution",
       "licence_status": "approved",
       "licence_note": "The Simplified Copy CKAN metadata says 'Creative Commons Attribution' without a version; the GBIF DwC-A release 10.15468/rm6pm4 states CC BY 4.0. Decision: docs/adr/0002-licence-driven-taxonomy-sources.md",
+      "data_file": "src/idsignpost/data/uksi-taxon-groups.json",
       "checked_at": "2026-12-07"
     },
     {
@@ -40,6 +41,7 @@
       "permitted_use": "Habitat labels, database storage, software and AI-assisted classification, with attribution",
       "licence_status": "approved",
       "licence_note": "The three tabular SDI records state CC BY 4.0 with the EEA as copyright holder; the Datahub item credits WEnR as organisation. Only EUNIS level 1 and level 2 codes and names are used; crosswalk columns are excluded. Decision: docs/adr/0003-eunis-habitat-replacement.md",
+      "data_file": "src/idsignpost/data/eunis-habitat-map.json",
       "checked_at": "2026-12-07"
     },
     {

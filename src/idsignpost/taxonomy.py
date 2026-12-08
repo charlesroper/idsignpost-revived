@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 from idsignpost.export import atomic_write
 from idsignpost.gemini_finder import GenerationResult, Generator
 from idsignpost.models import CatalogEntry
+from idsignpost.standards import load_eunis_habitat_map
 
 Facet = Literal["taxon", "habitat"]
 DEFAULT_TAXONOMY_FILE = "taxonomy.json"
@@ -86,13 +87,11 @@ def write_taxonomy(taxonomy: Taxonomy, path: str | Path) -> Path:
     return atomic_write(path, lambda handle: handle.write(payload))
 
 
+_EUNIS = load_eunis_habitat_map()
+
 SEED_PROVENANCE = TaxonomyProvenance(
     taxon="UKSI taxonGroup_s informal groups",
-    habitat=(
-        "EUNIS habitat classification 2021/2022 (terrestrial and marine "
-        "reviews), with inland surface waters from the 2012 classification "
-        "amended 2019"
-    ),
+    habitat=f"EUNIS habitat classification {_EUNIS.version}",
 )
 
 
@@ -110,12 +109,13 @@ _UKSI = "UKSI taxonGroup_s"
 EUNIS_REFERENCE_FORMAT = (
     "EUNIS: <level 1 codes> (<level 1 names>); Level 2: <level 2 codes>"
 )
-EUNIS_REFERENCE_EXAMPLE = "EUNIS: T (Forest and other wooded land); Level 2: T1, T3, T4"
+EUNIS_REFERENCE_EXAMPLE = _EUNIS.habitats[0].standard_ref
 
 
-def _eunis(level_one: str, names: str, level_two: str) -> str:
-    """Return the vocabulary's short EUNIS reference."""
-    return f"EUNIS: {level_one} ({names}); Level 2: {level_two}"
+_EUNIS_HABITAT_SEEDS: tuple[TaxonomyTag, ...] = tuple(
+    _seed(habitat.label, "habitat", habitat.description, habitat.standard_ref)
+    for habitat in _EUNIS.habitats
+)
 
 
 SEED_TAGS: tuple[TaxonomyTag, ...] = (
@@ -192,91 +192,7 @@ SEED_TAGS: tuple[TaxonomyTag, ...] = (
         "Broad or multi-taxon guides that do not fit one group.",
         _UKSI,
     ),
-    _seed(
-        "Woodland",
-        "habitat",
-        "Broadleaved, coniferous and mixed woodland and deadwood habitats.",
-        _eunis("T", "Forest and other wooded land", "T1, T3, T4"),
-    ),
-    _seed(
-        "Hedgerows and scrub",
-        "habitat",
-        "Hedgerows, scrub, woodland edges and fruiting shrubs.",
-        _eunis(
-            "S, V",
-            "Heathland, scrub and tundra; Vegetated man-made habitats",
-            "S3, S9, V4",
-        ),
-    ),
-    _seed(
-        "Grassland",
-        "habitat",
-        "Neutral, calcareous, acid and floodplain grasslands and meadows.",
-        _eunis(
-            "R",
-            "Grasslands and lands dominated by forbs, mosses or lichens",
-            "R1, R2, R3",
-        ),
-    ),
-    _seed(
-        "Heathland and moorland",
-        "habitat",
-        "Lowland and upland heathland, moorland and dwarf-shrub habitats.",
-        _eunis("S", "Heathland, scrub and tundra", "S4"),
-    ),
-    _seed(
-        "Arable and horticulture",
-        "habitat",
-        "Farmland, arable crops, orchards and cultivated land.",
-        _eunis("V", "Vegetated man-made habitats", "V1, V6"),
-    ),
-    _seed(
-        "Gardens and parks",
-        "habitat",
-        "Urban green spaces, domestic gardens, lawns and churchyards.",
-        _eunis("V", "Vegetated man-made habitats", "V2"),
-    ),
-    _seed(
-        "Fen, marsh and bog",
-        "habitat",
-        "Peat-forming bogs, fens, marshes, swamps and reedbeds.",
-        _eunis("Q", "Wetlands", "Q1, Q2, Q4, Q5"),
-    ),
-    _seed(
-        "Freshwater",
-        "habitat",
-        (
-            "Standing and running freshwater habitats including ponds, lakes, "
-            "canals, rivers and streams."
-        ),
-        _eunis("C", "Inland surface waters", "C1, C2, C3"),
-    ),
-    _seed(
-        "Rocky shore",
-        "habitat",
-        "Rocky intertidal shores and rockpools.",
-        _eunis("M", "Marine benthic habitats", "MA1"),
-    ),
-    _seed(
-        "Coastal and estuarine",
-        "habitat",
-        "Coastal sand dunes, saltmarsh, intertidal mud and sand flats, cliffs and shingle.",
-        _eunis(
-            "N, M",
-            "Coastal habitats; Marine benthic habitats",
-            "N1, N2, N3, MA2, MA5, MA6",
-        ),
-    ),
-    _seed(
-        "Marine",
-        "habitat",
-        "Subtidal, inshore and open marine habitats.",
-        _eunis(
-            "M, MH",
-            "Marine benthic habitats; Pelagic water column",
-            "MB1-MG6, MH1-MHA",
-        ),
-    ),
+    *_EUNIS_HABITAT_SEEDS,
 )
 
 

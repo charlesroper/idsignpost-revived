@@ -78,7 +78,7 @@ The indexed fields spreadsheet is more explicit (N5):
 - `speciesGroup`: "See 'Lifeforms' filters on this page"
 - `habitat_m_s`: "Search by habitat type. Types are terrestrial, marine, and freshwater (derived from UKSI)."
 
-Finding: `taxonGroup_s` and `habitat_m_s` are UKSI-derived. `speciesGroup` is NBN's own 14-value "Lifeforms" layer and is explicitly not derived from UKSI. The guidance PDF documents `habitat_s` while the spreadsheet documents `habitat_m_s`; both exist live, and both are UKSI-derived habitat groups.
+Finding: `taxonGroup_s` and `habitat_m_s` are UKSI-derived. `speciesGroup` is NBN's own 14-value "Lifeforms" layer and is explicitly not derived from UKSI. The guidance PDF documents `habitat_s` while the spreadsheet documents `habitat_m_s`; both exist live, and both are UKSI-derived habitat groups. The snapshot of `taxonGroup_s` values used by the taxonomy tests is stored in [`../../src/idsignpost/data/uksi-taxon-groups.json`](../../src/idsignpost/data/uksi-taxon-groups.json), captured on 7 December 2026.
 
 ### Licence position
 
@@ -252,7 +252,7 @@ Level 1 categories in the current classification:
 
 ### Mapping the 11 habitat labels
 
-The mapping keeps the public labels as curated browsing terms. It cites EUNIS level 1 and level 2 categories only and does not copy EUNIS definitions or descriptions. The table lists the level 2 categories used by the vocabulary, not the full hierarchy. E3 and E4 are the EEA SDI records for the tabular datasets that define the level 2 codes and names; E7 to E13 are EEA factsheets used to confirm the classes they cover.
+The mapping keeps the public labels as curated browsing terms. It cites EUNIS level 1 and level 2 categories only and does not copy EUNIS definitions or descriptions. The table lists the level 2 categories used by the vocabulary, not the full hierarchy. E3 and E4 are the EEA SDI records for the tabular datasets that define the level 2 codes and names; E7 to E13 are EEA factsheets used to confirm the classes they cover. The machine-readable copy of this mapping is [`../../src/idsignpost/data/eunis-habitat-map.json`](../../src/idsignpost/data/eunis-habitat-map.json).
 
 | Public label | EUNIS level 1 | EUNIS level 2 | `standard_ref` |
 | --- | --- | --- | --- |
