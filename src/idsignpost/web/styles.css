@@ -760,6 +760,11 @@
     gap: 6px;
   }
 
+  .govuk-pagination__list {
+    display: flex;
+    align-items: center;
+  }
+
   .govuk-pagination__link,
   .govuk-pagination__link:visited {
     color: var(--link);
@@ -862,5 +867,10 @@
       align-items: center;
       min-height: 44px;
     }
+  }
+
+  /* Ensure component display rules (flex/grid) never override HTML hidden. */
+  [hidden] {
+    display: none;
   }
 }

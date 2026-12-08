@@ -324,11 +324,16 @@ function pageHref(page) {
 
 function renderPagination(paging) {
   const nav = document.getElementById("pagination");
-  nav.hidden = paging.totalPages <= 1;
-  if (nav.hidden) return;
-
   const previous = document.getElementById("page-prev");
   const next = document.getElementById("page-next");
+  const list = document.getElementById("pagination-list");
+  nav.hidden = paging.totalPages <= 1;
+  if (nav.hidden) {
+    previous.hidden = true;
+    next.hidden = true;
+    list.replaceChildren();
+    return;
+  }
   previous.hidden = paging.page <= 1;
   next.hidden = paging.page >= paging.totalPages;
   previous.firstElementChild.href = pageHref(paging.page - 1);
@@ -355,7 +360,7 @@ function renderPagination(paging) {
     item.append(link);
     return item;
   });
-  document.getElementById("pagination-list").replaceChildren(...items);
+  list.replaceChildren(...items);
 }
 
 function countText(paging) {

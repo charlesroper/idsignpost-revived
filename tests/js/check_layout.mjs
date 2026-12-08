@@ -609,6 +609,69 @@ async function checkReflowFloor(browser, baseUrl) {
   assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
   await context.close();
 }
+async function checkPagination(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+
+  // Multi-page view: pagination is visible and ellipses align vertically with current page item
+  assert.equal(await page.locator("#pagination").isVisible(), true);
+  const alignment = await page.evaluate(() => {
+    const current = document.querySelector(".govuk-pagination__item--current");
+    const ellipses = document.querySelector(".govuk-pagination__item--ellipses");
+    if (!current || !ellipses) return null;
+    const cRect = current.getBoundingClientRect();
+    const eRect = ellipses.getBoundingClientRect();
+    return {
+      currentCenterY: (cRect.top + cRect.bottom) / 2,
+      ellipsesCenterY: (eRect.top + eRect.bottom) / 2,
+    };
+  });
+  assert.ok(alignment, "Expected current page item and ellipses on page 1");
+  assert.ok(
+    Math.abs(alignment.currentCenterY - alignment.ellipsesCenterY) <= 2,
+    `Pagination ellipses (${alignment.ellipsesCenterY}) misaligned with current item (${alignment.currentCenterY})`,
+  );
+
+  // Narrowing to <= 1 page hides pagination and clears stale multi-page controls
+  await page.fill("#search-input", "Pennine");
+  await page.waitForFunction(
+    () => !(document.getElementById("results-count")?.textContent || "").includes("to 25"),
+    { timeout: 5000 },
+  );
+  assert.equal(
+    await page.locator("#pagination").isVisible(),
+    false,
+    "Pagination must be hidden when results fit on a single page",
+  );
+  const singlePageDom = await page.evaluate(() => ({
+    listItems: document.getElementById("pagination-list")?.children.length ?? -1,
+    prevHidden: document.getElementById("page-prev")?.hidden,
+    nextHidden: document.getElementById("page-next")?.hidden,
+  }));
+  assert.equal(singlePageDom.listItems, 0, "Stale page items should be cleared on single-page results");
+  assert.equal(singlePageDom.prevHidden, true);
+  assert.equal(singlePageDom.nextHidden, true);
+
+  // Zero results hides both results list and pagination
+  await page.fill("#search-input", "zzzznonexistentquery");
+  await page.waitForFunction(
+    () => (document.getElementById("results-count")?.textContent || "").includes("No guides found"),
+    { timeout: 5000 },
+  );
+  assert.equal(await page.locator("#results-list").isVisible(), false, "Results list must be hidden when empty");
+  assert.equal(await page.locator("#pagination").isVisible(), false, "Pagination must be hidden when empty");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
 async function main() {
   const executablePath = findChromiumExecutable();
   if (!executablePath) {
@@ -632,6 +695,7 @@ async function main() {
     await checkAlternativeDetails(browser, baseUrl);
     await checkTaxonomyFacets(browser, baseUrl);
     await checkTaxonomyFallbacks(browser, baseUrl);
+    await checkPagination(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {
     await browser.close();
