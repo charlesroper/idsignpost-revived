@@ -6,9 +6,12 @@ import importlib.util
 from pathlib import Path
 import zipfile
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_wheel_data.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1] / ".github" / "scripts" / "check_wheel_data.py"
+)
 
-EXPECTED = (
+# Independent oracle: the wheel must contain these package paths.
+EXPECTED_WHEEL_FILES = (
     "idsignpost/data/eunis-habitat-map.json",
     "idsignpost/data/uksi-taxon-groups.json",
 )
@@ -31,31 +34,37 @@ def _make_wheel(path: Path, names: tuple[str, ...]) -> Path:
 
 def test_missing_data_accepts_a_complete_wheel(tmp_path: Path) -> None:
     mod = _load_module()
-    wheel = _make_wheel(tmp_path / "idsignpost.whl", EXPECTED)
+    wheel = _make_wheel(
+        tmp_path / "idsignpost-0.1.0-py3-none-any.whl", EXPECTED_WHEEL_FILES
+    )
     assert mod.missing_data(wheel) == []
 
 
 def test_missing_data_reports_each_absent_file(tmp_path: Path) -> None:
     mod = _load_module()
-    wheel = _make_wheel(tmp_path / "idsignpost.whl", (EXPECTED[0],))
-    assert mod.missing_data(wheel) == [EXPECTED[1]]
+    wheel = _make_wheel(tmp_path / "idsignpost-0.1.0-py3-none-any.whl", ())
+    assert mod.missing_data(wheel) == list(EXPECTED_WHEEL_FILES)
+
+
+def test_main_ignores_wheels_from_other_projects(tmp_path: Path, capsys) -> None:
+    mod = _load_module()
+    _make_wheel(tmp_path / "other-1.0.whl", EXPECTED_WHEEL_FILES)
+    assert mod.main([str(tmp_path)]) == 1
+    assert "idsignpost wheel" in capsys.readouterr().err.lower()
 
 
 def test_main_fails_when_a_data_file_is_absent(tmp_path: Path, capsys) -> None:
     mod = _load_module()
-    _make_wheel(tmp_path / "idsignpost.whl", ())
+    _make_wheel(
+        tmp_path / "idsignpost-0.1.0-py3-none-any.whl",
+        (EXPECTED_WHEEL_FILES[1],),
+    )
     assert mod.main([str(tmp_path)]) == 1
-    assert EXPECTED[0] in capsys.readouterr().err
-
-
-def test_main_fails_when_no_wheel_exists(tmp_path: Path, capsys) -> None:
-    mod = _load_module()
-    assert mod.main([str(tmp_path)]) == 1
-    assert "no wheel" in capsys.readouterr().err.lower()
+    assert EXPECTED_WHEEL_FILES[0] in capsys.readouterr().err
 
 
 def test_main_accepts_a_complete_wheel(tmp_path: Path, capsys) -> None:
     mod = _load_module()
-    _make_wheel(tmp_path / "idsignpost.whl", EXPECTED)
+    _make_wheel(tmp_path / "idsignpost-0.1.0-py3-none-any.whl", EXPECTED_WHEEL_FILES)
     assert mod.main([str(tmp_path)]) == 0
     assert "present" in capsys.readouterr().out

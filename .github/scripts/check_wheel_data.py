@@ -6,29 +6,31 @@ import sys
 import zipfile
 from pathlib import Path
 
-EXPECTED = (
+EXPECTED_WHEEL_FILES = (
     "idsignpost/data/eunis-habitat-map.json",
     "idsignpost/data/uksi-taxon-groups.json",
 )
 
 
 def find_wheel(dist: Path) -> Path:
-    """Return the newest wheel in the dist directory."""
-    wheels = sorted(dist.glob("*.whl"), key=lambda path: path.stat().st_mtime)
-    if not wheels:
-        raise FileNotFoundError(f"no wheel found in {dist}")
-    return wheels[-1]
+    """Return the single idsignpost wheel in the dist directory."""
+    wheels = list(dist.glob("idsignpost-*.whl"))
+    if len(wheels) != 1:
+        raise FileNotFoundError(
+            f"expected one idsignpost wheel in {dist}, found {len(wheels)}"
+        )
+    return wheels[0]
 
 
 def missing_data(wheel: Path) -> list[str]:
     """Return expected package paths that are absent from the wheel."""
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
-    return [name for name in EXPECTED if name not in names]
+    return [name for name in EXPECTED_WHEEL_FILES if name not in names]
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Check the newest wheel and return a process exit code."""
+    """Check the wheel and return a process exit code."""
     dist = Path(argv[0]) if argv else Path("dist")
     try:
         wheel = find_wheel(dist)
