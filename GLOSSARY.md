@@ -1,6 +1,6 @@
 # Biodiversity ID Signpost
 
-Preserves the Field Studies Council catalogue of British and Irish wildlife identification resources and maintains its link metadata and **Tags** by extracting legacy HTML records, verifying link health, recovering archived snapshots and working replacement links, and exporting portable datasets. The archive adds no new **Catalog Entries**.
+Preserves the Field Studies Council catalogue of British and Irish wildlife identification resources and maintains its link metadata and **Tags** by extracting legacy HTML pages, verifying link health, recovering archived snapshots and working replacement links, and exporting portable datasets. The archive adds no new **Catalog Entries**.
 
 ## Language
 
@@ -13,15 +13,15 @@ The public web directory interface used to search, filter and browse the **Biodi
 _Avoid_: Biodiversity ID Signpost (for the web directory UI)
 
 **Archived Signpost**:
-The original Field Studies Council ID Signpost at `fscbiodiversity.uk/idsignpost`, now a static Drupal 7 archive that is no longer updated. It is the source of the rescued HTML and is distinct from the **Biodiversity ID Signpost** dataset.
+The original Field Studies Council ID Signpost at `fscbiodiversity.uk/idsignpost`, now a static HTML archive that is no longer updated. It is the source of the rescued HTML and is distinct from the **Biodiversity ID Signpost** dataset.
 _Avoid_: Live signpost, current signpost, FSC website
 
 **FSC project site**:
-The website at `fscbiodiversity.uk` where contributors submitted signpost records, hosted by the Field Studies Council. It is not a separate FSC corporate website.
+The website at `fscbiodiversity.uk` where contributors submitted Catalog Entries, hosted by the Field Studies Council. It is not a separate FSC corporate website.
 _Avoid_: FSC corporate site, main FSC website
 
 **BioLinks**:
-A Field Studies Council project (2018-2022) funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation, which supported the signpost after Tomorrow's Biodiversity.
+A Field Studies Council project (2018-2022) that supported the signpost after Tomorrow's Biodiversity. It was funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 _Avoid_: Lottery website, FSC programme
 
 **Catalog Entry**:

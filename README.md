@@ -8,7 +8,7 @@ The archive contains 736 file-derived Catalog Entries. It adds no new identifica
 
 The original signpost is now a static archive and is no longer updated. The main source pages are:
 
-- [The original ID Signpost](https://www.fscbiodiversity.uk/idsignpost)
+- [The Archived Signpost](https://www.fscbiodiversity.uk/idsignpost)
 - [The archived FSC project site](https://www.fscbiodiversity.uk/)
 - [The BioLinks project](https://www.fscbiodiversity.uk/projects/biolinks)
 
@@ -59,7 +59,7 @@ The `explore` command updates `idsignpost.db` when it is stale and opens the cat
 
 ## Why this project exists
 
-Over many years, the Field Studies Council collected recommendations for identification resources. Contributors submitted records to the FSC project site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/), not to a separate FSC corporate website. The site hosted the signpost alongside other FSC biodiversity projects.
+Over many years, the Field Studies Council collected recommendations for identification resources. Contributors submitted Catalog Entries to the FSC project site at [fscbiodiversity.uk](https://www.fscbiodiversity.uk/), not to a separate FSC corporate website. The site hosted the signpost alongside other FSC biodiversity projects.
 
 The signpost originated during Tomorrow's Biodiversity (2013-2017) and was later supported through [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-2022), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 
@@ -67,14 +67,14 @@ When the project site was [retired](https://www.fscbiodiversity.uk/idsignpost), 
 
 This project solves two problems:
 
-1. **Preservation:** it recovers the surviving records from the archived HTML and formats them into clean, portable datasets.
+1. **Preservation:** it recovers the surviving Catalog Entries from the archived HTML and formats them into clean, portable datasets.
 2. **Link repair:** it tests the primary web link on each Catalog Entry, finds historical snapshots in the Internet Archive and searches for current, working replacements when original sites are gone.
 
 ## Data rescue and clean-up summary
 
 ### Before and after
 
-The FSC project site's static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory contains 736 entry HTML files, excluding `about.html`. After duplicate captures are removed, those files represent 725 distinct Drupal entries: 11 files are duplicate captures. Another 39 publicly indexed entries are absent from the rescued directory. The local source is therefore neither complete nor deduplicated.
+The FSC project site's static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory contains 736 entry HTML files, excluding `about.html`. After duplicate captures are removed, those files represent 725 distinct Drupal entries: 11 files are URL-variant captures of the same Drupal nodes. Other same-title files are distinct entries. Another 39 publicly indexed entries are absent from the rescued directory. The local source is therefore neither complete nor deduplicated.
 
 An early archive preserved those raw HTML files (`idsignpost/*.html`). Early helper scripts converted HTML to Markdown and JSON across lossy steps, which dropped verification metadata and misparsed structured fields.
 
@@ -101,7 +101,7 @@ The clean-slate Python package (`src/idsignpost/`) started from 736 unverified, 
 | Broken entries with explanatory notes | 289 | 308 (100% coverage) |
 | Historical Wayback links | 667 (91%) | 680 (92% of total; 95% of linked) |
 
-The 736 file-derived entries include 11 duplicate captures of 725 distinct Drupal entries. They are not a complete copy of the 764-entry FSC index. Recovery and deduplication of the missing records are outside this archive's current scope.
+These file-derived Catalog Entries are not a complete copy of the FSC index. Recovery and deduplication of the missing entries are outside this archive's current scope.
 
 Three domain-level **Publisher Pre-Resolver** rules drove most of the Alternative gain without Grounded Search charges:
 
@@ -200,7 +200,7 @@ The 7 December taxonomy used a habitat standard that was replaced on 8 December 
 
 ### Link verification costs (24 November 2026)
 
-Session tracking in `.idsignpost_costs.json` recorded every verification API call on 24 November 2026 across two fresh (`--refresh`) validation runs with `gemini-3.1-flash-lite`:
+Session tracking recorded every verification API call on 24 November 2026 across two fresh (`--refresh`) validation runs with `gemini-3.1-flash-lite`. The figures are retained here because the local ledger rolls over after 24 hours of inactivity:
 
 | Run | Operation | API calls | Input tokens | Output tokens | Grounded searches | Nominal USD cost | Nominal GBP cost |
 |---|---|---|---|---|---|---|---|
@@ -222,7 +222,7 @@ Three engineering choices kept verification spend near $2.23 USD (£1.71 GBP) at
 
 ## Catalogue formats
 
-The catalogue is generated from canonical records in `idsignpost.json` and exported to five formats:
+The catalogue is generated from canonical Catalog Entries in `idsignpost.json` and exported to five formats:
 
 | File | Best for | How to open |
 |---|---|---|
@@ -282,9 +282,9 @@ flowchart LR
     EXPORT --> EXPORTS["idsignpost.csv, .parquet, .md, .db"]
 ```
 
-1. **Curate the taxonomy (`uv run idsignpost taxonomy`):** drafts a two-facet vocabulary from seed terms and the current catalogue with `gemini-4-hydrogen`. Review the labels in `taxonomy.json` before committing it.
-2. **Extract and classify Catalog Entries (`uv run idsignpost extract`):** reads the original HTML files in `idsignpost/`, strips website clutter, formats links and generates canonical `CatalogEntry` objects in `idsignpost.json`. It then assigns one to three **Taxon Group** tags and zero to two **Habitat** tags with `gemini-decision-1`, reusing cached probabilities and unchanged tags.
-3. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, queries `gemini-3.1-flash-lite` with Google Search grounding for working replacements, queries the Internet Archive for historical snapshots and caches results in `.url_cache.json`.
+1. **Curate the taxonomy (`uv run idsignpost taxonomy`):** drafts a two-facet vocabulary from seed terms and the current catalogue with the taxonomy model. Review the labels in `taxonomy.json` before committing it.
+2. **Extract and classify Catalog Entries (`uv run idsignpost extract`):** reads the original HTML files in `idsignpost/`, strips website clutter, formats links and generates canonical `CatalogEntry` objects in `idsignpost.json`. It then assigns one to three **Taxon Group** tags and zero to two **Habitat** tags with the tagging model, reusing cached probabilities and unchanged tags.
+3. **Verify links (`uv run idsignpost verify`):** tests link reachability, detects redirects, queries the verification model with Google Search grounding for working replacements, queries the Internet Archive for historical snapshots and caches results in `.url_cache.json`.
 4. **Export files (`uv run idsignpost export`):** renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md` and `idsignpost.db` directly from the verified catalogue.
 5. **All-in-one run (`uv run idsignpost run`):** extracts and classifies the corpus, verifies selected entries and exports if verification finishes without aborting.
 6. **Explore interactively (`uv run idsignpost explore`):** builds or refreshes `idsignpost.db` when stale and launches Datasette with `datasette.metadata.json`.
