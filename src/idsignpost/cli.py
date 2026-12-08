@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 from collections.abc import Callable
+from dataclasses import replace
 import logging
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ import sys
 from typing import Any
 
 from idsignpost import __version__
-from idsignpost.cost import SessionCostTracker
+from idsignpost.cost import DEFAULT_COST_FILE, SessionCostTracker
 from idsignpost.export import (
     catalog_json,
     write_csv,
@@ -24,6 +25,7 @@ from idsignpost.export import (
     write_sqlite,
 )
 from idsignpost.extract import extract_catalog, merge_verification
+from idsignpost.gemini_finder import _GenAIGenerator
 from idsignpost.models import CatalogEntry, load_catalog
 from idsignpost.pipeline import (
     OfflineRunError,
@@ -32,9 +34,28 @@ from idsignpost.pipeline import (
     VerifyStats,
     run_verification,
 )
+from idsignpost.tagger import (
+    DEFAULT_TAG_CACHE_FILE,
+    DEFAULT_TAG_CONCURRENCY,
+    DEFAULT_TAG_MODEL,
+    GenAIDecider,
+    TagCache,
+    merge_tags,
+    needs_tagging,
+    preserve_unchanged_tags,
+    tag_entries,
+)
+from idsignpost.taxonomy import (
+    DEFAULT_TAXONOMY_FILE,
+    DEFAULT_TAXONOMY_MODEL,
+    generate_taxonomy,
+    load_taxonomy,
+    write_taxonomy,
+)
 
 COMMANDS = {
     "extract": "Parse legacy HTML into the canonical catalog.",
+    "taxonomy": "Draft the curated taxonomy from the catalog.",
     "verify": "Check links, archives, and alternatives.",
     "export": "Render CSV, Parquet, Markdown, and SQLite.",
     "run": "Extract, verify, and export in one pass.",
@@ -43,37 +64,191 @@ COMMANDS = {
 }
 
 
-def _merge_previous(
-    entries: list[CatalogEntry], output: Path, command: str
-) -> list[CatalogEntry]:
+def _previous_entries(output: Path, command: str) -> list[CatalogEntry]:
     if not output.exists():
-        return entries
+        return []
     try:
-        return merge_verification(entries, load_catalog(output))
-    except ValueError:
+        return load_catalog(output)
+    except (OSError, ValueError):
         print(
             f"idsignpost {command}: {output} is not a canonical catalog; "
             "verification fields will be reset",
             file=sys.stderr,
         )
-        return entries
+        return []
 
 
-def _cmd_extract(args: argparse.Namespace) -> int:
+def _run_tag_stage(
+    args: argparse.Namespace,
+    entries: list[CatalogEntry],
+    previous: list[CatalogEntry],
+    *,
+    deps: VerifyDeps | None,
+    command: str,
+    tracker: SessionCostTracker | None = None,
+    finish_cost: bool = True,
+) -> tuple[list[CatalogEntry] | None, int]:
+    if args.tag_concurrency < 1:
+        print(
+            f"idsignpost {command}: --tag-concurrency must be at least 1",
+            file=sys.stderr,
+        )
+        return None, 2
+    if getattr(args, "skip_tags", False):
+        valid_labels: set[str] | None = None
+        try:
+            valid_labels = load_taxonomy(args.taxonomy).labels
+        except (OSError, ValueError):
+            pass
+        return preserve_unchanged_tags(entries, previous, valid_labels=valid_labels), 0
+    try:
+        taxonomy = load_taxonomy(args.taxonomy)
+    except (OSError, ValueError) as exc:
+        print(
+            f"idsignpost {command}: cannot load {args.taxonomy}: {exc}",
+            file=sys.stderr,
+        )
+        return None, 1
+
+    entries = merge_tags(entries, previous, taxonomy, refresh=args.refresh_tags)
+    cache = TagCache.load(DEFAULT_TAG_CACHE_FILE)
+    decider = deps.decider if deps is not None else None
+    if (
+        needs_tagging(entries, taxonomy, cache, refresh=args.refresh_tags)
+        and decider is None
+    ):
+        try:
+            decider = GenAIDecider(api_key=os.environ.get("GEMINI_API_KEY"))
+        except ValueError as exc:
+            print(f"idsignpost {command}: {exc}", file=sys.stderr)
+            return None, 1
+
+    tracker = tracker or SessionCostTracker.load(args.cost_file)
+    try:
+        entries, stats = asyncio.run(
+            tag_entries(
+                entries,
+                taxonomy,
+                decider,
+                cache=cache,
+                tracker=tracker,
+                model=args.tag_model,
+                concurrency=args.tag_concurrency,
+                refresh=args.refresh_tags,
+            )
+        )
+    except KeyboardInterrupt:
+        print(f"idsignpost {command}: interrupted, tag cache saved", file=sys.stderr)
+        return None, 130
+    except Exception as exc:
+        print(f"idsignpost {command}: {exc}", file=sys.stderr)
+        return None, 1
+
+    if finish_cost and tracker.current_calls:
+        try:
+            run = tracker.finish_run(command)
+        except (OSError, ValueError) as exc:
+            print(
+                f"idsignpost {command}: cannot record costs: {exc}",
+                file=sys.stderr,
+            )
+            return None, 1
+        print(tracker.format_run_summary(run), file=sys.stderr)
+    print(
+        f"idsignpost {command}: tagged {stats.tagged} entries "
+        f"({stats.decided} new, {stats.cached} cached, "
+        f"{stats.preserved} preserved, {stats.failed} failed)",
+        file=sys.stderr,
+    )
+    if stats.failed:
+        print(
+            f"idsignpost {command}: {stats.failed} entries could not be tagged",
+            file=sys.stderr,
+        )
+        return entries, 1
+    return entries, 0
+
+
+def _cmd_extract(
+    args: argparse.Namespace,
+    *,
+    deps: VerifyDeps | None = None,
+) -> int:
     if args.limit is not None and args.limit < 1:
         print("idsignpost extract: --limit must be at least 1", file=sys.stderr)
         return 2
 
     entries = extract_catalog(Path(args.html_dir), limit=args.limit)
-    if args.limit is not None and args.output is None:
-        print(catalog_json(entries), end="")
-        return 0
-
     output = Path(args.output or "idsignpost.json")
-    entries = _merge_previous(entries, output, "extract")
+    sample = args.limit is not None and args.output is None
+    previous = [] if sample else _previous_entries(output, "extract")
+    entries = merge_verification(entries, previous)
+    entries, code = _run_tag_stage(
+        args, entries, previous, deps=deps, command="extract"
+    )
+    if entries is None:
+        return code
+    if sample:
+        print(catalog_json(entries), end="")
+        return code
+
     write_json(entries, output)
     print(
         f"idsignpost extract: wrote {len(entries)} entries to {output}", file=sys.stderr
+    )
+    return code
+
+
+def _cmd_taxonomy(
+    args: argparse.Namespace,
+    *,
+    deps: VerifyDeps | None = None,
+) -> int:
+    try:
+        entries = load_catalog(args.input)
+    except (OSError, ValueError) as exc:
+        print(f"idsignpost taxonomy: cannot load {args.input}: {exc}", file=sys.stderr)
+        return 1
+    generator = deps.generator if deps is not None else None
+    if generator is None:
+        try:
+            generator = _GenAIGenerator(api_key=os.environ.get("GEMINI_API_KEY"))
+        except ValueError as exc:
+            print(f"idsignpost taxonomy: {exc}", file=sys.stderr)
+            return 1
+    try:
+        taxonomy, usage = asyncio.run(
+            generate_taxonomy(entries, generator, model=args.model)
+        )
+    except KeyboardInterrupt:
+        print("idsignpost taxonomy: interrupted", file=sys.stderr)
+        return 130
+    except (OSError, ValueError) as exc:
+        print(f"idsignpost taxonomy: {exc}", file=sys.stderr)
+        return 1
+    try:
+        write_taxonomy(taxonomy, args.output)
+    except OSError as exc:
+        print(
+            f"idsignpost taxonomy: cannot write {args.output}: {exc}", file=sys.stderr
+        )
+        return 1
+    tracker = SessionCostTracker.load(args.cost_file)
+    tracker.record_call(
+        operation="taxonomy_generation",
+        model=args.model,
+        prompt_tokens=usage.prompt_tokens,
+        output_tokens=usage.output_tokens,
+        cached_tokens=usage.cached_tokens,
+        thinking_tokens=usage.thinking_tokens,
+        tool_use_prompt_tokens=usage.tool_use_prompt_tokens,
+        search_queries=usage.search_queries,
+    )
+    run = tracker.finish_run("taxonomy")
+    print(tracker.format_run_summary(run), file=sys.stderr)
+    print(
+        f"idsignpost taxonomy: wrote {len(taxonomy.tags)} tags to {args.output}",
+        file=sys.stderr,
     )
     return 0
 
@@ -301,12 +476,31 @@ def _cmd_run(
 
     try:
         entries = extract_catalog(Path(args.html_dir))
-        entries = _merge_previous(entries, Path(args.output), "run")
+        previous = _previous_entries(Path(args.output), "run")
+        entries = merge_verification(entries, previous)
     except (OSError, ValueError) as exc:
         print(f"idsignpost run: cannot build the catalog: {exc}", file=sys.stderr)
         return 1
 
-    merged, code = _run_verify_stage(args, entries, config, deps=deps)
+    tracker = SessionCostTracker.load(args.cost_file)
+    entries, code = _run_tag_stage(
+        args,
+        entries,
+        previous,
+        deps=deps,
+        command="run",
+        tracker=tracker,
+        finish_cost=False,
+    )
+    if entries is None:
+        return code
+    if code:
+        write_json(entries, Path(args.output))
+        if tracker.current_calls:
+            tracker.finish_run("run")
+        return code
+    active_deps = replace(deps or VerifyDeps(), tracker=tracker)
+    merged, code = _run_verify_stage(args, entries, config, deps=active_deps)
     if merged is None:
         return code
     write_csv(merged, args.csv)
@@ -319,6 +513,39 @@ def _cmd_run(
         file=sys.stderr,
     )
     return 0
+
+
+def _add_tag_options(parser: argparse.ArgumentParser) -> None:
+    tag_group = parser.add_mutually_exclusive_group()
+    tag_group.add_argument(
+        "--skip-tags",
+        action="store_true",
+        help="Skip Tag classification and keep extraction offline.",
+    )
+    tag_group.add_argument(
+        "--refresh-tags",
+        action="store_true",
+        help="Force classification again, ignoring stored Tags and the tag cache.",
+    )
+    parser.add_argument(
+        "--tag-model",
+        default=DEFAULT_TAG_MODEL,
+        help=f"Gemini model for Tag classification (default: {DEFAULT_TAG_MODEL}).",
+    )
+    parser.add_argument(
+        "--tag-concurrency",
+        type=int,
+        default=DEFAULT_TAG_CONCURRENCY,
+        help=(
+            "Concurrent Decisions requests for Tag classification "
+            f"(default: {DEFAULT_TAG_CONCURRENCY})."
+        ),
+    )
+    parser.add_argument(
+        "--taxonomy",
+        default=DEFAULT_TAXONOMY_FILE,
+        help=f"Active taxonomy JSON path (default: {DEFAULT_TAXONOMY_FILE}).",
+    )
 
 
 def _add_verify_options(parser: argparse.ArgumentParser) -> None:
@@ -340,7 +567,7 @@ def _add_verify_options(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--cost-file",
-        default=".idsignpost_costs.json",
+        default=DEFAULT_COST_FILE,
         help="Local cost tracking file path (default: .idsignpost_costs.json).",
     )
     parser.add_argument(
@@ -484,8 +711,38 @@ def build_parser() -> argparse.ArgumentParser:
     extract_parser.add_argument(
         "--limit", type=int, help="Parse only the first N files and print to stdout."
     )
+    extract_parser.add_argument(
+        "--cost-file",
+        default=DEFAULT_COST_FILE,
+        help=f"Local cost tracking file path (default: {DEFAULT_COST_FILE}).",
+    )
+    _add_tag_options(extract_parser)
     extract_parser.set_defaults(handler=_cmd_extract)
 
+    taxonomy_parser = subparsers.add_parser(
+        "taxonomy", help=COMMANDS["taxonomy"], description=COMMANDS["taxonomy"]
+    )
+    taxonomy_parser.add_argument(
+        "--input",
+        default="idsignpost.json",
+        help="Input catalog JSON path (default: idsignpost.json).",
+    )
+    taxonomy_parser.add_argument(
+        "--output",
+        default=DEFAULT_TAXONOMY_FILE,
+        help="Output taxonomy JSON path (default: taxonomy.json).",
+    )
+    taxonomy_parser.add_argument(
+        "--model",
+        default=DEFAULT_TAXONOMY_MODEL,
+        help=f"Gemini model for taxonomy drafting (default: {DEFAULT_TAXONOMY_MODEL}).",
+    )
+    taxonomy_parser.add_argument(
+        "--cost-file",
+        default=DEFAULT_COST_FILE,
+        help="Local cost tracking file path (default: .idsignpost_costs.json).",
+    )
+    taxonomy_parser.set_defaults(handler=_cmd_taxonomy)
     verify_parser = subparsers.add_parser(
         "verify", help=COMMANDS["verify"], description=COMMANDS["verify"]
     )
@@ -514,6 +771,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument(
         "--html-dir", default="idsignpost", help="Directory of legacy HTML pages."
     )
+    _add_tag_options(run_parser)
     _add_verify_options(run_parser)
     _add_export_options(run_parser)
     run_parser.set_defaults(handler=_cmd_run)
@@ -523,7 +781,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     cost_parser.add_argument(
         "--cost-file",
-        default=".idsignpost_costs.json",
+        default=DEFAULT_COST_FILE,
         help="Local cost tracking file path (default: .idsignpost_costs.json).",
     )
     cost_parser.add_argument(
@@ -631,7 +889,7 @@ def main(
     args = build_parser().parse_args(argv)
     if getattr(args, "verbose", False):
         logging.basicConfig(level=logging.DEBUG)
-    if args.command in {"verify", "run"}:
+    if args.command in {"extract", "taxonomy", "verify", "run"}:
         return int(args.handler(args, deps=deps))
     if args.command == "explore":
         return int(args.handler(args, runner=explore_runner, which=which))

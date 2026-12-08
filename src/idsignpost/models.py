@@ -56,6 +56,7 @@ class CatalogEntry(BaseModel):
     is_free: bool | None = None
     available_as: list[str] = Field(default_factory=list)
     keywords: str | None = None
+    tags: list[str] = Field(default_factory=list)
     comment_body: str | None = None
 
     web_link: str | None = None
@@ -79,6 +80,22 @@ class CatalogEntry(BaseModel):
         if value in CANONICAL_STATUS_ERRORS:
             return value
         raise ValueError(f"invalid web_link_status: {value!r}")
+
+    @field_validator("tags")
+    @classmethod
+    def _validate_tags(cls, value: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for tag in value:
+            label = tag.strip()
+            if not label:
+                raise ValueError("tags must not be empty")
+            key = label.casefold()
+            if key in seen:
+                raise ValueError(f"duplicate tag: {label}")
+            seen.add(key)
+            cleaned.append(label)
+        return cleaned
 
     @field_validator("submitted_at")
     @classmethod

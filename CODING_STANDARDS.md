@@ -7,12 +7,22 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 - Use canonical terms from `GLOSSARY.md`: **Catalog Entry**, **Candidate**, **Alternative**, **URL Tier**, **Entry Tier**, **Transient Failure** and **Grounded Search**.
 - Reject synonyms listed under `_Avoid_` in `GLOSSARY.md` across code, tests, CLI output and documentation.
 
+## Third-party standards
+- Record every external taxonomy, classification, dataset or controlled vocabulary in `docs/provenance/standards.json` before naming it in a spec, ADR, code, test, prompt or data file.
+- A source whose `licence_status` is not `approved` may not be used in new work. The register records the reason and the follow-up issue.
+- A change that introduces or changes an external standard without a complete register entry is a blocking review finding.
+- A provenance or hierarchy finding must cite the register entry, research note or ADR that supports it. Check level and code claims against the mapping table before reporting them.
+
 ## Module depth and seams
 
 - Prefer deep modules with small interfaces over thin pass-through wrappers.
 - Bundle four or more repeated dependency or adapter parameters into a frozen slotted dataclass (such as `VerifyDeps`) instead of forwarding long parameter lists across call sites.
 - Keep seams justified by real adapters (for example, production HTTP or Gemini clients paired with offline test fakes); avoid speculative single-adapter wrappers.
 - Test observable behaviour through public module interfaces (`Verifier.verify`, `run_verification`, `CatalogCache` methods, `main`) rather than reading private fields or monkeypatching internal hooks.
+
+## Tests
+
+- A test that loops over a filtered subset asserts the subset is non-empty before the loop.
 
 ## Cross-platform Python
 

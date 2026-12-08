@@ -94,3 +94,17 @@ def test_non_text_pairs_meet_graphical_contrast(
     tokens = _tokens()
     ratio = _contrast(tokens[foreground][theme], tokens[background][theme])
     assert ratio >= 3.0, f"{theme}: {foreground} on {background} is {ratio:.2f}:1"
+
+
+def test_tag_badge_uses_contrast_tested_tokens() -> None:
+    css = STYLES.read_text(encoding="utf-8")
+    badge = re.search(r"\.tag-badge\s*\{(?P<body>.*?)\}", css, re.DOTALL)
+    assert badge is not None
+    assert "var(--chip-bg)" in badge.group("body")
+    assert "var(--chip-text)" in badge.group("body")
+    selected = re.search(
+        r'\.tag-badge\[aria-pressed="true"\]\s*\{(?P<body>.*?)\}', css, re.DOTALL
+    )
+    assert selected is not None
+    assert "var(--button-bg)" in selected.group("body")
+    assert "var(--button-text)" in selected.group("body")

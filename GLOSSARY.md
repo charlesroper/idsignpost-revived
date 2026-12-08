@@ -13,8 +13,24 @@ The public web directory interface used to search, filter, and browse the **Biod
 _Avoid_: Biodiversity ID Signpost (for the web directory UI)
 
 **Catalog Entry**:
-A single biodiversity identification resource in the catalog, carrying descriptive metadata, an optional primary web link, and verification state.
-_Avoid_: Record, item, resource row
+A single biodiversity identification resource in the catalog, carrying descriptive metadata, an optional primary web link, **Tags**, and verification state.
+_Avoid_: Record, item, resource row, post
+
+**Taxonomy**:
+The curated, limited controlled vocabulary of **Taxon Group** and **Habitat** labels used to classify **Catalog Entries**.
+_Avoid_: Tag list, schema, categories
+
+**Tag**:
+A controlled **Taxonomy** label assigned to a **Catalog Entry** during extraction, distinct from raw legacy keywords.
+_Avoid_: Keyword, category, label
+
+**Taxon Group**:
+A pragmatic wildlife or organism grouping in the **Taxonomy**, aligned with the UK Species Inventory's taxon groups.
+_Avoid_: Taxon, clade, biological rank
+
+**Habitat**:
+An ecosystem or environmental realm in the **Taxonomy** (aligned with EUNIS habitat types and coastal or marine divisions).
+_Avoid_: Biome, environment, location
 
 **Candidate**:
 An unverified replacement URL (paired with a probability score and reasoning) proposed by discovery or carried over from a prior state, awaiting policy, liveness, and confirmation checks.

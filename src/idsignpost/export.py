@@ -14,7 +14,7 @@ from typing import IO, Any
 from idsignpost.models import CatalogEntry
 
 COLUMNS = tuple(CatalogEntry.model_fields)
-LIST_FIELDS = frozenset({"available_as", "additional_web_links"})
+LIST_FIELDS = frozenset({"available_as", "additional_web_links", "tags"})
 
 
 def display_state(state: str | None) -> str | None:
@@ -180,6 +180,7 @@ def entry_markdown(entry: CatalogEntry) -> str:
     if entry.is_free is not None:
         _bullet(lines, "Free", "Yes" if entry.is_free else "No")
     _bullet_list(lines, "Available as", entry.available_as)
+    _bullet_list(lines, "Tags", entry.tags)
     _bullet(lines, "Keywords", entry.keywords)
     _bullet(lines, "Comment Body", entry.comment_body)
     if entry.web_link:
@@ -232,6 +233,7 @@ CREATE TABLE entries (
     is_free INTEGER,
     available_as TEXT NOT NULL,
     keywords TEXT,
+    tags TEXT NOT NULL,
     comment_body TEXT,
     web_link TEXT,
     additional_web_links TEXT NOT NULL,
@@ -258,6 +260,14 @@ CREATE TABLE entry_additional_links (
     PRIMARY KEY (entry_id, url)
 ) WITHOUT ROWID;
 
+CREATE TABLE entry_tags (
+    entry_id TEXT NOT NULL REFERENCES entries(id) ON DELETE CASCADE,
+    tag TEXT NOT NULL,
+    PRIMARY KEY (entry_id, tag)
+) WITHOUT ROWID;
+
+CREATE INDEX entry_tags_tag ON entry_tags(tag);
+
 CREATE VIRTUAL TABLE entries_fts USING fts5(
     id UNINDEXED,
     title,
@@ -265,9 +275,45 @@ CREATE VIRTUAL TABLE entries_fts USING fts5(
     description,
     keywords,
     alternative_note,
+    tags,
     content='entries',
     content_rowid='rowid'
 );
+
+CREATE TRIGGER entries_ai AFTER INSERT ON entries BEGIN
+    INSERT INTO entries_fts(
+        rowid, id, title, authors, description, keywords, alternative_note, tags
+    ) VALUES (
+        new.rowid, new.id, new.title, new.authors, new.description,
+        new.keywords, new.alternative_note, new.tags
+    );
+END;
+
+CREATE TRIGGER entries_ad AFTER DELETE ON entries BEGIN
+    INSERT INTO entries_fts(
+        entries_fts, rowid, id, title, authors, description, keywords,
+        alternative_note, tags
+    ) VALUES (
+        'delete', old.rowid, old.id, old.title, old.authors, old.description,
+        old.keywords, old.alternative_note, old.tags
+    );
+END;
+
+CREATE TRIGGER entries_au AFTER UPDATE ON entries BEGIN
+    INSERT INTO entries_fts(
+        entries_fts, rowid, id, title, authors, description, keywords,
+        alternative_note, tags
+    ) VALUES (
+        'delete', old.rowid, old.id, old.title, old.authors, old.description,
+        old.keywords, old.alternative_note, old.tags
+    );
+    INSERT INTO entries_fts(
+        rowid, id, title, authors, description, keywords, alternative_note, tags
+    ) VALUES (
+        new.rowid, new.id, new.title, new.authors, new.description,
+        new.keywords, new.alternative_note, new.tags
+    );
+END;
 
 CREATE VIEW working_guides AS
 SELECT
@@ -287,6 +333,18 @@ SELECT
         ),
         ''
     ) AS formats,
+    COALESCE(
+        (
+            SELECT group_concat(tag, '; ')
+            FROM (
+                SELECT tag
+                FROM entry_tags
+                WHERE entry_id = e.id
+                ORDER BY tag
+            ) AS t
+        ),
+        ''
+    ) AS tags,
     CASE
         WHEN e.web_link_state = 'ok' THEN e.web_link
         ELSE e.alternative_link
@@ -310,7 +368,19 @@ SELECT
     web_link_status,
     alternative_note,
     wayback_link,
-    keywords
+    keywords,
+    COALESCE(
+        (
+            SELECT group_concat(tag, '; ')
+            FROM (
+                SELECT tag
+                FROM entry_tags
+                WHERE entry_id = entries.id
+                ORDER BY tag
+            ) AS t
+        ),
+        ''
+    ) AS tags
 FROM entries
 WHERE web_link_state = 'broken' AND alternative_link IS NULL;
 
@@ -325,7 +395,19 @@ SELECT
     alternative_probability,
     alternative_reasoning,
     alternative_note,
-    wayback_link
+    wayback_link,
+    COALESCE(
+        (
+            SELECT group_concat(tag, '; ')
+            FROM (
+                SELECT tag
+                FROM entry_tags
+                WHERE entry_id = entries.id
+                ORDER BY tag
+            ) AS t
+        ),
+        ''
+    ) AS tags
 FROM entries
 WHERE web_link_state = 'broken' AND alternative_link IS NOT NULL;
 """
@@ -379,6 +461,14 @@ def write_sqlite(entries: Iterable[CatalogEntry], path: str | Path) -> Path:
                         (entry.id, url)
                         for entry in ordered
                         for url in sorted(set(entry.additional_web_links))
+                    ],
+                )
+                connection.executemany(
+                    "INSERT OR IGNORE INTO entry_tags (entry_id, tag) VALUES (?, ?)",
+                    [
+                        (entry.id, tag)
+                        for entry in ordered
+                        for tag in sorted(set(entry.tags))
                     ],
                 )
                 connection.execute(

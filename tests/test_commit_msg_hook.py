@@ -59,30 +59,10 @@ def test_requires_blank_line_between_header_and_body() -> None:
     assert any("blank" in err.lower() for err in errors)
 
 
-def test_rejects_overlong_body_lines_and_prose_with_urls_but_exempts_urls_and_code() -> (
-    None
-):
+def test_accepts_long_unwrapped_body_lines() -> None:
     mod = _load_module(COMMIT_MSG_SCRIPT, "check_commit_msg")
-    bad_body = "fix(export): guard csv cells\n\n" + ("x" * 73) + "\n"
-    assert any("72" in err for err in mod.validate_commit_message(bad_body))
-
-    overlong_prose_with_url = (
-        "fix(export): guard csv cells\n\n" + ("word " * 15) + "https://example.com\n"
-    )
-    assert any(
-        "72" in err for err in mod.validate_commit_message(overlong_prose_with_url)
-    )
-
-    ok_url_and_code = (
-        "fix(export): guard csv cells\n"
-        "\n"
-        "See https://example.com/very/long/path/that/exceeds/seventy/two/characters/total\n"
-        "    indented_code_example_that_exceeds_seventy_two_characters_without_wrapping()\n"
-        "```python\n"
-        "very_long_fenced_code_line_that_exceeds_seventy_two_characters_in_commit_body()\n"
-        "```\n"
-    )
-    assert mod.validate_commit_message(ok_url_and_code) == []
+    msg = "fix(export): guard csv cells\n\n" + ("x" * 120) + "\n"
+    assert mod.validate_commit_message(msg) == []
 
 
 def test_rejects_em_dash_and_ignores_git_scissors_comments() -> None:
@@ -116,10 +96,11 @@ def test_cli_entrypoint_exits_nonzero_on_invalid_file(tmp_path: Path) -> None:
     assert good.returncode == 0
 
 
-def test_pre_commit_browser_gate_triggers_only_on_web_or_catalog_json() -> None:
+def test_pre_commit_browser_gate_triggers_on_web_or_data_json() -> None:
     mod = _load_module(PRE_COMMIT_SCRIPT, "run_pre_commit")
     assert not mod.should_run_browser_tests(["src/idsignpost/urls.py", "README.md"])
     assert mod.should_run_browser_tests(["src/idsignpost/web/styles.css"])
     assert mod.should_run_browser_tests(["tests/js/check_layout.mjs"])
     assert mod.should_run_browser_tests(["tests/test_web_catalogue.py"])
     assert mod.should_run_browser_tests(["idsignpost.json"])
+    assert mod.should_run_browser_tests(["taxonomy.json"])

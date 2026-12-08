@@ -84,6 +84,18 @@
             <button type="button" id="filter-toggle" class="govuk-button govuk-button--secondary filter-toggle" aria-expanded="false" aria-controls="filter-panel">Show filters</button>
 
             <div class="filter-panel" id="filter-panel">
+              <details class="govuk-details filter-facet" id="taxon-facet" hidden>
+                <summary class="govuk-details__summary">
+                  <span class="govuk-details__summary-text">Taxon group</span>
+                </summary>
+                <div class="filter-facet__body" id="taxon-options"></div>
+              </details>
+              <details class="govuk-details filter-facet" id="habitat-facet" hidden>
+                <summary class="govuk-details__summary">
+                  <span class="govuk-details__summary-text">Habitat</span>
+                </summary>
+                <div class="filter-facet__body" id="habitat-options"></div>
+              </details>
               <div class="govuk-form-group">
                 <fieldset class="govuk-fieldset" aria-describedby="status-hint">
                   <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Link status</legend>

@@ -29,6 +29,7 @@ idsignpost.md.bak
 *.bak
 .url_cache.json
 .idsignpost_costs.json
+.tag_cache.json
 /test_sample*
 
 

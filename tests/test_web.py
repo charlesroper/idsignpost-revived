@@ -170,6 +170,23 @@ def test_status_help_uses_the_govuk_details_component() -> None:
     assert "What the link statuses mean" in html
 
 
+def test_filter_panel_renders_collapsible_taxon_and_habitat_groups() -> None:
+    html = _read("index.html")
+    panel = html[html.index('id="filter-panel"') : html.index('id="reset-filters"')]
+    for facet, label in (("taxon", "Taxon group"), ("habitat", "Habitat")):
+        match = re.search(
+            rf'<details[^>]*id="{facet}-facet"[^>]*>.*?</details>',
+            panel,
+            re.DOTALL,
+        )
+        assert match is not None, f"Missing {label} details group"
+        group = match.group(0)
+        assert label in group
+        assert f'id="{facet}-options"' in group
+    assert panel.index('id="taxon-facet"') < panel.index('id="status-live"')
+    assert panel.index('id="habitat-facet"') < panel.index('id="status-live"')
+
+
 def test_page_has_skip_link_and_landmarks() -> None:
     html = _read("index.html")
     assert 'class="govuk-skip-link"' in html
@@ -230,6 +247,9 @@ def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None
         "idsignpost.csv",
         "idsignpost.parquet",
         "idsignpost.db",
+        "taxonomy.json",
     ):
         assert name in workflow
+    assert '- "taxonomy.json"' in workflow
+    assert "cp taxonomy.json _site/" in workflow
     assert "actions/deploy-pages@v5" in workflow

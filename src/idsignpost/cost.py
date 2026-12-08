@@ -17,17 +17,25 @@ GeminiOperation = Literal[
     "redirect_verification",
     "candidate_discovery",
     "candidate_confirmation",
+    "taxonomy_generation",
+    "entry_tagging",
 ]
 
 OPERATION_LABELS: dict[GeminiOperation, str] = {
     "redirect_verification": "Redirect checks",
     "candidate_discovery": "Discovery searches",
     "candidate_confirmation": "Confirmations",
+    "taxonomy_generation": "Taxonomy generation",
+    "entry_tagging": "Entry tagging",
 }
 
 # Standard rates per 1,000,000 tokens (input, output, cached)
 # and per 1,000 Google Search grounding units.
 MODEL_RATES: dict[str, tuple[float, float, float, float]] = {
+    "gemini-4-hydrogen": (1.50, 7.50, 0.075, 14.0),
+    "gemini-3.8-flash": (0.75, 3.75, 0.075, 14.0),
+    "gemini-3.5-flash-lite": (0.30, 2.50, 0.03, 14.0),
+    "gemini-decision-1": (0.10, 0.00, 0.0, 0.0),
     "gemini-3.1-flash-lite": (0.25, 1.50, 0.025, 14.0),
     "gemini-3.1-pro": (2.00, 12.00, 0.20, 14.0),
     "gemini-3-flash": (0.50, 3.00, 0.05, 14.0),

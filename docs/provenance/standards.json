@@ -1,0 +1,60 @@
+{
+  "standards": [
+    {
+      "key": "UKSI",
+      "name": "UK Species Inventory",
+      "version": "Simplified Copy 20260811a, updated 1 September 2026",
+      "publisher": "Natural History Museum",
+      "url": "https://www.nhm.ac.uk/our-science/data/uk-species.html",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://doi.org/10.15468/rm6pm4",
+      "attribution": "Natural History Museum, UK Species Inventory",
+      "permitted_use": "Taxonomy labels and AI-assisted classification, with attribution",
+      "licence_status": "approved",
+      "licence_note": "The Simplified Copy CKAN metadata says 'Creative Commons Attribution' without a version; the GBIF DwC-A release 10.15468/rm6pm4 states CC BY 4.0. Decision: docs/adr/0002-licence-driven-taxonomy-sources.md",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "key": "JNCC",
+      "name": "Marine Habitat Classification for Britain and Ireland",
+      "version": "v22.04",
+      "publisher": "Joint Nature Conservation Committee",
+      "url": "https://mhc.jncc.gov.uk/",
+      "licence": "JNCC terms",
+      "attribution": "JNCC, Marine Habitat Classification for Britain and Ireland v22.04",
+      "permitted_use": "None; the Marine label now cites EUNIS",
+      "licence_status": "restricted",
+      "licence_note": "OGL 3.0 is recorded on the JNCC Resource Hub record; the microsite has no licence statement, so the source remains restricted. Issue #29 replaced the Marine reference with EUNIS, so it is no longer used.",
+      "follow_up_issue": 29,
+      "checked_at": "2026-12-07"
+    },
+    {
+      "key": "EUNIS",
+      "name": "EUNIS habitat classification",
+      "version": "Terrestrial hierarchy 2021 and marine hierarchy 2022, tabular datasets",
+      "publisher": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "European Environment Agency (EEA), EUNIS habitat classification",
+      "permitted_use": "Habitat labels, database storage, software and AI-assisted classification, with attribution",
+      "licence_status": "approved",
+      "licence_note": "The three tabular SDI records state CC BY 4.0 with the EEA as copyright holder; the Datahub item credits WEnR as organisation. Only EUNIS level 1 and level 2 codes and names are used; crosswalk columns are excluded. Decision: docs/adr/0003-eunis-habitat-replacement.md",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "key": "UKHab",
+      "name": "UK Habitat Classification",
+      "version": "Classification v2.0, published July 2023; licence v2.1, dated 6 June 2025",
+      "publisher": "UKHab Ltd",
+      "url": "https://ukhab.org/register/",
+      "licence": "UKHab Ltd Free End User Licence v2.1",
+      "attribution": "UKHab Ltd, UK Habitat Classification v2.0",
+      "permitted_use": "None for database, software or AI use under the free licence",
+      "licence_status": "restricted",
+      "licence_note": "Clauses 7.3.4, 7.3.5 and 7.3.9 restrict database, software and AI use. Issue #29 removed UKHab from the taxonomy and runtime data.",
+      "follow_up_issue": 29,
+      "checked_at": "2026-12-07"
+    }
+  ]
+}

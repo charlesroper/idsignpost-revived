@@ -6,7 +6,9 @@ import subprocess
 import sys
 
 BROWSER_TRIGGER_PREFIXES = ("src/idsignpost/web/", "tests/js/")
-BROWSER_TRIGGER_FILES = frozenset({"tests/test_web_catalogue.py", "idsignpost.json"})
+BROWSER_TRIGGER_FILES = frozenset(
+    {"tests/test_web_catalogue.py", "idsignpost.json", "taxonomy.json"}
+)
 
 
 def should_run_browser_tests(staged_paths: list[str]) -> bool:

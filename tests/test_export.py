@@ -38,6 +38,7 @@ def make_entry(entry_id: str, **overrides: object) -> CatalogEntry:
         "is_free": False,
         "available_as": ["PDF", "Online"],
         "keywords": "bats",
+        "tags": ["Bats", "Woodland"],
         "web_link": "https://example.org/guide.pdf",
         "additional_web_links": ["https://example.org/a", "https://example.org/b"],
         "web_link_status": "403",
@@ -64,6 +65,7 @@ def entries() -> list[CatalogEntry]:
         is_free=None,
         available_as=[],
         keywords=None,
+        tags=[],
         web_link=None,
         additional_web_links=[],
         web_link_status=None,
@@ -106,6 +108,8 @@ def test_csv_uses_canonical_columns_and_joins_lists(
     assert (
         first["additional_web_links"] == "https://example.org/a; https://example.org/b"
     )
+    assert first["tags"] == "Bats; Woodland"
+    assert second["tags"] == ""
     assert first["web_link_state"] == "unverified"
     assert second["web_link_state"] == ""
     assert second["alternative_probability"] == ""
@@ -179,6 +183,18 @@ def test_csv_neutralizes_formula_lists_and_preserves_booleans_and_urls(
     assert record["submitted_by"] == ""
 
 
+def test_csv_quotes_tags_containing_delimiters(tmp_path: Path) -> None:
+    path = tmp_path / "idsignpost.csv"
+    write_csv([make_entry("a-bats", tags=["Bats", "Woodland, edge"])], path)
+
+    raw = path.read_text(encoding="utf-8")
+    assert '"Bats; Woodland, edge"' in raw
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        header, row = list(csv.reader(handle))
+    record = dict(zip(header, row, strict=True))
+    assert record["tags"] == "Bats; Woodland, edge"
+
+
 def test_parquet_uses_native_types(entries: list[CatalogEntry], tmp_path: Path) -> None:
     path = tmp_path / "idsignpost.parquet"
     write_parquet(entries, path)
@@ -189,12 +205,16 @@ def test_parquet_uses_native_types(entries: list[CatalogEntry], tmp_path: Path) 
     available_as = table.schema.field("available_as").type
     assert pa.types.is_list(available_as)
     assert pa.types.is_string(available_as.value_type)
+    tags = table.schema.field("tags").type
+    assert pa.types.is_list(tags)
+    assert pa.types.is_string(tags.value_type)
     assert table.schema.field("alternative_probability").type == "double"
     assert table.schema.field("title").type == "string"
     assert table.column("id").to_pylist() == ["a-bats", "z-moth"]
 
     first = table.slice(0, 1).to_pylist()[0]
     assert first["available_as"] == ["PDF", "Online"]
+    assert first["tags"] == ["Bats", "Woodland"]
     assert first["is_free"] is False
     assert first["alternative_probability"] == pytest.approx(0.64)
     assert first["web_link_state"] == "unverified"
@@ -203,6 +223,7 @@ def test_parquet_uses_native_types(entries: list[CatalogEntry], tmp_path: Path) 
     assert second["is_free"] is None
     assert second["alternative_probability"] is None
     assert second["available_as"] == []
+    assert second["tags"] == []
 
 
 def test_markdown_renders_sorted_entries_with_verification(
@@ -225,6 +246,13 @@ def test_markdown_renders_sorted_entries_with_verification(
     assert "- Alternative probability: 0.64" in text
     assert "- Free: No" in text
     assert "- Available as:\n  - PDF\n  - Online" in text
+    assert "- Tags:\n  - Bats\n  - Woodland" in text
+
+
+def test_markdown_renders_a_single_tag_inline() -> None:
+    text = catalog_markdown([make_entry("a-bats", tags=["Bats"])])
+
+    assert "- Tags: Bats" in text
 
 
 def test_markdown_indents_multiline_values_by_two_spaces(
@@ -245,6 +273,7 @@ def test_markdown_omits_absent_optional_fields(
     assert "Alternative link" not in text
     assert "Web link" not in text
     assert "Free" not in text
+    assert "Tags" not in text
 
 
 def test_writers_replace_existing_file_and_leave_no_temp(
@@ -325,6 +354,7 @@ def test_sqlite_exports_normalized_tables_fts5_and_views(
         web_link_status="200",
         web_link_state="ok",
         available_as=["Online", "PDF"],
+        tags=["Bumblebees", "Gardens"],
         alternative_link=None,
         alternative_probability=None,
         alternative_reasoning=None,
@@ -350,6 +380,9 @@ def test_sqlite_exports_normalized_tables_fts5_and_views(
         assert by_id["b-bees"]["is_free"] == 1
         assert by_id["z-moth"]["is_free"] is None
         assert json.loads(by_id["a-bats"]["available_as"]) == ["PDF", "Online"]
+        assert json.loads(by_id["a-bats"]["tags"]) == ["Bats", "Woodland"]
+        assert json.loads(by_id["b-bees"]["tags"]) == ["Bumblebees", "Gardens"]
+        assert json.loads(by_id["z-moth"]["tags"]) == []
 
         formats = conn.execute(
             "SELECT entry_id, format FROM entry_formats ORDER BY entry_id, format"
@@ -370,24 +403,61 @@ def test_sqlite_exports_normalized_tables_fts5_and_views(
             (r["entry_id"], r["url"]) for r in add_links
         ]
 
+        entry_tags = conn.execute(
+            "SELECT entry_id, tag FROM entry_tags ORDER BY entry_id, tag"
+        ).fetchall()
+        assert [(r["entry_id"], r["tag"]) for r in entry_tags] == [
+            ("a-bats", "Bats"),
+            ("a-bats", "Woodland"),
+            ("b-bees", "Bumblebees"),
+            ("b-bees", "Gardens"),
+            ("c-beetles", "Bats"),
+            ("c-beetles", "Woodland"),
+            ("d-flies", "Bats"),
+            ("d-flies", "Woodland"),
+        ]
+        foreign_keys = conn.execute("PRAGMA foreign_key_list(entry_tags)").fetchall()
+        assert [
+            (r["table"], r["from"], r["to"], r["on_delete"]) for r in foreign_keys
+        ] == [("entries", "entry_id", "id", "CASCADE")]
+
         fts_hits = conn.execute(
             "SELECT id FROM entries_fts WHERE entries_fts MATCH 'carabidae'"
         ).fetchall()
         assert [r["id"] for r in fts_hits] == ["c-beetles"]
+        tag_hits = conn.execute(
+            "SELECT id FROM entries_fts WHERE entries_fts MATCH 'gardens'"
+        ).fetchall()
+        assert [r["id"] for r in tag_hits] == ["b-bees"]
 
         working = conn.execute(
-            "SELECT id, best_link, link_source, formats FROM working_guides ORDER BY id"
+            "SELECT id, best_link, link_source, formats, tags"
+            " FROM working_guides ORDER BY id"
         ).fetchall()
         assert [
-            (r["id"], r["best_link"], r["link_source"], r["formats"]) for r in working
+            (r["id"], r["best_link"], r["link_source"], r["formats"], r["tags"])
+            for r in working
         ] == [
-            ("a-bats", "https://example.org/new", "alternative", "Online; PDF"),
-            ("b-bees", "https://bees.example/guide", "original", "Online; PDF"),
+            (
+                "a-bats",
+                "https://example.org/new",
+                "alternative",
+                "Online; PDF",
+                "Bats; Woodland",
+            ),
+            (
+                "b-bees",
+                "https://bees.example/guide",
+                "original",
+                "Online; PDF",
+                "Bumblebees; Gardens",
+            ),
             (
                 "c-beetles",
                 "https://shop.example/carabidae",
                 "alternative",
                 "Publication",
+                "Bats; Woodland",
             ),
         ]
 
@@ -406,6 +476,63 @@ def test_sqlite_exports_normalized_tables_fts5_and_views(
         ]
     finally:
         conn.close()
+
+
+def test_sqlite_fts_tag_triggers_track_insert_update_and_delete(
+    entries: list[CatalogEntry], tmp_path: Path
+) -> None:
+    db_path = tmp_path / "idsignpost.db"
+    write_sqlite(entries, db_path)
+
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute(
+            "INSERT INTO entries (id, filename, title, available_as,"
+            " additional_web_links, tags) VALUES"
+            " ('e-new', 'e-new.html', 'New guide', '[]', '[]', '[\"Dragonflies\"]')"
+        )
+        assert [
+            row[0]
+            for row in conn.execute(
+                "SELECT id FROM entries_fts WHERE entries_fts MATCH 'dragonflies'"
+            )
+        ] == ["e-new"]
+
+        conn.execute("UPDATE entries SET tags = '[\"Damselflies\"]' WHERE id = 'e-new'")
+        assert (
+            conn.execute(
+                "SELECT id FROM entries_fts WHERE entries_fts MATCH 'dragonflies'"
+            ).fetchall()
+            == []
+        )
+        assert [
+            row[0]
+            for row in conn.execute(
+                "SELECT id FROM entries_fts WHERE entries_fts MATCH 'damselflies'"
+            )
+        ] == ["e-new"]
+
+        conn.execute("DELETE FROM entries WHERE id = 'e-new'")
+        assert (
+            conn.execute(
+                "SELECT id FROM entries_fts WHERE entries_fts MATCH 'damselflies'"
+            ).fetchall()
+            == []
+        )
+    finally:
+        conn.close()
+
+
+def test_datasette_metadata_facets_and_queries_expose_tags() -> None:
+    path = Path(__file__).resolve().parents[1] / "datasette.metadata.json"
+    metadata = json.loads(path.read_text(encoding="utf-8"))
+    database = metadata["databases"]["idsignpost"]
+
+    assert database["tables"]["entry_tags"]["facets"] == ["tag"]
+    queries = database["queries"]
+    assert "wg.tags" in queries["search_working_guides"]["sql"]
+    assert "wg.tags" in queries["free_online_and_pdf_guides"]["sql"]
+    assert "et.tag" in queries["guides_by_tag"]["sql"]
 
 
 def test_sqlite_replaces_existing_file_cleanly(

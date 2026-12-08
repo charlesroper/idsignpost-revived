@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
 import socket
 from typing import Any
@@ -15,6 +16,8 @@ from idsignpost.gemini_finder import Candidate, GenerationResult, RedirectVerdic
 from idsignpost.http_checker import CheckResult
 from idsignpost.models import CatalogEntry
 from idsignpost.pipeline import VerifyDeps
+from idsignpost.tagger import TagDecision
+from idsignpost.taxonomy import TaxonomyTag
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -25,14 +28,25 @@ def test_help_lists_commands(capsys: pytest.CaptureFixture[str]) -> None:
 
     assert exc.value.code == 0
     output = capsys.readouterr().out
-    for command in ("extract", "verify", "export", "run", "cost", "explore"):
+    for command in (
+        "extract",
+        "taxonomy",
+        "verify",
+        "export",
+        "run",
+        "cost",
+        "explore",
+    ):
         assert command in output
 
 
 def test_extract_limit_prints_sample_to_stdout(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert main(["extract", "--html-dir", str(FIXTURES), "--limit", "1"]) == 0
+    assert (
+        main(["extract", "--html-dir", str(FIXTURES), "--limit", "1", "--skip-tags"])
+        == 0
+    )
 
     entries = json.loads(capsys.readouterr().out)
     assert [entry["id"] for entry in entries] == ["flickr-split"]
@@ -41,7 +55,19 @@ def test_extract_limit_prints_sample_to_stdout(
 def test_extract_writes_catalog_file(tmp_path: Path) -> None:
     output = tmp_path / "idsignpost.json"
 
-    assert main(["extract", "--html-dir", str(FIXTURES), "--output", str(output)]) == 0
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--skip-tags",
+            ]
+        )
+        == 0
+    )
 
     entries = json.loads(output.read_text(encoding="utf-8"))
     assert [entry["id"] for entry in entries] == ["flickr-split", "full-entry"]
@@ -54,11 +80,377 @@ def test_extract_limit_zero_is_usage_error(
     assert "--limit must be at least 1" in capsys.readouterr().err
 
 
+def test_extract_requires_the_api_key_when_uncached_entries_need_tags(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    output = tmp_path / "idsignpost.json"
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+            ]
+        )
+        == 1
+    )
+    assert "GEMINI_API_KEY is required for entry tagging" in capsys.readouterr().err
+    assert not output.exists()
+
+
+def test_extract_skip_tags_works_without_the_api_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    output = tmp_path / "idsignpost.json"
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--skip-tags",
+            ]
+        )
+        == 0
+    )
+    assert all(entry.tags == [] for entry in read_catalog(output))
+
+
+def test_extract_skip_tags_preserves_unchanged_tags_without_taxonomy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    output = tmp_path / "idsignpost.json"
+    args = ["extract", "--html-dir", str(FIXTURES), "--output", str(output)]
+    assert main([*args, "--skip-tags"]) == 0
+
+    entries = read_catalog(output)
+    write_catalog(
+        output,
+        [
+            entries[0].model_copy(update={"tags": ["Bats"]}),
+            entries[1].model_copy(update={"tags": ["Bats"], "title": "A stale title"}),
+        ],
+    )
+    assert not (tmp_path / "taxonomy.json").exists()
+
+    assert main([*args, "--skip-tags"]) == 0
+
+    fresh = read_catalog(output)
+    assert fresh[0].tags == ["Bats"]
+    assert fresh[1].tags == []
+
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    write_catalog(
+        output,
+        [
+            entries[0].model_copy(update={"tags": ["Bats", "Stale"]}),
+            entries[1].model_copy(update={"tags": ["Bats"], "title": "A stale title"}),
+        ],
+    )
+    assert (
+        main(
+            [
+                *args,
+                "--skip-tags",
+                "--taxonomy",
+                str(taxonomy),
+            ]
+        )
+        == 0
+    )
+    assert read_catalog(output)[0].tags == ["Bats"]
+    assert read_catalog(output)[1].tags == []
+
+
+def test_extract_tags_entries_and_records_usage_cost(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    output = tmp_path / "idsignpost.json"
+    costs = tmp_path / "costs.json"
+    decider = FakeDecider({"Bats": 0.9, "Woodland": 0.7})
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+                "--cost-file",
+                str(costs),
+            ],
+            deps=VerifyDeps(decider=decider),
+        )
+        == 0
+    )
+
+    assert [entry.tags for entry in read_catalog(output)] == [
+        ["Bats", "Woodland"],
+        ["Bats", "Woodland"],
+    ]
+    assert len(decider.calls) == 2
+    operation = json.loads(costs.read_text(encoding="utf-8"))["runs"][0][
+        "by_operation"
+    ]["entry_tagging"]
+    assert operation["calls"] == 2
+    assert operation["prompt_tokens"] == 200
+    assert (tmp_path / ".tag_cache.json").exists()
+
+
+def test_extract_preserves_valid_tags_without_the_api_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    output = tmp_path / "idsignpost.json"
+    decider = FakeDecider({"Bats": 0.9, "Woodland": 0.7})
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+            ],
+            deps=VerifyDeps(decider=decider),
+        )
+        == 0
+    )
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+            ]
+        )
+        == 0
+    )
+
+    assert [entry.tags for entry in read_catalog(output)] == [
+        ["Bats", "Woodland"],
+        ["Bats", "Woodland"],
+    ]
+    assert len(decider.calls) == 2
+
+
+def test_extract_refresh_tags_forces_decisions_past_the_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    output = tmp_path / "idsignpost.json"
+    first = FakeDecider({"Bats": 0.9})
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+            ],
+            deps=VerifyDeps(decider=first),
+        )
+        == 0
+    )
+    second = FakeDecider({"Bats": 0.8})
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+                "--refresh-tags",
+            ],
+            deps=VerifyDeps(decider=second),
+        )
+        == 0
+    )
+
+    assert len(first.calls) == 2
+    assert len(second.calls) == 2
+
+
+def test_extract_tag_concurrency_must_be_positive(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(tmp_path / "idsignpost.json"),
+                "--taxonomy",
+                str(taxonomy),
+                "--tag-concurrency",
+                "0",
+            ],
+            deps=VerifyDeps(decider=FakeDecider({"Bats": 0.9})),
+        )
+        == 2
+    )
+    assert "--tag-concurrency must be at least 1" in capsys.readouterr().err
+
+
+def test_taxonomy_writes_validated_file_and_records_cost(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    catalog = tmp_path / "idsignpost.json"
+    output = tmp_path / "taxonomy.json"
+    costs = tmp_path / "costs.json"
+    write_catalog(catalog, [make_entry("bats")])
+    generator = FakeGenerator(
+        [
+            GenerationResult(
+                text=json.dumps(
+                    {
+                        "version": 1,
+                        "provenance": {
+                            "taxon": "UKSI",
+                            "habitat": "EUNIS",
+                        },
+                        "tags": [
+                            {
+                                "label": "Bats",
+                                "facet": "taxon",
+                                "description": "Bat guides.",
+                                "standard_ref": "UKSI",
+                            },
+                            {
+                                "label": "Woodland",
+                                "facet": "habitat",
+                                "description": "Woodland guides.",
+                                "standard_ref": "EUNIS",
+                            },
+                        ],
+                    }
+                ),
+                prompt_tokens=100,
+                output_tokens=20,
+            )
+        ]
+    )
+    assert (
+        main(
+            [
+                "taxonomy",
+                "--input",
+                str(catalog),
+                "--output",
+                str(output),
+                "--cost-file",
+                str(costs),
+            ],
+            deps=VerifyDeps(generator=generator),
+        )
+        == 0
+    )
+    assert generator.calls == [("gemini-4-hydrogen", False)]
+    tags = json.loads(output.read_text(encoding="utf-8"))["tags"]
+    assert [tag["label"] for tag in tags] == ["Bats", "Woodland"]
+    operation = json.loads(costs.read_text(encoding="utf-8"))["runs"][0][
+        "by_operation"
+    ]["taxonomy_generation"]
+    assert operation["calls"] == 1
+    assert "wrote 2 tags" in capsys.readouterr().err
+
+
+def test_taxonomy_requires_the_api_key(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    catalog = tmp_path / "idsignpost.json"
+    output = tmp_path / "taxonomy.json"
+    write_catalog(catalog, [make_entry("bats")])
+    assert (
+        main(
+            [
+                "taxonomy",
+                "--input",
+                str(catalog),
+                "--output",
+                str(output),
+                "--cost-file",
+                str(tmp_path / "costs.json"),
+            ]
+        )
+        == 1
+    )
+    assert "GEMINI_API_KEY" in capsys.readouterr().err
+    assert not output.exists()
+
+
 def test_export_renders_four_formats_from_catalog(tmp_path: Path) -> None:
     import sqlite3
 
     catalog = tmp_path / "idsignpost.json"
-    assert main(["extract", "--html-dir", str(FIXTURES), "--output", str(catalog)]) == 0
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(catalog),
+                "--skip-tags",
+            ]
+        )
+        == 0
+    )
 
     csv_path = tmp_path / "idsignpost.csv"
     parquet_path = tmp_path / "idsignpost.parquet"
@@ -191,9 +583,52 @@ class FakeGenerator:
         json_mode: bool,
         search: bool,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> GenerationResult:
         self.calls.append((model, search))
         return self.script.pop(0)
+
+
+class FakeDecider:
+    def __init__(self, probabilities: dict[str, float] | BaseException) -> None:
+        self.probabilities = probabilities
+        self.calls: list[tuple[str, str]] = []
+
+    async def decide(
+        self, entry: CatalogEntry, tags: Sequence[TaxonomyTag], *, model: str
+    ) -> TagDecision:
+        self.calls.append((entry.id, model))
+        if isinstance(self.probabilities, BaseException):
+            raise self.probabilities
+        return TagDecision(
+            probabilities=self.probabilities, prompt_tokens=100, output_tokens=0
+        )
+
+
+def write_taxonomy_file(path: Path) -> None:
+    path.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "provenance": {"taxon": "UKSI", "habitat": "EUNIS"},
+                "tags": [
+                    {
+                        "label": "Bats",
+                        "facet": "taxon",
+                        "description": "Bat guides.",
+                        "standard_ref": "UKSI",
+                    },
+                    {
+                        "label": "Woodland",
+                        "facet": "habitat",
+                        "description": "Woodland guides.",
+                        "standard_ref": "EUNIS",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
 
 
 def test_verify_requires_the_api_key(
@@ -489,6 +924,7 @@ def test_run_extracts_verifies_and_exports(
         main(
             [
                 "run",
+                "--skip-tags",
                 "--html-dir",
                 str(FIXTURES),
                 "--output",
@@ -528,13 +964,102 @@ def test_run_extracts_verifies_and_exports(
     )
 
 
+def test_extract_returns_nonzero_when_tagging_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    taxonomy = tmp_path / "taxonomy.json"
+    write_taxonomy_file(taxonomy)
+    output = tmp_path / "idsignpost.json"
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+                "--cost-file",
+                str(tmp_path / "costs.json"),
+            ],
+            deps=VerifyDeps(decider=FakeDecider(TimeoutError("timed out"))),
+        )
+        == 1
+    )
+    assert [entry.tags for entry in read_catalog(output)] == [[], []]
+
+
+def test_run_tags_entries_and_records_one_cost_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    output = tmp_path / "idsignpost.json"
+    taxonomy = tmp_path / "taxonomy.json"
+    costs = tmp_path / "costs.json"
+    write_taxonomy_file(taxonomy)
+    assert (
+        main(
+            [
+                "run",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--taxonomy",
+                str(taxonomy),
+                "--cost-file",
+                str(costs),
+                "--cache-file",
+                str(tmp_path / "cache.json"),
+                "--csv",
+                str(tmp_path / "idsignpost.csv"),
+                "--parquet",
+                str(tmp_path / "idsignpost.parquet"),
+                "--md",
+                str(tmp_path / "idsignpost.md"),
+                "--sqlite",
+                str(tmp_path / "idsignpost.db"),
+            ],
+            deps=VerifyDeps(
+                checker=FakeChecker(),
+                finder=FakeFinder(),
+                wayback=FakeArchive(),
+                decider=FakeDecider({"Bats": 0.9, "Woodland": 0.7}),
+            ),
+        )
+        == 0
+    )
+    assert [entry.tags for entry in read_catalog(output)] == [
+        ["Bats", "Woodland"],
+        ["Bats", "Woodland"],
+    ]
+    runs = json.loads(costs.read_text(encoding="utf-8"))["runs"]
+    assert len(runs) == 1
+    assert "entry_tagging" in runs[0]["by_operation"]
+
+
 def test_extract_replaces_a_legacy_catalog(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     output = tmp_path / "idsignpost.json"
     output.write_text(json.dumps([{"Title": "legacy"}]), encoding="utf-8")
 
-    assert main(["extract", "--html-dir", str(FIXTURES), "--output", str(output)]) == 0
+    assert (
+        main(
+            [
+                "extract",
+                "--html-dir",
+                str(FIXTURES),
+                "--output",
+                str(output),
+                "--skip-tags",
+            ]
+        )
+        == 0
+    )
 
     assert "not a canonical catalog" in capsys.readouterr().err
     entries = read_catalog(output)
@@ -552,6 +1077,7 @@ def test_run_replaces_a_legacy_catalog(
         main(
             [
                 "run",
+                "--skip-tags",
                 "--html-dir",
                 str(FIXTURES),
                 "--output",
@@ -841,6 +1367,7 @@ def test_run_keyboard_interrupt_saves_cache_and_returns_130(
     code = main(
         [
             "run",
+            "--skip-tags",
             "--html-dir",
             str(FIXTURES),
             "--output",
@@ -1006,7 +1533,20 @@ def test_load_env_file_supports_export_and_inline_comments(
 @pytest.mark.parametrize(
     ("command", "expected_flags"),
     [
-        ("extract", ["--html-dir", "--output", "--limit"]),
+        (
+            "extract",
+            [
+                "--html-dir",
+                "--output",
+                "--limit",
+                "--skip-tags",
+                "--refresh-tags",
+                "--tag-model",
+                "--tag-concurrency",
+                "--taxonomy",
+                "--cost-file",
+            ],
+        ),
         (
             "verify",
             [
@@ -1039,6 +1579,11 @@ def test_load_env_file_supports_export_and_inline_comments(
             "run",
             [
                 "--html-dir",
+                "--skip-tags",
+                "--refresh-tags",
+                "--tag-model",
+                "--tag-concurrency",
+                "--taxonomy",
                 "--output",
                 "--cache-file",
                 "--cache-ttl-days",

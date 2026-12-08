@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "provenance": {
+    "taxon": "UKSI taxonGroup_s informal groups",
+    "habitat": "EUNIS habitat classification 2021/2022 (terrestrial and marine reviews), with inland surface waters from the 2012 classification amended 2019"
+  },
+  "tags": [
+    {
+      "label": "Birds",
+      "facet": "taxon",
+      "description": "Bird identification guides, field keys, and avian groups.",
+      "standard_ref": "UKSI taxonGroup_s: bird"
+    },
+    {
+      "label": "Bats",
+      "facet": "taxon",
+      "description": "Bat species, flight identification, droppings, and acoustic recording guides.",
+      "standard_ref": "UKSI taxonGroup_s: terrestrial mammal"
+    },
+    {
+      "label": "Mammals",
+      "facet": "taxon",
+      "description": "Non-bat terrestrial, freshwater, and marine mammals including tracks, signs, and bones.",
+      "standard_ref": "UKSI taxonGroup_s: terrestrial mammal + marine mammal"
+    },
+    {
+      "label": "Reptiles",
+      "facet": "taxon",
+      "description": "Lizards, snakes, turtles, and other reptiles.",
+      "standard_ref": "UKSI taxonGroup_s: reptile"
+    },
+    {
+      "label": "Amphibians",
+      "facet": "taxon",
+      "description": "Frogs, toads, newts, and their spawn and larval stages.",
+      "standard_ref": "UKSI taxonGroup_s: amphibian"
+    },
+    {
+      "label": "Fish",
+      "facet": "taxon",
+      "description": "Freshwater, estuarine, and inshore marine fish and lampreys.",
+      "standard_ref": "UKSI taxonGroup_s: bony fish (Actinopterygii) + cartilagenous fish (Chondrichthyes) + jawless fish (Agnatha)"
+    },
+    {
+      "label": "Butterflies",
+      "facet": "taxon",
+      "description": "Butterflies and their eggs, caterpillars, and pupae.",
+      "standard_ref": "UKSI taxonGroup_s: insect - butterfly"
+    },
+    {
+      "label": "Moths",
+      "facet": "taxon",
+      "description": "Macro and micro moths, including caterpillars, leaf-miners, and dissection guides.",
+      "standard_ref": "UKSI taxonGroup_s: insect - moth"
+    },
+    {
+      "label": "Dragonflies and damselflies",
+      "facet": "taxon",
+      "description": "Odonata identification guides for adults, larvae, and exuviae.",
+      "standard_ref": "UKSI taxonGroup_s: insect - dragonfly (Odonata)"
+    },
+    {
+      "label": "Bees, wasps and ants",
+      "facet": "taxon",
+      "description": "Hymenoptera identification guides covering bumblebees, solitary bees, aculeate and parasitic wasps, sawflies, and ants.",
+      "standard_ref": "UKSI taxonGroup_s: insect - hymenopteran"
+    },
+    {
+      "label": "Beetles",
+      "facet": "taxon",
+      "description": "Coleoptera identification keys and guides across terrestrial and aquatic families.",
+      "standard_ref": "UKSI taxonGroup_s: insect - beetle (Coleoptera)"
+    },
+    {
+      "label": "True bugs",
+      "facet": "taxon",
+      "description": "Hemiptera including shieldbugs, planthoppers, leafhoppers, froghoppers, aphids, and aquatic bugs.",
+      "standard_ref": "UKSI taxonGroup_s: insect - true bug (Hemiptera)"
+    },
+    {
+      "label": "Grasshoppers and crickets",
+      "facet": "taxon",
+      "description": "Orthoptera and allied insects including bush-crickets, groundhoppers, earwigs, and cockroaches.",
+      "standard_ref": "UKSI taxonGroup_s: insect - orthopteran + insect - earwig (Dermaptera) + insect - cockroach (Blattodea)"
+    },
+    {
+      "label": "Flies",
+      "facet": "taxon",
+      "description": "Diptera and other two-winged flies, including hoverflies, craneflies, soldierflies, and leaf-miner flies.",
+      "standard_ref": "UKSI taxonGroup_s: insect - true fly (Diptera)"
+    },
+    {
+      "label": "Spiders and harvestmen",
+      "facet": "taxon",
+      "description": "Arachnid identification guides covering spiders, harvestmen, pseudoscorpions, ticks, and mites.",
+      "standard_ref": "UKSI taxonGroup_s: spider (Araneae) + harvestman (Opiliones) + false scorpion (Pseudoscorpiones) + acarine (Acari)"
+    },
+    {
+      "label": "Molluscs",
+      "facet": "taxon",
+      "description": "Terrestrial, freshwater, and marine snails, slugs, bivalves, and seashells.",
+      "standard_ref": "UKSI taxonGroup_s: mollusc"
+    },
+    {
+      "label": "Crustaceans",
+      "facet": "taxon",
+      "description": "Crabs, lobsters, shrimps, barnacles, waterfleas, copepods, ostracods, and woodlice.",
+      "standard_ref": "UKSI taxonGroup_s: crustacean"
+    },
+    {
+      "label": "Worms",
+      "facet": "taxon",
+      "description": "Earthworms, marine polychaetes, nematodes, sipunculans, and other worm groups.",
+      "standard_ref": "UKSI taxonGroup_s: annelid + roundworm (Nematoda) + peanut worm (Sipuncula) + flatworm (Turbellaria) + ribbon worm (Nemertea) + tapeworm (Cestoda)"
+    },
+    {
+      "label": "Other invertebrates",
+      "facet": "taxon",
+      "description": "Invertebrate groups without a dedicated label, including caddisflies, mayflies, stoneflies, springtails, centipedes, millipedes, fleas, lacewings, thrips, cnidarians, echinoderms, bryozoans, and sponges.",
+      "standard_ref": "UKSI taxonGroup_s: insect - caddis fly (Trichoptera) + insect - mayfly (Ephemeroptera) + insect - stonefly (Plecoptera) + springtail (Collembola) + centipede + millipede + insect - flea (Siphonaptera) + insect - lacewing (Neuroptera) + insect - thrips (Thysanoptera) + coelenterate (=cnidarian) + echinoderm + bryozoan + sponge (Porifera)"
+    },
+    {
+      "label": "Lichens",
+      "facet": "taxon",
+      "description": "Lichen identification guides, including epiphytic, saxicolous, and air-quality indicator species.",
+      "standard_ref": "UKSI taxonGroup_s: lichen"
+    },
+    {
+      "label": "Fungi",
+      "facet": "taxon",
+      "description": "Fungi, mushrooms, toadstools, bracket fungi, and slime moulds.",
+      "standard_ref": "UKSI taxonGroup_s: fungus + slime mould"
+    },
+    {
+      "label": "Mosses and liverworts",
+      "facet": "taxon",
+      "description": "Bryophyte identification guides including Sphagnum and woodland or urban mosses.",
+      "standard_ref": "UKSI taxonGroup_s: moss + liverwort"
+    },
+    {
+      "label": "Ferns",
+      "facet": "taxon",
+      "description": "Ferns, horsetails, clubmosses, and quillworts.",
+      "standard_ref": "UKSI taxonGroup_s: fern + horsetail + clubmoss + quillwort"
+    },
+    {
+      "label": "Conifers",
+      "facet": "taxon",
+      "description": "Coniferous trees and shrubs, including native and naturalised species.",
+      "standard_ref": "UKSI taxonGroup_s: conifer"
+    },
+    {
+      "label": "Flowering plants",
+      "facet": "taxon",
+      "description": "Wildflowers, broadleaved trees, shrubs, orchids, and aquatic vascular plants.",
+      "standard_ref": "UKSI taxonGroup_s: flowering plant"
+    },
+    {
+      "label": "Grasses, sedges and rushes",
+      "facet": "taxon",
+      "description": "Graminoid identification guides covering grasses, sedges, and rushes.",
+      "standard_ref": "UKSI taxonGroup_s: flowering plant"
+    },
+    {
+      "label": "Algae",
+      "facet": "taxon",
+      "description": "Freshwater, terrestrial, and marine algae including seaweeds, diatoms, and stoneworts.",
+      "standard_ref": "UKSI taxonGroup_s: alga + stonewort + diatom"
+    },
+    {
+      "label": "General",
+      "facet": "taxon",
+      "description": "Broad, multi-taxon, or cross-kingdom identification guides and recording platforms.",
+      "standard_ref": "UKSI taxonGroup_s: unassigned"
+    },
+    {
+      "label": "Woodland",
+      "facet": "habitat",
+      "description": "Broadleaved, coniferous and mixed woodland and deadwood habitats.",
+      "standard_ref": "EUNIS: T (Forest and other wooded land); Level 2: T1, T3, T4"
+    },
+    {
+      "label": "Hedgerows and scrub",
+      "facet": "habitat",
+      "description": "Hedgerows, scrub, woodland edges and fruiting shrubs.",
+      "standard_ref": "EUNIS: S, V (Heathland, scrub and tundra; Vegetated man-made habitats); Level 2: S3, S9, V4"
+    },
+    {
+      "label": "Grassland",
+      "facet": "habitat",
+      "description": "Neutral, calcareous, acid and floodplain grasslands and meadows.",
+      "standard_ref": "EUNIS: R (Grasslands and lands dominated by forbs, mosses or lichens); Level 2: R1, R2, R3"
+    },
+    {
+      "label": "Heathland and moorland",
+      "facet": "habitat",
+      "description": "Lowland and upland heathland, moorland and dwarf-shrub habitats.",
+      "standard_ref": "EUNIS: S (Heathland, scrub and tundra); Level 2: S4"
+    },
+    {
+      "label": "Arable and horticulture",
+      "facet": "habitat",
+      "description": "Farmland, arable crops, orchards and cultivated land.",
+      "standard_ref": "EUNIS: V (Vegetated man-made habitats); Level 2: V1, V6"
+    },
+    {
+      "label": "Gardens and parks",
+      "facet": "habitat",
+      "description": "Urban green spaces, domestic gardens, lawns and churchyards.",
+      "standard_ref": "EUNIS: V (Vegetated man-made habitats); Level 2: V2"
+    },
+    {
+      "label": "Fen, marsh and bog",
+      "facet": "habitat",
+      "description": "Peat-forming bogs, fens, marshes, swamps and reedbeds.",
+      "standard_ref": "EUNIS: Q (Wetlands); Level 2: Q1, Q2, Q4, Q5"
+    },
+    {
+      "label": "Freshwater",
+      "facet": "habitat",
+      "description": "Standing and running freshwater habitats including ponds, lakes, canals, rivers and streams.",
+      "standard_ref": "EUNIS: C (Inland surface waters); Level 2: C1, C2, C3"
+    },
+    {
+      "label": "Rocky shore",
+      "facet": "habitat",
+      "description": "Rocky intertidal shores and rockpools.",
+      "standard_ref": "EUNIS: M (Marine benthic habitats); Level 2: MA1"
+    },
+    {
+      "label": "Coastal and estuarine",
+      "facet": "habitat",
+      "description": "Coastal sand dunes, saltmarsh, intertidal mud and sand flats, cliffs and shingle.",
+      "standard_ref": "EUNIS: N, M (Coastal habitats; Marine benthic habitats); Level 2: N1, N2, N3, MA2, MA5, MA6"
+    },
+    {
+      "label": "Marine",
+      "facet": "habitat",
+      "description": "Subtidal, inshore and open marine habitats.",
+      "standard_ref": "EUNIS: M, MH (Marine benthic habitats; Pelagic water column); Level 2: MB1-MG6, MH1-MHA"
+    }
+  ]
+}

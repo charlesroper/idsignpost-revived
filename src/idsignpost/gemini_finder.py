@@ -136,6 +136,7 @@ class Generator(Protocol):
         json_mode: bool,
         search: bool,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> GenerationResult: ...
 
 
@@ -157,6 +158,7 @@ class _GenAIGenerator:
         json_mode: bool,
         search: bool = False,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> Any:
         from google.genai import types
 
@@ -167,9 +169,15 @@ class _GenAIGenerator:
             options["tools"] = [types.Tool(google_search=types.GoogleSearch())]
         if json_mode and not search:
             options["response_mime_type"] = "application/json"
+        if thinking_budget is not None and thinking_level is not None:
+            raise ValueError("pass thinking_budget or thinking_level, not both")
         if thinking_budget is not None:
             options["thinking_config"] = types.ThinkingConfig(
                 thinking_budget=thinking_budget
+            )
+        if thinking_level is not None:
+            options["thinking_config"] = types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel(thinking_level.upper())
             )
         return types.GenerateContentConfig(**options)
 
@@ -181,12 +189,16 @@ class _GenAIGenerator:
         json_mode: bool,
         search: bool,
         thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> GenerationResult:
         response = await self._client.aio.models.generate_content(
             model=model,
             contents=prompt,
             config=self._config(
-                json_mode, search=search, thinking_budget=thinking_budget
+                json_mode,
+                search=search,
+                thinking_budget=thinking_budget,
+                thinking_level=thinking_level,
             ),
         )
         text = getattr(response, "text", "") or ""
