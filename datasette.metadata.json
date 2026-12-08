@@ -1,9 +1,9 @@
 {
   "title": "Biodiversity ID Signpost",
-  "description": "Verified catalogue of 736 British and Irish wildlife identification guides rescued from the Field Studies Council legacy archive.",
-  "source": "Field Studies Council Legacy Archive",
-  "source_url": "https://github.com/charlesroper/idsignpost-revived",
-  "license": "MIT",
+  "description": "Maintained archive of 736 file-derived Catalog Entries from the Field Studies Council ID Signpost, a catalogue of British and Irish wildlife identification resources.",
+  "source": "Field Studies Council ID Signpost (static archive)",
+  "source_url": "https://www.fscbiodiversity.uk/idsignpost",
+  "license": "Software MIT; catalogue content retains original rights",
   "license_url": "https://github.com/charlesroper/idsignpost-revived/blob/main/LICENSE",
   "databases": {
     "idsignpost": {

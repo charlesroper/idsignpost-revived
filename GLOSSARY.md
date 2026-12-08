@@ -1,19 +1,31 @@
 # Biodiversity ID Signpost
 
-Preserves and maintains the Field Studies Council catalog of British and Irish wildlife identification resources by extracting legacy HTML records, verifying link health, recovering archived snapshots and working replacement links, and exporting portable datasets.
+Preserves the Field Studies Council catalogue of British and Irish wildlife identification resources and maintains its link metadata and **Tags** by extracting legacy HTML records, verifying link health, recovering archived snapshots and working replacement links, and exporting portable datasets. The archive adds no new **Catalog Entries**.
 
 ## Language
 
 **Biodiversity ID Signpost**:
-The rescued Field Studies Council catalog of British and Irish wildlife identification resources and its exported datasets.
-_Avoid_: ID Signpost Revived (for the catalog itself)
+The fixed archive of the Field Studies Council catalogue of British and Irish wildlife identification resources and its exported datasets. Link metadata and **Tags** may be maintained; no new **Catalog Entries** are added.
+_Avoid_: ID Signpost Revived (for the catalogue itself)
 
 **ID Resource Signpost *Revived***:
-The public web directory interface used to search, filter, and browse the **Biodiversity ID Signpost** catalog.
+The public web directory interface used to search, filter and browse the **Biodiversity ID Signpost** catalogue.
 _Avoid_: Biodiversity ID Signpost (for the web directory UI)
 
+**Archived Signpost**:
+The original Field Studies Council ID Signpost at `fscbiodiversity.uk/idsignpost`, now a static Drupal 7 archive that is no longer updated. It is the source of the rescued HTML and is distinct from the **Biodiversity ID Signpost** dataset.
+_Avoid_: Live signpost, current signpost, FSC website
+
+**FSC project site**:
+The website at `fscbiodiversity.uk` where contributors submitted signpost records, hosted by the Field Studies Council. It is not a separate FSC corporate website.
+_Avoid_: FSC corporate site, main FSC website
+
+**BioLinks**:
+A Field Studies Council project (2018-2022) funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation, which supported the signpost after Tomorrow's Biodiversity.
+_Avoid_: Lottery website, FSC programme
+
 **Catalog Entry**:
-A single biodiversity identification resource in the catalog, carrying descriptive metadata, an optional primary web link, **Tags**, and verification state.
+A single biodiversity identification resource recovered from the archived signpost, carrying descriptive metadata, an optional primary web link, **Tags** and verification state.
 _Avoid_: Record, item, resource row, post
 
 **Taxonomy**:
@@ -33,7 +45,7 @@ An ecosystem or environmental realm in the **Taxonomy** (aligned with EUNIS habi
 _Avoid_: Biome, environment, location
 
 **Candidate**:
-An unverified replacement URL (paired with a probability score and reasoning) proposed by discovery or carried over from a prior state, awaiting policy, liveness, and confirmation checks.
+An unverified replacement URL (paired with a probability score and reasoning) proposed by discovery or carried over from a prior state, awaiting policy, liveness and confirmation checks.
 _Avoid_: Unconfirmed alternative, raw suggestion
 
 **Alternative**:
