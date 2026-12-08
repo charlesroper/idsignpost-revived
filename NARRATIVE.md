@@ -375,3 +375,13 @@ The UKHab adoption slipped through because the first taxonomy was generated befo
 ---
 ## 25. 8 December 2026: Standard vocabularies moved into bundled data files
 The UKSI group allowlist lived in a test file and the EUNIS habitat map lived in the Python seed definitions. Both now live in `src/idsignpost/data/` as JSON that records the source, capture date, version, codes, names and public references. A small `importlib.resources` loader in [`src/idsignpost/standards.py`](src/idsignpost/standards.py) serves the files to the generator and tests, so an installed package reads the same data as the repository. The loader rejects an EUNIS reference string that does not match its structured codes. The provenance register and research note point to the files, and the full UKSI and EUNIS datasets stay out of the repository.
+
+---
+
+## 26. 8 December 2026: README archive provenance revision
+
+The public README described the project as preserving and updating the signpost, implied that the original pages had disappeared and omitted the BioLinks support and the submission site. It also lacked a contents list, a model-use section and complete taxonomy and tagging costs.
+
+The revision defines a fixed archive of 736 Catalog Entries extracted from the rescued HTML files from the 23 July 2024 crawl. The FSC index lists 764 entries. 11 duplicate captures cover the same Drupal nodes, leaving 725 distinct nodes and 39 indexed entries absent from the rescued directory. The README links the Archived Signpost and project site, records the Tomorrow's Biodiversity and BioLinks history, adds model use and complete costs, and aligns the web footer, Datasette metadata and glossary. The data and extraction pipeline are unchanged.
+
+Evidence: [README.md](README.md), [archived plan](plans/archive/2026-12-08-readme-archive-provenance.md), commits `13b2039` and `3a8a2dd`.

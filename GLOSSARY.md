@@ -1,19 +1,31 @@
 # Biodiversity ID Signpost
 
-Preserves and maintains the Field Studies Council catalog of British and Irish wildlife identification resources by extracting legacy HTML records, verifying link health, recovering archived snapshots and working replacement links, and exporting portable datasets.
+Preserves the Field Studies Council catalogue of British and Irish wildlife identification resources and maintains its link metadata and **Tags** by extracting legacy HTML pages, verifying link health, recovering archived snapshots and working replacement links and exporting portable datasets. The archive adds no new **Catalog Entries**.
 
 ## Language
 
 **Biodiversity ID Signpost**:
-The rescued Field Studies Council catalog of British and Irish wildlife identification resources and its exported datasets.
-_Avoid_: ID Signpost Revived (for the catalog itself)
+The fixed archive of the Field Studies Council catalogue of British and Irish wildlife identification resources and its exported datasets. Link metadata and **Tags** may be maintained; no new **Catalog Entries** are added.
+_Avoid_: ID Signpost Revived (for the catalogue itself)
 
 **ID Resource Signpost *Revived***:
-The public web directory interface used to search, filter, and browse the **Biodiversity ID Signpost** catalog.
+The public web directory interface used to search, filter and browse the **Biodiversity ID Signpost** catalogue.
 _Avoid_: Biodiversity ID Signpost (for the web directory UI)
 
+**Archived Signpost**:
+The original Field Studies Council ID Signpost at `fscbiodiversity.uk/idsignpost`, now a static HTML archive that is no longer updated. It is the source of the rescued HTML and is distinct from the **Biodiversity ID Signpost** dataset.
+_Avoid_: Live signpost, current signpost, FSC website
+
+**FSC project site**:
+The website at `fscbiodiversity.uk`, hosted by the Field Studies Council, where contributors submitted Catalog Entries. It is separate from the FSC corporate website.
+_Avoid_: FSC corporate site, main FSC website
+
+**BioLinks**:
+A Field Studies Council project (2018-22) that supported the signpost after Tomorrow's Biodiversity. It was funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
+_Avoid_: Lottery website, FSC programme
+
 **Catalog Entry**:
-A single biodiversity identification resource in the catalog, carrying descriptive metadata, an optional primary web link, **Tags**, and verification state.
+A single wildlife identification resource recovered from the archived signpost, carrying descriptive metadata, an optional primary web link, **Tags** and verification state.
 _Avoid_: Record, item, resource row, post
 
 **Taxonomy**:
@@ -33,7 +45,7 @@ An ecosystem or environmental realm in the **Taxonomy** (aligned with EUNIS habi
 _Avoid_: Biome, environment, location
 
 **Candidate**:
-An unverified replacement URL (paired with a probability score and reasoning) proposed by discovery or carried over from a prior state, awaiting policy, liveness, and confirmation checks.
+An unverified replacement URL (paired with a probability score and reasoning) proposed by discovery or carried over from a prior state, awaiting policy, liveness and confirmation checks.
 _Avoid_: Unconfirmed alternative, raw suggestion
 
 **Alternative**:
@@ -45,19 +57,19 @@ A plain-English explanation shown to visitors alongside an **Alternative**, desc
 _Avoid_: Alternative note, confirmation note, pre-resolved note
 
 **Alternative Note**:
-An internal verification outcome summary recording whether a **Candidate** or search was confirmed, rejected, ignored, or pruned during verification.
+An internal verification outcome summary recording whether a **Candidate** or search was confirmed, rejected, ignored or pruned during verification.
 _Avoid_: Alternative reason, visitor explanation
 
 **URL Tier**:
-The shared cache tier keyed by normalized URL that stores network facts (HTTP status, link state, redirect target, page metadata, and Wayback snapshot) across all Catalog Entries referencing that URL.
+The shared cache tier keyed by normalised URL that stores network facts (HTTP status, link state, redirect target, page metadata and Wayback snapshot) across all Catalog Entries referencing that URL.
 _Avoid_: Link cache, HTTP cache
 
 **Entry Tier**:
-The cache tier keyed by normalized resource title and normalized URL that stores model judgments (redirect match verdict, **Alternative**, **Alternative Reason**, and **Alternative Note**) across **Catalog Entries** sharing that title and URL.
+The cache tier keyed by normalised resource title and normalised URL that stores model judgments (redirect match verdict, **Alternative**, **Alternative Reason** and **Alternative Note**) across **Catalog Entries** sharing that title and URL.
 _Avoid_: Verdict cache, record cache
 
 **Transient Failure**:
-A temporary network, server (`429` or `5xx`), or model error that is excluded from the cache and never overwrites a previously verified state on a Catalog Entry.
+A temporary network, server (`429` or `5xx`) or model error that is excluded from the cache and never overwrites a previously verified state on a Catalog Entry.
 _Avoid_: Soft error, temporary error
 
 **Grounded Search**:

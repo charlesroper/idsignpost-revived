@@ -24,6 +24,9 @@ REMOVED_CHROME = (
     "palette",
 )
 AVOIDED_TERMS = ("Recovered link", "replacement link", "fallback", "Open replacement")
+ARCHIVED_SIGNPOST = "https://www.fscbiodiversity.uk/idsignpost"
+PROJECT_SITE = "https://www.fscbiodiversity.uk/"
+BIOLINKS = "https://www.fscbiodiversity.uk/projects/biolinks"
 
 
 def _read(name: str) -> str:
@@ -224,6 +227,8 @@ def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:
     match = re.search(r'id="duckdb-link"\s+href="([^"]+)"', html)
     assert match is not None
     href = match.group(1)
+    assert "alternative_link-IS-NOT-NULL" in href
+    assert "best_link-IS-NOT-NULL" not in href
     assert href.startswith("https://shell.duckdb.org/#queries=v0,")
     queries = href.split("#queries=v0,", 1)[1].split(",")
     sql = "\n".join(_duckdb_extraswaps(unquote(part)) for part in queries)
@@ -231,6 +236,28 @@ def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:
         "https://raw.githubusercontent.com/charlesroper/"
         "idsignpost-revived/main/idsignpost.parquet"
     ) in sql
+
+
+def test_page_states_the_archive_boundary_and_links_the_source() -> None:
+    html = _read("index.html")
+    assert "fixed archive" in html.lower()
+    assert "not a live directory" in html.lower()
+    assert "adds no new" in html.lower()
+    for url in (ARCHIVED_SIGNPOST, PROJECT_SITE, BIOLINKS):
+        assert f'href="{url}"' in html
+
+
+def test_footer_records_the_biolinks_provenance_and_funders() -> None:
+    html = _read("index.html")
+    footer = html[html.index("<footer") : html.index("</footer>")]
+    for text in (
+        "Tomorrow's Biodiversity",
+        "BioLinks",
+        "National Lottery Heritage Fund",
+        "Esmée Fairbairn Foundation",
+    ):
+        assert text in footer
+    assert "no longer updated" in footer.lower()
 
 
 def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None:

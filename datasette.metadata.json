@@ -1,9 +1,9 @@
 {
   "title": "Biodiversity ID Signpost",
-  "description": "Verified catalogue of 736 British and Irish wildlife identification guides rescued from the Field Studies Council legacy archive.",
-  "source": "Field Studies Council Legacy Archive",
-  "source_url": "https://github.com/charlesroper/idsignpost-revived",
-  "license": "MIT",
+  "description": "Maintained archive of 736 Catalog Entries from the Field Studies Council ID Signpost, a catalogue of British and Irish wildlife identification resources.",
+  "source": "Field Studies Council ID Signpost (static archive)",
+  "source_url": "https://www.fscbiodiversity.uk/idsignpost",
+  "license": "Software MIT; catalogue content retains original rights",
   "license_url": "https://github.com/charlesroper/idsignpost-revived/blob/main/LICENSE",
   "databases": {
     "idsignpost": {
@@ -51,8 +51,8 @@
           "sql": "SELECT wg.tags, wg.title, wg.authors, wg.formats, wg.best_link, wg.link_source, wg.wayback_link FROM working_guides AS wg WHERE COALESCE(NULLIF(trim(:tag), ''), '') = '' OR wg.id IN (SELECT et.entry_id FROM entry_tags AS et WHERE et.tag = :tag) ORDER BY wg.tags, wg.title;"
         },
         "free_online_and_pdf_guides": {
-          "title": "Free Online and PDF identification guides",
-          "description": "Zero-cost resources available directly online or as PDF downloads with verified live links.",
+          "title": "Free online and pdf identification guides",
+          "description": "Zero-cost resources available directly online or as pdf downloads with verified live links.",
           "sql": "SELECT DISTINCT wg.title, wg.authors, wg.formats, wg.tags, wg.best_link, wg.link_source, wg.wayback_link, wg.keywords FROM working_guides AS wg JOIN entry_formats AS ef ON ef.entry_id = wg.id WHERE wg.is_free = 1 AND ef.format IN ('Online', 'PDF') ORDER BY wg.title;"
         },
         "link_health_summary": {

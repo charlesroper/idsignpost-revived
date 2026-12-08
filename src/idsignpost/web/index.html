@@ -2,9 +2,9 @@
 <html lang="en" class="govuk-template">
 <head>
   <meta charset="utf-8">
-  <title>ID Resource Signpost Revived: UK biological identification resources</title>
+  <title>ID Resource Signpost Revived: British and Irish wildlife identification resources</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Search keys, atlases, apps and books for identifying UK wildlife. Each entry shows whether its link still works and links to an archived copy where one exists.">
+  <meta name="description" content="Search keys, atlases, apps and books for identifying British and Irish wildlife in a fixed archive of the Field Studies Council ID Signpost. Each entry shows whether its link still works and links to an archived copy where one exists.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#163323" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b140f" media="(prefers-color-scheme: dark)">
@@ -33,7 +33,7 @@
         </svg>
         <span>
           <span class="brand__title">ID Resource Signpost <em>Revived</em></span>
-          <span class="brand__subtitle">Archive catalogue of UK biological identification resources</span>
+          <span class="brand__subtitle">Archive catalogue of British and Irish wildlife identification resources</span>
         </span>
       </a>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Toggle light or dark mode">
@@ -51,7 +51,8 @@
   <div class="govuk-width-container">
     <main class="govuk-main-wrapper" id="main-content">
       <h1 class="govuk-heading-xl">Find an identification guide</h1>
-      <p class="govuk-body-l intro">Search keys, atlases, apps and books for identifying UK wildlife. Each entry shows whether its link still works, with an archived copy where one exists.</p>
+      <p class="govuk-body-l intro">Search keys, atlases, apps and books for identifying British and Irish wildlife. Each entry shows whether its link still works, with an archived copy where one exists.</p>
+      <p class="govuk-body">This is a fixed archive of the Field Studies Council's <a class="govuk-link" href="https://www.fscbiodiversity.uk/idsignpost">ID Signpost</a>. It is not a live directory and adds no new identification resources. Links, archived copies and Tags may be updated.</p>
 
       <noscript>
         <div class="govuk-inset-text">Turn on JavaScript to search the catalogue. You can still download the data from the links at the bottom of the page.</div>
@@ -135,7 +136,7 @@
                     </div>
                     <div class="govuk-checkboxes__item">
                       <input class="govuk-checkboxes__input" id="format-pdf" name="format" type="checkbox" value="PDF">
-                      <label class="govuk-label govuk-checkboxes__label" for="format-pdf">PDF <span class="count" data-count="format:PDF"></span></label>
+                      <label class="govuk-label govuk-checkboxes__label" for="format-pdf">pdf <span class="count" data-count="format:PDF"></span></label>
                     </div>
                     <div class="govuk-checkboxes__item">
                       <input class="govuk-checkboxes__input" id="format-publication" name="format" type="checkbox" value="Publication">
@@ -229,13 +230,15 @@
   <footer class="site-footer">
     <div class="govuk-width-container">
       <h2 class="govuk-heading-s">About this catalogue</h2>
-      <p class="govuk-body-s footer-about">ID Resource Signpost Revived is a restored copy of the Field Studies Council's ID Signpost, a crowdsourced catalogue of UK biological identification resources. Every link was rechecked, and archived copies were added from the Internet Archive.</p>
+      <p class="govuk-body-s footer-about">ID Resource Signpost Revived is a maintained archive of the Field Studies Council's <a class="govuk-link" href="https://www.fscbiodiversity.uk/idsignpost">ID Signpost</a>, a crowdsourced catalogue of British and Irish wildlife identification resources. The signpost originated during Tomorrow's Biodiversity and was later supported through <a class="govuk-link" href="https://www.fscbiodiversity.uk/projects/biolinks">BioLinks</a>, a Field Studies Council project funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation. The original site is a static archive and is no longer updated. This archive adds no new entries; links, archived copies and Tags may be updated.</p>
       <ul class="footer-links">
+        <li><a class="govuk-link" href="https://www.fscbiodiversity.uk/">Visit the FSC project site</a></li>
+        <li><a class="govuk-link" href="https://www.fscbiodiversity.uk/idsignpost">Visit the original ID Signpost</a></li>
         <li><a class="govuk-link" href="idsignpost.json" download>Download JSON</a></li>
         <li><a class="govuk-link" href="idsignpost.csv" download>Download CSV</a></li>
         <li><a class="govuk-link" href="idsignpost.parquet" download>Download Parquet</a></li>
         <li><a class="govuk-link" href="idsignpost.db" download>Download SQLite database</a></li>
-        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-best_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link">Query the data with DuckDB</a></li>
+        <li><a id="duckdb-link" href="https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~" class="govuk-link">Query the data with DuckDB</a></li>
         <li><a class="govuk-link" href="https://github.com/charlesroper/idsignpost-revived">View the source on GitHub</a></li>
       </ul>
     </div>
