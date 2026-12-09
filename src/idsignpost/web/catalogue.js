@@ -4,7 +4,7 @@
 export const STATUSES = Object.freeze([
   { key: "live", label: "Live" },
   { key: "alternative", label: "Alternative" },
-  { key: "archive-only", label: "Internet Archive only" },
+  { key: "archive-only", label: "Internet Archive" },
   { key: "unverified", label: "Unverified" },
   { key: "broken", label: "Broken" },
   { key: "no-link", label: "No link" },

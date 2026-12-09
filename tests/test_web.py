@@ -178,7 +178,7 @@ def test_status_help_and_filters_match_availability_status_vocabulary() -> None:
     expected_labels = (
         "Live",
         "Alternative",
-        "Internet Archive only",
+        "Internet Archive",
         "Unverified",
         "Broken",
         "No link",

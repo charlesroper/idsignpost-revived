@@ -549,7 +549,7 @@ async function checkArchiveOnlyDetails(browser, baseUrl) {
   await waitForCatalogue(page);
   const firstCard = page.locator("#results-list .entry-card").first();
   const statusBadge = firstCard.locator(".status-tag--archive-only");
-  assert.equal((await statusBadge.textContent()).trim(), "Internet Archive only");
+  assert.equal((await statusBadge.textContent()).trim(), "Internet Archive");
   await assertBadgeFitsCard(firstCard, ".status-tag--archive-only", "390px");
   const actionTexts = await firstCard.locator(".entry-actions__link").allTextContents();
   assert.ok(

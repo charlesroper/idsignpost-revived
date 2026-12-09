@@ -139,7 +139,7 @@ test("classify names the six availability states", () => {
 test("STATUSES lists labels in the glossary vocabulary", () => {
   assert.deepEqual(
     STATUSES.map((s) => s.label),
-    ["Live", "Alternative", "Internet Archive only", "Unverified", "Broken", "No link"],
+    ["Live", "Alternative", "Internet Archive", "Unverified", "Broken", "No link"],
   );
 });
 
@@ -321,11 +321,11 @@ test("toCsv neutralises spreadsheet formulas", () => {
   assert.ok(csv.includes("'+1"));
 });
 
-test("toCsv exports Internet Archive only status and omits Guide link", () => {
+test("toCsv exports Internet Archive status and omits Guide link", () => {
   const rows = toCsv([archiveOnly]).split("\r\n");
   assert.equal(
     rows[1],
-    "Archive only guide,,Free,,,Internet Archive only,,https://web.archive.org/web/1/broken",
+    "Archive only guide,,Free,,,Internet Archive,,https://web.archive.org/web/1/broken",
   );
 });
 
