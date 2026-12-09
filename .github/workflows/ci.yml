@@ -29,6 +29,10 @@ jobs:
       - name: Run offline test suite
         # Headless browser checks (-m browser) run in .githooks/pre-commit, not CI, to avoid downloading Chromium.
         run: uv run pytest
+      - name: Check rendered pipeline diagrams
+        run: |
+          npm --prefix tools/diagrams ci
+          npm --prefix tools/diagrams run check-diagrams
       - name: Check bundled vocabulary data in the wheel
         run: |
           uv build --wheel --out-dir dist

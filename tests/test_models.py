@@ -287,7 +287,51 @@ def test_repository_prose_and_code_contain_no_em_dashes() -> None:
         str(path.relative_to(root))
         for path in sorted(set(candidates))
         if path.is_file()
+        and "node_modules" not in path.parts
         and path.name != "idsignpost.md"
         and "\u2014" in path.read_text(encoding="utf-8")
     ]
     assert offenders == []
+
+
+def test_readme_headings_do_not_skip_levels() -> None:
+    readme = (Path(__file__).resolve().parent.parent / "README.md").read_text(
+        encoding="utf-8"
+    )
+    in_fence = False
+    prev_level = 0
+    for line_no, raw in enumerate(readme.splitlines(), start=1):
+        stripped = raw.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence or not stripped.startswith("#"):
+            continue
+        hashes, _, title = stripped.partition(" ")
+        if not title or set(hashes) != {"#"}:
+            continue
+        level = len(hashes)
+        if prev_level:
+            assert level <= prev_level + 1, (
+                f"README.md:{line_no} skips heading level ({prev_level} -> {level})"
+            )
+        prev_level = level
+
+
+def test_plans_readme_archive_table_is_contiguous() -> None:
+    text = (Path(__file__).resolve().parent.parent / "plans" / "README.md").read_text(
+        encoding="utf-8"
+    )
+    after_archive = text.split("## Plan Archive", 1)[1].splitlines()
+    saw_table = False
+    left_table = False
+    for line_no, line in enumerate(after_archive, start=1):
+        is_row = line.lstrip().startswith("|")
+        if is_row:
+            assert not left_table, (
+                f"plans/README.md archive table has detached row at offset {line_no}"
+            )
+            saw_table = True
+        elif saw_table and line.strip():
+            left_table = True
+    assert saw_table

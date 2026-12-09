@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -9,6 +11,7 @@ BROWSER_TRIGGER_PREFIXES = ("src/idsignpost/web/", "tests/js/")
 BROWSER_TRIGGER_FILES = frozenset(
     {"tests/test_web_catalogue.py", "idsignpost.json", "taxonomy.json"}
 )
+DIAGRAM_TRIGGER_PREFIXES = ("docs/assets/", "tools/diagrams/")
 
 
 def should_run_browser_tests(staged_paths: list[str]) -> bool:
@@ -17,6 +20,11 @@ def should_run_browser_tests(staged_paths: list[str]) -> bool:
         path.startswith(BROWSER_TRIGGER_PREFIXES) or path in BROWSER_TRIGGER_FILES
         for path in staged_paths
     )
+
+
+def should_run_diagram_checks(staged_paths: list[str]) -> bool:
+    """Return True when any staged path affects Mermaid diagram sources or tooling."""
+    return any(path.startswith(DIAGRAM_TRIGGER_PREFIXES) for path in staged_paths)
 
 
 def _staged_files() -> list[str]:
@@ -36,13 +44,24 @@ def _run(cmd: list[str]) -> int:
 
 def main() -> int:
     """Run ruff, ty, default pytest, and conditional browser layout checks."""
+    staged = _staged_files()
     checks: list[list[str]] = [
         ["uv", "run", "ruff", "check", "."],
         ["uv", "run", "ruff", "format", "--check", "."],
         ["uv", "run", "ty", "check"],
         ["uv", "run", "pytest", "-q"],
     ]
-    if should_run_browser_tests(_staged_files()):
+    if should_run_diagram_checks(staged):
+        npm = shutil.which("npm")
+        diagram_modules = (
+            Path(__file__).resolve().parent.parent
+            / "tools"
+            / "diagrams"
+            / "node_modules"
+        )
+        if npm and diagram_modules.is_dir():
+            checks.append([npm, "--prefix", "tools/diagrams", "run", "check-diagrams"])
+    if should_run_browser_tests(staged):
         checks.append(["uv", "run", "pytest", "-q", "-m", "browser"])
 
     for cmd in checks:

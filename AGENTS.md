@@ -11,8 +11,8 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 ## Documentation and plans
 
 - **Third-party standards:** Before adopting an external taxonomy, dataset or classification, read `docs/agents/provenance.md`.
-- **No em-dashes:** Never use em-dashes (`\u2014`) in Markdown, code, comments, UI assets or commit messages.
-- **Editorial pipeline:** Follow `docs/agents/writing-policy.md` for Section-level Stage 1 routing (`on-writing-well`, `ste-80`, `project-narrative`) and Stage 2 `guardian-style-guide` checks. Follow `CODING_STANDARDS.md` for review-time judgement standards.
+- **No em-dashes:** Use colons, commas or spaced en-dashes (` \u2013 `) instead of em-dashes (`\u2014`) in Markdown, code, comments, UI assets or commit messages.
+- **Editorial pipeline:** Follow `docs/agents/writing-policy.md` for Section-level Stage 1 routing (`writing-well`, `ste-80`, `project-narrative`) and Stage 2 `style-guardian` checks. Follow `CODING_STANDARDS.md` for review-time judgement standards.
 - **Living docs:** Consult and update `SPEC.md` when changing pipeline schemas, public adapter protocols or CLI behaviour; record architectural milestones and design rationale in `NARRATIVE.md`.
 - **Plans lifecycle:** A ticket with acceptance criteria gets a root `PLAN.md` in its first commit, listing each criterion and its evidence. Update it after every commit. When complete, archive to `plans/archive/YYYY-MM-DD-<slug>.md`, record an entry in `plans/README.md` and remove root `PLAN.md`.
 

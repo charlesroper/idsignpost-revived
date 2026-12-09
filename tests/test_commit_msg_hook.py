@@ -104,3 +104,11 @@ def test_pre_commit_browser_gate_triggers_on_web_or_data_json() -> None:
     assert mod.should_run_browser_tests(["tests/test_web_catalogue.py"])
     assert mod.should_run_browser_tests(["idsignpost.json"])
     assert mod.should_run_browser_tests(["taxonomy.json"])
+
+
+def test_pre_commit_diagram_gate_triggers_on_diagram_sources() -> None:
+    mod = _load_module(PRE_COMMIT_SCRIPT, "run_pre_commit")
+    assert not mod.should_run_diagram_checks(["README.md", "src/idsignpost/urls.py"])
+    assert mod.should_run_diagram_checks(["docs/assets/pipeline.mmd"])
+    assert mod.should_run_diagram_checks(["docs/assets/pipeline-light.svg"])
+    assert mod.should_run_diagram_checks(["tools/diagrams/render_diagrams.mjs"])

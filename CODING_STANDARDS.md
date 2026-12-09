@@ -39,7 +39,7 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 
 ## Editorial and prose standards
 
-- Follow `docs/agents/writing-policy.md` and `AGENTS.md`: route each documentation section by reader job (`on-writing-well`, `ste-80` or `project-narrative`), then pass prose through `guardian-style-guide`.
+- Follow `docs/agents/writing-policy.md` and `AGENTS.md`: route each documentation section by reader job (`writing-well`, `ste-80` or `project-narrative`), then pass prose through `style-guardian`.
 - Use British English (`-ise`, `-our`), down-style headings and zero Oxford commas unless needed to prevent ambiguity.
 - Write `alternative_reasoning` prompts and pre-resolver strings (`src/idsignpost/gemini_finder.py`, `src/idsignpost/pre_resolver.py`) in concise, impersonal third person that states provenance or what the destination offers rather than repeating the title or author.
 
