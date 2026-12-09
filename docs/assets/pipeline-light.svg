@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1354.649 256.5" width="1354.649" height="256.5" style="--bg:#ffffff;--fg:#1f2328;--line:#d1d9e0;--accent:#0969da;--muted:#59636e;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="TAXCMD" data-to="TAX" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="209.402,66.9 257.402,66.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="HTML" data-to="EXTRACT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="335.37299999999993,148.70000000000002 435.24299999999994,148.70000000000002 435.24299999999994,107.80000000000001 459.24299999999994,107.80000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TAX" data-to="EXTRACT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="411.24299999999994,66.9 435.24299999999994,66.9 435.24299999999994,107.80000000000001 459.24299999999994,107.80000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EXTRACT" data-to="JSON" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="675.3279999999999,107.80000000000001 687.3279999999999,107.80000000000001 687.3279999999999,180.63333333333335 699.3279999999999,180.63333333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JSON" data-to="VERIFY" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="699.3279999999999,180.63333333333333 651.3279999999999,180.63333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="VERIFY" data-to="JSON" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="651.3279999999999,189.6 687.3279999999999,189.6 687.3279999999999,180.63333333333335 699.3279999999999,180.63333333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="JSON" data-to="EXPORT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="860.5789999999998,180.63333333333333 908.5789999999998,180.63333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EXPORT" data-to="OUT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1081.686,180.63333333333333 1129.686,180.63333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="TAXCMD" data-label="1. idsignpost taxonomy
+Draft vocabulary" data-shape="rectangle">
+  <rect x="40" y="40" width="169.402" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="124.701" y="66.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="124.701" dy="-3.9000000000000012">1. idsignpost taxonomy</tspan><tspan x="124.701" dy="16.900000000000002">Draft vocabulary</tspan></text>
+</g>
+<g class="node" data-id="TAX" data-label="taxonomy.json
+Curated Taxonomy" data-shape="rectangle">
+  <rect x="257.402" y="40" width="153.84099999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="334.3225" y="66.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="334.3225" dy="-3.9000000000000012">taxonomy.json</tspan><tspan x="334.3225" dy="16.900000000000002">Curated Taxonomy</tspan></text>
+</g>
+<g class="node" data-id="HTML" data-label="idsignpost/*.html
+736 rescued HTML files" data-shape="rectangle">
+  <rect x="152.633" y="121.80000000000001" width="182.73999999999995" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="244.003" y="148.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="244.003" dy="-3.9000000000000012">idsignpost/*.html</tspan><tspan x="244.003" dy="16.900000000000002">736 rescued HTML files</tspan></text>
+</g>
+<g class="node" data-id="EXTRACT" data-label="2. idsignpost extract
+HTML parser + Tag classifier" data-shape="rectangle">
+  <rect x="459.24299999999994" y="80.9" width="216.08499999999995" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="567.2855" y="107.80000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="567.2855" dy="-3.9000000000000012">2. idsignpost extract</tspan><tspan x="567.2855" dy="16.900000000000002">HTML parser + Tag classifier</tspan></text>
+</g>
+<g class="node" data-id="JSON" data-label="idsignpost.json
+Canonical catalogue" data-shape="cylinder">
+  <rect x="699.3279999999999" y="153.73333333333335" width="161.251" height="53.80000000000001" fill="var(--_node-fill)" stroke="none" />
+  <line x1="699.3279999999999" y1="153.73333333333335" x2="699.3279999999999" y2="207.53333333333336" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="860.5789999999998" y1="153.73333333333335" x2="860.5789999999998" y2="207.53333333333336" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="779.9534999999998" cy="207.53333333333336" rx="80.6255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="779.9534999999998" cy="153.73333333333335" rx="80.6255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="779.9534999999998" y="180.63333333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="779.9534999999998" dy="-3.9000000000000012">idsignpost.json</tspan><tspan x="779.9534999999998" dy="16.900000000000002">Canonical catalogue</tspan></text>
+</g>
+<g class="node" data-id="VERIFY" data-label="3. idsignpost verify
+HTTP, Pre-Resolver, Gemini, Wayback" data-shape="rectangle">
+  <rect x="383.37299999999993" y="162.7" width="267.9549999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="517.3504999999999" y="189.6" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="517.3504999999999" dy="-3.9000000000000012">3. idsignpost verify</tspan><tspan x="517.3504999999999" dy="16.900000000000002">HTTP, Pre-Resolver, Gemini, Wayback</tspan></text>
+</g>
+<g class="node" data-id="EXPORT" data-label="4. idsignpost export
+Multi-format renderers" data-shape="rectangle">
+  <rect x="908.5789999999998" y="153.73333333333335" width="173.107" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="995.1324999999998" y="180.63333333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="995.1324999999998" dy="-3.9000000000000012">4. idsignpost export</tspan><tspan x="995.1324999999998" dy="16.900000000000002">Multi-format renderers</tspan></text>
+</g>
+<g class="node" data-id="OUT" data-label="idsignpost.csv, .parquet,
+.md and .db" data-shape="rectangle">
+  <rect x="1129.686" y="153.73333333333335" width="184.96299999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1222.1675" y="180.63333333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1222.1675" dy="-3.9000000000000012">idsignpost.csv, .parquet,</tspan><tspan x="1222.1675" dy="16.900000000000002">.md and .db</tspan></text>
+</g>
+</svg>

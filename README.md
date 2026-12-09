@@ -148,7 +148,10 @@ For the full dated token-by-token ledgers, including the superseded 7 December t
 
 The `src/idsignpost` package maintains the catalogue across four stages, driven through `uv`:
 
-![Biodiversity ID Signpost four-stage pipeline: raw HTML files in idsignpost/*.html and taxonomy.json feed idsignpost extract to build canonical idsignpost.json; idsignpost verify updates idsignpost.json via HTTP, Publisher Pre-Resolver, Gemini and Wayback checks; idsignpost export renders CSV, Parquet, Markdown and SQLite files.](docs/assets/pipeline.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline-dark.svg">
+  <img src="docs/assets/pipeline-light.svg" alt="Biodiversity ID Signpost four-stage pipeline: idsignpost taxonomy drafts taxonomy.json; idsignpost/*.html and taxonomy.json feed idsignpost extract to build canonical idsignpost.json; idsignpost verify updates idsignpost.json via HTTP, Publisher Pre-Resolver, Gemini and Wayback checks; idsignpost export renders CSV, Parquet, Markdown and SQLite files.">
+</picture>
 
 1. **Curate the Taxonomy (`idsignpost taxonomy`):** Drafts `taxonomy.json` for human review.
 2. **Extract and classify (`idsignpost extract`):** Parses `idsignpost/*.html` into strict Pydantic v2 `CatalogEntry` objects in `idsignpost.json` and assigns **Tags** (reusing cached probabilities in `.tag_cache.json`).
@@ -347,6 +350,14 @@ uv run pytest -m browser
 ```
 
 The `browser` layout test skips when Chromium is absent and does not run in the default `pytest` invocation. CI runs Node.js 22 and the offline suite.
+
+If you change `docs/assets/pipeline.mmd`, regenerate and verify the pipeline SVG diagrams:
+
+```bash
+npm --prefix tools/diagrams ci
+npm --prefix tools/diagrams run render-diagrams
+npm --prefix tools/diagrams run check-diagrams
+```
 
 To run the optional live smoke test against external endpoints:
 
