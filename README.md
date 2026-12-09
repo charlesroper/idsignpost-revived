@@ -44,7 +44,7 @@ Over several years, the Field Studies Council collected recommendations for iden
 
 The signpost originated during Tomorrow's Biodiversity (2013-17) and was later supported through [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-22), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 
-When the project site was [retired](https://www.fscbiodiversity.uk/idsignpost), it was converted from Drupal 7 into static pages. The pages remain available and are no longer updated. Many linked websites have also moved or vanished, a common problem known as link rot.
+When the project site was [retired](https://www.fscbiodiversity.uk/idsignpost), it was converted from Drupal 7 into static pages. The pages remain available and are no longer updated. Many of the websites linked to in the catalogue have also moved or vanished, a common problem known as link rot.
 
 This project solves two problems:
 

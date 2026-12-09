@@ -392,12 +392,7 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       },
     };
   });
-  assert.equal(fontSizes.introParagraphs.length, 2, "Expected two opening .intro paragraphs");
-  assert.deepEqual(
-    fontSizes.introParagraphs[1],
-    fontSizes.introParagraphs[0],
-    `Opening paragraphs typography mismatch: ${JSON.stringify(fontSizes.introParagraphs)}`,
-  );
+  assert.equal(fontSizes.introParagraphs.length, 1, "Expected one opening .intro paragraph");
   assert.ok(
     fontSizes.topDetailsHeight !== null && fontSizes.topDetailsHeight >= 44,
     `Top details summary target < 44px (${fontSizes.topDetailsHeight})`,

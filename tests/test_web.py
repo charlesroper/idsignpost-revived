@@ -275,8 +275,8 @@ def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:
 def test_page_states_the_archive_boundary_and_links_the_source() -> None:
     html = _read("index.html")
     assert "fixed archive" in html.lower()
-    assert "not a live directory" in html.lower()
     assert "adds no new" in html.lower()
+    assert "#why-this-project-exists" in html
     for url in (ARCHIVED_SIGNPOST, PROJECT_SITE, BIOLINKS):
         assert f'href="{url}"' in html
 
