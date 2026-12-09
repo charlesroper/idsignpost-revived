@@ -28,3 +28,4 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.
 | [README Archive and Provenance Revision](archive/2026-12-08-readme-archive-provenance.md) | 2026-12-08 | Completed | `68aea55..ecc40cd` | Correct archive provenance and source limits, add model use and complete model costs, align public copy |
+| [Generic Landing Page Detection and OPAL Resolution](archive/2026-12-09-generic-landing-page-resolution.md) | 2026-12-09 | Completed | `3ec04c7..8f51855` | Detect generic landing pages (`generic_page`), suppress homepage Wayback links, index Imperial OPAL survey PDFs and refresh catalog exports |
