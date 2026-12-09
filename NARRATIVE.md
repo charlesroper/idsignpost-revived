@@ -329,6 +329,48 @@ We chose to stay 100% on Google Gemini Grounded Search rather than adding extern
 
 After addressing a two-axis code review (removing duplicated Candidate loops, prompt blocklists, tokenisers and root-redirect helpers), the offline test suite reached 468 passing tests across 13 test files (with one `@pytest.mark.live` smoke test deselected).
 
+### 24 November 2026 link verification costs
+
+Session tracking recorded every verification API call on 24 November 2026 across two fresh (`--refresh`) validation runs with `gemini-3.1-flash-lite`. The figures are retained here because the local ledger rolls over after 24 hours of inactivity:
+
+| Run | Operation | API calls | Input tokens | Output tokens | Grounded searches | Nominal USD cost | Nominal GBP cost |
+|---|---|---|---|---|---|---|---|
+| Pass 1 (full 736 entries, pre-fix) | Redirect checks (`thinking_budget=0`) | 25 | 6,808 | 1,138 | 0 | $0.00341 | £0.00262 |
+| Pass 1 (full 736 entries, pre-fix) | Candidate discovery (`thinking_budget=512`, JSON mode) | 82 | 51,224 | 54,266 | 0 | $0.09280 | £0.07120 |
+| Pass 1 (full 736 entries, pre-fix) | Alternative confirmations (`thinking_budget=0`) | 223 | 60,139 | 9,831 | 0 | $0.02978 | £0.02285 |
+| Pass 2 (`--only-broken`, search fix) | Redirect checks (`thinking_budget=0`) | 11 | 2,459 | 491 | 0 | $0.00135 | £0.00104 |
+| Pass 2 (`--only-broken`, search fix) | Discovery (search + JSON extraction) | 149 | 67,436 | 53,700 | 141 | $2.07134 | £1.58913 |
+| Pass 2 (`--only-broken`, search fix) | Alternative confirmations (`thinking_budget=0`) | 263 | 69,149 | 11,593 | 0 | $0.03468 | £0.02661 |
+| **Verification total** | **All verification operations** | **753** | **257,215** | **131,019** | **141** | **$2.23335** | **£1.71343** |
+
+GBP conversions use the 24 November 2026 mid-market exchange rate (`$1 USD = £0.7672`). These figures cover the two verification runs only and exclude taxonomy generation and entry tagging.
+
+Three engineering choices kept verification spend near $2.23 USD (£1.71 GBP) at official list rates (`$0.25/1M` input, `$1.50/1M` output, `$14.00/1k` searches):
+
+- **Deterministic login and pre-resolver gates:** Resolved 176 broken entries and sign-in walls locally without Grounded Search charges.
+- **Disabled reasoning on checks:** Set `thinking_budget=0` on redirect checks, Candidate discoveries and confirmations, cutting thinking tokens on Pass 2 from 45,519 to two tokens.
+- **Clean Grounded Search invocation:** Pass 1 revealed that `response_mime_type="application/json"` and non-zero `thinking_budget` suppressed `google_search` (`0` queries across 82 calls). Pass 2 restored live search grounding (`141` queries) while ungrounded confirmations cost less than $0.04 USD (£0.03 GBP) across 263 calls.
+
+### Rescue exemplars and clean-up stages
+
+Seven core defects degraded the legacy dataset before the clean-slate rewrite: broken types (mixed key casings, string booleans, shifting string/list fields), dirty text and URLs (double-escaped HTML entities, broken Flickr links, tracking parameters), 27 flat-cache URL collisions, blind `200 OK` redirects to sign-in screens or homepages, weak fallback links (eBay auctions, used-book listings, SEO spam, dead signpost aliases), duplicate API calls on shared titles and URLs, and 79 live resources lacking any Wayback Machine snapshot.
+
+Three domain-level **Publisher Pre-Resolver** rules drove most of the Alternative gain without paid Grounded Search calls:
+
+- **Summerfield Books (`summerfieldbooks.com`):** Rewrites legacy `/<slug>~<id>` links to `/product/<clean-slug>/` and recovered all 16 broken Catalog Entries.
+- **Royal Entomological Society (`royensoc.co.uk`):** Queries cached WordPress media and product endpoints once per term and recovered all 70 broken Catalog Entries.
+- **Mike's Insect Keys (`sites.google.com/site/mikesinsectkeys`):** Matches legacy paths against the migrated New Google Sites index and recovered 83 of 85 broken Catalog Entries.
+
+Five exemplar Catalog Entries illustrate the HTML repairs, deterministic checks, publisher rewrite rules and Grounded Search recoveries across the dataset:
+
+1. **HTML anchor repair and metadata normalisation (`photo-gallery-sciomyzidae-snail-killing-or-marsh-flies`):** Raw HTML split the Flickr address outside the anchor tag (`<a href=".../63075200">...</a>@N07/collections/...`), escaped apostrophes as `&#039;` and stored free status and submitter date as raw labels. Extraction repaired the `@N07` URL, converted fields into strict types (`is_free: true`, `available_as: ["Online"]`, ISO `submitted_at`), confirmed HTTP `200` (`ok`) and attached a 2021 Wayback link.
+2. **Hidden sign-in wall caught and migrated (`key-identification-british-histeridae`):** Mike Hackston's Classic Google Sites URL redirected with HTTP `200` to `accounts.google.com/v3/signin/...`, so earlier checks wrongly marked it `ok`. Deterministic authentication-wall detection flagged `broken` (`redirect_mismatch`). The **Publisher Pre-Resolver** matched the migrated New Google Sites guide at `sites.google.com/view/mikes-insect-keys/...` (`0.95` confidence), kept a 2020 Wayback link and used no Grounded Search calls.
+3. **Relocated publisher pdf recovered (`res-handbook-vol-1-part-7-psocoptera`):** The Royal Entomological Society link to `/sites/default/files/Archive%204/Vol01_Part07.pdf` failed with HTTP `404` after a site migration. The **Publisher Pre-Resolver** queried the cached WordPress media endpoint, confirmed `wp-content/uploads/2021/12/Vol01_Part07.pdf` (`0.95` confidence) and preserved a 2021 Wayback snapshot.
+4. **Dedicated website homepage recovered via Grounded Search (`spiders-north-west-europe`):** The legacy host `ednieuw.home.xs4all.nl` failed (`404`), and earlier rules blocked root homepage Candidates (`/`). Updated policy rules allowed root homepages on standalone guide websites, so **Grounded Search** on `gemini-3.1-flash-lite` confirmed `https://ednieuw.com/` (`0.95` confidence) alongside a 2026 Wayback snapshot.
+5. **Out-of-print handbook resolved to specialist bookseller (`coleoptera-curculionidae-entiminae-broad-nosed-weevils`):** The original Field Studies Council shop page returned `404`, and the previous run stopped on `rejected: link returned 403`. **Grounded Search** excluded general marketplaces (`amazon`, `ebay`, `abebooks`) and confirmed the exact Volume 5 Part 17a listing at `pemberleybooks.com` (`0.60` confidence), paired with a 2023 Wayback snapshot.
+
+The rescue ran across six controlled stages on `main`: direct extraction (`idsignpost extract`), deterministic URL triage (`http_checker.py`), deduplicated two-tier caching (`cache.py`), Publisher Pre-Resolver (`pre_resolver.py`), Grounded Search and confirmation (`gemini_finder.py`), and multi-format export (`idsignpost export`) backed by the offline `pytest` + `respx`, `ruff` and `ty` suite.
+
 ## 21. Interactive Exploration with SQLite and Datasette
 
 A flat CSV or Markdown file answers single-row lookups, yet naturalists and maintainers also need fast full-text search, multi-value filtering (such as guides marked both `Online` and `PDF`) and clickable cross-references between original records and recovered replacements. Rather than adding a runtime web framework to `pyproject.toml`, we paired Python's built-in `sqlite3` (which compiles FTS5 out of the box) with Datasette:
@@ -368,6 +410,23 @@ Tags now flow through CSV, Parquet, Markdown and SQLite, including a normalised 
 ## 24. 8 December 2026: Habitat standard replaced after licence review
 
 The UKHab Free End User Licence v2.1 restricts database, software and AI use under clauses 7.3.4, 7.3.5 and 7.3.9. The first taxonomy therefore could not remain in the catalogue or in the unpushed history. Issue #29 replaced it with EUNIS, whose tabular datasets are CC BY 4.0 with the European Environment Agency as copyright holder. See [ADR-0003](docs/adr/0003-eunis-habitat-replacement.md). The habitat labels and the classifier prompt now cite EUNIS level 1 and level 2 categories only. Taxonomy generation cost $0.17956. Re-tagging all 736 entries cost $0.32049: 644 entries received one Taxon Group tag, 56 received two and 36 received three; 368 received no Habitat tag, 230 received one and 138 received two. Every export was regenerated. The UKHab review remains in [`docs/research/ukhab-licence-review.md`](docs/research/ukhab-licence-review.md), and the register keeps UKHab as a restricted source so the decision is not lost. The feature history was rebuilt from `origin/main` before publication, with `backup/pre-eunis` retained locally.
+
+### 7-8 December 2026 taxonomy and tagging costs
+
+The local ledger `.idsignpost_costs.json` recorded exact USD charges at list rates across the superseded 7 December draft and the current 8 December EUNIS run:
+
+| Date | Command | Work | Model | Calls | Input tokens | Output tokens | Thinking tokens | Searches | USD |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 December 2026 | `taxonomy` | Superseded taxonomy draft | `gemini-4-hydrogen` | 1 | 64,510 | 2,923 | 9,318 | 0 | $0.188573 |
+| 7 December 2026 | `extract` | Tagging smoke test | `gemini-decision-1` | 3 | 12,904 | 0 | 0 | 0 | $0.001290 |
+| 7 December 2026 | `extract` | Tag 733 entries | `gemini-decision-1` | 733 | 3,121,344 | 0 | 0 | 0 | $0.312134 |
+| 8 December 2026 | `taxonomy` | Current EUNIS taxonomy draft | `gemini-4-hydrogen` | 1 | 64,620 | 2,725 | 8,292 | 0 | $0.179558 |
+| 8 December 2026 | `extract` | Re-tag all 736 entries | `gemini-decision-1` | 736 | 3,204,904 | 0 | 0 | 0 | $0.320490 |
+| **7 December total** | **Superseded work** | **Taxonomy and tagging** | | **737** | **3,198,758** | **2,923** | **9,318** | **0** | **$0.501997** |
+| **8 December total** | **Current work** | **Taxonomy and tagging** | | **737** | **3,269,524** | **2,725** | **8,292** | **0** | **$0.500048** |
+| **Recorded total** | **All taxonomy and tagging** | | | **1,474** | **6,468,282** | **5,648** | **17,610** | **0** | **$1.002045** |
+
+The 7 December rows account for spend on the replaced habitat standard; they are not current data. No GBP conversion is given because these charges were recorded in USD.
 
 ### Retrospective
 
