@@ -24,7 +24,9 @@ Use the catalogue online in a browser or download a portable dataset directly fr
     AND wayback_link IS NULL
   ORDER BY title;
   ```
+
 - **[Datasette Lite (desktop browsers)](https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fidsignpost.db&metadata=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fdatasette.metadata.json):** Runs SQLite and `datasette.metadata.json` in WebAssembly for SQL queries and faceting. Mobile browsers may discard WebAssembly tabs when you follow external links.
+
 - **Local Datasette:** After [installing the repository](#install-and-configure), run `uv run idsignpost explore --open` to search `entries`, facet by **Tag** on `entry_tags` and run built-in views and canned queries.
 
 ### Catalogue formats
@@ -201,14 +203,19 @@ pip install uv
 ### Clone and install
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/charlesroper/idsignpost-revived.git
    ```
+
 2. Enter the repository directory:
+
    ```bash
    cd idsignpost-revived
    ```
+
 3. Create `.venv` and install locked dependencies:
+
    ```bash
    uv sync
    ```
@@ -383,9 +390,11 @@ uv run pytest -m live
 To rerun deployment manually, use one of these methods:
 
 - Run the workflow with the GitHub CLI:
+
   ```bash
   gh workflow run pages.yml --ref main
   ```
+
 - Trigger **Deploy static guide explorer to GitHub Pages** on `main` from the GitHub **Actions** tab.
 
 ## Licence, reuse and documentation

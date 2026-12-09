@@ -4,7 +4,7 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 
 ## Environment and checks
 
-- **Toolchain:** Target Python 3.12+ and manage all Python tools exclusively via `uv run` (`uv run ruff check --fix .`, `uv run ruff format .`, `uv run ty check`, `uv run pytest`). Keep tests offline by default using `respx`.
+- **Toolchain:** Target Python 3.12+ and manage all Python tools exclusively via `uv run` (`uv run ruff check --fix .`, `uv run ruff format .`, `uv run rumdl check .`, `uv run ty check`, `uv run pytest`). Keep tests offline by default using `respx`.
 - **Cross-platform / PRoot:** Before creating worktrees, handling heredocs or setting up virtual environments on filesystems without symlinks, read `docs/agents/tooling.md`.
 - **Web layout checks:** Before editing `src/idsignpost/web/`, `tests/js/`, `idsignpost.json` or `taxonomy.json`, read `docs/agents/browser-verification.md`.
 

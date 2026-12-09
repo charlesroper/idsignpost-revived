@@ -24,6 +24,8 @@ jobs:
         run: uv run ruff check .
       - name: Check formatting with Ruff
         run: uv run ruff format --check .
+      - name: Lint Markdown with rumdl
+        run: uv run rumdl check .
       - name: Check types with ty
         run: uv run ty check
       - name: Run offline test suite

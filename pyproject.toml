@@ -26,6 +26,7 @@ dev = [
     "pytest-asyncio>=0.24.0",
     "respx>=0.22.0",
     "ruff>=0.14.13",
+    "rumdl>=0.4.1",
     "ty>=0.0.12",
 ]
 
@@ -40,3 +41,17 @@ markers = [
 
 [tool.ruff]
 target-version = "py312"
+
+[tool.rumdl]
+exclude = ["idsignpost.md", "plans/archive"]
+disable = ["MD013"]
+
+[tool.rumdl.MD003]
+style = "atx"
+
+[tool.rumdl.MD033]
+allowed-elements = ["picture", "source", "img"]
+
+[tool.rumdl.per-file-ignores]
+"SPEC.md" = ["MD038"]
+"docs/research/nbn-jncc-eunis-licence-review.md" = ["MD028", "MD034"]

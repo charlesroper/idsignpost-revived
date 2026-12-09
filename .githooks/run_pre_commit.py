@@ -48,6 +48,7 @@ def main() -> int:
     checks: list[list[str]] = [
         ["uv", "run", "ruff", "check", "."],
         ["uv", "run", "ruff", "format", "--check", "."],
+        ["uv", "run", "rumdl", "check", "."],
         ["uv", "run", "ty", "check"],
         ["uv", "run", "pytest", "-q"],
     ]

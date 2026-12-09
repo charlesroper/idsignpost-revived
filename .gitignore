@@ -38,6 +38,7 @@ idsignpost.md.bak
 
 # Testing
 .pytest_cache/
+.rumdl_cache/
 .coverage
 htmlcov/
 
