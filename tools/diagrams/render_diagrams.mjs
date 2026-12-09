@@ -38,7 +38,7 @@ for (const diagram of DIAGRAMS) {
 
     if (CHECK_ONLY) {
       const current = existsSync(outputPath)
-        ? readFileSync(outputPath, "utf8")
+        ? readFileSync(outputPath, "utf8").replace(/\r\n/g, "\n")
         : "";
       if (current !== rendered) {
         console.error(`Stale diagram: docs/assets/${variant.output}`);
