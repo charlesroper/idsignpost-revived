@@ -34,6 +34,7 @@ CANONICAL_STATUS_ERRORS = frozenset(
         "invalid_url",
         "http_error",
         "redirect_mismatch",
+        "generic_page",
     }
 )
 

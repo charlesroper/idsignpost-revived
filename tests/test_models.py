@@ -80,7 +80,10 @@ def test_probability_rejects_out_of_range(value: float) -> None:
         make_entry(alternative_probability=value)
 
 
-@pytest.mark.parametrize("value", ["200", "404", "503", *CANONICAL_STATUS_ERRORS])
+@pytest.mark.parametrize(
+    "value",
+    ["200", "404", "503", "generic_page", *CANONICAL_STATUS_ERRORS],
+)
 def test_status_accepts_canonical_values(value: str) -> None:
     assert make_entry(web_link_status=value).web_link_status == value
 

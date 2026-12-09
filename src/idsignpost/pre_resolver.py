@@ -31,6 +31,65 @@ _MIKES_ROOT_PATHS = frozenset(
 )
 _MIKES_MAX_SUBINDEXES = 10
 _MAX_CANDIDATES = 3
+_OPAL_ROOT_PATHS = frozenset({"/opal", "/a-z-research/opal"})
+_OPAL_SURVEY_BASE = "https://www.imperial.ac.uk/a-z-research/opal/surveys/"
+_OPAL_SURVEY_SLUGS = (
+    "watersurvey",
+    "airsurvey",
+    "biodiversitysurvey",
+    "bugscountsurvey",
+    "treehealthsurvey",
+    "soilsurvey",
+    "pollinationsurvey",
+)
+_OPAL_EXCLUDED_TERMS = (
+    "welsh",
+    "report",
+    "results",
+    "opalometer",
+    "palaeotoxicity",
+)
+_OPAL_MODIFIER_TERMS = frozenset({"pest", "disease", "poster"})
+_OPAL_STOPWORDS = frozenset(
+    {
+        "opal",
+        "guide",
+        "guides",
+        "key",
+        "keys",
+        "identification",
+        "id",
+        "common",
+        "british",
+        "uk",
+        "main",
+        "group",
+        "groups",
+        "relative",
+        "relatives",
+        "survey",
+        "chart",
+        "species",
+        "the",
+        "to",
+        "of",
+        "in",
+        "on",
+        "for",
+        "and",
+        "or",
+        "a",
+        "an",
+        "with",
+        "that",
+        "can",
+        "be",
+        "found",
+        "part",
+        "simple",
+        "field",
+    }
+)
 _ROYENSOC_STOPWORDS = frozenset(
     {
         "res",
@@ -322,6 +381,109 @@ def _score_mikes_link(
     )
 
 
+def _is_opal_homepage_url(url: str) -> bool:
+    if not host_matches(url, ("imperial.ac.uk",)):
+        return False
+    return urlsplit(url).path.rstrip("/").lower() in _OPAL_ROOT_PATHS
+
+
+def _stem_opal_token(token: str) -> str:
+    lowered = token.lower()
+    if (
+        len(lowered) > 4
+        and lowered.endswith("s")
+        and not lowered.endswith(("ss", "us"))
+    ):
+        return lowered[:-1]
+    return lowered
+
+
+def _opal_tokens(text: str) -> set[str]:
+    tokens: set[str] = set()
+    for raw in re.findall(r"[A-Za-z0-9]+", text):
+        if raw.isdigit() or len(raw) < 2:
+            continue
+        lowered = raw.lower()
+        stemmed = _stem_opal_token(lowered)
+        if lowered in _OPAL_STOPWORDS or stemmed in _OPAL_STOPWORDS:
+            continue
+        tokens.add(stemmed)
+    return tokens
+
+
+def _extract_opal_guides(
+    html: str, page_url: str, survey_slug: str
+) -> dict[str, tuple[str, str]]:
+    soup = BeautifulSoup(html, "html.parser")
+    survey_hint = survey_slug.removesuffix("survey")
+    guides: dict[str, tuple[str, str]] = {}
+    for tag in soup.find_all("a", href=True):
+        href = str(tag["href"]).strip()
+        if not href:
+            continue
+        full = urljoin(page_url, href)
+        parts = urlsplit(full)
+        if not parts.path.lower().endswith(".pdf") or not host_matches(
+            full, ("imperial.ac.uk",)
+        ):
+            continue
+        label = " ".join(tag.get_text(" ", strip=True).split())
+        filename = parts.path.rsplit("/", 1)[-1]
+        combined_lower = f"{parts.path} {label}".lower()
+        is_survey_booklet = "16pp-booklet" in filename.lower() or "booklet" in " ".join(
+            label.lower().split()[:5]
+        )
+        if is_survey_booklet or any(
+            term in combined_lower for term in _OPAL_EXCLUDED_TERMS
+        ):
+            continue
+        canonical = urlunsplit(("https", parts.netloc.lower(), parts.path, "", ""))
+        descriptor = f"{label} {filename} {survey_hint}".strip()
+        lead = f"{' '.join(label.split()[:5])} {filename}".strip()
+        if canonical not in guides or len(descriptor) > len(guides[canonical][0]):
+            guides[canonical] = (descriptor, lead)
+    return guides
+
+
+def _score_opal_guide(
+    cand_url: str, descriptor: str, lead: str, entry: CatalogEntry
+) -> Candidate | None:
+    title_tokens = _opal_tokens(entry.title)
+    if not title_tokens:
+        return None
+    context_tokens = _opal_tokens(
+        f"{entry.title} {entry.description or ''} {entry.keywords or ''}"
+    )
+    cand_tokens = _opal_tokens(descriptor)
+    lead_tokens = _opal_tokens(lead)
+    title_overlap = title_tokens & cand_tokens
+    if not title_overlap or len(title_overlap) * 2 < len(title_tokens):
+        return None
+    context_overlap = context_tokens & cand_tokens
+    title_ratio = len(title_overlap) / len(title_tokens)
+    context_ratio = (
+        len(context_overlap) / len(context_tokens) if context_tokens else title_ratio
+    )
+    precision = len(context_overlap) / len(cand_tokens) if cand_tokens else 0.0
+    lead_bonus = 0.15 if (title_tokens & lead_tokens) else 0.0
+    penalty = 0.25 * len((_OPAL_MODIFIER_TERMS & cand_tokens) - context_tokens)
+    score = (
+        0.45
+        + 0.20 * title_ratio
+        + 0.15 * context_ratio
+        + 0.10 * precision
+        + lead_bonus
+        - penalty
+    )
+    if score < 0.55:
+        return None
+    return Candidate(
+        url=cand_url,
+        probability=round(min(score, 0.95), 2),
+        reasoning="Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.",
+    )
+
+
 class PublisherPreResolver:
     """Resolve known migrated publisher URLs via rules and cached site indexes."""
 
@@ -339,6 +501,8 @@ class PublisherPreResolver:
         self._royensoc_product_cache: dict[str, list[dict[str, Any]]] = {}
         self._mikes_lock = asyncio.Lock()
         self._mikes_index: list[tuple[str, str]] | None = None
+        self._opal_lock = asyncio.Lock()
+        self._opal_index: list[tuple[str, str, str]] | None = None
 
     @property
     def client(self) -> httpx.AsyncClient:
@@ -491,6 +655,49 @@ class PublisherPreResolver:
         ranked.sort(key=lambda c: c.probability, reverse=True)
         return ranked[:_MAX_CANDIDATES]
 
+    async def _fetch_opal_survey(
+        self, slug: str
+    ) -> tuple[dict[str, tuple[str, str]], bool]:
+        url = f"{_OPAL_SURVEY_BASE}{slug}/"
+        try:
+            response = await self.client.get(url)
+        except httpx.HTTPError:
+            return {}, False
+        if not (200 <= response.status_code < 300) or not response.text:
+            return {}, False
+        return _extract_opal_guides(response.text, str(response.url), slug), True
+
+    async def _load_opal_index(self) -> list[tuple[str, str, str]]:
+        async with self._opal_lock:
+            if self._opal_index is not None:
+                return self._opal_index
+            results = await asyncio.gather(
+                *(self._fetch_opal_survey(slug) for slug in _OPAL_SURVEY_SLUGS)
+            )
+            guides: dict[str, tuple[str, str]] = {}
+            any_ok = False
+            for page_guides, ok in results:
+                any_ok = any_ok or ok
+                for url, info in page_guides.items():
+                    if url not in guides or len(info[0]) > len(guides[url][0]):
+                        guides[url] = info
+            index = [(url, desc, lead) for url, (desc, lead) in guides.items()]
+            if any_ok:
+                self._opal_index = index
+            return index
+
+    async def _resolve_opal(self, entry: CatalogEntry) -> list[Candidate]:
+        index = await self._load_opal_index()
+        if not index:
+            return []
+        ranked: list[Candidate] = []
+        for cand_url, descriptor, lead in index:
+            candidate = _score_opal_guide(cand_url, descriptor, lead, entry)
+            if candidate is not None:
+                ranked.append(candidate)
+        ranked.sort(key=lambda c: c.probability, reverse=True)
+        return ranked[:_MAX_CANDIDATES]
+
     async def resolve(self, entry: CatalogEntry) -> list[Candidate]:
         """Return up to three Candidate URLs for known migrated publishers."""
         url = entry.web_link
@@ -503,6 +710,8 @@ class PublisherPreResolver:
                 return await self._resolve_royensoc(entry, url)
             if _is_mikes_legacy_url(url):
                 return await self._resolve_mikes(entry, url)
+            if _is_opal_homepage_url(url):
+                return await self._resolve_opal(entry)
         except (httpx.HTTPError, ValueError, UnicodeError):
             return []
         return []

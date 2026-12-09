@@ -3647,3 +3647,275 @@ async def test_confirmation_refines_discovered_reasoning_but_preserves_pre_resol
         == "Society republished this guide after the old host closed."
     )
     assert result[1].alternative_note == "confirmed: page matches guide"
+
+
+async def test_shared_ok_homepage_flags_generic_page_and_suppresses_homepage_wayback(
+    tmp_path: Path,
+) -> None:
+    hub_url = "https://www.imperial.ac.uk/opal/"
+    duckweed_pdf = "https://www.imperial.ac.uk/media/duckweeds.pdf"
+    hub_snapshot = (
+        "https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/"
+    )
+    pdf_snapshot = f"https://web.archive.org/web/20260901000000/{duckweed_pdf}"
+
+    checker = FakeChecker(
+        {
+            hub_url: CheckResult(
+                "200",
+                "ok",
+                page_title="OPAL: Citizen science for everyone",
+            ),
+            duckweed_pdf: CheckResult("200", "ok", page_title="Duckweeds Guide"),
+        }
+    )
+    finder = FakeFinder(
+        redirects=[
+            RedirectVerdict(False, "Generic OPAL homepage."),
+            RedirectVerdict(False, "Generic OPAL homepage."),
+        ],
+        candidates={
+            "duckweeds": [
+                Candidate(duckweed_pdf, 0.9, "Direct OPAL PDF hosted by Imperial.")
+            ],
+            "orchids": [],
+        },
+        confirmations={
+            duckweed_pdf: RedirectVerdict(
+                True, "Duckweed PDF matches guide.", "Official OPAL duckweed PDF."
+            )
+        },
+    )
+    archive = FakeArchive(
+        snapshots={
+            hub_url: hub_snapshot,
+            duckweed_pdf: pdf_snapshot,
+        }
+    )
+    verifier = Verifier(
+        cache=CatalogCache(path=tmp_path / "cache.json", now=lambda: NOW),
+        checker=checker,
+        finder=finder,
+        wayback=archive,
+        resolver=public_resolver,
+    )
+
+    result = await verifier.verify(
+        [
+            entry(
+                "duckweeds",
+                title="Guide to duckweeds",
+                web_link=hub_url,
+                web_link_state="ok",
+                web_link_status="200",
+                wayback_link=hub_snapshot,
+            ),
+            entry(
+                "orchids",
+                title="Bee orchids and their relatives",
+                web_link=hub_url,
+                web_link_state="ok",
+                web_link_status="200",
+                wayback_link=hub_snapshot,
+            ),
+        ]
+    )
+
+    assert len(finder.redirect_calls) == 2
+    assert finder.discovery_calls == ["duckweeds", "orchids"]
+    assert hub_url not in archive.lookups
+
+    duckweeds, orchids = result
+    assert duckweeds.web_link == hub_url
+    assert duckweeds.web_link_state == "broken"
+    assert duckweeds.web_link_status == "generic_page"
+    assert duckweeds.alternative_link == duckweed_pdf
+    assert duckweeds.wayback_link == pdf_snapshot
+
+    assert orchids.web_link == hub_url
+    assert orchids.web_link_state == "broken"
+    assert orchids.web_link_status == "generic_page"
+    assert orchids.alternative_link is None
+    assert orchids.wayback_link is None
+
+
+async def test_root_and_hub_ok_urls_check_unmatched_titles_only(tmp_path: Path) -> None:
+    ukmoths_url = "https://www.ukmoths.org.uk/"
+    jncc_url = "https://jncc.gov.uk/"
+    shop_url = "https://www.britishwildlife.com/shop/?bookid=30"
+
+    checker = FakeChecker(
+        {
+            ukmoths_url: CheckResult(
+                "200",
+                "ok",
+                page_title="UKMoths | Guide to the moths of Great Britain and Ireland",
+            ),
+            jncc_url: CheckResult(
+                "200",
+                "ok",
+                page_title="Advisor to Government on Nature Conservation | JNCC",
+            ),
+            shop_url: CheckResult(
+                "200",
+                "ok",
+                page_title="Shop - British Wildlife",
+            ),
+        }
+    )
+    finder = FakeFinder(
+        redirects=[
+            RedirectVerdict(False, "Generic JNCC homepage."),
+            RedirectVerdict(False, "Generic shop page."),
+        ],
+        candidates={"cladonia": [], "butterflies": []},
+    )
+    verifier = Verifier(
+        cache=CatalogCache(path=tmp_path / "cache.json", now=lambda: NOW),
+        checker=checker,
+        finder=finder,
+        wayback=FakeArchive(),
+        resolver=public_resolver,
+    )
+
+    result = await verifier.verify(
+        [
+            entry("uk-moths", title="UK Moths", web_link=ukmoths_url),
+            entry("cladonia", title="Cladonia: a field guide", web_link=jncc_url),
+            entry(
+                "butterflies",
+                title="The Butterflies of Britain & Ireland",
+                web_link=shop_url,
+            ),
+        ]
+    )
+
+    checked_ids = [call["title"] for call in finder.redirect_calls]
+    assert checked_ids == [
+        "Cladonia: a field guide",
+        "The Butterflies of Britain & Ireland",
+    ]
+    assert result[0].web_link_state == "ok"
+    assert result[0].web_link_status == "200"
+    assert result[1].web_link_state == "broken"
+    assert result[1].web_link_status == "generic_page"
+    assert result[2].web_link_state == "broken"
+    assert result[2].web_link_status == "generic_page"
+
+
+async def test_run_verification_computes_shared_urls_before_limit_and_caches_generic_page(
+    tmp_path: Path,
+) -> None:
+    hub_url = "https://www.field-studies-council.org/resources/field-studies-journal/"
+    hub_snapshot = f"https://web.archive.org/web/20261011175314/{hub_url}"
+    observed_statuses: list[str | None] = []
+
+    class CapturingFinder(FakeFinder):
+        async def discover(self, entry: CatalogEntry) -> list[Candidate] | None:
+            observed_statuses.append(entry.web_link_status)
+            return await super().discover(entry)
+
+    entries = [
+        entry(
+            "polyzoa",
+            title="Intertidal Polyzoa",
+            web_link=hub_url,
+            wayback_link=hub_snapshot,
+        ),
+        entry(
+            "topshells",
+            title="Common Topshells",
+            web_link=hub_url,
+            wayback_link=hub_snapshot,
+        ),
+    ]
+    checker = FakeChecker({hub_url: CheckResult("200", "ok", page_title=None)})
+    finder = CapturingFinder(
+        redirects=[RedirectVerdict(False, "Generic journal index.")],
+        candidates={"polyzoa": []},
+    )
+    archive = FakeArchive({hub_url: hub_snapshot})
+    config = VerifyConfig(
+        limit=1,
+        cache_file=tmp_path / "cache.json",
+        cost_file=tmp_path / "costs.json",
+    )
+
+    merged, _ = await run_verification(
+        entries,
+        config,
+        deps=VerifyDeps(
+            checker=checker,
+            finder=finder,
+            wayback=archive,
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+
+    assert observed_statuses == ["generic_page"]
+    assert merged[0].web_link_state == "broken"
+    assert merged[0].web_link_status == "generic_page"
+    assert merged[0].wayback_link is None
+
+    # Second run with warm cache must reuse generic_page verdict without calling Gemini again.
+    finder2 = CapturingFinder()
+    merged2, _ = await run_verification(
+        merged,
+        config,
+        deps=VerifyDeps(
+            checker=FakeChecker({hub_url: CheckResult("200", "ok", page_title=None)}),
+            finder=finder2,
+            wayback=archive,
+            pre_resolver=CloseablePreResolver(),
+            resolver=public_resolver,
+        ),
+    )
+    assert finder2.redirect_calls == []
+    assert finder2.discovery_calls == []
+    assert merged2[0].web_link_state == "broken"
+    assert merged2[0].web_link_status == "generic_page"
+    assert merged2[0].wayback_link is None
+
+
+async def test_dropped_shared_alternative_on_generic_page_does_not_restore_homepage_wayback(
+    tmp_path: Path,
+) -> None:
+    hub_url = "https://www.imperial.ac.uk/opal/"
+    shared_alt = "https://example.org/shared-hub"
+    hub_snapshot = f"https://web.archive.org/web/20260825162519/{hub_url}"
+
+    checker = FakeChecker(
+        {
+            hub_url: CheckResult("200", "ok", page_title="OPAL"),
+            shared_alt: live(shared_alt),
+        }
+    )
+    finder = FakeFinder(
+        redirects=[RedirectVerdict(False, "Generic OPAL homepage.")] * 3,
+        candidates={
+            "a": [Candidate(shared_alt, 0.9, "Shared alt.")],
+            "b": [Candidate(shared_alt, 0.9, "Shared alt.")],
+            "c": [Candidate(shared_alt, 0.9, "Shared alt.")],
+        },
+        confirmations={shared_alt: RedirectVerdict(True, "Matches.")},
+    )
+    archive = FakeArchive({hub_url: hub_snapshot, shared_alt: None})
+    verifier = Verifier(
+        cache=CatalogCache(path=tmp_path / "cache.json", now=lambda: NOW),
+        checker=checker,
+        finder=finder,
+        wayback=archive,
+        resolver=public_resolver,
+    )
+
+    result = await verifier.verify(
+        [
+            entry("a", title="Guide A", web_link=hub_url, wayback_link=hub_snapshot),
+            entry("b", title="Guide B", web_link=hub_url, wayback_link=hub_snapshot),
+            entry("c", title="Guide C", web_link=hub_url, wayback_link=hub_snapshot),
+        ]
+    )
+
+    assert all(item.alternative_link is None for item in result)
+    assert all(item.wayback_link is None for item in result)

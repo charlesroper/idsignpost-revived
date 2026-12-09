@@ -64,6 +64,30 @@ from idsignpost.wayback import (
 DEFAULT_CONCURRENCY = 10
 DEFAULT_GEMINI_CONCURRENCY = 3
 SHARED_ALTERNATIVE_LIMIT = 3
+_TITLE_STOPWORDS = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "into",
+        "guide",
+        "key",
+        "keys",
+        "field",
+        "british",
+        "britain",
+        "ireland",
+        "great",
+        "online",
+        "identification",
+        "common",
+        "new",
+        "edition",
+        "home",
+    }
+)
 MULTI_RESOURCE_HOSTS = (
     "field-studies-council.org",
     "royensoc.co.uk",
@@ -318,6 +342,59 @@ def _same_http_resource(left: str, right: str) -> bool:
     )
 
 
+def _shared_web_links(entries: Sequence[CatalogEntry]) -> set[str]:
+    """Return normalized URLs referenced by two or more distinct guide titles."""
+    titles_by_url: dict[str, set[str]] = {}
+    for entry in entries:
+        if entry.web_link:
+            titles_by_url.setdefault(cache_key(entry.web_link), set()).add(
+                normalize_title(entry.title)
+            )
+    return {url for url, titles in titles_by_url.items() if len(titles) >= 2}
+
+
+def _compact_alnum(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _title_matches_page(
+    entry_title: str, page_title: str | None, page_h1: str | None
+) -> bool:
+    page = f"{page_title or ''} {page_h1 or ''}".strip()
+    if not page:
+        return False
+    compact_entry = _compact_alnum(entry_title)
+    compact_page = _compact_alnum(page)
+    if len(compact_entry) >= 4 and compact_entry in compact_page:
+        return True
+    tokens = [
+        token
+        for token in re.findall(r"[a-z0-9]+", entry_title.lower())
+        if len(token) >= 3 and token not in _TITLE_STOPWORDS
+    ]
+    if not tokens:
+        return False
+    page_tokens = set(re.findall(r"[a-z0-9]+", page.lower()))
+    hits = sum(1 for token in tokens if token in page_tokens or token in compact_page)
+    return hits * 2 > len(tokens)
+
+
+def _is_generic_landing_candidate(
+    entry: CatalogEntry, result: CheckResult, *, is_shared: bool
+) -> bool:
+    if is_shared:
+        return True
+    target = result.resolved_url or entry.web_link or ""
+    if not target:
+        return False
+    parsed = urlsplit(target)
+    is_root = parsed.path in {"", "/"} and not parsed.query
+    is_hub = parsed.path.rstrip("/").lower() in GENERIC_HUBS
+    if not (is_root or is_hub):
+        return False
+    return not _title_matches_page(entry.title, result.page_title, result.page_h1)
+
+
 def _url_policy_note(url: str, broken_link: str) -> str | None:
     """Apply pure URL policy checks without DNS or network I/O."""
     try:
@@ -372,6 +449,7 @@ class Verifier:
         entries: Sequence[CatalogEntry],
         *,
         drop_shared_alternatives: bool = True,
+        shared_urls: AbstractSet[str] | None = None,
     ) -> list[CatalogEntry]:
         """Return the catalog with verification fields refreshed."""
         ensure_unique_ids(entries)
@@ -380,19 +458,25 @@ class Verifier:
         for entry in entries:
             if entry.web_link:
                 groups.setdefault(cache_key(entry.web_link), []).append(entry)
+        shared = shared_urls if shared_urls is not None else _shared_web_links(entries)
 
         interrupted: KeyboardInterrupt | None = None
 
-        async def run_group(members: list[CatalogEntry]) -> list[CatalogEntry]:
+        async def run_group(
+            key: str, members: list[CatalogEntry]
+        ) -> list[CatalogEntry]:
             nonlocal interrupted
             try:
-                return await self._verify_group(members)
+                return await self._verify_group(members, is_shared=key in shared)
             except KeyboardInterrupt as exc:
                 interrupted = exc
                 return []
 
         updated: dict[str, CatalogEntry] = {}
-        tasks = [asyncio.create_task(run_group(members)) for members in groups.values()]
+        tasks = [
+            asyncio.create_task(run_group(key, members))
+            for key, members in groups.items()
+        ]
         pending = set(tasks)
         try:
             while pending:
@@ -485,7 +569,11 @@ class Verifier:
                 continue
             dropped_alt = entry.alternative_link
             orig_wayback = (
-                self.cache.get_wayback(entry.web_link) if entry.web_link else None
+                None
+                if entry.web_link_status == "generic_page"
+                else (
+                    self.cache.get_wayback(entry.web_link) if entry.web_link else None
+                )
             )
             wayback_link = entry.wayback_link
             if wayback_link is None or (
@@ -511,7 +599,9 @@ class Verifier:
             cleaned.append(entry)
         return cleaned
 
-    async def _verify_group(self, members: list[CatalogEntry]) -> list[CatalogEntry]:
+    async def _verify_group(
+        self, members: list[CatalogEntry], *, is_shared: bool = False
+    ) -> list[CatalogEntry]:
         entry = members[0]
         url = entry.web_link or ""
         subgroups: dict[str, list[tuple[int, CatalogEntry]]] = {}
@@ -525,7 +615,10 @@ class Verifier:
             settled = not self.refresh
             for index, member in indexed_entries:
                 verdict = await self._verdict(
-                    member, facts, bypass_entry_cache=not settled
+                    member,
+                    facts,
+                    bypass_entry_cache=not settled,
+                    is_shared=is_shared,
                 )
                 verdicts_by_index[index] = verdict
                 if verdict.settled:
@@ -536,20 +629,39 @@ class Verifier:
             *(run_subgroup(indexed_entries) for indexed_entries in subgroups.values())
         )
         verdicts = [verdicts_by_index[index] for index in range(len(members))]
+        has_primary_wayback_user = any(
+            verdict.status != "generic_page" and not verdict.transient
+            for verdict in verdicts
+        )
         allow_primary_save = self.save_archive and any(
             verdict.state == "ok" and not verdict.transient for verdict in verdicts
         )
-        wayback_link = await self._resolve_wayback(url, allow_save=allow_primary_save)
-        wayback_links = [
-            wayback_link
-            if wayback_link is not None
-            or verdict.alternative is None
-            or verdict.transient
-            else await self._resolve_wayback(
-                verdict.alternative.url, allow_save=self.save_archive
-            )
-            for verdict in verdicts
-        ]
+        wayback_link = (
+            await self._resolve_wayback(url, allow_save=allow_primary_save)
+            if has_primary_wayback_user
+            else None
+        )
+        wayback_links: list[str | None] = []
+        for verdict in verdicts:
+            if verdict.transient:
+                wayback_links.append(wayback_link)
+            elif verdict.status == "generic_page":
+                if verdict.alternative is not None:
+                    wayback_links.append(
+                        await self._resolve_wayback(
+                            verdict.alternative.url, allow_save=self.save_archive
+                        )
+                    )
+                else:
+                    wayback_links.append(None)
+            elif wayback_link is not None or verdict.alternative is None:
+                wayback_links.append(wayback_link)
+            else:
+                wayback_links.append(
+                    await self._resolve_wayback(
+                        verdict.alternative.url, allow_save=self.save_archive
+                    )
+                )
         return [
             self._apply(member, verdict, member_wayback)
             for member, verdict, member_wayback in zip(
@@ -593,6 +705,7 @@ class Verifier:
         facts: _UrlFacts,
         *,
         bypass_entry_cache: bool = False,
+        is_shared: bool = False,
     ) -> _Verdict:
         result = facts.result
         url = entry.web_link or ""
@@ -627,7 +740,18 @@ class Verifier:
         redirect_verdict: RedirectVerdict | None = None
         fresh = facts.checked
 
+        check_generic = False
         if state == "ok" and result.is_suspicious_redirect:
+            check_match = True
+        elif state == "ok" and _is_generic_landing_candidate(
+            entry, result, is_shared=is_shared
+        ):
+            check_match = True
+            check_generic = True
+        else:
+            check_match = False
+
+        if check_match:
             if record is not None and record.redirect_is_match is not None:
                 redirect_verdict = RedirectVerdict(
                     record.redirect_is_match, record.redirect_reason
@@ -645,7 +769,8 @@ class Verifier:
                     )
                 fresh = True
             if not redirect_verdict.is_match:
-                state, status = "broken", "redirect_mismatch"
+                state = "broken"
+                status = "generic_page" if check_generic else "redirect_mismatch"
 
         if state != "broken":
             self._clear_recovered_entry(
@@ -659,8 +784,15 @@ class Verifier:
                 fresh=fresh,
             )
 
+        discovery_entry = (
+            entry
+            if entry.web_link_state == state and entry.web_link_status == status
+            else entry.model_copy(
+                update={"web_link_state": state, "web_link_status": status}
+            )
+        )
         outcome, ran_discovery = await self._resolve_broken_alternative(
-            entry, url, record, previous
+            discovery_entry, url, record, previous
         )
         if outcome.transient:
             if url:
@@ -1025,7 +1157,7 @@ class Verifier:
             "alternative_reasoning": alternative.reasoning if alternative else None,
             "alternative_note": verdict.note,
         }
-        if wayback_link is not None:
+        if wayback_link is not None or verdict.status == "generic_page":
             updates["wayback_link"] = wayback_link
         if verdict.fresh:
             updates["verified_at"] = self.cache.now().isoformat()
@@ -1053,6 +1185,7 @@ async def run_verification(
     ensure_unique_ids(entries)
 
     active_deps = deps or VerifyDeps()
+    shared_urls = _shared_web_links(entries)
     targets = config.select_targets(entries)
     tracker = active_deps.tracker or SessionCostTracker.load(config.cost_file)
     cache = CatalogCache.load(config.cache_file, ttl_days=config.cache_ttl_days)
@@ -1117,7 +1250,9 @@ async def run_verification(
             resolver=active_deps.resolver,
             pre_resolver=active_pre_resolver,
         )
-        verified = await verifier.verify(targets, drop_shared_alternatives=False)
+        verified = await verifier.verify(
+            targets, drop_shared_alternatives=False, shared_urls=shared_urls
+        )
         merged = merge_verified(entries, verified)
         merged = verifier.finalize_shared_alternatives(
             merged, target_ids={target.id for target in targets}

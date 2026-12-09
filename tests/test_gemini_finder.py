@@ -95,8 +95,10 @@ def make_finder(
     return finder, generator, sleeps
 
 
-def entry() -> CatalogEntry:
-    return CatalogEntry.model_validate(ENTRY_DATA)
+def entry(**overrides: object) -> CatalogEntry:
+    data = dict(ENTRY_DATA)
+    data.update(overrides)
+    return CatalogEntry.model_validate(data)
 
 
 def test_parse_candidates_accepts_fenced_json() -> None:
@@ -690,3 +692,53 @@ async def test_discover_extracts_json_when_grounded_search_returns_prose() -> No
     assert generator.calls[1].search is False
     assert generator.calls[1].json_mode is True
     assert generator.calls[1].thinking_budget == 0
+
+
+async def test_verify_redirect_without_redirect_uses_generic_page_prompt() -> None:
+    finder, generator, _ = make_finder(
+        [
+            GenerationResult(
+                text='{"is_match": false, "reasoning": "Generic organisation homepage."}'
+            )
+        ]
+    )
+
+    verdict = await finder.verify_redirect(
+        title="Guide to duckweeds",
+        authors="OPAL/BSBI",
+        description="Guide to six common duckweed species.",
+        web_link="https://www.imperial.ac.uk/opal/",
+        resolved_url=None,
+        page_title="OPAL: Citizen science for everyone",
+        page_h1=None,
+    )
+
+    assert verdict == RedirectVerdict(False, "Generic organisation homepage.")
+    prompt = generator.calls[0].prompt
+    assert "lost its original link to a redirect" not in prompt.lower()
+    assert "generic" in prompt.lower()
+
+
+async def test_discover_for_generic_page_allows_searching_publisher_host() -> None:
+    finder, generator, _ = make_finder(
+        [
+            GenerationResult(
+                text='{"candidates": [{"url": "https://www.imperial.ac.uk/media/duckweeds.pdf", "probability": 0.9, "reasoning": "Direct PDF on the OPAL site."}]}',
+                search_queries=1,
+            )
+        ]
+    )
+
+    candidates = await finder.discover(
+        entry(
+            web_link="https://www.imperial.ac.uk/opal/",
+            web_link_state="broken",
+            web_link_status="generic_page",
+        )
+    )
+
+    assert candidates is not None and len(candidates) == 1
+    prompt = generator.calls[0].prompt
+    assert "do not run site: search queries" not in prompt.lower()
+    assert "generic" in prompt.lower()
+    assert "www.imperial.ac.uk" in prompt

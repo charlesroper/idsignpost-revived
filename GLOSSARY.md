@@ -49,7 +49,7 @@ An unverified replacement URL (paired with a probability score and reasoning) pr
 _Avoid_: Unconfirmed alternative, raw suggestion
 
 **Alternative**:
-A replacement URL for a broken **Catalog Entry** that has passed policy and liveness checks (and confirmation, unless confirmation failed transiently).
+A replacement URL for a broken or generic-landing **Catalog Entry** that hosts the specific resource and has passed policy and liveness checks (and confirmation, unless confirmation failed transiently).
 _Avoid_: Replacement link, fallback URL, candidate
 
 **Alternative Reason**:
@@ -77,7 +77,7 @@ A Gemini discovery call that runs live Google Search queries to find Candidate U
 _Avoid_: Web search tool, grounded query
 
 **Publisher Pre-Resolver**:
-A deterministic discovery rule or publisher index lookup that proposes Candidate URLs for known migrated domains before falling back to Grounded Search.
+A deterministic discovery rule or publisher index lookup that proposes Candidate URLs for known migrated or generic-homepage domains before falling back to Grounded Search.
 _Avoid_: Scraper, URL rewriter, sitemap crawler
 
 ### Availability Status
@@ -87,7 +87,7 @@ The visitor-facing link availability state derived for a **Catalog Entry** in **
 _Avoid_: Link health state, verification state
 
 **Live**:
-A **Catalog Entry** whose original web link worked at the last check.
+A **Catalog Entry** whose original web link reached the specific resource itself at the last check (not merely a generic organisation homepage or hub).
 _Avoid_: Working, ok
 
 **Internet Archive**:
@@ -99,7 +99,7 @@ A **Catalog Entry** whose original web link blocked automated checks or timed ou
 _Avoid_: Blocked
 
 **Broken**:
-A **Catalog Entry** whose original web link failed with no **Alternative** and no Internet Archive snapshot.
+A **Catalog Entry** whose original web link failed (including links that land only on a generic homepage or hub without offering the resource), with no **Alternative** and no Internet Archive snapshot.
 _Avoid_: Dead, unrecovered (when a snapshot exists)
 
 **No link**:

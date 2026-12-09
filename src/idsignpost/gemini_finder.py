@@ -46,7 +46,7 @@ BLOCKED_HOSTS = (
     "bookshop.org",
 )
 
-DISCOVERY_PROMPT = (
+_DISCOVERY_INTRO = (
     "Verify using Google Search where the exact page hosting or offering this "
     "identification guide is located online right now ({current_date}). "
     "Return at most three candidate URLs from today's Google Search results, "
@@ -57,9 +57,8 @@ DISCOVERY_PROMPT = (
     "address the reader with 'we' or 'you').\n"
     "Do not suggest a site homepage (unless it is a dedicated standalone "
     "resource website), a search page, or a general category page.\n"
-    "Do not run site: search queries against the broken link's dead host "
-    "({broken_host}); you may still find known migrated destinations without "
-    "probing that dead host.\n"
+)
+_DISCOVERY_FIELDS = (
     "Do not return general retail marketplaces or blocked hosts: "
     f"{', '.join(BLOCKED_HOSTS)}.\n"
     "Title: {title}\n"
@@ -67,7 +66,19 @@ DISCOVERY_PROMPT = (
     "Description: {description}\n"
     "Available as: {available_as}\n"
     "Keywords: {keywords}\n"
-    "Broken link: {web_link}"
+    "{link_label}: {web_link}"
+)
+DISCOVERY_PROMPT = (
+    _DISCOVERY_INTRO
+    + "Do not run site: search queries against the broken link's dead host "
+    "({broken_host}); you may still find known migrated destinations without "
+    "probing that dead host.\n" + _DISCOVERY_FIELDS
+)
+GENERIC_PAGE_DISCOVERY_PROMPT = (
+    _DISCOVERY_INTRO
+    + "The original link lands on a generic page on {broken_host}; search "
+    "{broken_host} or partner hosts to find the specific guide page itself.\n"
+    + _DISCOVERY_FIELDS
 )
 
 EXTRACTION_PROMPT = (
@@ -438,10 +449,18 @@ class GeminiFinder:
         page_h1: str | None,
         page_snippet: str | None = None,
     ) -> RedirectVerdict | None:
-        """Decide whether a suspicious redirect still hosts the guide."""
-        prompt = (
+        """Decide whether a redirect or generic landing page hosts the guide."""
+        lead = (
             "A catalogue entry lost its original link to a redirect. Decide whether "
-            "the final page still offers the same guide.\n"
+            "the final page still offers the same guide."
+            if resolved_url is not None
+            else "A catalogue entry's link lands on a root, hub or shared page. "
+            "Decide whether this page directly offers the specific guide itself "
+            "(not merely a generic organisation homepage, journal archive or "
+            "category hub)."
+        )
+        prompt = (
+            f"{lead}\n"
             f"Entry title: {title}\n"
             f"Authors: {authors or 'unknown'}\n"
             f"Description: {description or 'unknown'}\n"
@@ -511,7 +530,9 @@ class GeminiFinder:
         if self.max_searches is not None and self.total_searches >= self.max_searches:
             return None
         broken_host = urlsplit(entry.web_link).hostname or "unknown"
-        prompt = DISCOVERY_PROMPT.format(
+        is_generic = entry.web_link_status == "generic_page"
+        template = GENERIC_PAGE_DISCOVERY_PROMPT if is_generic else DISCOVERY_PROMPT
+        prompt = template.format(
             current_date=datetime.now(UTC).strftime("%d %B %Y"),
             broken_host=broken_host,
             title=entry.title,
@@ -519,6 +540,7 @@ class GeminiFinder:
             description=entry.description or "unknown",
             available_as=", ".join(entry.available_as) or "unknown",
             keywords=entry.keywords or "unknown",
+            link_label="Generic landing link" if is_generic else "Broken link",
             web_link=entry.web_link,
         )
         # Keep json_mode=False and thinking_budget=0 on grounded search calls:

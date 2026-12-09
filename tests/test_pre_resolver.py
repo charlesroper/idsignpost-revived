@@ -699,3 +699,205 @@ async def test_mikes_insect_keys_404_home_sections_and_503_subindex_retries_unti
     assert [c.url for c in third] == expected
     assert home_route.call_count == 2
     assert sub_route.call_count == 2
+
+
+def _opal_survey_mocks() -> dict[str, respx.Route]:
+    base = "https://www.imperial.ac.uk/a-z-research/opal/surveys"
+    media = "https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal"
+    pages = {
+        f"{base}/watersurvey/": (
+            f'<a href="{media}/WATER-16pp-booklet_legacy.pdf">Water Survey Booklet Provides full instructions</a>'
+            f'<a href="{media}/WATER-4pp-chart.pdf">Freshwater Invertebrate Identification Guide The freshwater invertebrate identification guide accompanying the Water Survey Booklet. Download PDF</a>'
+            f'<a href="{media}/Water-Survey-4pp-chart-WELSH.pdf">Freshwater Invertebrate ID Guide Welsh version</a>'
+            f'<a href="{media}/water-survey-dragonflies-guide-A5-2014.pdf">Dragonflies and Damselflies Identification Guide Guide to six easy-to-spot species</a>'
+            f'<a href="{media}/water-survey-duckweed-guide-A5-2014.pdf">Duckweeds Identification Guide Guide to common duckweeds found in ponds</a>'
+            f'<a href="{media}/Water-Centre-Monitoring-Report-2008-12.pdf">OPAL Water Centre Monitoring Report (2008-2012)</a>'
+        ),
+        f"{base}/airsurvey/": (
+            f'<a href="{media}/AIR-16pp-booklet_legacy.pdf">Air Survey Booklet Provides full instructions</a>'
+            f'<a href="{media}/AIR-4pp-chart.pdf">Lichen Identification Guide Guide to nine common lichen types growing on trees</a>'
+            f'<a href="{media}/Air-Survey-4pp-chart-WELSH.pdf">Lichen Identification Guide Welsh language version</a>'
+            f'<a href="{media}/Tree-Identification-guide-8pp-chart_corrected.pdf">Tree Guide The OPAL guide to common UK tree species</a>'
+        ),
+        f"{base}/biodiversitysurvey/": (
+            f'<a href="{media}/Invertebrates-guide--UPDATED-FINAL-1.pdf">Invertebrate Identification Guide General terrestrial invertebrates</a>'
+        ),
+        f"{base}/bugscountsurvey/": (
+            f'<a href="{media}/BUGS-16pp-booklet_legacy.pdf">Bugs Count Survey Booklet</a>'
+        ),
+        f"{base}/treehealthsurvey/": (
+            f'<a href="{media}/Tree-Identification-guide-8pp-chart_corrected.pdf">Tree Identification Guide The OPAL guide to identifying common UK tree species</a>'
+            f'<a href="{media}/TREE-8pp-chart.pdf">Tree Pest and Disease Identification Guide Pests and diseases</a>'
+            f'<a href="{media}/Tree-Health-Survey-Tree-ID-guide-WEB.pdf">OPAL Tree Poster Printable poster</a>'
+        ),
+        f"{base}/soilsurvey/": (
+            f'<a href="{media}/SOIL-16pp-booklet_legacy.pdf">Survey Booklet Soil and Earthworm Survey</a>'
+            f'<a href="{media}/SOIL-4pp-chart.pdf">Earthworm Identification Guide The earthworm identification guide that accompanies the survey booklet. Download PDF</a>'
+            f'<a href="{media}/Soil-Survey-4pp-chart-WELSH.pdf">Earthworm Identification Guide Welsh version</a>'
+        ),
+        f"{base}/pollinationsurvey/": (
+            f'<a href="{media}/Pollination-chart-26Feb16-low-res-web-quality_0.pdf">Habitat, Plant and Pollinator Guide</a>'
+        ),
+    }
+    return {
+        url: respx.get(url).mock(return_value=httpx.Response(200, text=html))
+        for url, html in pages.items()
+    }
+
+
+@respx.mock
+async def test_opal_pre_resolver_matches_hosted_english_guides_and_caches_index() -> (
+    None
+):
+    routes = _opal_survey_mocks()
+    media = "https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal"
+    opal_home = "https://www.imperial.ac.uk/opal/"
+
+    cases = [
+        (
+            CatalogEntry(
+                id="guide-duckweeds",
+                filename="guide-duckweeds.html",
+                title="Guide to duckweeds",
+                description="Guide to six common duckweed species.",
+                web_link=opal_home,
+            ),
+            f"{media}/water-survey-duckweed-guide-A5-2014.pdf",
+        ),
+        (
+            CatalogEntry(
+                id="guide-indicator-lichens",
+                filename="guide-indicator-lichens.html",
+                title="Guide to Indicator Lichens",
+                description="A simple guide to nine common UK lichens, part of the Opas Air Survey.",
+                web_link=opal_home,
+            ),
+            f"{media}/AIR-4pp-chart.pdf",
+        ),
+        (
+            CatalogEntry(
+                id="guide-main-groups-pond-invertebrates",
+                filename="guide-main-groups-pond-invertebrates.html",
+                title="Guide to the main groups of pond invertebrates",
+                description="Guide to the main groups of pond invertebrates.",
+                keywords="ponds freshwater water",
+                web_link=opal_home,
+            ),
+            f"{media}/WATER-4pp-chart.pdf",
+        ),
+        (
+            CatalogEntry(
+                id="opal-key-common-british-earthworms",
+                filename="opal-key-common-british-earthworms.html",
+                title="OPAL Key to common British earthworms",
+                description="Field key to the common species of UK earthworms devised as part of the engaging Soil and Earthworm survey.",
+                web_link=opal_home,
+            ),
+            f"{media}/SOIL-4pp-chart.pdf",
+        ),
+        (
+            CatalogEntry(
+                id="opal-tree-guide",
+                filename="opal-tree-guide.html",
+                title="Opal Tree Guide",
+                description="Guide to 9 common UK tree species.",
+                web_link=opal_home,
+            ),
+            f"{media}/Tree-Identification-guide-8pp-chart_corrected.pdf",
+        ),
+        (
+            CatalogEntry(
+                id="guide-dragonflies-and-damselflies",
+                filename="guide-dragonflies-and-damselflies.html",
+                title="Guide to Dragonflies and Damselflies",
+                description="Guide to the most common UK dragon and damselflies.",
+                web_link=opal_home,
+            ),
+            f"{media}/water-survey-dragonflies-guide-A5-2014.pdf",
+        ),
+    ]
+
+    resolver = PublisherPreResolver()
+    try:
+        for item, expected_pdf in cases:
+            candidates = await resolver.resolve(item)
+            assert candidates, f"expected match for {item.id}"
+            assert candidates[0].url == expected_pdf
+            assert "welsh" not in candidates[0].url.lower()
+    finally:
+        await resolver.aclose()
+
+    assert all(route.call_count == 1 for route in routes.values())
+
+
+@respx.mock
+async def test_opal_pre_resolver_rejects_unhosted_guides_and_retries_on_failure() -> (
+    None
+):
+    _opal_survey_mocks()
+    opal_home = "https://www.imperial.ac.uk/opal/"
+    orchards_lichens = CatalogEntry(
+        id="guide-epiphytic-lichens-orchards-east-england",
+        filename="guide-epiphytic-lichens-orchards-east-england.html",
+        title="Guide to epiphytic lichens in orchards in the East of England",
+        description="Simple key to lichens found in UK orchards.",
+        web_link=opal_home,
+    )
+    orchids = CatalogEntry(
+        id="bee-orchids-and-their-relatives",
+        filename="bee-orchids-and-their-relatives.html",
+        title="Bee orchids and their relatives",
+        description="Guide to UK bee orchids.",
+        web_link=opal_home,
+    )
+    heathlands = CatalogEntry(
+        id="heathlands-east-midlands",
+        filename="heathlands-east-midlands.html",
+        title="Heathlands in the East Midlands",
+        description="A guide to the reptiles, invertebrates, birds and plants of heathland.",
+        web_link=opal_home,
+    )
+
+    resolver = PublisherPreResolver()
+    try:
+        assert await resolver.resolve(orchards_lichens) == []
+        assert await resolver.resolve(orchids) == []
+        assert await resolver.resolve(heathlands) == []
+    finally:
+        await resolver.aclose()
+
+
+@respx.mock
+async def test_opal_pre_resolver_retries_index_when_all_survey_pages_fail() -> None:
+    base = "https://www.imperial.ac.uk/a-z-research/opal/surveys"
+    media = "https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal"
+    duckweed_html = (
+        f'<a href="{media}/water-survey-duckweed-guide-A5-2014.pdf">'
+        "Duckweeds Identification Guide</a>"
+    )
+    water_route = respx.get(f"{base}/watersurvey/").mock(
+        side_effect=[httpx.Response(503), httpx.Response(200, text=duckweed_html)]
+    )
+    for slug in (
+        "airsurvey",
+        "biodiversitysurvey",
+        "bugscountsurvey",
+        "treehealthsurvey",
+        "soilsurvey",
+        "pollinationsurvey",
+    ):
+        respx.get(f"{base}/{slug}/").mock(return_value=httpx.Response(503))
+
+    entry = make_entry("https://www.imperial.ac.uk/opal/", title="Guide to duckweeds")
+    resolver = PublisherPreResolver()
+    try:
+        first = await resolver.resolve(entry)
+        second = await resolver.resolve(entry)
+    finally:
+        await resolver.aclose()
+
+    assert first == []
+    assert [c.url for c in second] == [
+        f"{media}/water-survey-duckweed-guide-A5-2014.pdf"
+    ]
+    assert water_route.call_count == 2
