@@ -271,11 +271,13 @@ async def test_discover_prompt_asks_for_the_exact_page() -> None:
 async def test_discover_filters_candidates_below_min_probability() -> None:
     finder, _, _ = make_finder(
         [
-            '{"candidates": ['
-            '{"url": "https://strong.example/guide", "probability": 0.8},'
-            '{"url": "https://borderline.example/guide", "probability": 0.4},'
-            '{"url": "https://weak.example/guide", "probability": 0.39}'
-            "]}"
+            (
+                '{"candidates": ['
+                '{"url": "https://strong.example/guide", "probability": 0.8},'
+                '{"url": "https://borderline.example/guide", "probability": 0.4},'
+                '{"url": "https://weak.example/guide", "probability": 0.39}'
+                "]}"
+            )
         ],
         min_probability=0.4,
     )
@@ -572,7 +574,9 @@ async def test_genai_generator_configures_thinking_and_extracts_usage(
     tmp_path: Path,
 ) -> None:
     from types import SimpleNamespace
+
     from google.genai import types
+
     from idsignpost.cost import SessionCostTracker
     from idsignpost.gemini_finder import _GenAIGenerator
 

@@ -175,7 +175,7 @@ def is_public_http_url(
             return False
         if parts.username is not None or parts.password is not None:
             return False
-        parts.port
+        _ = parts.port
     except ValueError:
         return False
 

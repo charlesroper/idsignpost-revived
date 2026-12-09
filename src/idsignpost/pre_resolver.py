@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
 import re
-from typing import Any, Protocol
 import unicodedata
+from dataclasses import dataclass
+from typing import Any, Protocol
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
-from bs4 import BeautifulSoup
 import httpx
+from bs4 import BeautifulSoup
 
 from idsignpost.gemini_finder import Candidate
 from idsignpost.http_checker import BROWSER_HEADERS, DEFAULT_TIMEOUT

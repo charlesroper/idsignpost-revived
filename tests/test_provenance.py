@@ -54,9 +54,7 @@ def load_taxonomy() -> dict[str, Any]:
 
 def registered_key(text: str, keys: list[str]) -> list[str]:
     return [
-        key
-        for key in keys
-        if text == key or text.startswith(f"{key} ") or text.startswith(f"{key}:")
+        key for key in keys if text == key or text.startswith((f"{key} ", f"{key}:"))
     ]
 
 

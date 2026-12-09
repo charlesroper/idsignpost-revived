@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 BROWSER_TRIGGER_PREFIXES = ("src/idsignpost/web/", "tests/js/")
 BROWSER_TRIGGER_FILES = frozenset(

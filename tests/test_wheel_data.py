@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 SCRIPT = (
     Path(__file__).resolve().parents[1] / ".github" / "scripts" / "check_wheel_data.py"

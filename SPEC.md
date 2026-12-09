@@ -116,39 +116,60 @@ from pydantic import BaseModel, ConfigDict, Field
 
 LinkState = Literal["ok", "broken", "blocked"]
 
+
 class CatalogEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     # Identity and source metadata
-    id: str                                      # Slug derived from filename (e.g. "bats-flight")
-    filename: str                                # Original HTML file (e.g. "bats-flight.html")
-    title: str                                   # Resource title
-    submitted_by: str | None = None              # Submitter username
-    submitted_at: str | None = None              # ISO 8601 timestamp ("YYYY-MM-DDTHH:MM:SS")
+    id: str  # Slug derived from filename (e.g. "bats-flight")
+    filename: str  # Original HTML file (e.g. "bats-flight.html")
+    title: str  # Resource title
+    submitted_by: str | None = None  # Submitter username
+    submitted_at: str | None = None  # ISO 8601 timestamp ("YYYY-MM-DDTHH:MM:SS")
 
     # Descriptive metadata
-    description: str | None = None               # Clean Markdown summary of the resource
-    authors: str | None = None                   # Author string as listed on the resource
-    is_free: bool | None = None                  # Normalized boolean (True for "Yes", False for "No")
-    available_as: list[str] = Field(default_factory=list)  # Always a list (e.g. ["Online", "PDF"])
-    keywords: str | None = None                  # Taxonomic and subject keywords
-    tags: list[str] = Field(default_factory=list)  # Ordered Taxonomy labels; empty when not classified
-    comment_body: str | None = None              # Legacy comment body, if present
+    description: str | None = None  # Clean Markdown summary of the resource
+    authors: str | None = None  # Author string as listed on the resource
+    is_free: bool | None = None  # Normalized boolean (True for "Yes", False for "No")
+    available_as: list[str] = Field(
+        default_factory=list
+    )  # Always a list (e.g. ["Online", "PDF"])
+    keywords: str | None = None  # Taxonomic and subject keywords
+    tags: list[str] = Field(
+        default_factory=list
+    )  # Ordered Taxonomy labels; empty when not classified
+    comment_body: str | None = None  # Legacy comment body, if present
 
     # Links
-    web_link: str | None = None                  # Primary normalized RFC 3986 URL
+    web_link: str | None = None  # Primary normalized RFC 3986 URL
     additional_web_links: list[str] = Field(default_factory=list)
 
     # Verification and archival results
-    web_link_status: str | None = None           # Decimal HTTP code ("200", "404") or canonical error string ("connect_error", "timeout", "protocol_error", "too_many_redirects", "invalid_url", "http_error", "redirect_mismatch", "generic_page")
-    web_link_state: LinkState | None = None      # "ok", "broken", "blocked", or None when no verification exists
-    web_link_resolved: str | None = None         # Final destination URL if redirected to a different host or path
-    wayback_link: str | None = None              # Closest https://web.archive.org/web/... snapshot URL (for web_link, or alternative_link fallback)
-    alternative_link: str | None = None          # Verified live replacement URL (only when web_link_state == "broken")
-    alternative_probability: float | None = Field(default=None, ge=0.0, le=1.0)  # Confidence score in [0.0, 1.0]
-    alternative_reasoning: str | None = None     # Visitor-facing one-sentence explanation of what the Alternative offers and how it relates to the broken original URL
-    alternative_note: str | None = None          # Internal verification outcome summary (confirmed/rejected/ignored/dropped/search outcome)
-    verified_at: str | None = None               # ISO 8601 UTC timestamp of last verification
+    web_link_status: str | None = (
+        None  # Decimal HTTP code ("200", "404") or canonical error string ("connect_error", "timeout", "protocol_error", "too_many_redirects", "invalid_url", "http_error", "redirect_mismatch", "generic_page")
+    )
+    web_link_state: LinkState | None = (
+        None  # "ok", "broken", "blocked", or None when no verification exists
+    )
+    web_link_resolved: str | None = (
+        None  # Final destination URL if redirected to a different host or path
+    )
+    wayback_link: str | None = (
+        None  # Closest https://web.archive.org/web/... snapshot URL (for web_link, or alternative_link fallback)
+    )
+    alternative_link: str | None = (
+        None  # Verified live replacement URL (only when web_link_state == "broken")
+    )
+    alternative_probability: float | None = Field(
+        default=None, ge=0.0, le=1.0
+    )  # Confidence score in [0.0, 1.0]
+    alternative_reasoning: str | None = (
+        None  # Visitor-facing one-sentence explanation of what the Alternative offers and how it relates to the broken original URL
+    )
+    alternative_note: str | None = (
+        None  # Internal verification outcome summary (confirmed/rejected/ignored/dropped/search outcome)
+    )
+    verified_at: str | None = None  # ISO 8601 UTC timestamp of last verification
 ```
 
 `id` is unique across the catalog. Duplicate ids are a fatal error at load and merge time. `web_link_status` uses decimal status strings for HTTP responses and the canonical error strings listed above; no other values are allowed.
@@ -165,17 +186,22 @@ from pydantic import BaseModel, ConfigDict
 
 Facet = Literal["taxon", "habitat"]
 
+
 class TaxonomyTag(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    label: str          # Canonical public label, unique case-insensitively
-    facet: Facet        # "taxon" or "habitat"
-    description: str    # Short scope note used by the classifier and UI
-    standard_ref: str   # UKSI taxonGroup_s groups (joined by " + "), or EUNIS provenance hint
+    label: str  # Canonical public label, unique case-insensitively
+    facet: Facet  # "taxon" or "habitat"
+    description: str  # Short scope note used by the classifier and UI
+    standard_ref: (
+        str  # UKSI taxonGroup_s groups (joined by " + "), or EUNIS provenance hint
+    )
+
 
 class TaxonomyProvenance(BaseModel):
     model_config = ConfigDict(extra="forbid")
     taxon: str
     habitat: str
+
 
 class Taxonomy(BaseModel):
     model_config = ConfigDict(extra="forbid")

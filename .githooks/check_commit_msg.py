@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 MAX_HEADER_LENGTH = 72
 SCISSORS_LINE = "# ------------------------ >8 ------------------------"

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.11.0,<0.12.0"]
+requires = ["uv_build>=0.11.0,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -41,6 +41,11 @@ markers = [
 
 [tool.ruff]
 target-version = "py312"
+
+[tool.ruff.lint]
+# BLE001: CLI/SDK catch-all boundaries; PLC0414: explicit re-exports;
+# TRY004: ValueError is the documented schema error; FLY002: readable "\n".join([...]) fixtures.
+ignore = ["BLE001", "PLC0414", "TRY004", "FLY002"]
 
 [tool.rumdl]
 exclude = ["idsignpost.md", "plans/archive"]

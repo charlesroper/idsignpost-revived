@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-from collections.abc import Callable
-from dataclasses import replace
 import logging
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
+from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 from idsignpost import __version__
@@ -424,14 +424,17 @@ def _missing_keys(command: str, config: VerifyConfig) -> bool:
             file=sys.stderr,
         )
         return True
-    if config.save_archive and not config.no_ia_keys:
-        if not (config.ia_access_key and config.ia_secret_key):
-            print(
-                f"idsignpost {command}: IA_ACCESS_KEY and IA_SECRET_KEY are required "
-                "with --save-archive (or pass --no-ia-keys for unauthenticated captures)",
-                file=sys.stderr,
-            )
-            return True
+    if (
+        config.save_archive
+        and not config.no_ia_keys
+        and not (config.ia_access_key and config.ia_secret_key)
+    ):
+        print(
+            f"idsignpost {command}: IA_ACCESS_KEY and IA_SECRET_KEY are required "
+            "with --save-archive (or pass --no-ia-keys for unauthenticated captures)",
+            file=sys.stderr,
+        )
+        return True
     return False
 
 

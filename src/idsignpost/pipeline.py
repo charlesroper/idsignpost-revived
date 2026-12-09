@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import asyncio
-from collections import Counter
-from collections.abc import Callable, Sequence, Set as AbstractSet
-from dataclasses import dataclass, field
 import inspect
-from pathlib import Path
 import re
+from collections import Counter
+from collections.abc import Callable, Sequence
+from collections.abc import Set as AbstractSet
+from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
@@ -32,6 +33,8 @@ from idsignpost.gemini_finder import (
 )
 from idsignpost.http_checker import (
     DEFAULT_TIMEOUT as DEFAULT_HTTP_TIMEOUT,
+)
+from idsignpost.http_checker import (
     GENERIC_HUBS,
     CheckResult,
     HTTPChecker,
@@ -44,6 +47,8 @@ from idsignpost.models import (
     CatalogEntry,
     LinkState,
     ensure_unique_ids,
+)
+from idsignpost.models import (
     merge_verified as merge_verified,
 )
 from idsignpost.pre_resolver import PreResolver, PublisherPreResolver
@@ -58,6 +63,8 @@ from idsignpost.urls import (
 )
 from idsignpost.wayback import (
     DEFAULT_CONCURRENCY as DEFAULT_WAYBACK_CONCURRENCY,
+)
+from idsignpost.wayback import (
     WaybackClient,
 )
 
@@ -1210,12 +1217,15 @@ async def run_verification(
         )
     )
     use_ia_keys = config.save_archive and not config.no_ia_keys
-    if use_ia_keys and active_deps.wayback is None:
-        if not (config.ia_access_key and config.ia_secret_key):
-            raise ValueError(
-                "IA_ACCESS_KEY and IA_SECRET_KEY are required with --save-archive "
-                "(or pass --no-ia-keys)"
-            )
+    if (
+        use_ia_keys
+        and active_deps.wayback is None
+        and not (config.ia_access_key and config.ia_secret_key)
+    ):
+        raise ValueError(
+            "IA_ACCESS_KEY and IA_SECRET_KEY are required with --save-archive "
+            "(or pass --no-ia-keys)"
+        )
     active_wayback: Archive = (
         active_deps.wayback
         if active_deps.wayback is not None

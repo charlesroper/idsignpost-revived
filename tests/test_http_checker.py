@@ -355,8 +355,10 @@ async def test_offline_guard_ignores_non_network_failures() -> None:
         (b"<html><body>no head</body></html>", (None, None, "no head")),
         (b"<title>  A   guide </title><h1>Bats</h1>", ("A guide", "Bats", None)),
         (
-            b"<html><body><nav>menu</nav><main><h1>Bats</h1>"
-            b"<p>Identify bats.</p></main><footer>foot</footer></body></html>",
+            (
+                b"<html><body><nav>menu</nav><main><h1>Bats</h1>"
+                b"<p>Identify bats.</p></main><footer>foot</footer></body></html>"
+            ),
             (None, "Bats", "Bats Identify bats."),
         ),
     ],

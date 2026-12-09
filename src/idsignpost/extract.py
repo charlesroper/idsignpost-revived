@@ -14,6 +14,8 @@ from markdownify import markdownify
 from idsignpost.models import (
     CatalogEntry,
     ensure_unique_ids,
+)
+from idsignpost.models import (
     merge_verification as merge_verification,
 )
 from idsignpost.urls import sanitize_url

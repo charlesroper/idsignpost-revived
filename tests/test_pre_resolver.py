@@ -467,9 +467,11 @@ async def test_mikes_insect_keys_resolves_from_404_home_nav_and_ranks_leaf_above
         "key-for-the-identification-of-british-buprestidae"
     )
     assert [c.url for c in elateridae] == [
-        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
-        "keys-for-the-identification-of-british-beetles-coleoptera/"
-        "keys-for-the-identification-of-british-elateridae"
+        (
+            "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
+            "keys-for-the-identification-of-british-beetles-coleoptera/"
+            "keys-for-the-identification-of-british-elateridae"
+        )
     ]
 
 
@@ -629,8 +631,10 @@ async def test_mikes_insect_keys_retries_index_after_transient_failure(
         await resolver.aclose()
 
     expected = [
-        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
-        "coleoptera/key-for-the-identification-of-british-aderidae"
+        (
+            "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
+            "coleoptera/key-for-the-identification-of-british-aderidae"
+        )
     ]
     assert first == []
     assert [c.url for c in second] == expected
@@ -691,8 +695,10 @@ async def test_mikes_insect_keys_404_home_sections_and_503_subindex_retries_unti
         await resolver.aclose()
 
     expected = [
-        "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
-        "coleoptera/key-for-the-identification-of-british-aderidae"
+        (
+            "https://sites.google.com/view/mikes-insect-keys/mikes-insect-keys/"
+            "coleoptera/key-for-the-identification-of-british-aderidae"
+        )
     ]
     assert first == []
     assert [c.url for c in second] == expected
