@@ -642,7 +642,7 @@ class Verifier:
             *(run_subgroup(indexed_entries) for indexed_entries in subgroups.values())
         )
         verdicts = [verdicts_by_index[index] for index in range(len(members))]
-        has_primary_wayback_user = any(
+        needs_primary_wayback = any(
             verdict.status != "generic_page" and not verdict.transient
             for verdict in verdicts
         )
@@ -651,24 +651,18 @@ class Verifier:
         )
         wayback_link = (
             await self._resolve_wayback(url, allow_save=allow_primary_save)
-            if has_primary_wayback_user
+            if needs_primary_wayback
             else None
         )
         wayback_links: list[str | None] = []
         for verdict in verdicts:
-            if verdict.transient:
-                wayback_links.append(wayback_link)
-            elif verdict.status == "generic_page":
-                if verdict.alternative is not None:
-                    wayback_links.append(
-                        await self._resolve_wayback(
-                            verdict.alternative.url, allow_save=self.save_archive
-                        )
-                    )
-                else:
-                    wayback_links.append(None)
-            elif wayback_link is not None or verdict.alternative is None:
-                wayback_links.append(wayback_link)
+            base_wayback = None if verdict.status == "generic_page" else wayback_link
+            if (
+                verdict.transient
+                or base_wayback is not None
+                or verdict.alternative is None
+            ):
+                wayback_links.append(base_wayback)
             else:
                 wayback_links.append(
                     await self._resolve_wayback(

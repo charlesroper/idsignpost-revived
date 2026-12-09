@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from dataclasses import dataclass
 import re
 from typing import Any, Protocol
 import unicodedata
@@ -398,25 +399,34 @@ def _stem_opal_token(token: str) -> str:
     return lowered
 
 
+@dataclass(frozen=True, slots=True)
+class _OpalGuide:
+    url: str
+    descriptor: str
+    heading_and_filename: str
+
+
+def _merge_opal_guide(target: dict[str, _OpalGuide], guide: _OpalGuide) -> None:
+    existing = target.get(guide.url)
+    if existing is None or len(guide.descriptor) > len(existing.descriptor):
+        target[guide.url] = guide
+
+
 def _opal_tokens(text: str) -> set[str]:
     tokens: set[str] = set()
-    for raw in re.findall(r"[A-Za-z0-9]+", text):
-        if raw.isdigit() or len(raw) < 2:
-            continue
-        lowered = raw.lower()
-        stemmed = _stem_opal_token(lowered)
-        if lowered in _OPAL_STOPWORDS or stemmed in _OPAL_STOPWORDS:
-            continue
-        tokens.add(stemmed)
+    for token in _distinctive_tokens(text, stopwords=_OPAL_STOPWORDS, skip_digits=True):
+        stemmed = _stem_opal_token(token)
+        if stemmed not in _OPAL_STOPWORDS:
+            tokens.add(stemmed)
     return tokens
 
 
 def _extract_opal_guides(
     html: str, page_url: str, survey_slug: str
-) -> dict[str, tuple[str, str]]:
+) -> dict[str, _OpalGuide]:
     soup = BeautifulSoup(html, "html.parser")
     survey_hint = survey_slug.removesuffix("survey")
-    guides: dict[str, tuple[str, str]] = {}
+    guides: dict[str, _OpalGuide] = {}
     for tag in soup.find_all("a", href=True):
         href = str(tag["href"]).strip()
         if not href:
@@ -439,23 +449,22 @@ def _extract_opal_guides(
             continue
         canonical = urlunsplit(("https", parts.netloc.lower(), parts.path, "", ""))
         descriptor = f"{label} {filename} {survey_hint}".strip()
-        lead = f"{' '.join(label.split()[:5])} {filename}".strip()
-        if canonical not in guides or len(descriptor) > len(guides[canonical][0]):
-            guides[canonical] = (descriptor, lead)
+        heading_and_filename = f"{' '.join(label.split()[:5])} {filename}".strip()
+        _merge_opal_guide(
+            guides, _OpalGuide(canonical, descriptor, heading_and_filename)
+        )
     return guides
 
 
-def _score_opal_guide(
-    cand_url: str, descriptor: str, lead: str, entry: CatalogEntry
-) -> Candidate | None:
+def _score_opal_guide(guide: _OpalGuide, entry: CatalogEntry) -> Candidate | None:
     title_tokens = _opal_tokens(entry.title)
     if not title_tokens:
         return None
     context_tokens = _opal_tokens(
         f"{entry.title} {entry.description or ''} {entry.keywords or ''}"
     )
-    cand_tokens = _opal_tokens(descriptor)
-    lead_tokens = _opal_tokens(lead)
+    cand_tokens = _opal_tokens(guide.descriptor)
+    heading_tokens = _opal_tokens(guide.heading_and_filename)
     title_overlap = title_tokens & cand_tokens
     if not title_overlap or len(title_overlap) * 2 < len(title_tokens):
         return None
@@ -465,20 +474,20 @@ def _score_opal_guide(
         len(context_overlap) / len(context_tokens) if context_tokens else title_ratio
     )
     precision = len(context_overlap) / len(cand_tokens) if cand_tokens else 0.0
-    lead_bonus = 0.15 if (title_tokens & lead_tokens) else 0.0
+    heading_bonus = 0.15 if (title_tokens & heading_tokens) else 0.0
     penalty = 0.25 * len((_OPAL_MODIFIER_TERMS & cand_tokens) - context_tokens)
     score = (
         0.45
         + 0.20 * title_ratio
         + 0.15 * context_ratio
         + 0.10 * precision
-        + lead_bonus
+        + heading_bonus
         - penalty
     )
     if score < 0.55:
         return None
     return Candidate(
-        url=cand_url,
+        url=guide.url,
         probability=round(min(score, 0.95), 2),
         reasoning="Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.",
     )
@@ -502,7 +511,7 @@ class PublisherPreResolver:
         self._mikes_lock = asyncio.Lock()
         self._mikes_index: list[tuple[str, str]] | None = None
         self._opal_lock = asyncio.Lock()
-        self._opal_index: list[tuple[str, str, str]] | None = None
+        self._opal_index: list[_OpalGuide] | None = None
 
     @property
     def client(self) -> httpx.AsyncClient:
@@ -655,9 +664,7 @@ class PublisherPreResolver:
         ranked.sort(key=lambda c: c.probability, reverse=True)
         return ranked[:_MAX_CANDIDATES]
 
-    async def _fetch_opal_survey(
-        self, slug: str
-    ) -> tuple[dict[str, tuple[str, str]], bool]:
+    async def _fetch_opal_survey(self, slug: str) -> tuple[dict[str, _OpalGuide], bool]:
         url = f"{_OPAL_SURVEY_BASE}{slug}/"
         try:
             response = await self.client.get(url)
@@ -667,21 +674,20 @@ class PublisherPreResolver:
             return {}, False
         return _extract_opal_guides(response.text, str(response.url), slug), True
 
-    async def _load_opal_index(self) -> list[tuple[str, str, str]]:
+    async def _load_opal_index(self) -> list[_OpalGuide]:
         async with self._opal_lock:
             if self._opal_index is not None:
                 return self._opal_index
             results = await asyncio.gather(
                 *(self._fetch_opal_survey(slug) for slug in _OPAL_SURVEY_SLUGS)
             )
-            guides: dict[str, tuple[str, str]] = {}
+            guides: dict[str, _OpalGuide] = {}
             any_ok = False
             for page_guides, ok in results:
                 any_ok = any_ok or ok
-                for url, info in page_guides.items():
-                    if url not in guides or len(info[0]) > len(guides[url][0]):
-                        guides[url] = info
-            index = [(url, desc, lead) for url, (desc, lead) in guides.items()]
+                for guide in page_guides.values():
+                    _merge_opal_guide(guides, guide)
+            index = list(guides.values())
             if any_ok:
                 self._opal_index = index
             return index
@@ -691,8 +697,8 @@ class PublisherPreResolver:
         if not index:
             return []
         ranked: list[Candidate] = []
-        for cand_url, descriptor, lead in index:
-            candidate = _score_opal_guide(cand_url, descriptor, lead, entry)
+        for guide in index:
+            candidate = _score_opal_guide(guide, entry)
             if candidate is not None:
                 ranked.append(candidate)
         ranked.sort(key=lambda c: c.probability, reverse=True)
