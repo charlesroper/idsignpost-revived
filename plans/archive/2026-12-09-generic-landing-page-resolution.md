@@ -3,7 +3,7 @@ title: Generic landing page detection and OPAL resolution
 date: 2026-12-09
 status: completed
 commit_range: 3ec04c7..8f51855
-related_narrative: "NARRATIVE.md#27-9-december-2026-generic-landing-page-detection-and-opal-resolution"
+related_narrative: "NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution"
 ---
 
 # Plan: Generic landing page detection and OPAL resolution

@@ -1,0 +1,9 @@
+flowchart LR
+    TAXCMD["1. idsignpost taxonomy\nDraft vocabulary"] --> TAX["taxonomy.json\nCurated Taxonomy"]
+    HTML["idsignpost/*.html\n736 rescued HTML files"] --> EXTRACT["2. idsignpost extract\nHTML parser + Tag classifier"]
+    TAX --> EXTRACT
+    EXTRACT --> JSON[("idsignpost.json\nCanonical catalogue")]
+    JSON --> VERIFY["3. idsignpost verify\nHTTP, Pre-Resolver, Gemini, Wayback"]
+    VERIFY --> JSON
+    JSON --> EXPORT["4. idsignpost export\nMulti-format renderers"]
+    EXPORT --> OUT["idsignpost.csv, .parquet,\n.md and .db"]

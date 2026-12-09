@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render-diagrams": "node render_diagrams.mjs",
+    "check-diagrams": "node render_diagrams.mjs --check"
+  },
+  "devDependencies": {
+    "beautiful-mermaid": "1.1.3"
+  }
+}
