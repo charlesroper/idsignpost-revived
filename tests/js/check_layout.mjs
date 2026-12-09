@@ -402,6 +402,36 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
     fontSizes.topDetailsHeight !== null && fontSizes.topDetailsHeight >= 44,
     `Top details summary target < 44px (${fontSizes.topDetailsHeight})`,
   );
+  await page.click("main > .govuk-details > summary");
+  const statusHelpRows = await page.evaluate(() =>
+    [...document.querySelectorAll(".status-help > div")].map((row) => {
+      const dt = row.querySelector("dt").getBoundingClientRect();
+      const dd = row.querySelector("dd").getBoundingClientRect();
+      return {
+        dtLeft: Math.round(dt.left),
+        dtBottom: Math.round(dt.bottom),
+        ddLeft: Math.round(dd.left),
+        ddTop: Math.round(dd.top),
+      };
+    }),
+  );
+  assert.equal(statusHelpRows.length, 6, "Expected six status-help rows");
+  if (viewport.width <= 640) {
+    for (const row of statusHelpRows) {
+      assert.ok(
+        row.ddTop >= row.dtBottom - 1,
+        `Status help dd (${row.ddTop}) must drop below dt (${row.dtBottom}) on narrow viewports`,
+      );
+    }
+  } else {
+    const ddLefts = new Set(statusHelpRows.map((row) => row.ddLeft));
+    assert.equal(
+      ddLefts.size,
+      1,
+      `Status help dd columns should align on desktop/tablet, got lefts: ${[...ddLefts]}`,
+    );
+  }
+  await page.click("main > .govuk-details > summary");
   assert.equal(fontSizes.lineHeights.metaValue, fontSizes.lineHeights.body);
   assert.equal(fontSizes.lineHeights.actionLink, fontSizes.lineHeights.body);
   assert.equal(fontSizes.lineHeights.detailsDd, fontSizes.lineHeights.body);

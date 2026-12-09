@@ -402,18 +402,14 @@
   .status-help {
     margin: 0;
     display: grid;
-    gap: 8px;
-  }
-
-  .status-help > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     gap: 10px;
   }
 
-  .status-help dt {
-    min-width: 108px;
+  .status-help > div {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
   }
 
   .status-help dd {
@@ -861,6 +857,11 @@
   }
 
   @media (max-width: 640px) {
+    .status-help > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
     .entry-meta {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
