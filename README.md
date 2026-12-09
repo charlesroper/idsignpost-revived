@@ -114,8 +114,8 @@ For the seven legacy dataset defects, the **Publisher Pre-Resolver** breakdown a
 
 The catalogue uses a curated two-facet **Taxonomy** of 39 tags (28 **Taxon Group** and 11 **Habitat**) defined in `taxonomy.json`. Each tag records its facet, label, description and `standard_ref` pointer.
 
-- **Taxon Group (aligned with UKSI):** Consolidates UK Species Inventory (UKSI) informal taxon groups into browseable public labels such as Birds, Moths and Bees. Cite UKSI as Raper, C. (2014). UK Species Inventory - Simplified Copy [Data set]. Natural History Museum, [doi.org/10.5519/0070624](https://doi.org/10.5519/0070624), CC BY 4.0 (explicitly stated on the [GBIF checklist release](https://doi.org/10.15468/rm6pm4)). Public labels are adapted from UKSI; changes were made.
-- **Habitat (aligned with EUNIS):** Consolidates European Nature Information System (EUNIS) level 1 and level 2 categories (terrestrial review 2021, marine review 2022 and inland surface waters from 2012 amended in 2019) into broad labels such as Woodland, Grassland and Freshwater. Cite EUNIS as European Environment Agency (EEA), [EUNIS habitat classification](https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117), CC BY 4.0. This repository stores short names and level 1 and level 2 references only and does not reproduce EUNIS definitions.
+- **Taxon Group (aligned with UKSI):** Consolidates UK Species Inventory (UKSI) informal taxon groups into browseable public labels such as Birds, Moths and Bees.
+- **Habitat (aligned with EUNIS):** Consolidates European Nature Information System (EUNIS) level 1 and level 2 categories (terrestrial review 2021, marine review 2022 and inland surface waters from 2012 amended in 2019) into broad labels such as Woodland, Grassland and Freshwater.
 
 `standard_ref` records the UKSI or EUNIS categories that informed each tag; it is not an exact or complete mapping. Taxonomy drafting and tag assignment are AI-assisted, with human review before committing `taxonomy.json`. **Tags** are a browse aid, not an ecological assessment or habitat survey. To regenerate a taxonomy draft or reclassify entries, see [Run the pipeline](#run-the-pipeline).
 
@@ -380,6 +380,13 @@ To rerun deployment manually, use one of these methods:
 ## Licence, reuse and documentation
 
 The software in this repository is released under the MIT License. Catalogue descriptions and linked content retain their original copyrights and licences. See [`LICENSE`](LICENSE) for the software licence and data notice; catalogue data is provided for archival and reference purposes.
+
+### Standard references
+
+- **UKSI:** Raper, C. (2014). UK Species Inventory - Simplified Copy [Data set]. Natural History Museum, [doi.org/10.5519/0070624](https://doi.org/10.5519/0070624), CC BY 4.0 ([GBIF checklist release](https://doi.org/10.15468/rm6pm4)). Public taxon labels are adapted from UKSI; changes were made.
+- **EUNIS:** European Environment Agency (EEA), [EUNIS habitat classification](https://www.eea.europa.eu/en/datahub/datahubitem-view/638330ea-90e6-4e41-81ea-e70f25ae7117), CC BY 4.0. This repository stores short habitat names and level 1 and level 2 references only and does not reproduce EUNIS definitions.
+
+### Project documentation
 
 - [`SPEC.md`](SPEC.md): Technical specification covering pipeline architecture, Pydantic schemas and caching rules.
 - [`NARRATIVE.md`](NARRATIVE.md): Engineering journal documenting design choices, rescue exemplars, full cost ledgers and implementation history.
