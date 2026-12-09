@@ -270,7 +270,8 @@ uv run idsignpost run
 uv run idsignpost explore --open
 ```
 
-- Pass `extract --limit 5` to print a sample to stdout without a file write; add `--output PATH` to write a file.
+- Pass `extract --limit 5` to print a sample to stdout without a file write.
+- Add `--output PATH` with `extract --limit 5` to write that sample to a file.
 - Pass `extract --taxonomy PATH` to classify against another vocabulary file.
 - `run` extracts the full corpus, verifies selected entries and exports only if verification completes without an abort.
 - `idsignpost explore` uses `datasette` on `PATH` or falls back to `uvx --from datasette datasette serve`.
