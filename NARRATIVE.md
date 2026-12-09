@@ -444,3 +444,13 @@ The public README described the project as preserving and updating the signpost,
 The revision defines a fixed archive of 736 Catalog Entries extracted from the rescued HTML files from the 23 July 2024 crawl. The FSC index lists 764 entries. 11 duplicate captures cover the same Drupal nodes, leaving 725 distinct nodes and 39 indexed entries absent from the rescued directory. The README links the Archived Signpost and project site, records the Tomorrow's Biodiversity and BioLinks history, adds model use and complete costs, and aligns the web footer, Datasette metadata and glossary. The data and extraction pipeline are unchanged.
 
 Evidence: [README.md](README.md), [archived plan](plans/archive/2026-12-08-readme-archive-provenance.md), commits `13b2039` and `3a8a2dd`.
+
+---
+
+## 27. 9 December 2026: README restructure and writing-policy revision
+
+The README had grown to 528 lines across 21 top-level sections, placing project history, rescue exemplars and dated token-by-token cost tables ahead of the interactive directory and download formats, duplicating Datasette, taxonomy and model summaries, and relying on a flaky Mermaid diagram.
+
+We reorganised [`README.md`](README.md) into 13 sections following a visitor-first to maintainer-last arc optimised for the GitHub web UI, removed the manual table of contents, moved the rescue exemplars, legacy defects and dated Nov/Dec 2026 cost ledgers into sections 20 and 24 of this journal, and kept a practical low-cost summary in the README. The Mermaid block was replaced by a committed static SVG ([`docs/assets/pipeline.svg`](docs/assets/pipeline.svg)), operational sections were rewritten to STE-80 with `CAUTION:` notices, prose passed Stage 2 Guardian style, and **Availability Status**, **Alternative Reason** and **Alternative Note** were aligned with [`GLOSSARY.md`](GLOSSARY.md). Renaming `Catalog Entry` / `CatalogEntry` to UK English across code, tests and docs was tracked separately in [issue #47](https://github.com/charlesroper/idsignpost-revived/issues/47).
+
+Evidence: [README.md](README.md), [pipeline.svg](docs/assets/pipeline.svg), [archived plan](plans/archive/2026-12-09-readme-restructure.md), commits `02c927d` and `a2cd906`.

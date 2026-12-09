@@ -28,3 +28,4 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.
 | [README Archive and Provenance Revision](archive/2026-12-08-readme-archive-provenance.md) | 2026-12-08 | Completed | `68aea55..ecc40cd` | Correct archive provenance and source limits, add model use and complete model costs, align public copy |
+| [README Restructure and Writing-Policy Revision](archive/2026-12-09-readme-restructure.md) | 2026-12-09 | Completed | `02c927d..a2cd906` | Reorder README visitor-first, apply Writing Well/STE-80/Guardian policy, replace Mermaid with SVG and relocate deep audit tables to NARRATIVE.md |
