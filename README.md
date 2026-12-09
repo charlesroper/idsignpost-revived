@@ -14,11 +14,11 @@ Use the catalogue online in a browser or download a portable dataset directly fr
 
 - **[ID Resource Signpost *Revived* (GitHub Pages)](https://charlesroper.github.io/idsignpost-revived/):** Lightweight static web directory (`src/idsignpost/web/`) styled with GOV.UK Frontend and WCAG 2.2 AAA light and dark themes. It reads `idsignpost.json` directly and preserves search and filter state in the URL across reloads.
 <!-- `idsignpost%20revived` in the DuckDB Web Shell query is intentional for extraswaps URL encoding. -->
-- **[DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** Queries `idsignpost.parquet` directly in your browser through WebAssembly. For example, paste this query into the shell to list all 42 lost Catalog Entries (broken links with no confirmed **Alternative** and no Internet Archive snapshot):
+- **[DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-*%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,SELECT-title%2C-authors%2C-web_link_state%2C-best_link%2C-wayback_link-FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** Queries `idsignpost.parquet` directly in your browser through WebAssembly. For example, paste this query into the shell to list all 42 lost Catalog Entries (broken links with no confirmed **Alternative** and no Internet Archive snapshot):
 
   ```sql
   SELECT title, authors, web_link, web_link_status
-  FROM read_parquet('https://raw.githubusercontent.com/charlesroper/idsignpost-revived/main/idsignpost.parquet')
+  FROM guides
   WHERE web_link_state = 'broken'
     AND alternative_link IS NULL
     AND wayback_link IS NULL

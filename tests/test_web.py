@@ -266,10 +266,14 @@ def test_footer_links_to_downloads_and_a_working_duckdb_query() -> None:
     assert href.startswith("https://shell.duckdb.org/#queries=v0,")
     queries = href.split("#queries=v0,", 1)[1].split(",")
     sql = "\n".join(_duckdb_extraswaps(unquote(part)) for part in queries)
+    assert "LOAD httpfs" not in sql
+    assert "CREATE OR REPLACE VIEW guides AS SELECT *," in sql
     assert (
         "https://raw.githubusercontent.com/charlesroper/"
         "idsignpost-revived/main/idsignpost.parquet"
     ) in sql
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"({href})" in readme
 
 
 def test_page_states_the_archive_boundary_and_links_the_source() -> None:
