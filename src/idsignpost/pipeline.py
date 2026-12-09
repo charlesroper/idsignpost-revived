@@ -88,6 +88,12 @@ _TITLE_STOPWORDS = frozenset(
         "home",
     }
 )
+_BOT_CHALLENGE_PHRASES = (
+    "verifying visitor request",
+    "just a moment",
+    "attention required",
+    "checking your browser",
+)
 MULTI_RESOURCE_HOSTS = (
     "field-studies-council.org",
     "royensoc.co.uk",
@@ -379,6 +385,11 @@ def _title_matches_page(
     return hits * 2 > len(tokens)
 
 
+def _is_bot_challenge(page_title: str | None, page_h1: str | None) -> bool:
+    text = f"{page_title or ''} {page_h1 or ''}".lower()
+    return any(phrase in text for phrase in _BOT_CHALLENGE_PHRASES)
+
+
 def _is_generic_landing_candidate(
     entry: CatalogEntry, result: CheckResult, *, is_shared: bool
 ) -> bool:
@@ -391,6 +402,8 @@ def _is_generic_landing_candidate(
     is_root = parsed.path in {"", "/"} and not parsed.query
     is_hub = parsed.path.rstrip("/").lower() in GENERIC_HUBS
     if not (is_root or is_hub):
+        return False
+    if _is_bot_challenge(result.page_title, result.page_h1):
         return False
     return not _title_matches_page(entry.title, result.page_title, result.page_h1)
 

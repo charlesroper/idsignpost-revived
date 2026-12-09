@@ -3919,3 +3919,35 @@ async def test_dropped_shared_alternative_on_generic_page_does_not_restore_homep
 
     assert all(item.alternative_link is None for item in result)
     assert all(item.wayback_link is None for item in result)
+
+
+async def test_bot_challenge_root_url_is_not_flagged_as_generic_page(
+    tmp_path: Path,
+) -> None:
+    xeno_url = "https://xeno-canto.org/"
+    checker = FakeChecker(
+        {
+            xeno_url: CheckResult(
+                "200",
+                "ok",
+                page_title="Verifying visitor request...",
+                page_h1="Verifying visitor request...",
+            )
+        }
+    )
+    finder = FakeFinder()
+    verifier = Verifier(
+        cache=CatalogCache(path=tmp_path / "cache.json", now=lambda: NOW),
+        checker=checker,
+        finder=finder,
+        wayback=FakeArchive(),
+        resolver=public_resolver,
+    )
+
+    result = await verifier.verify(
+        [entry("xeno-canto", title="Xeno-Canto", web_link=xeno_url)]
+    )
+
+    assert finder.redirect_calls == []
+    assert result[0].web_link_state == "ok"
+    assert result[0].web_link_status == "200"
