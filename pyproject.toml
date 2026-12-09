@@ -34,6 +34,7 @@ dev = [
 addopts = "-m 'not live and not browser'"
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "live: tests that call live network endpoints",
     "browser: headless Chromium layout tests (run on web changes)",
