@@ -14,7 +14,16 @@ Use the catalogue online in a browser or download a portable dataset directly fr
 
 - **[ID Resource Signpost *Revived* (GitHub Pages)](https://charlesroper.github.io/idsignpost-revived/):** Lightweight static web directory (`src/idsignpost/web/`) styled with GOV.UK Frontend and WCAG 2.2 AAA light and dark themes. It reads `idsignpost.json` directly and preserves search and filter state in the URL across reloads.
 <!-- `idsignpost%20revived` in the DuckDB Web Shell query is intentional for extraswaps URL encoding. -->
-- **[DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** Queries `idsignpost.parquet` directly in your browser through WebAssembly.
+- **[DuckDB Web Shell](https://shell.duckdb.org/#queries=v0,LOAD-httpfs~,CREATE-OR-REPLACE-VIEW-guides-AS-SELECT-title%2C-authors%2C-is_free%2C-available_as%2C-web_link_state%2C-COALESCE%28alternative_link%2C-web_link%29-AS-best_link%2C-wayback_link%2C-keywords-FROM-read_parquet%28%27https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost%20revived%2Fmain%2Fidsignpost.parquet%27%29~,FROM-guides-WHERE-web_link_state-%3D-%27ok%27-OR-alternative_link-IS-NOT-NULL-LIMIT-20~):** Queries `idsignpost.parquet` directly in your browser through WebAssembly. For example, paste this query into the shell to list all 42 lost Catalog Entries (broken links with no confirmed **Alternative** and no Internet Archive snapshot):
+
+  ```sql
+  SELECT title, authors, web_link, web_link_status
+  FROM read_parquet('https://raw.githubusercontent.com/charlesroper/idsignpost-revived/main/idsignpost.parquet')
+  WHERE web_link_state = 'broken'
+    AND alternative_link IS NULL
+    AND wayback_link IS NULL
+  ORDER BY title;
+  ```
 - **[Datasette Lite (desktop browsers)](https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fidsignpost.db&metadata=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fdatasette.metadata.json):** Runs SQLite and `datasette.metadata.json` in WebAssembly for SQL queries and faceting. Mobile browsers may discard WebAssembly tabs when you follow external links.
 - **Local Datasette:** After [installing the repository](#install-and-configure), run `uv run idsignpost explore --open` to search `entries`, facet by **Tag** on `entry_tags` and run built-in views and canned queries.
 
@@ -66,14 +75,14 @@ Each of the **736 Catalog Entries** extracted from the rescued HTML files includ
 
 | Availability Status | Meaning | Raw `idsignpost.json` (`web_link_state`) | CSV / Parquet / Markdown |
 |---|---|---|---|
-| **Live** | Original web link responded at the last check | `ok` | `ok` |
+| **Live** | Original web link reached the specific resource at the last check | `ok` | `ok` |
 | **Alternative** | Original web link failed; a confirmed **Alternative** is available | `broken` (with `alternative_link`) | `broken` (with `alternative_link`) |
 | **Internet Archive** | Original web link failed with no **Alternative**; an Internet Archive snapshot is available | `broken` (with `wayback_link`) | `broken` (with `wayback_link`) |
 | **Unverified** | Server refused automated checks or timed out with a **Transient Failure** | `blocked` | `unverified` |
 | **Broken** | Original web link failed with no **Alternative** and no Internet Archive snapshot | `broken` (neither fallback present) | `broken` |
 | **No link** | Catalog Entry has no original web link | `null` | empty |
 
-- **Wayback link:** A direct link to an Internet Archive snapshot. Currently, 680 entries (92% of the catalogue, or 95% of entries with a web link) have a snapshot.
+- **Wayback link:** A direct link to an Internet Archive snapshot. Currently, 648 entries (88% of the catalogue, or 91% of entries with a web link) have a snapshot.
 - **Alternative and score:** For failed links, a confirmed **Alternative** URL paired with a confidence score from `0.0` to `1.0`.
 - **Alternative Reason (`alternative_reasoning`):** A plain-English explanation shown to visitors describing what the **Alternative** page offers.
 - **Alternative Note (`alternative_note`):** An internal verification outcome recording whether a **Candidate** or search was confirmed, rejected, ignored or pruned.
@@ -109,7 +118,7 @@ After clean-slate extraction, two November 2026 validation passes and a 9 Decemb
 | Failed entries with Alternative Notes | 289 | 352 (100% coverage) |
 | Historical Wayback links | 667 (91%) | 648 (88% of total; 91% of linked) |
 
-For the seven legacy dataset defects, the **Publisher Pre-Resolver** breakdown and five exemplar Catalog Entries showing before-and-after repairs, see [Rescue exemplars and clean-up stages](NARRATIVE.md#rescue-exemplars-and-clean-up-stages) in [`NARRATIVE.md`](NARRATIVE.md).
+For the seven legacy dataset defects, the **Publisher Pre-Resolver** breakdown and five exemplar Catalog Entries showing before-and-after repairs, see [Rescue exemplars and clean-up stages](NARRATIVE.md#rescue-exemplars-and-clean-up-stages) and [Generic landing page detection and OPAL resolution](NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution) in [`NARRATIVE.md`](NARRATIVE.md).
 
 ## Taxonomy and tagging
 
@@ -144,7 +153,7 @@ Three engineering choices keep verification spend low:
 2. **Disabled reasoning on checks:** Setting `thinking_budget=0` on redirect checks, discoveries and confirmations cut thinking tokens from 45,519 to two on Pass 2.
 3. **Scoped Grounded Search:** Only discovery calls invoke `google_search` (with JSON mode and thinking disabled so search triggers). Ungrounded confirmations cost under $0.04 USD across 263 calls.
 
-For the full dated token-by-token ledgers, including the superseded 7 December taxonomy run, see [24 November 2026 link verification costs](NARRATIVE.md#24-november-2026-link-verification-costs) and [7-8 December 2026 taxonomy and tagging costs](NARRATIVE.md#7-8-december-2026-taxonomy-and-tagging-costs) in [`NARRATIVE.md`](NARRATIVE.md).
+For the full dated token-by-token ledgers, including the superseded 7 December taxonomy run and the 9 December generic landing page pass, see [24 November 2026 link verification costs](NARRATIVE.md#24-november-2026-link-verification-costs), [7-8 December 2026 taxonomy and tagging costs](NARRATIVE.md#7-8-december-2026-taxonomy-and-tagging-costs) and [Generic landing page detection and OPAL resolution](NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution) in [`NARRATIVE.md`](NARRATIVE.md).
 
 ## How the pipeline works
 
@@ -157,7 +166,7 @@ The `src/idsignpost` package maintains the catalogue across four stages, driven 
 
 1. **Curate the Taxonomy (`idsignpost taxonomy`):** Drafts `taxonomy.json` for human review.
 2. **Extract and classify (`idsignpost extract`):** Parses `idsignpost/*.html` into strict Pydantic v2 `CatalogEntry` objects in `idsignpost.json` and assigns **Tags** (reusing cached probabilities in `.tag_cache.json`).
-3. **Verify links (`idsignpost verify`):** Checks HTTP reachability, detects sign-in walls and soft 404s, runs the **Publisher Pre-Resolver** before **Grounded Search**, confirms **Candidates** and attaches Internet Archive snapshots. **Transient Failures** never overwrite verified state.
+3. **Verify links (`idsignpost verify`):** Checks HTTP reachability, detects sign-in walls, generic landing pages (`generic_page`) and soft 404s, runs the **Publisher Pre-Resolver** before **Grounded Search**, confirms **Candidates** and attaches Internet Archive snapshots (suppressing homepage snapshots on failed generic pages). **Transient Failures** never overwrite verified state.
 4. **Export datasets (`idsignpost export`):** Renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md` and `idsignpost.db` from `idsignpost.json`.
 
 Verification caches results in `.url_cache.json` across a **URL Tier** (shared network and Wayback facts per URL) and an **Entry Tier** (verdicts and **Alternatives** keyed by normalised title and URL, expiring after 30 days by default). For complete stage rules, Pydantic schemas and cache invalidation details, see [Pipeline Stages in Detail](SPEC.md#4-pipeline-stages-in-detail) and [Two-Tier Atomic Cache](SPEC.md#5-two-tier-atomic-cache-cachepy) in [`SPEC.md`](SPEC.md).
