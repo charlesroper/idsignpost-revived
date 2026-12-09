@@ -34,7 +34,7 @@ def _default_file_mode() -> int:
 
 def atomic_write(
     path: str | Path,
-    write: Callable[[IO[Any]], None],
+    write: Callable[[IO[Any]], object],
     *,
     binary: bool = False,
 ) -> Path:

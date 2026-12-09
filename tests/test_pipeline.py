@@ -123,7 +123,7 @@ class FakeArchive:
 
 
 def make_verifier(
-    tmp_path: object,
+    tmp_path: Path,
     checker: FakeChecker,
     *,
     finder: FakeFinder | None = None,
@@ -137,7 +137,7 @@ def make_verifier(
 ) -> Verifier:
     if cache is None:
         cache = CatalogCache(
-            path=tmp_path / "cache.json",  # type: ignore[operator]
+            path=tmp_path / "cache.json",
             ttl_days=30,
             now=lambda: NOW,
         )
@@ -164,7 +164,7 @@ def live(resolved: str | None = None, *, suspicious: bool = False) -> CheckResul
     )
 
 
-async def test_live_link_is_ok_and_gets_a_snapshot(tmp_path: object) -> None:
+async def test_live_link_is_ok_and_gets_a_snapshot(tmp_path: Path) -> None:
     checker = FakeChecker({URL: live()})
     archive = FakeArchive(
         {URL: "https://web.archive.org/web/2020/https://example.org/x"}
@@ -184,7 +184,7 @@ async def test_live_link_is_ok_and_gets_a_snapshot(tmp_path: object) -> None:
 
 
 async def test_suspicious_redirect_confirmed_by_gemini_stays_ok(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     checker = FakeChecker({URL: live("https://other.example/guide", suspicious=True)})
     finder = FakeFinder(redirects=[RedirectVerdict(True, "Same guide.")])
@@ -198,7 +198,7 @@ async def test_suspicious_redirect_confirmed_by_gemini_stays_ok(
 
 
 async def test_redirect_mismatch_becomes_broken_with_alternative(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://new.example/guide"
     checker = FakeChecker(
@@ -227,7 +227,7 @@ async def test_redirect_mismatch_becomes_broken_with_alternative(
     assert verifier.stats.alternatives == 1
 
 
-async def test_broken_link_discovers_a_replacement(tmp_path: object) -> None:
+async def test_broken_link_discovers_a_replacement(tmp_path: Path) -> None:
     alt_url = "https://new.example/guide"
     checker = FakeChecker({URL: CheckResult("404", "broken"), alt_url: live(alt_url)})
     finder = FakeFinder(candidates={"guide": [Candidate(alt_url, 0.7)]})
@@ -242,7 +242,7 @@ async def test_broken_link_discovers_a_replacement(tmp_path: object) -> None:
     assert finder.redirect_calls == []
 
 
-async def test_blocked_link_gets_no_alternative(tmp_path: object) -> None:
+async def test_blocked_link_gets_no_alternative(tmp_path: Path) -> None:
     checker = FakeChecker({URL: CheckResult("403", "blocked")})
     finder = FakeFinder()
     archive = FakeArchive()
@@ -259,7 +259,7 @@ async def test_blocked_link_gets_no_alternative(tmp_path: object) -> None:
     assert archive.saves == []
 
 
-async def test_shared_url_is_checked_once(tmp_path: object) -> None:
+async def test_shared_url_is_checked_once(tmp_path: Path) -> None:
     checker = FakeChecker({URL: live()})
     archive = FakeArchive()
     verifier = make_verifier(tmp_path, checker, archive=archive)
@@ -272,7 +272,7 @@ async def test_shared_url_is_checked_once(tmp_path: object) -> None:
     assert [item.web_link_state for item in result] == ["ok", "ok"]
 
 
-async def test_transient_check_preserves_good_fields(tmp_path: object) -> None:
+async def test_transient_check_preserves_good_fields(tmp_path: Path) -> None:
     checker = FakeChecker({URL: CheckResult("503", "blocked", cacheable=False)})
     cached = entry(
         web_link_state="ok",
@@ -288,7 +288,7 @@ async def test_transient_check_preserves_good_fields(tmp_path: object) -> None:
 
 
 async def test_transient_check_on_a_fresh_entry_is_recorded_but_not_cached(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     checker = FakeChecker({URL: CheckResult("timeout", "blocked", cacheable=False)})
     verifier = make_verifier(tmp_path, checker)
@@ -304,7 +304,7 @@ async def test_transient_check_on_a_fresh_entry_is_recorded_but_not_cached(
     second = make_verifier(
         tmp_path,
         second_checker,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
 
@@ -313,7 +313,7 @@ async def test_transient_check_on_a_fresh_entry_is_recorded_but_not_cached(
     assert rerun.web_link_state == "ok"
 
 
-async def test_second_run_reuses_the_url_cache(tmp_path: object) -> None:
+async def test_second_run_reuses_the_url_cache(tmp_path: Path) -> None:
     checker = FakeChecker({URL: live()})
     archive = FakeArchive({URL: "https://web.archive.org/web/2020/x"})
     first = make_verifier(tmp_path, checker, archive=archive)
@@ -324,7 +324,7 @@ async def test_second_run_reuses_the_url_cache(tmp_path: object) -> None:
         tmp_path,
         FakeChecker({}),
         archive=FakeArchive(),
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
 
@@ -335,7 +335,7 @@ async def test_second_run_reuses_the_url_cache(tmp_path: object) -> None:
     assert updated.verified_at is None
 
 
-async def test_negative_discovery_is_cached(tmp_path: object) -> None:
+async def test_negative_discovery_is_cached(tmp_path: Path) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder()
     first = make_verifier(tmp_path, checker, finder=finder)
@@ -347,7 +347,7 @@ async def test_negative_discovery_is_cached(tmp_path: object) -> None:
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
 
@@ -358,7 +358,7 @@ async def test_negative_discovery_is_cached(tmp_path: object) -> None:
     assert updated.alternative_link is None
 
 
-async def test_transient_gemini_failure_keeps_previous_state(tmp_path: object) -> None:
+async def test_transient_gemini_failure_keeps_previous_state(tmp_path: Path) -> None:
     checker = FakeChecker({URL: live("https://other.example/", suspicious=True)})
     finder = FakeFinder(redirects=[None])
     cached = entry(
@@ -374,7 +374,7 @@ async def test_transient_gemini_failure_keeps_previous_state(tmp_path: object) -
     assert updated.model_dump() == cached.model_dump()
 
 
-async def test_alternative_is_cleared_when_the_link_recovers(tmp_path: object) -> None:
+async def test_alternative_is_cleared_when_the_link_recovers(tmp_path: Path) -> None:
     stale = entry(
         alternative_link="https://old.example/guide",
         alternative_probability=0.9,
@@ -391,14 +391,14 @@ async def test_alternative_is_cleared_when_the_link_recovers(tmp_path: object) -
     assert updated.alternative_reasoning is None
 
 
-async def test_offline_guard_aborts_without_writing_the_cache(tmp_path: object) -> None:
+async def test_offline_guard_aborts_without_writing_the_cache(tmp_path: Path) -> None:
     checker = FakeChecker({URL: CheckResult("connect_error", "broken")}, abort=True)
     verifier = make_verifier(tmp_path, checker)
 
     with pytest.raises(OfflineRunError):
         await verifier.verify([entry()])
 
-    assert not (tmp_path / "cache.json").exists()  # type: ignore[operator]
+    assert not (tmp_path / "cache.json").exists()
 
 
 def test_merge_updates_only_verified_entries() -> None:
@@ -439,7 +439,7 @@ def test_merge_clears_verification_when_the_link_changed() -> None:
     assert merged[0].verified_at is None
 
 
-async def test_alternative_shared_by_three_entries_is_dropped(tmp_path: object) -> None:
+async def test_alternative_shared_by_three_entries_is_dropped(tmp_path: Path) -> None:
     entries = [
         entry(f"guide-{index}", web_link=f"https://example.org/{index}")
         for index in range(3)
@@ -467,7 +467,7 @@ async def test_alternative_shared_by_three_entries_is_dropped(tmp_path: object) 
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = await second.verify(entries)
 
@@ -475,7 +475,7 @@ async def test_alternative_shared_by_three_entries_is_dropped(tmp_path: object) 
     assert second_finder.discovery_calls == []
 
 
-async def test_alternative_shared_by_two_entries_is_kept(tmp_path: object) -> None:
+async def test_alternative_shared_by_two_entries_is_kept(tmp_path: Path) -> None:
     entries = [
         entry(f"guide-{index}", web_link=f"https://example.org/{index}")
         for index in range(2)
@@ -493,10 +493,10 @@ async def test_alternative_shared_by_two_entries_is_kept(tmp_path: object) -> No
     assert [item.alternative_link for item in result] == [shared_url, shared_url]
 
 
-async def test_cached_image_alternative_is_cleared(tmp_path: object) -> None:
+async def test_cached_image_alternative_is_cleared(tmp_path: Path) -> None:
     url = "https://example.org/guide"
     cache = CatalogCache(
-        path=tmp_path / "cache.json",  # type: ignore[operator]
+        path=tmp_path / "cache.json",
         now=lambda: NOW,
     )
     cache.update_entry(
@@ -518,7 +518,7 @@ async def test_cached_image_alternative_is_cleared(tmp_path: object) -> None:
 
 
 async def test_discovery_tries_previous_alternative_before_searching(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     previous_url = "https://publisher.example/guide"
     cached = entry(
@@ -542,7 +542,7 @@ async def test_discovery_tries_previous_alternative_before_searching(
     assert finder.confirm_calls == [("guide", previous_url)]
 
 
-async def test_cached_alternative_is_confirmed_before_reuse(tmp_path: object) -> None:
+async def test_cached_alternative_is_confirmed_before_reuse(tmp_path: Path) -> None:
     alt_url = "https://publisher.example/guide"
     first = make_verifier(
         tmp_path,
@@ -563,7 +563,7 @@ async def test_cached_alternative_is_confirmed_before_reuse(tmp_path: object) ->
         tmp_path,
         FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     confirmed = (await second.verify([entry()]))[0]
     second.cache.save()
@@ -578,7 +578,7 @@ async def test_cached_alternative_is_confirmed_before_reuse(tmp_path: object) ->
         tmp_path,
         FakeChecker({}),
         finder=third_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     reused = (await third.verify([entry()]))[0]
 
@@ -587,7 +587,7 @@ async def test_cached_alternative_is_confirmed_before_reuse(tmp_path: object) ->
 
 
 async def test_cached_alternative_is_dropped_when_confirmation_fails(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://publisher.example/guide"
     first = make_verifier(
@@ -607,7 +607,7 @@ async def test_cached_alternative_is_dropped_when_confirmation_fails(
         finder=FakeFinder(
             confirmations={alt_url: RedirectVerdict(False, "different book")}
         ),
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
     second.cache.save()
@@ -620,7 +620,7 @@ async def test_cached_alternative_is_dropped_when_confirmation_fails(
         tmp_path,
         FakeChecker({}),
         finder=third_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await third.verify([entry()]))[0]
 
@@ -630,7 +630,7 @@ async def test_cached_alternative_is_dropped_when_confirmation_fails(
 
 
 async def test_confirmed_alternative_is_reused_without_another_call(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://publisher.example/guide"
     first = make_verifier(
@@ -649,7 +649,7 @@ async def test_confirmed_alternative_is_reused_without_another_call(
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
 
@@ -659,7 +659,7 @@ async def test_confirmed_alternative_is_reused_without_another_call(
     assert second_finder.discovery_calls == []
 
 
-async def test_discovery_note_is_stored_with_the_alternative(tmp_path: object) -> None:
+async def test_discovery_note_is_stored_with_the_alternative(tmp_path: Path) -> None:
     alt_url = "https://publisher.example/guide"
     reasoning = "official product page for this handbook"
     finder = FakeFinder(
@@ -677,13 +677,13 @@ async def test_discovery_note_is_stored_with_the_alternative(tmp_path: object) -
     second = make_verifier(
         tmp_path,
         FakeChecker({}),
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
     assert rerun.alternative_note == f"confirmed: {reasoning}"
 
 
-async def test_negative_search_note_is_stored(tmp_path: object) -> None:
+async def test_negative_search_note_is_stored(tmp_path: Path) -> None:
     alt_url = "https://hub.example/list"
     finder = FakeFinder(
         candidates={"guide": [Candidate(alt_url, 0.8)]},
@@ -703,7 +703,7 @@ async def test_negative_search_note_is_stored(tmp_path: object) -> None:
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
 
@@ -712,7 +712,7 @@ async def test_negative_search_note_is_stored(tmp_path: object) -> None:
     assert second_finder.discovery_calls == []
 
 
-async def test_transient_discovery_preserves_existing_note(tmp_path: object) -> None:
+async def test_transient_discovery_preserves_existing_note(tmp_path: Path) -> None:
     alt_url = "https://publisher.example/guide"
     existing = entry(
         web_link_state="broken",
@@ -744,14 +744,14 @@ async def test_transient_discovery_preserves_existing_note(tmp_path: object) -> 
         tmp_path,
         FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     await second.verify([existing])
     assert second_finder.confirm_calls == [("guide", alt_url)]
 
 
 async def test_broken_link_with_alternative_falls_back_to_alternative_snapshot(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://new.example/guide"
     checker = FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()})
@@ -780,7 +780,7 @@ async def test_broken_link_with_alternative_falls_back_to_alternative_snapshot(
 
 
 async def test_broken_link_with_original_snapshot_keeps_original_wayback(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://new.example/guide"
     checker = FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()})
@@ -806,7 +806,7 @@ async def test_broken_link_with_original_snapshot_keeps_original_wayback(
 
 
 async def test_save_archive_captures_unarchived_alternative_link(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://new.example/guide"
     checker = FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()})
@@ -830,7 +830,7 @@ async def test_save_archive_captures_unarchived_alternative_link(
     assert verifier.cache.get_wayback(alt_url) == archive.save_result
 
 
-async def test_entry_without_web_link_is_unchanged(tmp_path: object) -> None:
+async def test_entry_without_web_link_is_unchanged(tmp_path: Path) -> None:
     checker = FakeChecker({})
     finder = FakeFinder()
     verifier = make_verifier(tmp_path, checker, finder=finder)
@@ -844,7 +844,7 @@ async def test_entry_without_web_link_is_unchanged(tmp_path: object) -> None:
 
 
 async def test_discovery_falls_back_when_first_candidate_is_dead(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     dead_url = "https://dead.example/guide"
     live_url = "https://live.example/guide"
@@ -873,7 +873,7 @@ async def test_discovery_falls_back_when_first_candidate_is_dead(
 
 
 async def test_discovery_rejects_a_page_for_a_different_book(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     wrong_url = "https://shop.example/wrong-book"
     right_url = "https://shop.example/right-book"
@@ -903,7 +903,7 @@ async def test_discovery_rejects_a_page_for_a_different_book(
 
 
 async def test_discovery_falls_back_when_preferred_is_rejected(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     old_url = "https://old.example/guide"
     new_url = "https://new.example/guide"
@@ -933,7 +933,7 @@ async def test_discovery_falls_back_when_preferred_is_rejected(
 
 
 async def test_discovery_keeps_live_candidate_when_confirmation_fails_transiently(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://shop.example/guide"
     checker = FakeChecker({URL: CheckResult("404", "broken"), alt_url: live()})
@@ -951,7 +951,7 @@ async def test_discovery_keeps_live_candidate_when_confirmation_fails_transientl
 
 
 async def test_discovery_rejects_private_addresses_without_checking(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     def private_dns(host: str, port: Any) -> list[tuple[Any, ...]]:
         if host == "intranet.example":
@@ -966,7 +966,7 @@ async def test_discovery_rejects_private_addresses_without_checking(
             checker,
             finder=finder,
             cache=CatalogCache(
-                path=tmp_path / f"cache-{hash(private_url)}.json",  # type: ignore[operator]
+                path=tmp_path / f"cache-{hash(private_url)}.json",
                 now=lambda: NOW,
             ),
             resolver=private_dns,
@@ -987,7 +987,7 @@ async def test_discovery_rejects_private_addresses_without_checking(
     ],
 )
 async def test_discovery_rejects_site_homepages(
-    tmp_path: object, candidate_url: str
+    tmp_path: Path, candidate_url: str
 ) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder(candidates={"guide": [Candidate(candidate_url, 0.9)]})
@@ -1011,7 +1011,7 @@ async def test_discovery_rejects_site_homepages(
     ],
 )
 async def test_discovery_rejects_blocked_hosts_and_image_urls(
-    tmp_path: object, candidate_url: str
+    tmp_path: Path, candidate_url: str
 ) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder(candidates={"guide": [Candidate(candidate_url, 0.9)]})
@@ -1038,7 +1038,7 @@ async def test_discovery_rejects_blocked_hosts_and_image_urls(
     ],
 )
 async def test_discovery_rejects_unsafe_or_identical_urls(
-    tmp_path: object, candidate_url: str, expected_note: str
+    tmp_path: Path, candidate_url: str, expected_note: str
 ) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder(candidates={"guide": [Candidate(candidate_url, 0.9)]})
@@ -1053,7 +1053,7 @@ async def test_discovery_rejects_unsafe_or_identical_urls(
 
 
 async def test_discovery_strips_tracking_and_uses_resolved_url(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     final_url = "https://example.org/final"
     checker = FakeChecker(
@@ -1084,7 +1084,7 @@ async def test_discovery_strips_tracking_and_uses_resolved_url(
     assert checker.checked == [URL, "https://example.org/new"]
 
 
-async def test_discovery_rejects_suspicious_redirects(tmp_path: object) -> None:
+async def test_discovery_rejects_suspicious_redirects(tmp_path: Path) -> None:
     hub_url = "https://example.org/hub"
     real_url = "https://example.org/real"
     checker = FakeChecker(
@@ -1122,7 +1122,7 @@ async def test_discovery_rejects_suspicious_redirects(tmp_path: object) -> None:
     ],
 )
 async def test_discovery_rejects_unsafe_redirect_targets(
-    tmp_path: object, resolved_url: str, expected_note: str
+    tmp_path: Path, resolved_url: str, expected_note: str
 ) -> None:
     move_url = "https://example.org/move"
     checker = FakeChecker(
@@ -1144,7 +1144,7 @@ async def test_discovery_rejects_unsafe_redirect_targets(
 
 @respx.mock
 async def test_primary_login_wall_redirect_marks_broken_without_confirm_redirect(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     source = "https://sites.google.com/site/mikesinsectkeys/Home/beetles"
     login_url = "https://accounts.google.com/v3/signin/identifier?continue=x"
@@ -1162,7 +1162,7 @@ async def test_primary_login_wall_redirect_marks_broken_without_confirm_redirect
     async with httpx.AsyncClient(follow_redirects=True) as client:
         verifier = Verifier(
             cache=CatalogCache(
-                path=tmp_path / "cache.json",  # type: ignore[operator]
+                path=tmp_path / "cache.json",
                 ttl_days=30,
                 now=lambda: NOW,
             ),
@@ -1205,7 +1205,7 @@ async def test_primary_login_wall_redirect_marks_broken_without_confirm_redirect
     ],
 )
 async def test_candidate_resolving_to_login_wall_is_rejected_without_confirmation(
-    tmp_path: object, candidate_url: str, check_result: CheckResult
+    tmp_path: Path, candidate_url: str, check_result: CheckResult
 ) -> None:
     checker = FakeChecker(
         {
@@ -1236,7 +1236,7 @@ async def test_candidate_resolving_to_login_wall_is_rejected_without_confirmatio
     ],
 )
 async def test_discovery_rejects_multi_resource_publisher_homepages(
-    tmp_path: object, multi_url: str
+    tmp_path: Path, multi_url: str
 ) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder(candidates={"guide": [Candidate(multi_url, 0.9)]})
@@ -1259,7 +1259,7 @@ async def test_discovery_rejects_multi_resource_publisher_homepages(
     ],
 )
 async def test_discovery_allows_standalone_domain_root_homepage_to_confirmation(
-    tmp_path: object, standalone_url: str
+    tmp_path: Path, standalone_url: str
 ) -> None:
     checker = FakeChecker(
         {
@@ -1282,7 +1282,7 @@ async def test_discovery_allows_standalone_domain_root_homepage_to_confirmation(
 
 
 async def test_discovery_confirms_200_candidate_with_cross_domain_redirect_or_suspicion(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     candidate_url = "https://old-publisher.example/bats"
     resolved_url = "https://new-publisher.example/bats-guide"
@@ -1338,7 +1338,7 @@ async def test_discovery_confirms_200_candidate_with_cross_domain_redirect_or_su
     ],
 )
 async def test_discovery_rejects_same_host_root_hub_or_soft_404_before_confirmation(
-    tmp_path: object, candidate_url: str, check_result: CheckResult
+    tmp_path: Path, candidate_url: str, check_result: CheckResult
 ) -> None:
     checker = FakeChecker(
         {
@@ -1356,7 +1356,7 @@ async def test_discovery_rejects_same_host_root_hub_or_soft_404_before_confirmat
     assert finder.confirm_calls == []
 
 
-async def test_transient_discover_failure_does_not_cache(tmp_path: object) -> None:
+async def test_transient_discover_failure_does_not_cache(tmp_path: Path) -> None:
     checker = FakeChecker({URL: CheckResult("404", "broken")})
     finder = FakeFinder(candidates={"guide": None})
     first = make_verifier(tmp_path, checker, finder=finder)
@@ -1372,7 +1372,7 @@ async def test_transient_discover_failure_does_not_cache(tmp_path: object) -> No
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     await second.verify([entry()])
 
@@ -1380,7 +1380,7 @@ async def test_transient_discover_failure_does_not_cache(tmp_path: object) -> No
 
 
 async def test_transient_candidate_check_records_retry_note_without_caching(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     slow_url = "https://slow.example/guide"
     checker = FakeChecker(
@@ -1407,7 +1407,7 @@ async def test_transient_candidate_check_records_retry_note_without_caching(
         tmp_path,
         FakeChecker({slow_url: live()}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
 
@@ -1417,7 +1417,7 @@ async def test_transient_candidate_check_records_retry_note_without_caching(
 
 
 async def test_rejected_preferred_url_is_cached_even_when_search_fails(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     hub_url = "https://hub.example/list"
     checker = FakeChecker({URL: CheckResult("404", "broken"), hub_url: live()})
@@ -1439,7 +1439,7 @@ async def test_rejected_preferred_url_is_cached_even_when_search_fails(
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
 
@@ -1449,7 +1449,7 @@ async def test_rejected_preferred_url_is_cached_even_when_search_fails(
 
 
 async def test_candidate_checks_use_url_cache_and_increment_stats(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     url_a = "https://example.org/a"
     url_b = "https://example.org/b"
@@ -1484,7 +1484,7 @@ async def test_candidate_checks_use_url_cache_and_increment_stats(
     assert verifier.stats.cache_hits == 1
 
 
-async def test_offline_guard_aborts_during_candidate_check(tmp_path: object) -> None:
+async def test_offline_guard_aborts_during_candidate_check(tmp_path: Path) -> None:
     alt_url = "https://new.example/guide"
 
     class CandidateAbortChecker(FakeChecker):
@@ -1505,11 +1505,11 @@ async def test_offline_guard_aborts_during_candidate_check(tmp_path: object) -> 
 
 
 async def test_reconfirm_drops_dead_cached_alternative_with_rejected_note(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://publisher.example/guide"
     cache = CatalogCache(
-        path=tmp_path / "cache.json",  # type: ignore[operator]
+        path=tmp_path / "cache.json",
         now=lambda: NOW,
     )
     cache.put_check(URL, CheckResult("404", "broken"))
@@ -1528,7 +1528,7 @@ async def test_reconfirm_drops_dead_cached_alternative_with_rejected_note(
         tmp_path,
         FakeChecker({alt_url: CheckResult("404", "broken")}),
         finder=finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
     second.cache.save()
@@ -1539,11 +1539,11 @@ async def test_reconfirm_drops_dead_cached_alternative_with_rejected_note(
 
 
 async def test_reconfirm_rejects_redirect_to_private_address(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://publisher.example/guide"
     cache = CatalogCache(
-        path=tmp_path / "cache.json",  # type: ignore[operator]
+        path=tmp_path / "cache.json",
         now=lambda: NOW,
     )
     cache.put_check(URL, CheckResult("404", "broken"))
@@ -1568,7 +1568,7 @@ async def test_reconfirm_rejects_redirect_to_private_address(
             }
         ),
         finder=finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
 
@@ -1578,11 +1578,11 @@ async def test_reconfirm_rejects_redirect_to_private_address(
 
 
 async def test_reconfirm_transient_failure_records_retry_note_without_caching(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     alt_url = "https://publisher.example/guide"
     cache = CatalogCache(
-        path=tmp_path / "cache.json",  # type: ignore[operator]
+        path=tmp_path / "cache.json",
         now=lambda: NOW,
     )
     cache.update_entry(
@@ -1601,7 +1601,7 @@ async def test_reconfirm_transient_failure_records_retry_note_without_caching(
         tmp_path,
         FakeChecker({alt_url: CheckResult("503", "blocked", cacheable=False)}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     updated = (await second.verify([entry()]))[0]
     second.cache.save()
@@ -1617,7 +1617,7 @@ async def test_reconfirm_transient_failure_records_retry_note_without_caching(
         tmp_path,
         FakeChecker({alt_url: live()}),
         finder=third_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     confirmed = (await third.verify([entry()]))[0]
 
@@ -1637,10 +1637,10 @@ async def test_reconfirm_transient_failure_records_retry_note_without_caching(
     ],
 )
 async def test_confirmed_cached_alternative_is_filtered_by_pure_url_policy(
-    tmp_path: object, bad_url: str, expected_note: str
+    tmp_path: Path, bad_url: str, expected_note: str
 ) -> None:
     cache = CatalogCache(
-        path=tmp_path / "cache.json",  # type: ignore[operator]
+        path=tmp_path / "cache.json",
         now=lambda: NOW,
     )
     cache.update_entry(
@@ -1670,7 +1670,7 @@ async def test_confirmed_cached_alternative_is_filtered_by_pure_url_policy(
         tmp_path,
         FakeChecker({}),
         finder=second_finder,
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     rerun = (await second.verify([entry()]))[0]
 
@@ -1680,7 +1680,7 @@ async def test_confirmed_cached_alternative_is_filtered_by_pure_url_policy(
 
 
 async def test_refresh_forces_fresh_check_and_preserves_wayback_links(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     snapshot = "https://web.archive.org/web/2020/https://example.org/guide"
     first = make_verifier(
@@ -1698,7 +1698,7 @@ async def test_refresh_forces_fresh_check_and_preserves_wayback_links(
         tmp_path,
         refresh_checker,
         archive=FakeArchive({}),
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
         refresh=True,
     )
     refreshed = (await refreshed_verifier.verify([entry()]))[0]
@@ -1714,7 +1714,7 @@ async def test_refresh_forces_fresh_check_and_preserves_wayback_links(
         tmp_path,
         FakeChecker({}),
         archive=FakeArchive({}),
-        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+        cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
     )
     reused = (await cached_verifier.verify([entry()]))[0]
 
@@ -1724,7 +1724,7 @@ async def test_refresh_forces_fresh_check_and_preserves_wayback_links(
     assert reused.wayback_link == snapshot
 
 
-async def test_refresh_preserves_alternative_wayback_link(tmp_path: object) -> None:
+async def test_refresh_preserves_alternative_wayback_link(tmp_path: Path) -> None:
     alt_url = "https://new.example/guide"
     alt_snapshot = "https://web.archive.org/web/2026/https://new.example/guide"
     first = make_verifier(
@@ -1751,7 +1751,7 @@ async def test_refresh_preserves_alternative_wayback_link(tmp_path: object) -> N
             refresh_checker,
             finder=refresh_finder,
             archive=FakeArchive({}),
-            cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),  # type: ignore[operator]
+            cache=CatalogCache.load(tmp_path / "cache.json", now=lambda: NOW),
             refresh=True,
         ).verify([initial])
     )[0]
@@ -1922,7 +1922,7 @@ async def test_refresh_redirect_with_transient_discovery_keeps_cached_alternativ
 
 
 async def test_gemini_semaphore_is_not_held_during_candidate_http_checks(
-    tmp_path: object,
+    tmp_path: Path,
 ) -> None:
     broken_url = "https://example.org/broken"
     redirect_url = "https://example.org/redirect"

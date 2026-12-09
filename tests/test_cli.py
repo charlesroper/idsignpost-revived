@@ -1630,12 +1630,10 @@ def test_subcommand_help_describes_all_flags(
     command: str, expected_flags: list[str], capsys: pytest.CaptureFixture[str]
 ) -> None:
     parser = build_parser()
-    subparsers_action = next(
-        action
-        for action in parser._actions
-        if hasattr(action, "choices") and isinstance(action.choices, dict)
+    subparsers = next(
+        action.choices for action in parser._actions if isinstance(action.choices, dict)
     )
-    subparser = subparsers_action.choices[command]
+    subparser = subparsers[command]
     for action in subparser._actions:
         assert action.help and action.help.strip(), (
             f"{command} option {action.option_strings} is missing help text"
