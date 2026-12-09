@@ -11,6 +11,7 @@ For decades, the Field Studies Council (FSC) collected recommendations for field
 While the raw HTML pages were rescued from website archives, turning raw HTML into a reliable, modern catalogue revealed an immediate problem: severe link rot. Web pages move, publishers change domain structures, and recording schemes migrate to modern platforms. Over 150 links were completely broken, and more than 230 returned bot-detection blocks or transient timeouts.
 
 To make this catalogue genuinely useful, we needed more than a static scrape. We needed an automated pipeline that can:
+
 1. Verify whether each link is still live.
 2. Distinguish legitimate resources from subtle redirects (such as domain parking, generic homepages, or soft-404 pages).
 3. Search for modern replacements when a guide has moved.
@@ -36,18 +37,23 @@ The repository originally relied on a chain of standalone scripts in `scripts/` 
 Rather than patching the brittle `scripts/` chain, we decided to ditch `scripts/` altogether and build an installable Python 3.12+ package (`src/idsignpost/`) with a unified CLI (`uv run idsignpost`).
 
 ### Canonical Pydantic data store
+
 In the new pipeline, `idsignpost.json` is the single canonical source of truth, backed by a strict `CatalogEntry` Pydantic model with `snake_case` fields and normalized types (`is_free: bool | None`, `available_as: list[str]`, split `submitted_by` and `submitted_at` fields).
+
 1. `uv run idsignpost extract` parses `idsignpost/*.html` directly into `CatalogEntry` models and writes `idsignpost.json`.
 2. `uv run idsignpost verify` enriches `idsignpost.json` with HTTP status, redirect checks, Wayback snapshots, and Gemini alternatives.
 3. `uv run idsignpost export` renders `idsignpost.csv`, `idsignpost.parquet`, and `idsignpost.md` directly from the verified `idsignpost.json` store.
 
 ### Two-tier caching
+
 To prevent collisions when multiple guides share a URL, `.url_cache.json` separates **URL-tier** facts (HTTP status, redirect target, Wayback link, keyed by `url`) from **entry-tier** evaluations (Gemini redirect verdicts and alternative candidates, keyed by `f"{entry.id}::{url}"`).
 
 ### Grounded alternative discovery and redirect verification
+
 When a link is confirmed broken (or when Gemini rejects a suspicious redirect to a homepage), the pipeline queries `gemini-3.1-flash-lite` using the `google-genai` SDK with Google Search grounding enabled. The model returns up to three ranked candidate URLs with confidence scores and reasoning. Each candidate is filtered against a domain blocklist and checked for live `200 OK` reachability before selection.
 
 ### Stratified sampling and offline test suite
+
 To test representative slices of the catalogue rapidly, `sampler.py` draws deterministic stratified samples across link states (`ok`, `broken`, `blocked`, `missing`) and media formats (`--sample N --seed 42`). Every module is backed by an offline `pytest` + `respx` suite in `tests/`, with optional `@pytest.mark.live` smoke tests for live API verification.
 
 ---
@@ -191,7 +197,6 @@ Two details matter when reading the numbers. The check count is lower than the n
 The full run also exposed the last migration bug. `run` extracted the corpus and then tried to merge the old JSON catalog, which failed on its unknown keys before verification started. Extract had already learned to warn and continue; now both commands share that path. The four output files in this commit are the first ones produced entirely by the new package.
 
 A second pass retried the transient failures and filled in what the first run could not reach. Forty URLs were checked again, twenty-two of which moved out of `blocked`, and eight more alternatives appeared. The cache absorbed the rest: 618 hits and under two minutes, against twelve for the cold run. The catalogue now holds 386 live links, 288 broken, 40 blocked, and 92 alternatives.
-
 
 The first full run gave the candidate filter a real workload and exposed three more shapes that pass a naive liveness test: a product image, two Scribd uploads, and a category page handed to ten different entries. Images and Scribd now fail the same policy check as blocked hosts, and cached alternatives are rechecked against it so an old cache cannot smuggle them back in. A URL reused by three or more entries is treated as a hub: the alternative is cleared and the negative verdict cached. Bookseller pages with an exact product listing stay, because out-of-print guides are often only available there.
 
@@ -371,6 +376,8 @@ Five exemplar Catalog Entries illustrate the HTML repairs, deterministic checks,
 
 The rescue ran across six controlled stages on `main`: direct extraction (`idsignpost extract`), deterministic URL triage (`http_checker.py`), deduplicated two-tier caching (`cache.py`), Publisher Pre-Resolver (`pre_resolver.py`), Grounded Search and confirmation (`gemini_finder.py`) and multi-format export (`idsignpost export`) backed by the offline `pytest` + `respx`, `ruff` and `ty` suite.
 
+---
+
 ## 21. Interactive Exploration with SQLite and Datasette
 
 A flat CSV or Markdown file answers single-row lookups, yet naturalists and maintainers also need fast full-text search, multi-value filtering (such as guides marked both `Online` and `PDF`) and clickable cross-references between original records and recovered replacements. Rather than adding a runtime web framework to `pyproject.toml`, we paired Python's built-in `sqlite3` (which compiles FTS5 out of the box) with Datasette:
@@ -378,6 +385,8 @@ A flat CSV or Markdown file answers single-row lookups, yet naturalists and main
 1. **SQLite schema with FTS5 and normalised facets ([`export.py`](src/idsignpost/export.py)):** `write_sqlite()` renders `idsignpost.db` via `atomic_write` (closing the SQLite connection and temporary file handle before calling `Path.replace()`). Alongside the denormalised `entries` table (with JSON columns for `available_as` and `additional_web_links`, and `blocked` mapped to `unverified` in human-facing output), two foreign-keyed child tables (`entry_formats` and `entry_additional_links`) let users facet by individual format without string-splitting. An external-content `entries_fts` virtual table indexes `title`, `description`, `authors`, `keywords`, `comment_body` and `available_as`, and three SQL views (`working_guides`, `broken_without_alternative` and `recovered_alternatives`) expose common research slices directly.
 2. **Curated metadata and canned queries ([`datasette.metadata.json`](datasette.metadata.json)):** Configures `"label_column": "title"` on `entries` so foreign-key links display resource titles instead of slugs, enables facets (`web_link_state`, `is_free`, `web_link_status`, `submitted_by` on `entries`; `format` on `entry_formats`), and adds four canned queries (`search_working_guides`, `free_online_and_pdf_guides`, `link_health_summary`, `recovered_alternatives_by_domain`). Committed `idsignpost.db` and `datasette.metadata.json` also power a zero-install browser link via Datasette Lite because GitHub raw URLs already serve permissive CORS headers.
 3. **Zero-dependency `explore` command ([`cli.py`](src/idsignpost/cli.py)):** `idsignpost export` and `idsignpost run` accept `--sqlite` (default `idsignpost.db`), while `idsignpost explore` automatically builds or refreshes `idsignpost.db` when missing or older than `idsignpost.json` and launches either a local `datasette` binary or `uvx --from datasette datasette serve`. Both the offline test suite (473 passed) and live `datasette --get` checks against `idsignpost.db` verified FTS5 search and all canned queries cleanly.
+
+---
 
 ## 22. Mobile-First Web Directory on GitHub Pages
 
@@ -431,8 +440,11 @@ The 7 December rows account for spend on the replaced habitat standard; they are
 ### Retrospective
 
 The UKHab adoption slipped through because the first taxonomy was generated before the project had a licence register. The remediation added a blocking gate in [`docs/agents/provenance.md`](docs/agents/provenance.md) and [`docs/provenance/standards.json`](docs/provenance/standards.json). [`tests/test_provenance.py`](tests/test_provenance.py) now fails if an unapproved source is named in current docs or runtime data, or if a standard reference does not cite a registered source. The review rule requires provenance findings to cite the register, research note or ADR. Tickets with acceptance criteria also get a `PLAN.md` in their first commit, so a task such as recording a replacement ADR is not lost between commits. The gate catches restricted vocabularies at the register boundary; no further gap was found.
+
 ---
+
 ## 25. 8 December 2026: Standard vocabularies moved into bundled data files
+
 The UKSI group allowlist lived in a test file and the EUNIS habitat map lived in the Python seed definitions. Both now live in `src/idsignpost/data/` as JSON that records the source, capture date, version, codes, names and public references. A small `importlib.resources` loader in [`src/idsignpost/standards.py`](src/idsignpost/standards.py) serves the files to the generator and tests, so an installed package reads the same data as the repository. The loader rejects an EUNIS reference string that does not match its structured codes. The provenance register and research note point to the files, and the full UKSI and EUNIS datasets stay out of the repository.
 
 ---
