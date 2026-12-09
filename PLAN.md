@@ -10,9 +10,9 @@
   Evidence: `src/idsignpost/gemini_finder.py` updates `verify_redirect` and adds `GENERIC_PAGE_DISCOVERY_PROMPT`; verified in `tests/test_gemini_finder.py` (65 passed).
 - [x] `PublisherPreResolver` deterministically indexes Imperial's OPAL survey pages, matches English identification guide PDFs to OPAL Catalog Entries, skips Welsh and unrelated report PDFs and falls back cleanly when no Imperial PDF matches.
   Evidence: `src/idsignpost/pre_resolver.py` implements `_resolve_opal` and `_load_opal_index`; verified offline in `tests/test_pre_resolver.py` (32 passed) and smoke-checked against live Imperial pages (6/6 hosted guides matched, 6/6 non-hosted returned `[]`).
-- [ ] `GLOSSARY.md`, `SPEC.md` and `NARRATIVE.md` reflect the refined domain definitions, `"generic_page"` verification flow and OPAL pre-resolver.
-  Evidence: `GLOSSARY.md` and `SPEC.md` updated; `NARRATIVE.md` pending live verification counts.
-- [ ] Live verification refreshes newly flagged generic landing page Catalog Entries (including OPAL) and updates committed exports (`idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md`, `idsignpost.db`).
-  Evidence: pending.
+- [x] `GLOSSARY.md`, `SPEC.md` and `NARRATIVE.md` reflect the refined domain definitions, `"generic_page"` verification flow and OPAL pre-resolver.
+  Evidence: `GLOSSARY.md`, `SPEC.md` and `NARRATIVE.md` (Section 27) updated on 9 December 2026.
+- [x] Live verification refreshes newly flagged generic landing page Catalog Entries (including OPAL) and updates committed exports (`idsignpost.json`, `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md`, `idsignpost.db`).
+  Evidence: Live run checked 50 flagged `ok` entries ($1.11, 146 Gemini calls), keeping 5 `ok` (`xeno-canto` exempted from bot-challenge false positive) and marking 44 `generic_page` (14 with verified Alternatives, including 8 of 12 OPAL entries; 30 unrecovered); all exports regenerated for 736 entries.
 - [ ] Offline quality gate (`ruff`, `ty`, `pytest`) and two-axis `/code-review` pass.
   Evidence: `ruff check .`, `ruff format --check .`, `ty check` and `pytest -q` (784 passed, 2 deselected) passed on 9 December 2026; `/code-review` pending.

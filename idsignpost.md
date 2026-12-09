@@ -74,10 +74,14 @@
   - Marine
 - Keywords: FSC Field Studies 7 (1990), 483-484 crabs
 - Web link: [https://www.field-studies-council.org/stay-with-us/](<https://www.field-studies-council.org/stay-with-us/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20251007033703/https://www.field-studies-council.org/stay-with-us/](<https://web.archive.org/web/20251007033703/https://www.field-studies-council.org/stay-with-us/>)
-- Verified at: 2026-11-24T05:07:36.500319+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20250909074343/https://cdn.fieldstudiescouncil.net/fsj/vol7.3_201.pdf](<https://web.archive.org/web/20250909074343/https://cdn.fieldstudiescouncil.net/fsj/vol7.3_201.pdf>)
+- Alternative link: [https://cdn.fieldstudiescouncil.net/fsj/vol7.3_201.pdf](<https://cdn.fieldstudiescouncil.net/fsj/vol7.3_201.pdf>)
+- Alternative probability: 1.00
+- Alternative reasoning: The document is provided as a direct PDF file hosted by the original publisher.
+- Alternative note: confirmed: The candidate link is a direct PDF of the scientific article described in the entry, whereas the original link pointed to an irrelevant website section.
+- Verified at: 2026-12-09T16:27:52.656182+00:00
 
 ## ants.html
 
@@ -195,7 +199,7 @@
 - Web link status: 200
 - Web link state: ok
 - Wayback link: [https://web.archive.org/web/20261029070912/https://araneae.nmbe.ch/](<https://web.archive.org/web/20261029070912/https://araneae.nmbe.ch/>)
-- Verified at: 2026-11-24T05:07:37.223143+00:00
+- Verified at: 2026-12-09T16:25:44.286491+00:00
 
 ## arc-amphibian-identification-guide-pdf.html
 
@@ -468,10 +472,10 @@
   - Grassland
 - Keywords: Ophrys
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.765274+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: blocked host or image file; rejected: The candidate link leads to a security verification page rather than the requested guide.
+- Verified at: 2026-12-09T16:28:52.492682+00:00
 
 ## beetle-fauna-germany.html
 
@@ -604,10 +608,13 @@
   - Coastal and estuarine
   - Marine
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.765412+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative link: [https://www.nhm.ac.uk/take-part/monitor-and-encourage-nature/big-seaweed-search.html](<https://www.nhm.ac.uk/take-part/monitor-and-encourage-nature/big-seaweed-search.html>)
+- Alternative probability: 1.00
+- Alternative reasoning: The project has moved to a new host, with the Natural History Museum now providing the resources and guidance originally associated with the OPAL initiative.
+- Alternative note: confirmed: The candidate page is the official project page for the Big Seaweed Search hosted by the Natural History Museum, which is the current home for the guide previously hosted by OPAL.
+- Verified at: 2026-12-09T16:28:52.497655+00:00
 
 ## biology-and-identification-intertidal-polyzoa.html
 
@@ -625,10 +632,10 @@
   - Marine
 - Keywords: FSC Field Studies (1962), 1, 33-51 bryozoa
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.495874+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link; rejected: link returned 404
+- Verified at: 2026-12-09T16:28:03.536082+00:00
 
 ## bird-id-easy-bird-identification.html
 
@@ -2487,7 +2494,7 @@
 - Web link status: 200
 - Web link state: ok
 - Wayback link: [https://web.archive.org/web/20251214235526/https://www.britishwildlife.com/shop/?bookid=30](<https://web.archive.org/web/20251214235526/https://www.britishwildlife.com/shop/?bookid=30>)
-- Verified at: 2026-11-24T05:08:53.130628+00:00
+- Verified at: 2026-12-09T16:25:55.783972+00:00
 
 ## butterflies-norfolk.html
 
@@ -2609,10 +2616,10 @@
 - Tags: Flies
 - Keywords: Royal Entomological Society of London FSC entsoc true flies
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/](<https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/>)
-- Verified at: 2026-11-24T05:08:56.052102+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: link returned 404; rejected: The candidate page refers to a handbook on Hymenoptera, which is a completely different insect order than the Diptera specified in the original entry.
+- Verified at: 2026-12-09T16:27:13.007127+00:00
 
 ## checklist-hymenoptera.html
 
@@ -2625,10 +2632,10 @@
 - Tags: Bees, wasps and ants
 - Keywords: Royal Entomological Society of London FSC entsoc wasps bees and ants
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/](<https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/>)
-- Verified at: 2026-11-24T05:08:56.053029+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: blocked host or image file; rejected: The candidate link is a security verification page that does not provide the requested publication or any content related to the Hymenoptera checklist.
+- Verified at: 2026-12-09T16:27:13.007300+00:00
 
 ## checklist-lepidoptera-british-isles.html
 
@@ -2809,10 +2816,10 @@
   - Heathland and moorland
 - Keywords: Lichen Lichens
 - Web link: [https://jncc.gov.uk/](<https://jncc.gov.uk/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261023123312/https://jncc.gov.uk/](<https://web.archive.org/web/20261023123312/https://jncc.gov.uk/>)
-- Verified at: 2026-11-24T05:08:59.767513+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: link returned 404; rejected: link returned 404
+- Verified at: 2026-12-09T16:26:58.701351+00:00
 
 ## cloud-name-trail.html
 
@@ -2843,9 +2850,9 @@
 - Tags: Beetles
 - Keywords: Royal Entomological Society of London FSC entsoc minute or fringe-winged beetles
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/](<https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:08:56.053409+00:00
 
 ## coleoptera-curculionidae-entiminae-broad-nosed-weevils.html
@@ -3006,9 +3013,9 @@
   - Grassland
 - Keywords: Orthoptera, invertebrates
 - Web link: [https://orthoptera.org.uk/](<https://orthoptera.org.uk/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261005205748/https://orthoptera.org.uk/](<https://web.archive.org/web/20261005205748/https://orthoptera.org.uk/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:09:06.646753+00:00
 
 ## common-grass-moths-berkshire-vc22.html
@@ -3102,10 +3109,10 @@
   - Coastal and estuarine
 - Keywords: FSC Field Studies, 10 , (2001) 115 - 160
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496019+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link; ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.536474+00:00
 
 ## commoner-water-plants.html
 
@@ -3145,9 +3152,9 @@
   - Ferns
   - Gardens and parks
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:07:44.765622+00:00
 
 ## conchological-society-encyclopedia-marine-molluscs.html
@@ -3183,7 +3190,7 @@
 - Web link status: 200
 - Web link state: ok
 - Wayback link: [https://web.archive.org/web/20210126023315/https://www.britishwildlife.com/shop?bookid=6](<https://web.archive.org/web/20210126023315/https://www.britishwildlife.com/shop?bookid=6>)
-- Verified at: 2026-11-24T05:09:21.148983+00:00
+- Verified at: 2026-12-09T16:26:13.894242+00:00
 
 ## conifers-britain.html
 
@@ -3592,10 +3599,14 @@
 - Tags: Grasshoppers and crickets
 - Keywords: invertebrates
 - Web link: [https://orthoptera.org.uk/](<https://orthoptera.org.uk/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261005205748/https://orthoptera.org.uk/](<https://web.archive.org/web/20261005205748/https://orthoptera.org.uk/>)
-- Verified at: 2026-11-24T05:09:06.646903+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20260930125128/https://orthoptera.org.uk/node/1035](<https://web.archive.org/web/20260930125128/https://orthoptera.org.uk/node/1035>)
+- Alternative link: [https://orthoptera.org.uk/node/1035](<https://orthoptera.org.uk/node/1035>)
+- Alternative probability: 0.95
+- Alternative reasoning: The content has been relocated to a specific sub-page within the original domain's identification guide section.
+- Alternative note: confirmed: The candidate link leads to a specific identification guide page within the same domain that covers the requested insect groups.
+- Verified at: 2026-12-09T16:27:31.784218+00:00
 
 ## echinoderms.html
 
@@ -3885,7 +3896,7 @@
 - Web link status: 200
 - Web link state: ok
 - Wayback link: [https://web.archive.org/web/20210919144819/https://www.britishwildlife.com/shop?bookid=3](<https://web.archive.org/web/20210919144819/https://www.britishwildlife.com/shop?bookid=3>)
-- Verified at: 2026-11-24T05:09:43.276608+00:00
+- Verified at: 2026-12-09T16:25:58.951904+00:00
 
 ## field-guide-dragonflies-damselflies-great-britain-and-ireland-2014-edition.html
 
@@ -4038,10 +4049,10 @@
   - Marine
 - Keywords: fsc
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496077+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: blocked host or image file; ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.536685+00:00
 
 ## field-key-british-red-seaweeds.html
 
@@ -4059,10 +4070,10 @@
   - Marine
 - Keywords: FSC Field Studies AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496308+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: blocked host or image file; ignored: blocked host or image file
+- Verified at: 2026-12-09T16:28:03.537106+00:00
 
 ## field-key-slugs-british-isles-mollusca-pulmonata.html
 
@@ -4078,10 +4089,10 @@
 - Keywords: FSC Field Studies 5 (1983), 807-824
 - Comment Body: Good to have access to this key, but it needs to be used with caution - slug taxonomy has changed quite a lot since 1983, and several new species have been added to the British list (some of them now common and widespread). Ideally this should be used alongside the magnificent 2014 FSC key to slugs ([http://www.field-studies-council.org/publications/pubs/slugs-of-britain-...](<http://www.field-studies-council.org/publications/pubs/slugs-of-britain-and-ireland.aspx>)).
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496374+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.537176+00:00
 
 ## fleas-siphonaptera-2nd-ed.html
 
@@ -4708,10 +4719,10 @@
   - Marine
 - Keywords: FSC Field Studies (1977), 4, 575-595
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496493+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link; ignored: blocked host or image file
+- Verified at: 2026-12-09T16:28:03.537250+00:00
 
 ## guide-british-dung-beetles-geotrupidae-dor-beetles.html
 
@@ -4923,10 +4934,14 @@
   - Freshwater
 - Keywords: odonata odonates
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.765781+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20240425005104/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-dragonflies-guide-A5-2014.pdf](<https://web.archive.org/web/20240425005104/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-dragonflies-guide-A5-2014.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-dragonflies-guide-A5-2014.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-dragonflies-guide-A5-2014.pdf>)
+- Alternative probability: 0.86
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link is a direct PDF download of the specific identification guide described in the original entry.
+- Verified at: 2026-12-09T16:28:52.498445+00:00
 
 ## guide-duckweeds.html
 
@@ -4945,10 +4960,14 @@
   - Freshwater
 - Keywords: Lemna Spirodela Wolffia
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.765940+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20250424111259/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-duckweed-guide-A5-2014.pdf](<https://web.archive.org/web/20250424111259/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-duckweed-guide-A5-2014.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-duckweed-guide-A5-2014.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/water-survey-duckweed-guide-A5-2014.pdf>)
+- Alternative probability: 0.84
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link is a direct PDF download of the specific duckweed identification guide described in the entry.
+- Verified at: 2026-12-09T16:28:52.498876+00:00
 
 ## guide-epiphytic-lichens-orchards-east-england.html
 
@@ -4966,9 +4985,9 @@
   - Fungi
   - Arable and horticulture
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:07:44.765996+00:00
 
 ## guide-epiphytic-mosses-orchards-east-england.html
@@ -4986,10 +5005,10 @@
   - Mosses and liverworts
   - Arable and horticulture
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766134+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: link returned 404
+- Verified at: 2026-12-09T16:28:52.499067+00:00
 
 ## guide-floodplain-meadows.html
 
@@ -5066,10 +5085,10 @@
   - Gardens and parks
 - Keywords: BWP Briitish Wildlife Publishing
 - Web link: [https://www.britishwildlife.com/shop/?bookid=2](<https://www.britishwildlife.com/shop/?bookid=2>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20251109131708/https://www.britishwildlife.com/shop/?bookid=2](<https://web.archive.org/web/20251109131708/https://www.britishwildlife.com/shop/?bookid=2>)
-- Verified at: 2026-11-24T05:10:10.891201+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: link returned 403; rejected: The candidate link is a personal portfolio website for the illustrator and does not provide the specific guide or a direct purchase page for the book described.; ignored: blocked host or image file
+- Verified at: 2026-12-09T16:27:15.043782+00:00
 
 ## guide-grassland-plants-1.html
 
@@ -5142,10 +5161,14 @@
   - Lichens
   - Fungi
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766185+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20260505152921/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/AIR-4pp-chart.pdf](<https://web.archive.org/web/20260505152921/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/AIR-4pp-chart.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/AIR-4pp-chart.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/AIR-4pp-chart.pdf>)
+- Alternative probability: 0.82
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link is a direct PDF download of the specific lichen identification chart described in the entry.
+- Verified at: 2026-12-09T16:28:52.499183+00:00
 
 ## guide-insects-british-isles.html
 
@@ -5229,10 +5252,14 @@
   - Freshwater
 - Keywords: ponds freshwater water
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766235+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20240425013439/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/WATER-4pp-chart.pdf](<https://web.archive.org/web/20240425013439/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/WATER-4pp-chart.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/WATER-4pp-chart.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/WATER-4pp-chart.pdf>)
+- Alternative probability: 0.85
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link is a direct PDF version of the specific identification guide described in the entry.
+- Verified at: 2026-12-09T16:28:52.499347+00:00
 
 ## guide-mosses-and-liverworts-towns-and-gardens.html
 
@@ -5634,10 +5661,14 @@
   - Flowering plants
   - Heathland and moorland
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766341+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20251011125303/https://www.stem.org.uk/resources/library/collection/3938/discover-heathland](<https://web.archive.org/web/20251011125303/https://www.stem.org.uk/resources/library/collection/3938/discover-heathland>)
+- Alternative link: [https://www.stem.org.uk/resources/library/collection/3938/discover-heathland](<https://www.stem.org.uk/resources/library/collection/3938/discover-heathland>)
+- Alternative probability: 0.70
+- Alternative reasoning: This resource has been migrated to the STEM Learning library following the closure of the original OPAL website.
+- Alternative note: confirmed: The candidate page provides the specific OPAL 'Discover Heathland' resource collection, which is the exact guide described in the original entry.
+- Verified at: 2026-12-09T16:28:52.499514+00:00
 
 ## herptile-id.html
 
@@ -6027,10 +6058,10 @@
 - Tags: Beetles
 - Keywords: Beetle Coleoptera Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/](<https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/>)
-- Verified at: 2026-11-24T05:10:43.804572+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: The candidate page is a generic test site that lacks the specific content, identification key, or beetle family information described in the original entry.
+- Verified at: 2026-12-09T16:27:46.643143+00:00
 
 ## identikit-macrofungi-genera-gills.html
 
@@ -6045,10 +6076,14 @@
 - Tags: Fungi
 - Keywords: Fungi Mushroom Mycology Toadstool Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/](<https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/>)
-- Verified at: 2026-11-24T05:10:43.804955+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20260313141605/https://macrofungi-genera-m.netlify.app/](<https://web.archive.org/web/20260313141605/https://macrofungi-genera-m.netlify.app/>)
+- Alternative link: [https://macrofungi-genera-m.netlify.app/](<https://macrofungi-genera-m.netlify.app/>)
+- Alternative probability: 0.90
+- Alternative reasoning: The resource has been migrated to a new hosting platform to maintain accessibility for the identification tool.
+- Alternative note: confirmed: The candidate link hosts the digital identification key previously associated with the original domain.
+- Verified at: 2026-12-09T16:27:46.643486+00:00
 
 ## identikit-mosses.html
 
@@ -6080,10 +6115,10 @@
 - Tags: Flowering plants
 - Keywords: Angiosperm Botany Flower Plant Docker
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/](<https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/>)
-- Verified at: 2026-11-24T05:10:43.805342+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: The candidate link leads to a generic website path without sufficient evidence that it hosts the specific digital identification key described in the entry.; ignored: same as the broken link
+- Verified at: 2026-12-09T16:27:46.643649+00:00
 
 ## identikit-sphagnum-mosses-mobile-version.html
 
@@ -6121,9 +6156,9 @@
 - Keywords: Birds Charadriiformes Docker Shore Waders
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
 - Additional web link: [https://wader-species.netlify.app/](<https://wader-species.netlify.app/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/](<https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:10:43.805615+00:00
 
 ## illustrated-guide-diatoms-british-coastal-plankton.html
@@ -6142,10 +6177,10 @@
   - Marine
 - Keywords: FSC Field Studies 5 (1981), 425-468 AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496532+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.537407+00:00
 
 ## illustrated-key-british-false-scorpions-pseudoscorpions.html
 
@@ -6217,10 +6252,14 @@
   - Flies
 - Keywords: FSC Field Studies 1991 AIDGAP Out of print
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496593+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20250916142905/https://www.field-studies-council.org/resources/field-studies-journal/insects-of-the-british-cow-dung-community/](<https://web.archive.org/web/20250916142905/https://www.field-studies-council.org/resources/field-studies-journal/insects-of-the-british-cow-dung-community/>)
+- Alternative link: [https://www.field-studies-council.org/resources/field-studies-journal/insects-of-the-british-cow-dung-community/](<https://www.field-studies-council.org/resources/field-studies-journal/insects-of-the-british-cow-dung-community/>)
+- Alternative probability: 0.85
+- Alternative reasoning: The link provides a direct resource page for the specific publication hosted by the original organization.
+- Alternative note: confirmed: The candidate URL is a direct sub-page of the original domain that specifically references the title of the book, indicating it is the dedicated resource page for this publication.
+- Verified at: 2026-12-09T16:28:03.537483+00:00
 
 ## interactive-guide-common-woody-plants-uk.html
 
@@ -6861,9 +6900,9 @@
 - Tags: Flies
 - Keywords: FSC Field Studies (1981) 513-533 AIDGAP true flies
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:07:47.496630+00:00
 
 ## key-genera-british-seaweeds.html
@@ -6882,10 +6921,13 @@
   - Marine
 - Keywords: FSC Field Studies (1962), 1, 1-32
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496700+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative link: [https://www.vliz.be/imisdocs/publications/ocrd/263084.pdf](<https://www.vliz.be/imisdocs/publications/ocrd/263084.pdf>)
+- Alternative probability: 0.95
+- Alternative reasoning: This document provides the full text of the publication as a direct PDF hosted by the Flanders Marine Institute, serving as a functional replacement for the broken journal resource link.
+- Alternative note: confirmed: The candidate link is a direct PDF of the specific publication described in the entry.
+- Verified at: 2026-12-09T16:28:03.537823+00:00
 
 ## key-identification-british-anthribidae.html
 
@@ -8454,10 +8496,10 @@
 - Tags: Molluscs
 - Keywords: FSC Field Studies 1 (1959), 57-71
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496766+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link; ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.537914+00:00
 
 ## key-major-groups-british-freshwater-invertebrates.html
 
@@ -9329,10 +9371,10 @@
   - Marine
 - Keywords: FSC Field Studies (1971), 3, 455-480
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Verified at: 2026-11-24T05:07:47.496835+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: same as the broken link
+- Verified at: 2026-12-09T16:28:03.538143+00:00
 
 ## lobsters-mud-shrimps-and-anomuran-crabs.html
 
@@ -9968,10 +10010,14 @@
   - Gardens and parks
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
 - Additional web link: [https://www.earthwormsoc.org.uk/OPALkey](<https://www.earthwormsoc.org.uk/OPALkey>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766440+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20260410160638/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/SOIL-4pp-chart.pdf](<https://web.archive.org/web/20260410160638/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/SOIL-4pp-chart.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/SOIL-4pp-chart.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/SOIL-4pp-chart.pdf>)
+- Alternative probability: 0.84
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link provides the direct PDF version of the field key described in the original entry.
+- Verified at: 2026-12-09T16:28:52.499748+00:00
 
 ## opal-tree-guide.html
 
@@ -9988,10 +10034,14 @@
   - Flowering plants
   - Woodland
 - Web link: [https://www.imperial.ac.uk/opal/](<https://www.imperial.ac.uk/opal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/](<https://web.archive.org/web/20260825162519/https://www.imperial.ac.uk/opal/>)
-- Verified at: 2026-11-24T05:07:44.766540+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20251030145644/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/Tree-Identification-guide-8pp-chart_corrected.pdf](<https://web.archive.org/web/20251030145644/https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/Tree-Identification-guide-8pp-chart_corrected.pdf>)
+- Alternative link: [https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/Tree-Identification-guide-8pp-chart_corrected.pdf](<https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/opal/Tree-Identification-guide-8pp-chart_corrected.pdf>)
+- Alternative probability: 0.95
+- Alternative reasoning: Direct identification guide PDF hosted on Imperial College London's OPAL survey pages, replacing the generic OPAL homepage link.
+- Alternative note: confirmed: The candidate link is a direct PDF version of the original tree identification guide published by OPAL.
+- Verified at: 2026-12-09T16:28:52.499928+00:00
 
 ## opiliones-uk-and-continental-europe.html
 
@@ -10296,10 +10346,10 @@
   - Grassland
 - Keywords: BSBI difficult vascular plants
 - Web link: [https://bsbi.org/](<https://bsbi.org/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261024060242/https://bsbi.org/](<https://web.archive.org/web/20261024060242/https://bsbi.org/>)
-- Verified at: 2026-11-24T05:12:57.387239+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: The candidate link redirects to a security verification page that does not display the requested content.; rejected: The candidate page is a general publications index page rather than the specific resource page for the requested title.; rejected: The candidate link leads to a security verification page rather than the specific content requested.
+- Verified at: 2026-12-09T16:27:19.861924+00:00
 
 ## plant-crib-conifers.html
 
@@ -10443,7 +10493,7 @@
 - Web link status: 200
 - Web link state: ok
 - Wayback link: [https://web.archive.org/web/20251209043539/https://www.britishwildlife.com/shop/?bookid=33](<https://web.archive.org/web/20251209043539/https://www.britishwildlife.com/shop/?bookid=33>)
-- Verified at: 2026-11-24T05:13:04.255214+00:00
+- Verified at: 2026-12-09T16:26:02.446726+00:00
 
 ## polychaetes-british-amphinomida-spintherida-and-eunicida.html
 
@@ -10680,10 +10730,10 @@
   - Coastal and estuarine
 - Keywords: Birds Charadriiformes Docker Shore Waders
 - Web link: [https://www.eclectic-ecologist.com/](<https://www.eclectic-ecologist.com/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/](<https://web.archive.org/web/20260711014539/https://www.eclectic-ecologist.com/>)
-- Verified at: 2026-11-24T05:10:43.805835+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: ignored: blocked host or image file; ignored: blocked host or image file; rejected: The candidate link leads to a general product category page for publications rather than the specific digital flash card resource described in the entry.
+- Verified at: 2026-12-09T16:27:46.643969+00:00
 
 ## reptiles-and-amphibians-britain-and-ireland.html
 
@@ -12311,9 +12361,9 @@
   - Freshwater
 - Keywords: FSC Field Studies (1975), 4, 105—115 freshwater invertebrates
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:07:47.496919+00:00
 
 ## rocks.html
@@ -12394,10 +12444,14 @@
   - Marine
 - Keywords: FSC Field Studies, 10 , (2003) 601 - 634
 - Web link: [https://www.field-studies-council.org/stay-with-us/](<https://www.field-studies-council.org/stay-with-us/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20251007033703/https://www.field-studies-council.org/stay-with-us/](<https://web.archive.org/web/20251007033703/https://www.field-studies-council.org/stay-with-us/>)
-- Verified at: 2026-11-24T05:07:36.500545+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Wayback link: [https://web.archive.org/web/20250326115104/https://cdn.fieldstudiescouncil.net/fsj/vol10.4_273.pdf](<https://web.archive.org/web/20250326115104/https://cdn.fieldstudiescouncil.net/fsj/vol10.4_273.pdf>)
+- Alternative link: [https://cdn.fieldstudiescouncil.net/fsj/vol10.4_273.pdf](<https://cdn.fieldstudiescouncil.net/fsj/vol10.4_273.pdf>)
+- Alternative probability: 0.95
+- Alternative reasoning: This document is the original published field study paper hosted as a direct PDF by the issuing organization.
+- Alternative note: confirmed: The candidate link is a direct PDF of the specific academic article authored by J. H. Crothers that provides the identification key and project suggestions described in the entry.
+- Verified at: 2026-12-09T16:27:52.656406+00:00
 
 ## rogers-mushrooms.html
 
@@ -12533,9 +12587,9 @@
   - Marine
 - Keywords: FSC Field Studies 6 (1986), 493-516 AIDGAP
 - Web link: [https://www.field-studies-council.org/resources/field-studies-journal/](<https://www.field-studies-council.org/resources/field-studies-journal/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/](<https://web.archive.org/web/20261011175314/https://www.field-studies-council.org/resources/field-studies-journal/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:07:47.496958+00:00
 
 ## seasearch-guide-bryozoans-and-hydroids-britain-and-ireland.html
@@ -13694,10 +13748,10 @@
   - Grassland
 - Keywords: Poaceae
 - Web link: [https://bsbi.org/](<https://bsbi.org/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20261024060242/https://bsbi.org/](<https://web.archive.org/web/20261024060242/https://bsbi.org/>)
-- Verified at: 2026-11-24T05:12:57.387509+00:00
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: rejected: The candidate link leads to a security verification page rather than the requested content.; rejected: The candidate page is a security verification screen that does not provide access to the requested content.; rejected: The candidate page is a general list of external links for a local botanical society and does not contain the specific series of grass identification PDFs described in the entry.
+- Verified at: 2026-12-09T16:27:19.862167+00:00
 
 ## thysanoptera-britannica-et-hibernica-thrips-british-isles.html
 
@@ -13988,9 +14042,9 @@
   - Marine
 - Keywords: fold-out, fold out, FSC
 - Web link: [https://www.field-studies-council.org/product-category/publications/](<https://www.field-studies-council.org/product-category/publications/>)
-- Web link status: 200
-- Web link state: ok
-- Wayback link: [https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/](<https://web.archive.org/web/20260801065836/https://www.field-studies-council.org/product-category/publications/>)
+- Web link status: generic_page
+- Web link state: broken
+- Alternative note: search failed
 - Verified at: 2026-11-24T05:08:56.053825+00:00
 
 ## understanding-geography-fieldwork-1-statistics-geographers.html
@@ -14221,11 +14275,11 @@
 - Tags: Beetles
 - Keywords: beetle, beetles
 - Web link: [http://www.thewcg.org.uk/](<http://www.thewcg.org.uk/>)
-- Web link status: 200
-- Web link state: ok
+- Web link status: generic_page
+- Web link state: broken
 - Web link resolved: [https://thewcg.org.uk/](<https://thewcg.org.uk/>)
-- Wayback link: [https://web.archive.org/web/20260714103034/https://www.thewcg.org.uk/](<https://web.archive.org/web/20260714103034/https://www.thewcg.org.uk/>)
-- Verified at: 2026-11-24T05:17:05.814566+00:00
+- Alternative note: ignored: same as the broken link
+- Verified at: 2026-12-09T16:27:09.311613+00:00
 
 ## weevil-guides.html
 

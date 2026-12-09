@@ -385,3 +385,17 @@ The public README described the project as preserving and updating the signpost,
 The revision defines a fixed archive of 736 Catalog Entries extracted from the rescued HTML files from the 23 July 2024 crawl. The FSC index lists 764 entries. 11 duplicate captures cover the same Drupal nodes, leaving 725 distinct nodes and 39 indexed entries absent from the rescued directory. The README links the Archived Signpost and project site, records the Tomorrow's Biodiversity and BioLinks history, adds model use and complete costs, and aligns the web footer, Datasette metadata and glossary. The data and extraction pipeline are unchanged.
 
 Evidence: [README.md](README.md), [archived plan](plans/archive/2026-12-08-readme-archive-provenance.md), commits `13b2039` and `3a8a2dd`.
+
+---
+
+## 27. 9 December 2026: Generic landing page detection and OPAL resolution
+
+All 12 OPAL Catalog Entries in [idsignpost.json](idsignpost.json) carried `https://www.imperial.ac.uk/opal/` straight from the rescued Archived Signpost HTML. Because that homepage returns HTTP `200 OK` without redirecting, [http_checker.py](src/idsignpost/http_checker.py) marked all 12 entries `ok`, so discovery never ran. Across the catalogue, 41 `ok` entries shared just seven hub URLs and 24 pointed to bare root paths, including a hijacked domain (`thewcg.org.uk`) and generic society homepages (`jncc.gov.uk`, `bsbi.org`, `orthoptera.org.uk`).
+
+We kept `web_link` faithful to the Archived Signpost and introduced `web_link_status = "generic_page"` under `web_link_state = "broken"`. Any `ok` Catalog Entry whose URL is shared by two or more distinct guide titles across the full catalogue, or whose bare root or `GENERIC_HUBS` path does not match `entry.title` (excluding bot-challenge interstitials such as `xeno-canto.org`), now passes `verify_redirect`. Failures suppress the homepage's Wayback snapshot so recovered guides archive the Alternative instead and unrecovered guides stay `Broken`.
+
+In [pre_resolver.py](src/idsignpost/pre_resolver.py), a deterministic OPAL rule indexes Imperial's seven survey pages once per run, filters out Welsh translations, 16-page survey booklets and monitoring reports, and matches the six hosted English identification guide pdfs. Grounded Search uses a host-permissive prompt for `generic_page` entries so publishers hosting guides at deeper paths remain searchable.
+
+Live verification checked 50 newly flagged `ok` entries ($1.11 across 146 Gemini calls), keeping five confirmed sites `ok` and marking 44 `generic_page` (`14` with verified Alternatives, including eight of the 12 OPAL entries via Imperial, Natural History Museum and STEM Learning, and `30` unrecovered).
+
+Evidence: [GLOSSARY.md](GLOSSARY.md), [SPEC.md](SPEC.md), [archived plan](plans/archive/2026-12-09-generic-landing-page-resolution.md), commit `3ec04c7`.
