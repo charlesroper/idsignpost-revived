@@ -490,8 +490,10 @@ async function checkReloadScroll(browser, baseUrl) {
   await context.close();
 }
 
-async function readDetailRows(card) {
-  await card.locator(".row-details summary").click();
+async function openAndReadDetailRows(card) {
+  if ((await card.locator(".row-details").getAttribute("open")) === null) {
+    await card.locator(".row-details summary").click();
+  }
   return card.evaluate((el) =>
     [...el.querySelectorAll(".details-list dt")].map((dt) => {
       const dd = dt.nextElementSibling;
@@ -504,6 +506,20 @@ async function readDetailRows(card) {
   );
 }
 
+async function assertBadgeFitsCard(card, selector, label) {
+  const { badgeRight, cardRight } = await card.evaluate((el, sel) => {
+    const badge = el.querySelector(sel);
+    return {
+      badgeRight: badge ? badge.getBoundingClientRect().right : null,
+      cardRight: el.getBoundingClientRect().right,
+    };
+  }, selector);
+  assert.ok(
+    badgeRight !== null && badgeRight <= cardRight + 1,
+    `Status pill overflowed card (${label}: ${badgeRight} > ${cardRight})`,
+  );
+}
+
 async function checkAlternativeDetails(browser, baseUrl) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -513,7 +529,7 @@ async function checkAlternativeDetails(browser, baseUrl) {
   await page.goto(`${baseUrl}?status=alternative`, { waitUntil: "domcontentloaded" });
   await waitForCatalogue(page);
   const firstCard = page.locator("#results-list .entry-card").first();
-  const detailRows = await readDetailRows(firstCard);
+  const detailRows = await openAndReadDetailRows(firstCard);
   const origIndex = detailRows.findIndex((r) => r.label === "Original URL");
   const altIndex = detailRows.findIndex((r) => r.label === "Alternative URL");
   assert.ok(origIndex !== -1 && altIndex !== -1, "Missing Original URL or Alternative URL row");
@@ -534,15 +550,7 @@ async function checkArchiveOnlyDetails(browser, baseUrl) {
   const firstCard = page.locator("#results-list .entry-card").first();
   const statusBadge = firstCard.locator(".status-tag--archive-only");
   assert.equal((await statusBadge.textContent()).trim(), "Internet Archive only");
-  const badgeFit = await firstCard.evaluate((card) => {
-    const cardRect = card.getBoundingClientRect();
-    const badgeRect = card.querySelector(".status-tag--archive-only").getBoundingClientRect();
-    return { badgeRight: badgeRect.right, cardRight: cardRect.right };
-  });
-  assert.ok(
-    badgeFit.badgeRight <= badgeFit.cardRight + 1,
-    `Status pill overflowed card (${badgeFit.badgeRight} > ${badgeFit.cardRight})`,
-  );
+  await assertBadgeFitsCard(firstCard, ".status-tag--archive-only", "390px");
   const actionTexts = await firstCard.locator(".entry-actions__link").allTextContents();
   assert.ok(
     actionTexts.some((text) => text.startsWith("Open Internet Archive snapshot")),
@@ -552,7 +560,7 @@ async function checkArchiveOnlyDetails(browser, baseUrl) {
     !actionTexts.some((text) => text.startsWith("Open resource") || text.startsWith("Open alternative")),
     `Archive-only card should not show live or alternative primary link: ${JSON.stringify(actionTexts)}`,
   );
-  const detailRows = await readDetailRows(firstCard);
+  const detailRows = await openAndReadDetailRows(firstCard);
   const origRow = detailRows.find((r) => r.label === "Original URL");
   assert.ok(origRow?.href?.startsWith("http"), "Archive-only details must show clickable Original URL");
   assert.equal(
@@ -699,25 +707,15 @@ async function checkReflowFloor(browser, baseUrl) {
   await page.click("#filter-toggle");
   await page.click("#taxon-facet summary");
   await page.click("#habitat-facet summary");
-  const reflowMetrics = await page.evaluate(() => {
-    const card = document.querySelector("#results-list .entry-card");
-    const badge = card?.querySelector(".status-tag--archive-only");
-    return {
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-      badgeRight: badge ? badge.getBoundingClientRect().right : null,
-      cardRight: card ? card.getBoundingClientRect().right : null,
-    };
-  });
-  assert.ok(
-    reflowMetrics.scrollWidth <= reflowMetrics.innerWidth,
-    `Horizontal overflow at 320px: ${reflowMetrics.scrollWidth} > ${reflowMetrics.innerWidth}`,
-  );
-  assert.ok(
-    reflowMetrics.badgeRight !== null &&
-      reflowMetrics.cardRight !== null &&
-      reflowMetrics.badgeRight <= reflowMetrics.cardRight + 1,
-    `Archive-only pill overflowed card at 320px (${reflowMetrics.badgeRight} > ${reflowMetrics.cardRight})`,
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  assert.ok(scrollWidth <= innerWidth, `Horizontal overflow at 320px: ${scrollWidth} > ${innerWidth}`);
+  await assertBadgeFitsCard(
+    page.locator("#results-list .entry-card").first(),
+    ".status-tag--archive-only",
+    "320px",
   );
   assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
   await context.close();
