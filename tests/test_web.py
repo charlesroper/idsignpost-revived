@@ -14,7 +14,17 @@ from idsignpost.models import CatalogEntry
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = REPO_ROOT / "src" / "idsignpost" / "web"
 WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "pages.yml"
-SHIPPED = ("index.html", "styles.css", "app.js", "catalogue.js", "theme.js")
+SHIPPED = (
+    "index.html",
+    "styles.css",
+    "app.js",
+    "catalogue.js",
+    "theme.js",
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-32x32.png",
+    "apple-touch-icon.png",
+)
 REMOVED_CHROME = (
     "breadcrumb",
     "Apply filters",
@@ -298,12 +308,27 @@ def test_footer_records_the_biolinks_provenance_and_funders() -> None:
     assert "no longer updated" in footer.lower()
 
 
+def test_page_links_favicon_and_touch_icons() -> None:
+    html = _read("index.html")
+    for href in (
+        "favicon.ico",
+        "favicon.svg",
+        "favicon-32x32.png",
+        "apple-touch-icon.png",
+    ):
+        assert f'href="{href}"' in html
+        assert (WEB_DIR / href).is_file()
+
+
 def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None:
     workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
     for pattern in (
         "src/idsignpost/web/*.html",
         "src/idsignpost/web/*.css",
         "src/idsignpost/web/*.js",
+        "src/idsignpost/web/*.svg",
+        "src/idsignpost/web/*.png",
+        "src/idsignpost/web/*.ico",
     ):
         assert pattern in workflow
     assert "node_modules" not in workflow
