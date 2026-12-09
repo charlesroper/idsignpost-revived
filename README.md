@@ -84,7 +84,7 @@ Each of the **736 Catalog Entries** extracted from the rescued HTML files includ
 | **Broken** | Original web link failed with no **Alternative** and no Internet Archive snapshot | `broken` (neither fallback present) | `broken` |
 | **No link** | Catalog Entry has no original web link | `null` | empty |
 
-- **Wayback link:** A direct link to an Internet Archive snapshot. Currently, 648 entries (88% of the catalogue, or 91% of entries with a web link) have a snapshot.
+- **Wayback link:** A direct link to an Internet Archive snapshot (coverage is summarised in the catalogue health table below).
 - **Alternative and score:** For failed links, a confirmed **Alternative** URL paired with a confidence score from `0.0` to `1.0`.
 - **Alternative Reason (`alternative_reasoning`):** A plain-English explanation shown to visitors describing what the **Alternative** page offers.
 - **Alternative Note (`alternative_note`):** An internal verification outcome recording whether a **Candidate** or search was confirmed, rejected, ignored or pruned.

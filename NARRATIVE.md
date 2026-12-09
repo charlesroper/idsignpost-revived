@@ -480,3 +480,13 @@ In [pre_resolver.py](src/idsignpost/pre_resolver.py), a deterministic OPAL rule 
 Live verification checked 50 newly flagged `ok` entries ($1.11 across 146 Gemini calls), keeping five confirmed sites `ok` and marking 44 `generic_page` (14 with verified Alternatives, including eight of the 12 OPAL entries via Imperial, Natural History Museum and STEM Learning, and 30 unrecovered).
 
 Evidence: [GLOSSARY.md](GLOSSARY.md), [SPEC.md](SPEC.md), [archived plan](plans/archive/2026-12-09-generic-landing-page-resolution.md), commits `3ec04c7..8f51855`.
+
+---
+
+## 29. 9 December 2026: DuckDB WASM shell fix and environment guardrails
+
+Testing the prefilled DuckDB Web Shell link against DuckDB v2.0.1 WebAssembly on `shell.duckdb.org` uncovered two startup failures and one output-mode trap. First, `LOAD httpfs;` threw `Attempted to register an already registered secret type: "s3"` because HTTP Parquet reads work out of the box in WASM. Second, `VIEW guides` projected only a narrow column subset with `best_link`, causing `WHERE ... OR alternative_link IS NOT NULL` and follow-up queries to fail with a binder error. Changing `VIEW guides` to `SELECT *, COALESCE(alternative_link, web_link) AS best_link` and dropping `LOAD httpfs` resolved both errors (`5e4f071`). In the same WASM shell, switching to `.mode line`, `.mode csv` or `.mode ascii` crashed with `Aborted(OOM)` even on `LIMIT 2`, whereas `.mode markdown`, `.mode table` and `.maxrows 100` (under default `duckbox`) printed untruncated results cleanly.
+
+The session retrospective also closed three environment gaps: `tests/js/check_layout.mjs` and `tests/test_web_catalogue.py` now fall back to `playwrightCorePath` in `browsers.json` so browser checks do not skip inside git worktrees; `tests/test_models.py` enforces parity between `README.md`'s catalogue summary table and `idsignpost.json`; and `tests/test_live_smoke.py` adds a `@pytest.mark.live` check on `PublisherPreResolver` against live Imperial OPAL pages.
+
+Evidence: [README.md](README.md), [tests/test_web.py](tests/test_web.py), [tests/test_models.py](tests/test_models.py), commit `5e4f071`.

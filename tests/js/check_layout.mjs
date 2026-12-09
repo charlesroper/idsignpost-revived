@@ -8,12 +8,41 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WEB_DIR = path.join(REPO_ROOT, "src", "idsignpost", "web");
-const requireFromWeb = createRequire(path.join(WEB_DIR, "package.json"));
-const { chromium } = requireFromWeb("playwright-core");
+const LOCAL_PLAYWRIGHT = path.join(WEB_DIR, "node_modules", "playwright-core");
+
+function readBrowsersConfig() {
+  try {
+    const configHome =
+      process.env.AGENT_CONFIG_HOME ||
+      (process.env.XDG_CONFIG_HOME
+        ? path.join(process.env.XDG_CONFIG_HOME, "agent")
+        : path.join(os.homedir(), ".config", "agent"));
+    const file = path.join(configHome, "browsers.json");
+    if (!existsSync(file)) return null;
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+async function loadChromium() {
+  if (existsSync(LOCAL_PLAYWRIGHT)) {
+    const requireFromWeb = createRequire(path.join(WEB_DIR, "package.json"));
+    return requireFromWeb("playwright-core").chromium;
+  }
+  const corePath = readBrowsersConfig()?.playwrightCorePath;
+  if (corePath && existsSync(corePath)) {
+    const mod = await import(pathToFileURL(corePath).href);
+    return mod.chromium;
+  }
+  throw new Error("playwright-core is not installed locally or in browsers.json");
+}
+
+const chromium = await loadChromium();
 const LAYOUT_TAXONOMY = {
   version: 1,
   provenance: { taxon: "layout fixture", habitat: "layout fixture" },
@@ -53,6 +82,9 @@ const CONTENT_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
 };
 
 function isExecutable(file) {
@@ -62,16 +94,6 @@ function isExecutable(file) {
     return true;
   } catch {
     return false;
-  }
-}
-
-function readBrowsersConfig() {
-  try {
-    const file = path.join(os.homedir(), ".config", "agent", "browsers.json");
-    if (!existsSync(file)) return null;
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch {
-    return null;
   }
 }
 

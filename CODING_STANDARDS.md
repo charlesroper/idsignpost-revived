@@ -29,6 +29,7 @@ Judgement-call standards for `/code-review` and contributors in this repository.
 ## Tests
 
 - A test that loops over a filtered subset asserts the subset is non-empty before the loop.
+- Derive HTML parser and pre-resolver fixtures from verbatim target page excerpts (including surrounding anchor prose) rather than stripped minimal tags.
 
 ## Cross-platform Python
 

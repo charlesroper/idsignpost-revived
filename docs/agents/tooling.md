@@ -6,7 +6,7 @@ Platform notes for Windows (PowerShell), WSL2 Ubuntu (Bash), WSL2 Arch (Fish) an
 
 - Prefer Python (`uv run python`, `pytest`, `pathlib`) over shell utilities (`grep`, `sed`, `awk`, `/bin/sh`).
 - Always invoke project tools through `uv run <command>` rather than `.venv/bin/*` or inline `VAR=val cmd` prefixes.
-- Create git worktrees inside `.worktrees/<name>` (gitignored on the same filesystem) and run `uv run <command>` inside each worktree; do not place worktrees in `/tmp`.
+- Create git worktrees inside `.worktrees/<name>` (gitignored on the same filesystem) and run `uv run <command>` inside each worktree; do not place worktrees in `/tmp`. If running browser checks inside a worktree without a global `browsers.json` (`playwrightCorePath`), install `npm --prefix src/idsignpost/web ci` in the worktree too.
 - Keep `.venv` separate between Windows and WSL2 (use separate clones or `UV_PROJECT_ENVIRONMENT` in WSL2).
 - For multi-line `git commit` or `gh` bodies, pass multiple `-m` flags, `-F <path>` or `--body-file <path>` instead of shell heredocs.
 

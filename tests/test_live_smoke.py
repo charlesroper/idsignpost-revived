@@ -8,6 +8,8 @@ import pytest
 
 from idsignpost.extract import extract_catalog
 from idsignpost.http_checker import HTTPChecker
+from idsignpost.models import CatalogEntry
+from idsignpost.pre_resolver import PublisherPreResolver
 from idsignpost.sampler import get_stratified_sample
 from idsignpost.wayback import WaybackClient
 
@@ -36,3 +38,34 @@ async def test_sampled_links_answer_http_and_wayback() -> None:
         await wayback.aclose()
 
     assert snapshot is None or snapshot.startswith("https://web.archive.org/")
+
+
+@pytest.mark.live
+async def test_opal_pre_resolver_matches_live_survey_pdfs() -> None:
+    resolver = PublisherPreResolver(timeout=20)
+    try:
+        duckweeds = await resolver.resolve(
+            CatalogEntry(
+                id="guide-duckweeds",
+                filename="guide-duckweeds.html",
+                title="Guide to duckweeds",
+                description="Guide to six common duckweed species.",
+                web_link="https://www.imperial.ac.uk/opal/",
+            )
+        )
+        earthworms = await resolver.resolve(
+            CatalogEntry(
+                id="opal-key-common-british-earthworms",
+                filename="opal-key-common-british-earthworms.html",
+                title="OPAL Key to common British earthworms",
+                description="Field key to common species of UK earthworms.",
+                web_link="https://www.imperial.ac.uk/opal/",
+            )
+        )
+    finally:
+        await resolver.aclose()
+
+    assert duckweeds and duckweeds[0].url.endswith(
+        "water-survey-duckweed-guide-A5-2014.pdf"
+    )
+    assert earthworms and earthworms[0].url.endswith("SOIL-4pp-chart.pdf")

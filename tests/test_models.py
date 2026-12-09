@@ -335,3 +335,36 @@ def test_plans_readme_archive_table_is_contiguous() -> None:
         elif saw_table and line.strip():
             left_table = True
     assert saw_table
+
+
+def test_readme_summary_table_matches_catalog() -> None:
+    root = Path(__file__).resolve().parent.parent
+    entries = load_catalog(root / "idsignpost.json")
+    readme = (root / "README.md").read_text(encoding="utf-8")
+
+    rows: dict[str, int] = {}
+    for line in readme.splitlines():
+        if not line.startswith("|"):
+            continue
+        parts = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(parts) == 3 and parts[2] and parts[2][0].isdigit():
+            rows[parts[0]] = int(parts[2].split()[0])
+
+    expected = {
+        "Total Catalog Entries": len(entries),
+        "Live `web_link` (`ok`)": sum(1 for e in entries if e.web_link_state == "ok"),
+        "Failed `web_link` (`broken`)": sum(
+            1 for e in entries if e.web_link_state == "broken"
+        ),
+        "Unverified `web_link` (`blocked`)": sum(
+            1 for e in entries if e.web_link_state == "blocked"
+        ),
+        "Entries without a `web_link`": sum(1 for e in entries if not e.web_link),
+        "Confirmed Alternatives": sum(1 for e in entries if e.alternative_link),
+        "Failed entries with Alternative Notes": sum(
+            1 for e in entries if e.web_link_state == "broken" and e.alternative_note
+        ),
+        "Historical Wayback links": sum(1 for e in entries if e.wayback_link),
+    }
+    for metric, count in expected.items():
+        assert rows.get(metric) == count, f"README.md mismatch for {metric}"
