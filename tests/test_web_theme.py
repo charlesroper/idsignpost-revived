@@ -10,7 +10,7 @@ import pytest
 STYLES = (
     Path(__file__).resolve().parents[1] / "src" / "idsignpost" / "web" / "styles.css"
 )
-PILLS = ("live", "alternative", "broken", "unverified", "no-link")
+PILLS = ("live", "alternative", "archive-only", "broken", "unverified", "no-link")
 SURFACES = ("bg", "surface", "surface-alt")
 TOKEN_RE = re.compile(
     r"--([a-z0-9-]+):\s*light-dark\(\s*(#[0-9a-fA-F]{6})\s*,\s*(#[0-9a-fA-F]{6})\s*\)"

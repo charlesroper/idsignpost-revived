@@ -490,6 +490,20 @@ async function checkReloadScroll(browser, baseUrl) {
   await context.close();
 }
 
+async function readDetailRows(card) {
+  await card.locator(".row-details summary").click();
+  return card.evaluate((el) =>
+    [...el.querySelectorAll(".details-list dt")].map((dt) => {
+      const dd = dt.nextElementSibling;
+      const anchor = dd ? dd.querySelector("a.govuk-link") : null;
+      return {
+        label: dt.textContent.trim(),
+        href: anchor ? anchor.getAttribute("href") : null,
+      };
+    }),
+  );
+}
+
 async function checkAlternativeDetails(browser, baseUrl) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -499,23 +513,53 @@ async function checkAlternativeDetails(browser, baseUrl) {
   await page.goto(`${baseUrl}?status=alternative`, { waitUntil: "domcontentloaded" });
   await waitForCatalogue(page);
   const firstCard = page.locator("#results-list .entry-card").first();
-  await firstCard.locator(".row-details summary").click();
-  const detailRows = await firstCard.evaluate((card) =>
-    [...card.querySelectorAll(".details-list dt")].map((dt) => {
-      const dd = dt.nextElementSibling;
-      const anchor = dd ? dd.querySelector("a.govuk-link") : null;
-      return {
-        label: dt.textContent.trim(),
-        href: anchor ? anchor.getAttribute("href") : null,
-      };
-    }),
-  );
+  const detailRows = await readDetailRows(firstCard);
   const origIndex = detailRows.findIndex((r) => r.label === "Original URL");
   const altIndex = detailRows.findIndex((r) => r.label === "Alternative URL");
   assert.ok(origIndex !== -1 && altIndex !== -1, "Missing Original URL or Alternative URL row");
   assert.ok(origIndex < altIndex, `Original URL (${origIndex}) must precede Alternative URL (${altIndex})`);
   assert.ok(detailRows[origIndex].href?.startsWith("http"), "Original URL must be a clickable link");
   assert.ok(detailRows[altIndex].href?.startsWith("http"), "Alternative URL must be a clickable link");
+  await context.close();
+}
+
+async function checkArchiveOnlyDetails(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}?status=archive-only`, { waitUntil: "domcontentloaded" });
+  await waitForCatalogue(page);
+  const firstCard = page.locator("#results-list .entry-card").first();
+  const statusBadge = firstCard.locator(".status-tag--archive-only");
+  assert.equal((await statusBadge.textContent()).trim(), "Internet Archive only");
+  const badgeFit = await firstCard.evaluate((card) => {
+    const cardRect = card.getBoundingClientRect();
+    const badgeRect = card.querySelector(".status-tag--archive-only").getBoundingClientRect();
+    return { badgeRight: badgeRect.right, cardRight: cardRect.right };
+  });
+  assert.ok(
+    badgeFit.badgeRight <= badgeFit.cardRight + 1,
+    `Status pill overflowed card (${badgeFit.badgeRight} > ${badgeFit.cardRight})`,
+  );
+  const actionTexts = await firstCard.locator(".entry-actions__link").allTextContents();
+  assert.ok(
+    actionTexts.some((text) => text.startsWith("Open Internet Archive snapshot")),
+    `Expected Wayback snapshot link, got ${JSON.stringify(actionTexts)}`,
+  );
+  assert.ok(
+    !actionTexts.some((text) => text.startsWith("Open resource") || text.startsWith("Open alternative")),
+    `Archive-only card should not show live or alternative primary link: ${JSON.stringify(actionTexts)}`,
+  );
+  const detailRows = await readDetailRows(firstCard);
+  const origRow = detailRows.find((r) => r.label === "Original URL");
+  assert.ok(origRow?.href?.startsWith("http"), "Archive-only details must show clickable Original URL");
+  assert.equal(
+    detailRows.some((r) => r.label === "Alternative URL"),
+    false,
+    "Archive-only card should not show Alternative URL",
+  );
   await context.close();
 }
 
@@ -529,6 +573,7 @@ async function checkTaxonomyFacets(browser, baseUrl) {
   page.on("pageerror", (err) => pageErrors.push(err.message));
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
   await waitForCatalogue(page);
+  await page.click("main > .govuk-details > summary");
   await page.click("#filter-toggle");
   const taxonGroup = page.locator("#taxon-facet");
   const habitatGroup = page.locator("#habitat-facet");
@@ -648,16 +693,32 @@ async function checkReflowFloor(browser, baseUrl) {
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (err) => pageErrors.push(err.message));
-  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await page.goto(`${baseUrl}?status=archive-only`, { waitUntil: "domcontentloaded" });
   await waitForCatalogue(page);
+  await page.click("main > .govuk-details > summary");
   await page.click("#filter-toggle");
   await page.click("#taxon-facet summary");
   await page.click("#habitat-facet summary");
-  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  assert.ok(scrollWidth <= innerWidth, `Horizontal overflow at 320px: ${scrollWidth} > ${innerWidth}`);
+  const reflowMetrics = await page.evaluate(() => {
+    const card = document.querySelector("#results-list .entry-card");
+    const badge = card?.querySelector(".status-tag--archive-only");
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      badgeRight: badge ? badge.getBoundingClientRect().right : null,
+      cardRight: card ? card.getBoundingClientRect().right : null,
+    };
+  });
+  assert.ok(
+    reflowMetrics.scrollWidth <= reflowMetrics.innerWidth,
+    `Horizontal overflow at 320px: ${reflowMetrics.scrollWidth} > ${reflowMetrics.innerWidth}`,
+  );
+  assert.ok(
+    reflowMetrics.badgeRight !== null &&
+      reflowMetrics.cardRight !== null &&
+      reflowMetrics.badgeRight <= reflowMetrics.cardRight + 1,
+    `Archive-only pill overflowed card at 320px (${reflowMetrics.badgeRight} > ${reflowMetrics.cardRight})`,
+  );
   assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
   await context.close();
 }
@@ -745,6 +806,7 @@ async function main() {
     await checkViewport(browser, baseUrl, { width: 1280, height: 800 }, false);
     await checkReloadScroll(browser, baseUrl);
     await checkAlternativeDetails(browser, baseUrl);
+    await checkArchiveOnlyDetails(browser, baseUrl);
     await checkTaxonomyFacets(browser, baseUrl);
     await checkTaxonomyFallbacks(browser, baseUrl);
     await checkPagination(browser, baseUrl);

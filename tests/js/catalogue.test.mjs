@@ -59,6 +59,14 @@ const alternative = entry({
   web_link_state: "broken",
   web_link_status: "404",
   alternative_link: "https://example.org/new",
+  wayback_link: "https://web.archive.org/web/1/alt",
+});
+const archiveOnly = entry({
+  id: "archive-only",
+  title: "Archive only guide",
+  web_link_state: "broken",
+  web_link_status: "404",
+  wayback_link: "https://web.archive.org/web/1/broken",
 });
 const broken = entry({
   id: "broken",
@@ -66,9 +74,14 @@ const broken = entry({
   web_link_state: "broken",
   web_link_status: "404",
 });
-const unverified = entry({ id: "unverified", title: "Unverified guide", web_link_state: "blocked" });
+const unverified = entry({
+  id: "unverified",
+  title: "Unverified guide",
+  web_link_state: "blocked",
+  wayback_link: "https://web.archive.org/web/1/blocked",
+});
 const noLink = entry({ id: "nolink", title: "No link guide", web_link: null, web_link_state: null });
-const all = [live, alternative, broken, unverified, noLink];
+const all = [live, alternative, archiveOnly, unverified, broken, noLink];
 const taxonomy = {
   version: 1,
   provenance: { taxon: "test", habitat: "test" },
@@ -108,14 +121,25 @@ test("taxonomyGroups keeps valid labels per facet and ignores malformed data", (
     { taxon: ["Birds", "Beetles"], habitat: [] },
   );
 });
-test("classify names the five availability states", () => {
-  assert.deepEqual(all.map(classify), ["live", "alternative", "broken", "unverified", "no-link"]);
+test("classify names the six availability states", () => {
+  assert.deepEqual(all.map(classify), [
+    "live",
+    "alternative",
+    "archive-only",
+    "unverified",
+    "broken",
+    "no-link",
+  ]);
+  assert.equal(
+    classify(entry({ web_link_state: "broken", wayback_link: "javascript:alert(1)" })),
+    "broken",
+  );
 });
 
 test("STATUSES lists labels in the glossary vocabulary", () => {
   assert.deepEqual(
     STATUSES.map((s) => s.label),
-    ["Live", "Alternative", "Broken", "Unverified", "No link"],
+    ["Live", "Alternative", "Internet Archive only", "Unverified", "Broken", "No link"],
   );
 });
 
@@ -137,6 +161,7 @@ test("primaryLink labels the original and alternative links", () => {
     "Open alternative (youtube.com)",
   );
   assert.equal(primaryLink(unverified).label, "Open resource");
+  assert.equal(primaryLink(archiveOnly), null);
   assert.equal(primaryLink(broken), null);
   assert.equal(primaryLink(noLink), null);
 });
@@ -154,7 +179,7 @@ test("default filters show only live and alternative guides", () => {
 
 test("clearing every status shows every guide", () => {
   const result = filterEntries(all, { ...DEFAULT_FILTERS, statuses: [] });
-  assert.equal(result.length, 5);
+  assert.equal(result.length, 6);
 });
 
 test("search needs every word to match somewhere in the entry", () => {
@@ -296,6 +321,14 @@ test("toCsv neutralises spreadsheet formulas", () => {
   assert.ok(csv.includes("'+1"));
 });
 
+test("toCsv exports Internet Archive only status and omits Guide link", () => {
+  const rows = toCsv([archiveOnly]).split("\r\n");
+  assert.equal(
+    rows[1],
+    "Archive only guide,,Free,,,Internet Archive only,,https://web.archive.org/web/1/broken",
+  );
+});
+
 test("default filters leave the URL clean", () => {
   assert.equal(filtersToQuery(DEFAULT_FILTERS), "");
   assert.deepEqual(filtersFromQuery(""), DEFAULT_FILTERS);
@@ -304,7 +337,7 @@ test("default filters leave the URL clean", () => {
 test("filters survive a round trip through the URL", () => {
   const filters = {
     q: "water beetles",
-    statuses: ["broken", "no-link"],
+    statuses: ["archive-only", "broken", "no-link"],
     formats: ["PDF", "App"],
     taxon: ["Birds", "Woodland"],
     habitat: ["Fen, marsh and bog"],

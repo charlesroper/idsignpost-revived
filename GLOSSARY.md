@@ -79,3 +79,29 @@ _Avoid_: Web search tool, grounded query
 **Publisher Pre-Resolver**:
 A deterministic discovery rule or publisher index lookup that proposes Candidate URLs for known migrated domains before falling back to Grounded Search.
 _Avoid_: Scraper, URL rewriter, sitemap crawler
+
+### Availability Status
+
+**Availability Status**:
+The visitor-facing link availability state derived for a **Catalog Entry** in **ID Resource Signpost *Revived*** (**Live**, **Alternative**, **Internet Archive only**, **Unverified**, **Broken** or **No link**).
+_Avoid_: Link health state, verification state
+
+**Live**:
+A **Catalog Entry** whose original web link worked at the last check.
+_Avoid_: Working, ok
+
+**Internet Archive only**:
+A **Catalog Entry** whose original web link failed with no **Alternative**, leaving an Internet Archive snapshot as its only available copy.
+_Avoid_: Wayback only, snapshot only
+
+**Unverified**:
+A **Catalog Entry** whose original web link blocked automated checks or timed out, leaving live availability unconfirmed (even when an Internet Archive snapshot also exists).
+_Avoid_: Blocked
+
+**Broken**:
+A **Catalog Entry** whose original web link failed with no **Alternative** and no Internet Archive snapshot.
+_Avoid_: Dead, unrecovered (when a snapshot exists)
+
+**No link**:
+A **Catalog Entry** with no original web link.
+_Avoid_: Unlinked

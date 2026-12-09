@@ -173,6 +173,40 @@ def test_status_help_uses_the_govuk_details_component() -> None:
     assert "What the link statuses mean" in html
 
 
+def test_status_help_and_filters_match_availability_status_vocabulary() -> None:
+    html = _read("index.html")
+    expected_labels = (
+        "Live",
+        "Alternative",
+        "Internet Archive only",
+        "Unverified",
+        "Broken",
+        "No link",
+    )
+    expected_keys = (
+        "live",
+        "alternative",
+        "archive-only",
+        "unverified",
+        "broken",
+        "no-link",
+    )
+    help_section = html[html.index('<dl class="status-help">') : html.index("</dl>")]
+    help_positions = [help_section.index(f"status-tag--{key}") for key in expected_keys]
+    assert help_positions == sorted(help_positions)
+    for label in expected_labels:
+        assert f">{label}</span>" in help_section
+    assert "Try the Wayback archive" not in help_section
+
+    filter_section = html[
+        html.index("Link status</legend>") : html.index("Format</legend>")
+    ]
+    filter_positions = [filter_section.index(f'value="{key}"') for key in expected_keys]
+    assert filter_positions == sorted(filter_positions)
+    for key in expected_keys:
+        assert f'data-count="status:{key}"' in filter_section
+
+
 def test_filter_panel_renders_collapsible_taxon_and_habitat_groups() -> None:
     html = _read("index.html")
     panel = html[html.index('id="filter-panel"') : html.index('id="reset-filters"')]

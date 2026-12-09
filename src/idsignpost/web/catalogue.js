@@ -4,8 +4,9 @@
 export const STATUSES = Object.freeze([
   { key: "live", label: "Live" },
   { key: "alternative", label: "Alternative" },
-  { key: "broken", label: "Broken" },
+  { key: "archive-only", label: "Internet Archive only" },
   { key: "unverified", label: "Unverified" },
+  { key: "broken", label: "Broken" },
   { key: "no-link", label: "No link" },
 ]);
 
@@ -51,7 +52,9 @@ const CSV_HEADER = [
 export function classify(entry) {
   if (entry.web_link_state === "ok") return "live";
   if (entry.alternative_link) return "alternative";
-  if (entry.web_link_state === "broken") return "broken";
+  if (entry.web_link_state === "broken") {
+    return isHttpUrl(entry.wayback_link) ? "archive-only" : "broken";
+  }
   if (entry.web_link_state === "blocked") return "unverified";
   return "no-link";
 }
