@@ -93,7 +93,7 @@
 
   body.govuk-template__body {
     background-color: var(--bg);
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .govuk-heading-xl,
@@ -102,6 +102,11 @@
   .govuk-heading-s,
   .govuk-fieldset__legend {
     color: var(--heading);
+  }
+
+  .govuk-heading-s {
+    font-size: 1.1875rem;
+    line-height: 1.35;
   }
 
   .govuk-body,
@@ -123,6 +128,7 @@
   .govuk-hint {
     color: var(--text-muted);
     font-size: 1rem;
+    line-height: 1.4;
   }
 
   .govuk-link,
@@ -180,6 +186,7 @@
     background-color: var(--surface);
     color: var(--text);
     font-size: 1.1875rem;
+    line-height: 1.45;
     min-height: 44px;
   }
 
@@ -204,6 +211,7 @@
     border-radius: 6px;
     font-weight: 700;
     font-size: 1.1875rem;
+    line-height: 1.25;
     min-height: 44px;
   }
 
@@ -234,7 +242,7 @@
     color: var(--link);
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 44px;
   }
 
   .govuk-details__summary:hover {
@@ -433,9 +441,6 @@
   .filter-facet[hidden] {
     display: none;
   }
-  .filter-facet .govuk-details__summary {
-    min-height: 44px;
-  }
   .filter-facet__body {
     padding: 4px 0 2px 24px;
   }
@@ -519,7 +524,7 @@
     margin-bottom: 14px;
   }
 
-  .active-filters .govuk-body-s {
+  .active-filters__heading {
     color: var(--heading);
     font-weight: 700;
     margin-bottom: 6px;
@@ -545,6 +550,7 @@
     background-color: var(--chip-bg);
     color: var(--chip-text);
     font-size: 1rem;
+    line-height: 1.3;
     font-weight: 600;
     cursor: pointer;
   }
@@ -667,6 +673,7 @@
 
   .entry-meta__term {
     font-size: 1rem;
+    line-height: 1.4;
     font-weight: 700;
     color: var(--text-muted);
     margin: 0 0 2px;
@@ -674,7 +681,7 @@
 
   .entry-meta__value {
     font-size: 1.1875rem;
-    line-height: 1.4;
+    line-height: 1.45;
     margin: 0;
     color: var(--text);
     overflow-wrap: anywhere;
@@ -695,26 +702,24 @@
     padding: 9px 0;
     min-height: 44px;
     font-size: 1.1875rem;
+    line-height: 1.45;
   }
 
   .entry-actions__muted {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: 1.1875rem;
+    line-height: 1.45;
   }
 
   .muted {
     color: var(--text-muted);
-    font-size: 1rem;
   }
 
   .row-details {
     margin-top: 10px;
     margin-bottom: 0;
-  }
-
-  .row-details .govuk-details__summary {
-    min-height: 44px;
   }
 
   .row-details__body {
@@ -831,6 +836,11 @@
     color: var(--footer-link);
   }
 
+  .footer-links .govuk-link {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
   .site-footer a:focus {
     outline: 3px solid var(--focus-inverse);
     outline-offset: 3px;
@@ -861,7 +871,6 @@
       display: block;
     }
 
-    .govuk-details__summary,
     .footer-links .govuk-link {
       display: inline-flex;
       align-items: center;

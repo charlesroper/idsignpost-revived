@@ -348,6 +348,19 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       const node = document.querySelector(selector);
       return node ? parseFloat(getComputedStyle(node).fontSize) : null;
     };
+    const lh = (selector) => {
+      const node = document.querySelector(selector);
+      return node ? getComputedStyle(node).lineHeight : null;
+    };
+    const introParagraphs = [...document.querySelectorAll("main > p.intro")].map((node) => {
+      const style = getComputedStyle(node);
+      return {
+        fontSize: style.fontSize,
+        lineHeight: style.lineHeight,
+        maxWidth: style.maxWidth,
+      };
+    });
+    const topDetails = document.querySelector("main > .govuk-details > summary");
     return {
       body: px("#results-count"),
       searchInput: px("#search-input"),
@@ -356,6 +369,8 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       metaValue: px(".entry-meta__value"),
       cardTitle: px(".entry-card__title"),
       actionLink: px(".entry-actions__link"),
+      activeFiltersHeading: px(".active-filters__heading"),
+      footerHeading: px(".site-footer h2"),
       hint: px(".govuk-hint"),
       metaTerm: px(".entry-meta__term"),
       statusTag: px(".status-tag"),
@@ -363,13 +378,50 @@ async function checkViewport(browser, baseUrl, viewport, isMobile) {
       facetSummary: px("#taxon-facet .govuk-details__summary"),
       subtitle: px(".brand__subtitle"),
       footerAbout: px(".footer-about"),
+      introParagraphs,
+      topDetailsHeight: topDetails ? topDetails.getBoundingClientRect().height : null,
+      lineHeights: {
+        body: lh("#results-count"),
+        metaValue: lh(".entry-meta__value"),
+        actionLink: lh(".entry-actions__link"),
+        detailsDd: lh(".details-list dd"),
+        hint: lh(".govuk-hint"),
+        metaTerm: lh(".entry-meta__term"),
+        footerAbout: lh(".footer-about"),
+        footerLink: lh(".footer-links .govuk-link"),
+      },
     };
   });
+  assert.equal(fontSizes.introParagraphs.length, 2, "Expected two opening .intro paragraphs");
+  assert.deepEqual(
+    fontSizes.introParagraphs[1],
+    fontSizes.introParagraphs[0],
+    `Opening paragraphs typography mismatch: ${JSON.stringify(fontSizes.introParagraphs)}`,
+  );
+  assert.ok(
+    fontSizes.topDetailsHeight !== null && fontSizes.topDetailsHeight >= 44,
+    `Top details summary target < 44px (${fontSizes.topDetailsHeight})`,
+  );
+  assert.equal(fontSizes.lineHeights.metaValue, fontSizes.lineHeights.body);
+  assert.equal(fontSizes.lineHeights.actionLink, fontSizes.lineHeights.body);
+  assert.equal(fontSizes.lineHeights.detailsDd, fontSizes.lineHeights.body);
+  assert.equal(fontSizes.lineHeights.hint, fontSizes.lineHeights.footerAbout);
+  assert.equal(fontSizes.lineHeights.metaTerm, fontSizes.lineHeights.footerAbout);
+  assert.equal(fontSizes.lineHeights.footerLink, fontSizes.lineHeights.footerAbout);
   assert.ok(
     fontSizes.cardTitle !== null && fontSizes.cardTitle >= 24,
     `Card title font size ${fontSizes.cardTitle}px is below 24px GOV.UK medium heading scale`,
   );
-  for (const key of ["body", "searchInput", "sortSelect", "checkboxLabel", "metaValue", "actionLink"]) {
+  for (const key of [
+    "body",
+    "searchInput",
+    "sortSelect",
+    "checkboxLabel",
+    "metaValue",
+    "actionLink",
+    "activeFiltersHeading",
+    "footerHeading",
+  ]) {
     assert.ok(
       fontSizes[key] !== null && fontSizes[key] >= 19,
       `Primary font size ${key}=${fontSizes[key]}px is below 19px GOV.UK minimum`,
