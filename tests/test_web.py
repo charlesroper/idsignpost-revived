@@ -24,6 +24,10 @@ SHIPPED = (
     "favicon.svg",
     "favicon-32x32.png",
     "apple-touch-icon.png",
+    "idsignpost-revived.jpg",
+    "idsignpost-revived.webp",
+    "idsignpost-revived.avif",
+    "idsignpost-revived.jxl",
 )
 REMOVED_CHROME = (
     "breadcrumb",
@@ -329,6 +333,10 @@ def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None
         "src/idsignpost/web/*.svg",
         "src/idsignpost/web/*.png",
         "src/idsignpost/web/*.ico",
+        "src/idsignpost/web/*.jpg",
+        "src/idsignpost/web/*.webp",
+        "src/idsignpost/web/*.avif",
+        "src/idsignpost/web/*.jxl",
     ):
         assert pattern in workflow
     assert "node_modules" not in workflow
