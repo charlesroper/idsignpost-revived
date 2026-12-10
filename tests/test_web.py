@@ -324,6 +324,45 @@ def test_page_links_favicon_and_touch_icons() -> None:
         assert (WEB_DIR / href).is_file()
 
 
+def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
+    html = _read("index.html")
+    site_url = "https://charlesroper.github.io/idsignpost-revived/"
+    image_url = f"{site_url}idsignpost-revived.jpg"
+    title = "ID Resource Signpost Revived: British and Irish wildlife identification resources"
+    description = (
+        "Search keys, atlases, apps and books for identifying British and Irish wildlife. "
+        "Live, alternative and archived links for every guide."
+    )
+    alt = (
+        "Dark green banner with white line drawings of a moth, oak leaf, bird and squirrel, "
+        "headed ID Resource Signpost Revived"
+    )
+    expected = (
+        f'<link rel="canonical" href="{site_url}">',
+        '<meta name="robots" content="index, follow, max-image-preview:large">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="ID Resource Signpost Revived">',
+        '<meta property="og:locale" content="en_GB">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{description}">',
+        f'<meta property="og:url" content="{site_url}">',
+        f'<meta property="og:image" content="{image_url}">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:width" content="2720">',
+        '<meta property="og:image:height" content="1530">',
+        f'<meta property="og:image:alt" content="{alt}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{title}">',
+        f'<meta name="twitter:description" content="{description}">',
+        f'<meta name="twitter:image" content="{image_url}">',
+        f'<meta name="twitter:image:alt" content="{alt}">',
+        '<html lang="en-GB"',
+    )
+    for tag in expected:
+        assert tag in html
+    assert (WEB_DIR / "idsignpost-revived.jpg").is_file()
+
+
 def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None:
     workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
     for pattern in (
