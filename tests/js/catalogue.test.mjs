@@ -150,17 +150,30 @@ test("every entry in the real catalogue has exactly one state", () => {
   assert.ok(real.every((catalogEntry) => keys.has(classify(catalogEntry))));
 });
 
-test("primaryLink labels the original and alternative links", () => {
-  assert.deepEqual(primaryLink(live), { url: "https://example.org/guide", label: "Open resource" });
+test("primaryLink labels the original and alternative links with a separate domain", () => {
+  assert.deepEqual(primaryLink(live), {
+    url: "https://example.org/guide",
+    label: "Open resource",
+    domain: "example.org",
+  });
   assert.deepEqual(primaryLink(alternative), {
     url: "https://example.org/new",
-    label: "Open alternative (example.org)",
+    label: "Open alternative",
+    domain: "example.org",
   });
-  assert.equal(
-    primaryLink(entry({ web_link_state: "broken", alternative_link: "https://www.youtube.com/watch?v=ws5eroy40bU" })).label,
-    "Open alternative (youtube.com)",
+  assert.deepEqual(
+    primaryLink(entry({ web_link_state: "broken", alternative_link: "https://www.youtube.com/watch?v=ws5eroy40bU" })),
+    {
+      url: "https://www.youtube.com/watch?v=ws5eroy40bU",
+      label: "Open alternative",
+      domain: "youtube.com",
+    },
   );
-  assert.equal(primaryLink(unverified).label, "Open resource");
+  assert.deepEqual(primaryLink(unverified), {
+    url: "https://example.org/guide",
+    label: "Open resource",
+    domain: "example.org",
+  });
   assert.equal(primaryLink(archiveOnly), null);
   assert.equal(primaryLink(broken), null);
   assert.equal(primaryLink(noLink), null);
@@ -170,11 +183,17 @@ test("primaryLink refuses non-http URLs", () => {
   assert.equal(primaryLink(entry({ web_link: "javascript:alert(1)" })), null);
 });
 
-test("default filters show only live and alternative guides", () => {
+test("default filters show only live, alternative and Internet Archive guides", () => {
+  assert.deepEqual(DEFAULT_FILTERS.statuses, ["live", "alternative", "archive-only"]);
   assert.deepEqual(
     filterEntries(all, DEFAULT_FILTERS).map((e) => e.id),
-    ["live", "alt"],
+    ["live", "alt", "archive-only"],
   );
+});
+
+test("saved status filters override the defaults", () => {
+  assert.deepEqual(filtersFromQuery("?status=broken").statuses, ["broken"]);
+  assert.deepEqual(filtersFromQuery("?status=any").statuses, []);
 });
 
 test("clearing every status shows every guide", () => {

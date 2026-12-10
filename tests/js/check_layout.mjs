@@ -576,6 +576,18 @@ async function checkAlternativeDetails(browser, baseUrl) {
   await page.goto(`${baseUrl}?status=alternative`, { waitUntil: "domcontentloaded" });
   await waitForCatalogue(page);
   const firstCard = page.locator("#results-list .entry-card").first();
+  const altLink = firstCard.locator(".entry-actions__link").first();
+  const altHref = await altLink.getAttribute("href");
+  const altDomain = altHref ? new URL(altHref).hostname.replace(/^www\./, "") : "";
+  assert.ok(altDomain, "Alternative link should have a domain");
+  assert.ok(
+    !(await altLink.textContent()).includes(`(${altDomain})`),
+    "Domain in brackets must not be inside the alternative hyperlink",
+  );
+  assert.ok(
+    (await firstCard.locator(".entry-actions").textContent()).includes(`(${altDomain})`),
+    "Domain in brackets should follow the alternative link",
+  );
   const detailRows = await openAndReadDetailRows(firstCard);
   const origIndex = detailRows.findIndex((r) => r.label === "Original URL");
   const altIndex = detailRows.findIndex((r) => r.label === "Alternative URL");

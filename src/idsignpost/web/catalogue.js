@@ -27,7 +27,7 @@ export const PAGE_SIZE = 25;
 
 export const DEFAULT_FILTERS = Object.freeze({
   q: "",
-  statuses: ["live", "alternative"],
+  statuses: ["live", "alternative", "archive-only"],
   formats: [],
   taxon: [],
   habitat: [],
@@ -83,16 +83,20 @@ export function taxonomyGroups(raw) {
 export function primaryLink(entry) {
   const key = classify(entry);
   if ((key === "live" || key === "unverified") && isHttpUrl(entry.web_link)) {
-    return { url: entry.web_link, label: "Open resource" };
+    return { url: entry.web_link, label: "Open resource", domain: domainOf(entry.web_link) };
   }
   if (key === "alternative" && isHttpUrl(entry.alternative_link)) {
-    const host = hostOf(entry.alternative_link).replace(/^www\./, "");
     return {
       url: entry.alternative_link,
-      label: host ? `Open alternative (${host})` : "Open alternative",
+      label: "Open alternative",
+      domain: domainOf(entry.alternative_link),
     };
   }
   return null;
+}
+
+function domainOf(value) {
+  return hostOf(value).replace(/^www\./, "");
 }
 
 function hostOf(value) {

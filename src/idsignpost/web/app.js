@@ -204,7 +204,13 @@ function buildEntryCard(entry) {
   if (link) {
     const guideLink = labelledLink(link.url, link.label, entry.title);
     guideLink.classList.add("entry-actions__link");
-    actions.append(guideLink);
+    if (link.domain) {
+      const primary = make("span", "entry-actions__primary");
+      primary.append(guideLink, document.createTextNode(` (${link.domain})`));
+      actions.append(primary);
+    } else {
+      actions.append(guideLink);
+    }
   }
   if (isHttpUrl(entry.wayback_link)) {
     const archiveLink = labelledLink(
