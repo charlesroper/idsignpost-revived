@@ -94,9 +94,9 @@ Link verification covers the primary `web_link` only. Values in `additional_web_
 
 ## Why this project exists
 
-Contributors submitted Catalog Entries to the [FSC project site](https://www.fscbiodiversity.uk/) during Tomorrow's Biodiversity (2013-17) and [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-22), a project hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
+Contributors submitted Catalog Entries to the [FSC project site](https://www.fscbiodiversity.uk/) during Tomorrow's Biodiversity (2013-17) and [BioLinks](https://www.fscbiodiversity.uk/projects/biolinks) (2018-22), projects hosted by FSC and funded by the National Lottery Heritage Fund, FSC and the Esmée Fairbairn Foundation.
 
-When the [Archived Signpost](https://www.fscbiodiversity.uk/idsignpost) was retired, it was converted from Drupal 7 into static pages that are no longer updated. Many linked websites have since moved or disappeared through link rot.
+When the [Archived Signpost](https://www.fscbiodiversity.uk/idsignpost) was retired, it was converted from Drupal 7 into static pages that are no longer updated. Many of the linked resources have since moved or disappeared through link rot.
 
 This project solves two problems:
 
