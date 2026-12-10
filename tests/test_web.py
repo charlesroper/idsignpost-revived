@@ -344,4 +344,4 @@ def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None
     assert 'branches: ["main"]' in trigger
     assert "paths" not in trigger
     assert "cp taxonomy.json _site/" in workflow
-    assert "actions/deploy-pages@v5" in workflow
+    assert re.search(r"actions/deploy-pages@[0-9a-f]{40} # v", workflow)
