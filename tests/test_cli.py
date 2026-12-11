@@ -30,6 +30,7 @@ def test_help_lists_commands(capsys: pytest.CaptureFixture[str]) -> None:
     output = capsys.readouterr().out
     for command in (
         "extract",
+        "dedupe",
         "taxonomy",
         "verify",
         "export",
@@ -478,6 +479,70 @@ def test_export_renders_four_formats_from_catalog(tmp_path: Path) -> None:
     header = csv_path.read_text(encoding="utf-8").splitlines()[0]
     assert header.startswith("id,filename,title,")
     assert md_path.read_text(encoding="utf-8").startswith("## flickr-split.html\n")
+    assert parquet_path.stat().st_size > 0
+    conn = sqlite3.connect(sqlite_path)
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM entries").fetchone()[0] == 2
+    finally:
+        conn.close()
+
+
+def test_dedupe_rewrites_catalog_and_all_exports(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import sqlite3
+
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    guide = (
+        '<link rel="canonical" href="guide.html" /><div id="main"><h1>Guide</h1></div>'
+    )
+    (html_dir / "guide.html").write_text(guide, encoding="utf-8")
+    (html_dir / "guide-2.html").write_text(guide, encoding="utf-8")
+    other = (
+        '<link rel="canonical" href="other.html" /><div id="main"><h1>Other</h1></div>'
+    )
+    (html_dir / "other.html").write_text(other, encoding="utf-8")
+
+    catalog = tmp_path / "idsignpost.json"
+    write_catalog(
+        catalog,
+        [
+            make_entry("guide-2"),
+            make_entry("guide"),
+            make_entry("other"),
+        ],
+    )
+    csv_path = tmp_path / "idsignpost.csv"
+    parquet_path = tmp_path / "idsignpost.parquet"
+    md_path = tmp_path / "idsignpost.md"
+    sqlite_path = tmp_path / "idsignpost.db"
+
+    assert (
+        main(
+            [
+                "dedupe",
+                "--input",
+                str(catalog),
+                "--html-dir",
+                str(html_dir),
+                "--csv",
+                str(csv_path),
+                "--parquet",
+                str(parquet_path),
+                "--md",
+                str(md_path),
+                "--sqlite",
+                str(sqlite_path),
+            ]
+        )
+        == 0
+    )
+
+    assert [entry.id for entry in read_catalog(catalog)] == ["guide", "other"]
+    assert "removed 1 duplicate capture" in capsys.readouterr().err
+    assert len(csv_path.read_text(encoding="utf-8").splitlines()) == 3
+    assert md_path.read_text(encoding="utf-8").startswith("## guide.html\n")
     assert parquet_path.stat().st_size > 0
     conn = sqlite3.connect(sqlite_path)
     try:
@@ -1547,6 +1612,7 @@ def test_load_env_file_supports_export_and_inline_comments(
                 "--cost-file",
             ],
         ),
+        ("dedupe", ["--input", "--html-dir", "--csv", "--parquet", "--md", "--sqlite"]),
         (
             "verify",
             [

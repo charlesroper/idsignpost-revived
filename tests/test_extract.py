@@ -135,6 +135,18 @@ def test_slugify_derives_id_from_unicode_filename() -> None:
     assert entry.id == "cafe-bats"
 
 
+def test_extract_catalog_deduplicates_repeated_captures(tmp_path: Path) -> None:
+    canonical = '<link rel="canonical" href="guide.html" />'
+    page = f'<html><head>{canonical}</head><body><div id="main"><h1>Guide</h1></div></body></html>'
+    other = '<link rel="canonical" href="other.html" />'
+    other_page = f'<html><head>{other}</head><body><div id="main"><h1>Other</h1></div></body></html>'
+    (tmp_path / "guide.html").write_text(page, encoding="utf-8")
+    (tmp_path / "guide-2.html").write_text(page, encoding="utf-8")
+    (tmp_path / "other.html").write_text(other_page, encoding="utf-8")
+
+    assert [entry.id for entry in extract_catalog(tmp_path)] == ["guide", "other"]
+
+
 def test_extract_catalog_rejects_duplicate_ids(tmp_path: Path) -> None:
     (tmp_path / "cafe.html").write_text(FLICKR, encoding="utf-8")
     (tmp_path / "café.html").write_text(FLICKR, encoding="utf-8")
