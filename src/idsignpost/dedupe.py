@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
@@ -21,7 +21,11 @@ def canonical_url(html_text: str) -> str | None:
     href = link.get("href")
     if not isinstance(href, str) or not href.strip():
         return None
-    return urljoin(BASE_URL, href.strip())
+    resolved = urljoin(BASE_URL, href.strip())
+    parts = urlsplit(resolved)
+    return urlunsplit(
+        (parts.scheme, parts.netloc, unquote(parts.path), parts.query, parts.fragment)
+    )
 
 
 def _canonical_filename(canonical: str) -> str:

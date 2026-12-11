@@ -94,6 +94,18 @@ def test_dedupe_keeps_distinct_pages_and_pages_without_a_canonical_link() -> Non
     assert dropped == []
 
 
+def test_dedupe_groups_literal_and_encoded_canonical_hrefs(tmp_path: Path) -> None:
+    literal = page("café.html")
+    encoded = page("caf%C3%A9.html")
+    (tmp_path / "café.html").write_text(literal, encoding="utf-8")
+    (tmp_path / "guide.html").write_text(encoded, encoding="utf-8")
+
+    kept, dropped = dedupe_catalog([entry("guide"), entry("café")], tmp_path)
+
+    assert [item.id for item in kept] == ["café"]
+    assert dropped == ["guide"]
+
+
 def test_dedupe_catalog_reads_canonical_links_from_the_source(tmp_path: Path) -> None:
     guide = page("guide-british-amphibians.html")
     (tmp_path / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
