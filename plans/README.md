@@ -1,19 +1,6 @@
 # Project Plans
 
-This directory preserves plans, stage breakdowns, and execution blueprints for milestones in this repository.
-
-## Plan Lifecycle
-
-To keep the workspace clean and avoid confusing agents with stale task lists:
-
-1. **Active plans:** While a multi-stage milestone is in progress, its blueprint lives at the repository root as `PLAN.md`.
-2. **Execution:** Stages and checklists in `PLAN.md` are updated as work proceeds.
-3. **Archival:** When all stages pass quality gates and are committed:
-   - High-level design rationale and milestones are summarized into `NARRATIVE.md`.
-   - Architectural and schema changes are codified in `SPEC.md`.
-   - `PLAN.md` is moved to `plans/archive/YYYY-MM-DD-<slug>.md` with frontmatter recording its date, status, commit range, and related narrative sections.
-   - The root `PLAN.md` is removed.
-   - The index below is updated.
+Archived milestone plans, frozen at completion. New specs and tickets live on GitHub Issues (see `docs/agents/issue-tracker.md`); record milestones in `NARRATIVE.md` and behaviour in `SPEC.md`.
 
 ## Plan Archive
 
@@ -29,5 +16,6 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 | [README Restructure and Writing-Policy Revision](archive/2026-12-09-readme-restructure.md) | 2026-12-09 | Completed | `02c927d..f21082d` | Reorder README visitor-first, apply Writing Well/STE-80/Guardian policy, render deterministic light/dark SVGs from Mermaid and relocate deep audit tables to NARRATIVE.md |
 | [Generic Landing Page Detection and OPAL Resolution](archive/2026-12-09-generic-landing-page-resolution.md) | 2026-12-09 | Completed | `3ec04c7..8f51855` | Detect generic landing pages (`generic_page`), suppress homepage Wayback links, index Imperial OPAL survey PDFs and refresh catalog exports |
 | [README Generic-Page Sync and DuckDB Example](archive/2026-12-09-readme-sync-generic-pages.md) | 2026-12-09 | Completed | `d0f2a93` | Sync README Wayback count, Availability Status and pipeline prose with 9 December facts and add DuckDB lost-guides query |
+| [Duplicate-Capture Removal](archive/2026-12-11-dedupe-duplicate-captures.md) | 2026-12-11 | Completed | `21bace8..35e9e0a` | Remove 11 duplicate captures, add the offline `dedupe` command and refresh all five exports |
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.

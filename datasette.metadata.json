@@ -1,6 +1,6 @@
 {
   "title": "Biodiversity ID Signpost",
-  "description": "Maintained archive of 736 Catalog Entries from the Field Studies Council ID Signpost, a catalogue of British and Irish wildlife identification resources.",
+  "description": "Maintained archive of 725 Catalog Entries from the Field Studies Council ID Signpost, a catalogue of British and Irish wildlife identification resources.",
   "source": "Field Studies Council ID Signpost (static archive)",
   "source_url": "https://www.fscbiodiversity.uk/idsignpost",
   "license": "Software MIT; catalogue content retains original rights",
@@ -18,7 +18,7 @@
             "web_link_status",
             "submitted_by"
           ],
-          "description": "All 736 Catalog Entries. Check web_link when web_link_state is ok, alternative_link when broken, or wayback_link for Internet Archive snapshots."
+          "description": "All 725 Catalog Entries. Check web_link when web_link_state is ok, alternative_link when broken, or wayback_link for Internet Archive snapshots."
         },
         "entry_formats": {
           "facets": [

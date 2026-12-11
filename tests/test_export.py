@@ -14,6 +14,7 @@ import pytest
 
 from idsignpost.export import (
     COLUMNS,
+    MARKDOWN_BANNER,
     atomic_write,
     catalog_json,
     catalog_markdown,
@@ -231,7 +232,7 @@ def test_markdown_renders_sorted_entries_with_verification(
 ) -> None:
     text = catalog_markdown(entries)
 
-    assert text.startswith("## a-bats.html\n")
+    assert text.startswith(f"{MARKDOWN_BANNER}\n\n## a-bats.html\n")
     assert text.index("## a-bats.html") < text.index("## z-moth.html")
     assert (
         "- Web link: [https://example.org/guide.pdf](<https://example.org/guide.pdf>)"

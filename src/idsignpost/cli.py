@@ -16,6 +16,7 @@ from typing import Any
 
 from idsignpost import __version__
 from idsignpost.cost import DEFAULT_COST_FILE, SessionCostTracker
+from idsignpost.dedupe import dedupe_catalog
 from idsignpost.export import (
     catalog_json,
     write_csv,
@@ -55,6 +56,7 @@ from idsignpost.taxonomy import (
 
 COMMANDS = {
     "extract": "Parse legacy HTML into the canonical catalog.",
+    "dedupe": "Remove repeated captures and regenerate the exports.",
     "taxonomy": "Draft the curated taxonomy from the catalog.",
     "verify": "Check links, archives, and alternatives.",
     "export": "Render CSV, Parquet, Markdown, and SQLite.",
@@ -199,6 +201,45 @@ def _cmd_extract(
     return code
 
 
+def _write_exports(
+    entries: list[CatalogEntry],
+    args: argparse.Namespace,
+    *,
+    json_path: str | Path | None = None,
+) -> None:
+    """Write the catalog to the configured export paths."""
+    write_csv(entries, args.csv)
+    write_parquet(entries, args.parquet)
+    write_markdown(entries, args.md)
+    write_sqlite(entries, args.sqlite)
+    if json_path is not None:
+        write_json(entries, json_path)
+
+
+def _cmd_dedupe(args: argparse.Namespace) -> int:
+    try:
+        entries = load_catalog(args.input)
+        entries, dropped = dedupe_catalog(entries, args.html_dir)
+        _write_exports(entries, args, json_path=args.input)
+    except (OSError, ValueError) as exc:
+        print(f"idsignpost dedupe: {exc}", file=sys.stderr)
+        return 1
+    if dropped:
+        print(
+            f"idsignpost dedupe: removed {len(dropped)} duplicate captures: "
+            f"{', '.join(dropped)}",
+            file=sys.stderr,
+        )
+    else:
+        print("idsignpost dedupe: no duplicate captures found", file=sys.stderr)
+    print(
+        f"idsignpost dedupe: wrote {len(entries)} entries to "
+        f"{args.input}, {args.csv}, {args.parquet}, {args.md}, {args.sqlite}",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def _cmd_taxonomy(
     args: argparse.Namespace,
     *,
@@ -256,10 +297,7 @@ def _cmd_taxonomy(
 def _cmd_export(args: argparse.Namespace) -> int:
     try:
         entries = load_catalog(args.input)
-        write_csv(entries, args.csv)
-        write_parquet(entries, args.parquet)
-        write_markdown(entries, args.md)
-        write_sqlite(entries, args.sqlite)
+        _write_exports(entries, args)
     except (OSError, ValueError) as exc:
         print(f"idsignpost export: {exc}", file=sys.stderr)
         return 1
@@ -506,10 +544,7 @@ def _cmd_run(
     merged, code = _run_verify_stage(args, entries, config, deps=active_deps)
     if merged is None:
         return code
-    write_csv(merged, args.csv)
-    write_parquet(merged, args.parquet)
-    write_markdown(merged, args.md)
-    write_sqlite(merged, args.sqlite)
+    _write_exports(merged, args)
     print(
         f"idsignpost run: wrote {len(merged)} entries to "
         f"{args.output}, {args.csv}, {args.parquet}, {args.md}, {args.sqlite}",
@@ -721,6 +756,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_tag_options(extract_parser)
     extract_parser.set_defaults(handler=_cmd_extract)
+
+    dedupe_parser = subparsers.add_parser(
+        "dedupe", help=COMMANDS["dedupe"], description=COMMANDS["dedupe"]
+    )
+    dedupe_parser.add_argument(
+        "--input",
+        default="idsignpost.json",
+        help="Input and output catalog JSON path (default: idsignpost.json).",
+    )
+    dedupe_parser.add_argument(
+        "--html-dir", default="idsignpost", help="Directory of legacy HTML pages."
+    )
+    _add_export_options(dedupe_parser)
+    dedupe_parser.set_defaults(handler=_cmd_dedupe)
 
     taxonomy_parser = subparsers.add_parser(
         "taxonomy", help=COMMANDS["taxonomy"], description=COMMANDS["taxonomy"]

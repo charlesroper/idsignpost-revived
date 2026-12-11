@@ -4,20 +4,20 @@ This document summarizes what `idsignpost` does, how data moves through the pack
 
 ## 1. Purpose and Scope
 
-`idsignpost` preserves and maintains the Field Studies Council (FSC) Biodiversity ID Signpost, a catalog of 736 British and Irish wildlife identification guides originally published as static web pages (`README.md:16-33`, `pyproject.toml:5-8`).
+`idsignpost` preserves and maintains the Field Studies Council (FSC) Biodiversity ID Signpost, a catalog of 725 British and Irish wildlife identification guides originally published as static web pages (`README.md:16-33`, `pyproject.toml:5-8`).
 
 The package (`src/idsignpost/`, version `0.1.0`, targeting Python 3.12+ with `uv_build` in `pyproject.toml:1-21`) replaces an older chain of ad-hoc scripts (`SPEC.md:7-18`). It solves three tasks:
 
-1. **Direct extraction:** Parse 736 legacy HTML pages in `idsignpost/` (737 `.html` files total, excluding `about.html`) into typed `CatalogEntry` records in `idsignpost.json` (`src/idsignpost/extract.py:245-264`).
+1. **Direct extraction:** Parse 736 legacy HTML pages in `idsignpost/` (737 `.html` files total, excluding `about.html`) into typed `CatalogEntry` records in `idsignpost.json`, dropping 11 duplicate captures of the same Drupal node to leave 725 records (`src/idsignpost/extract.py:245-264`).
 2. **Verification and recovery:** Check each primary `web_link` for HTTP liveness, inspect suspicious redirects with Gemini, search for live replacements for broken links with Gemini Google Search grounding, and look up (or capture) Wayback Machine snapshots (`src/idsignpost/pipeline.py:127-606`).
 3. **Multi-format export:** Render the canonical `idsignpost.json` catalog deterministically into `idsignpost.csv`, `idsignpost.parquet`, and `idsignpost.md` (`src/idsignpost/export.py:64-209`).
 
-As of the current checked-in `idsignpost.json` (736 entries):
+As of the current checked-in `idsignpost.json` (725 entries):
 
-- **Entries with `web_link`:** 714 (22 entries have `web_link: null`).
-- **Link states:** 386 `ok`, 290 `broken`, 38 `blocked`, 22 `None`.
-- **Wayback coverage:** 667 entries have a `wayback_link` (93.4% of linked entries; 90.6% of all 736 entries).
-- **Recovered alternatives:** 93 broken entries carry a confirmed `alternative_link`.
+- **Entries with `web_link`:** 703 (22 entries have `web_link: null`).
+- **Link states:** 325 `ok`, 342 `broken`, 36 `blocked`, 22 `None`.
+- **Wayback coverage:** 637 entries have a `wayback_link` (90.6% of linked entries; 87.9% of all 725 entries).
+- **Recovered alternatives:** 240 broken entries carry a confirmed `alternative_link`.
 
 ---
 

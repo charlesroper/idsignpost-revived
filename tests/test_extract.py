@@ -11,8 +11,16 @@ from idsignpost.extract import extract_catalog, merge_verification, parse_entry,
 from idsignpost.models import CatalogEntry, load_catalog
 
 FIXTURES = Path(__file__).parent / "fixtures"
-FULL_ENTRY = (FIXTURES / "full-entry.html").read_text(encoding="utf-8")
-FLICKR = (FIXTURES / "flickr-split.html").read_text(encoding="utf-8")
+FULL_ENTRY = (FIXTURES / "core" / "full-entry.html").read_text(encoding="utf-8")
+FLICKR = (FIXTURES / "core" / "flickr-split.html").read_text(encoding="utf-8")
+AMPHIBIAN = (FIXTURES / "amphibian-guide.html").read_text(encoding="utf-8")
+
+
+def amphibian_page(canonical: str) -> str:
+    return AMPHIBIAN.replace(
+        'href="guide-british-amphibians.html" />',
+        f'href="{canonical}" />',
+    )
 
 
 def test_extracts_identity_and_metadata() -> None:
@@ -135,6 +143,19 @@ def test_slugify_derives_id_from_unicode_filename() -> None:
     assert entry.id == "cafe-bats"
 
 
+def test_extract_catalog_deduplicates_repeated_captures(tmp_path: Path) -> None:
+    guide = amphibian_page("guide-british-amphibians.html")
+    other_page = amphibian_page("other.html")
+    (tmp_path / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
+    (tmp_path / "guide-british-amphibians-2.html").write_text(guide, encoding="utf-8")
+    (tmp_path / "other.html").write_text(other_page, encoding="utf-8")
+
+    assert [entry.id for entry in extract_catalog(tmp_path)] == [
+        "guide-british-amphibians",
+        "other",
+    ]
+
+
 def test_extract_catalog_rejects_duplicate_ids(tmp_path: Path) -> None:
     (tmp_path / "cafe.html").write_text(FLICKR, encoding="utf-8")
     (tmp_path / "café.html").write_text(FLICKR, encoding="utf-8")
@@ -150,6 +171,18 @@ def test_extract_catalog_skips_about_and_honours_limit(tmp_path: Path) -> None:
 
     assert [entry.id for entry in extract_catalog(tmp_path)] == ["a", "b"]
     assert [entry.id for entry in extract_catalog(tmp_path, limit=1)] == ["a"]
+
+
+def test_extract_catalog_dedupes_before_applying_limit(tmp_path: Path) -> None:
+    guide = amphibian_page("guide-british-amphibians.html")
+    other_page = amphibian_page("other.html")
+    (tmp_path / "guide-british-amphibians-2.html").write_text(guide, encoding="utf-8")
+    (tmp_path / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
+    (tmp_path / "other.html").write_text(other_page, encoding="utf-8")
+
+    entries = extract_catalog(tmp_path, limit=2)
+
+    assert [entry.id for entry in entries] == ["guide-british-amphibians", "other"]
 
 
 def make_verified(web_link: str | None = "https://example.org/a") -> CatalogEntry:

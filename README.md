@@ -2,9 +2,9 @@
 
 Find field identification keys, charts and guides for British and Irish wildlife in this fixed archive of the Field Studies Council (FSC) **Biodiversity ID Signpost**.
 
-**[Open ID Resource Signpost *Revived*](https://charlesroper.github.io/idsignpost-revived/)** to search and filter all 736 Catalog Entries in your browser on desktop or mobile, with no installation required.
+**[Open ID Resource Signpost *Revived*](https://charlesroper.github.io/idsignpost-revived/)** to search and filter all 725 Catalog Entries in your browser on desktop or mobile, with no installation required.
 
-This repository preserves 736 Catalog Entries extracted from the rescued HTML pages of the [Archived Signpost](https://www.fscbiodiversity.uk/idsignpost). The archive adds no new Catalog Entries. Maintainers may rerun the pipeline to update link health, Internet Archive snapshots, confirmed **Alternatives** and **Tags**.
+This repository preserves 725 Catalog Entries extracted from the rescued HTML pages of the [Archived Signpost](https://www.fscbiodiversity.uk/idsignpost). The archive adds no new Catalog Entries. Maintainers may rerun the pipeline to update link health, Internet Archive snapshots, confirmed **Alternatives** and **Tags**.
 
 ## Explore the catalogue
 
@@ -68,7 +68,7 @@ If `web_link_state` is `broken`:
 
 ## What is inside the catalogue
 
-Each of the **736 Catalog Entries** extracted from the rescued HTML files includes:
+Each of the **725 Catalog Entries** extracted from the rescued HTML files includes:
 
 - **Title and author:** The resource name and creator.
 - **Description:** Notes on the organisms covered and how to use the guide.
@@ -105,20 +105,20 @@ This project solves two problems:
 
 ### Source scope and catalogue health
 
-The FSC static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory holds 736 entry HTML files (excluding `about.html`), covering 725 distinct Drupal nodes (11 files are differently encoded duplicate captures). Another 39 indexed entries are absent from the rescued directory; recovering or deduplicating them is outside this archive's current scope.
+The FSC static index from the 23 July 2024 crawl lists 764 entries. The rescued `idsignpost/` directory holds 736 entry HTML files (excluding `about.html`), covering 725 distinct Drupal nodes. Extraction removes the 11 differently encoded duplicate captures of the same node, so the canonical catalogue holds 725 Catalog Entries. Another 39 indexed entries are absent from the rescued directory; recovering them is outside this archive's current scope.
 
-After clean-slate extraction, two November 2026 validation passes and a 9 December 2026 generic landing page verification pass, the catalogue stands as follows:
+After clean-slate extraction, two November 2026 validation passes, a 9 December 2026 generic landing page verification pass and the 11 December 2026 duplicate-capture cleanup, the catalogue stands as follows:
 
-| Metric | Pre-optimisation baseline | Validated catalogue (9 December 2026) |
+| Metric | Pre-optimisation baseline | Deduplicated catalogue (11 December 2026) |
 |---|---|---|
-| Total Catalog Entries | 736 | 736 |
+| Total Catalog Entries | 736 | 725 |
 | Live `web_link` (`ok`) | 386 | 325 (7 sign-in walls and 44 generic pages moved to `broken`) |
-| Failed `web_link` (`broken`) | 290 | 352 |
-| Unverified `web_link` (`blocked`) | 38 | 37 |
+| Failed `web_link` (`broken`) | 290 | 342 |
+| Unverified `web_link` (`blocked`) | 38 | 36 |
 | Entries without a `web_link` | 22 | 22 |
-| Confirmed Alternatives | 93 | 241 (+148 recovered) |
-| Failed entries with Alternative Notes | 289 | 352 (100% coverage) |
-| Historical Wayback links | 667 (91%) | 648 (88% of total; 91% of linked) |
+| Confirmed Alternatives | 93 | 240 (+147 recovered) |
+| Failed entries with Alternative Notes | 289 | 342 (100% coverage) |
+| Historical Wayback links | 667 (91%) | 637 (88% of total; 91% of linked) |
 
 For the seven legacy dataset defects, the **Publisher Pre-Resolver** breakdown and five exemplar Catalog Entries showing before-and-after repairs, see [Rescue exemplars and clean-up stages](NARRATIVE.md#rescue-exemplars-and-clean-up-stages) and [Generic landing page detection and OPAL resolution](NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution) in [`NARRATIVE.md`](NARRATIVE.md).
 
@@ -145,7 +145,7 @@ Keeping API costs low is a core design goal. Deterministic checks handle HTTP re
 
 Recorded spend at official list rates (tracked automatically in `.idsignpost_costs.json` from `src/idsignpost/cost.py`):
 
-- **Taxonomy and tagging (8 December 2026 current EUNIS run):** **$0.50 USD** total ($0.18 USD to draft `taxonomy.json`, $0.32 USD to tag all 736 entries).
+- **Taxonomy and tagging (8 December 2026 current EUNIS run):** **$0.50 USD** total ($0.18 USD to draft `taxonomy.json`, $0.32 USD to tag all 736 extracted records; 11 were later removed as duplicate captures).
 - **Full link verification (24 November 2026, two validation passes):** **$2.23 USD** (£1.71 GBP at the 24 November 2026 rate of `$1 USD = £0.7672`), covering 753 API calls and 141 **Grounded Search** queries.
 - **Generic landing page verification (9 December 2026):** **$1.11 USD** across 146 API calls and 76 **Grounded Search** queries over 50 flagged `ok` entries (44 marked `generic_page`, 14 recovered).
 
@@ -167,7 +167,7 @@ The `src/idsignpost` package maintains the catalogue across four stages, driven 
 </picture>
 
 1. **Curate the Taxonomy (`idsignpost taxonomy`):** Drafts `taxonomy.json` for human review.
-2. **Extract and classify (`idsignpost extract`):** Parses `idsignpost/*.html` into strict Pydantic v2 `CatalogEntry` objects in `idsignpost.json` and assigns **Tags** (reusing cached probabilities in `.tag_cache.json`).
+2. **Extract and classify (`idsignpost extract`):** Parses `idsignpost/*.html` into strict Pydantic v2 `CatalogEntry` objects in `idsignpost.json`, removes duplicate captures of the same Drupal node, and assigns **Tags** (reusing cached probabilities in `.tag_cache.json`).
 3. **Verify links (`idsignpost verify`):** Checks HTTP reachability, detects sign-in walls, generic landing pages (`generic_page`) and soft 404s, runs the **Publisher Pre-Resolver** before **Grounded Search**, confirms **Candidates** and attaches Internet Archive snapshots (suppressing homepage snapshots on failed generic pages). **Transient Failures** never overwrite verified state.
 4. **Export datasets (`idsignpost export`):** Renders `idsignpost.csv`, `idsignpost.parquet`, `idsignpost.md` and `idsignpost.db` from `idsignpost.json`.
 
@@ -224,7 +224,7 @@ pip install uv
 
 ### Configure API keys
 
-Offline commands (`export`, `cost`, `extract --skip-tags` and `pytest`) require no API key. `extract` also runs offline when every entry has an unchanged stored **Tag** or a tag-cache hit.
+Offline commands (`dedupe`, `export`, `cost`, `extract --skip-tags` and `pytest`) require no API key. `extract` also runs offline when every entry has an unchanged stored **Tag** or a tag-cache hit.
 
 To run `taxonomy`, uncached `extract`, `verify` or `run`:
 
@@ -278,6 +278,9 @@ uv run idsignpost extract --skip-tags
 # Force full tag reclassification
 uv run idsignpost extract --refresh-tags
 
+# Remove duplicate captures from an existing catalogue and regenerate exports
+uv run idsignpost dedupe
+
 # Verify links, find Alternatives and look up Wayback snapshots
 uv run idsignpost verify
 
@@ -294,6 +297,7 @@ uv run idsignpost explore --open
 - Pass `extract --limit 5` to print a sample to stdout without a file write.
 - Add `--output PATH` with `extract --limit 5` to write that sample to a file.
 - Pass `extract --taxonomy PATH` to classify against another vocabulary file.
+- `dedupe` filters an existing `idsignpost.json` by canonical source URL and rewrites all five outputs without rerunning extraction or verification.
 - `run` extracts the full corpus, verifies selected entries and exports only if verification completes without an abort.
 - `idsignpost explore` uses `datasette` on `PATH` or falls back to `uvx --from datasette datasette serve`.
 

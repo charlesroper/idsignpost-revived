@@ -490,3 +490,13 @@ Testing the prefilled DuckDB Web Shell link against DuckDB v2.0.1 WebAssembly on
 The session retrospective also closed three environment gaps: `tests/js/check_layout.mjs` and `tests/test_web_catalogue.py` now fall back to `playwrightCorePath` in `browsers.json` so browser checks do not skip inside git worktrees; `tests/test_models.py` enforces parity between `README.md`'s catalogue summary table and `idsignpost.json`; and `tests/test_live_smoke.py` adds a `@pytest.mark.live` check on `PublisherPreResolver` against live Imperial OPAL pages.
 
 Evidence: [README.md](README.md), [tests/test_web.py](tests/test_web.py), [tests/test_models.py](tests/test_models.py), commit `5e4f071`.
+
+---
+
+## 30. 11 December 2026: Duplicate-capture removal
+
+The rescued `idsignpost/` directory holds 736 HTML files but only 725 Drupal nodes. HTTrack fetched each page with a non-ASCII slug twice, once with a literal character and once with percent encoding, and saved the second copy with a `-2` suffix. Extraction derived the `id` from the local filename, so both copies became separate Catalog Entries. The 11 duplicate captures were invisible to `ensure_unique_ids` because their IDs differed.
+
+[`src/idsignpost/dedupe.py`](src/idsignpost/dedupe.py) now groups parsed entries by the page's `<link rel="canonical">` URL. Within a group it keeps the file whose percent-decoded name matches the canonical URL basename, falling back to the first file in input order. Pages without a canonical link are kept. `extract_catalog` applies this rule automatically, and the standalone `idsignpost dedupe` command applies it to an existing `idsignpost.json` before regenerating JSON, CSV, Parquet, Markdown and SQLite. The standalone path reads only local HTML and does not repeat extraction, tagging or link verification.
+
+The cleanup removed the 11 captures and left all six **Duplicate Submissions** intact: those records share a title and link but have distinct canonical URLs and sometimes different metadata. The catalogue now holds 725 Catalog Entries, including 703 with a `web_link`, 325 `ok`, 342 `broken`, 36 `blocked` and 22 without a link. Evidence: [GLOSSARY.md](GLOSSARY.md), [SPEC.md](SPEC.md), [README.md](README.md), [archived plan](plans/archive/2026-12-11-dedupe-duplicate-captures.md).

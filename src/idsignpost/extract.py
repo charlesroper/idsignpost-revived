@@ -11,6 +11,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 from markdownify import markdownify
 
+from idsignpost.dedupe import canonical_map, dedupe_entries
 from idsignpost.models import (
     CatalogEntry,
     ensure_unique_ids,
@@ -242,23 +243,26 @@ def parse_entry(html_text: str, filename: str) -> CatalogEntry:
     return CatalogEntry.model_validate(data)
 
 
-def html_files(html_dir: str | Path, limit: int | None = None) -> list[Path]:
+def html_files(html_dir: str | Path) -> list[Path]:
     """Return sorted input HTML files, excluding about.html."""
-    files = [
+    return [
         path
         for path in sorted(Path(html_dir).glob("*.html"))
         if path.name.lower() != "about.html"
     ]
-    return files[:limit] if limit is not None else files
 
 
 def extract_catalog(
     html_dir: str | Path, *, limit: int | None = None
 ) -> list[CatalogEntry]:
-    """Parse every legacy HTML page in a directory, rejecting duplicate ids."""
-    entries = [
-        parse_entry(path.read_text(encoding="utf-8", errors="replace"), path.name)
-        for path in html_files(html_dir, limit)
-    ]
+    """Parse every legacy HTML page, dropping repeated captures of one page."""
+    entries: list[CatalogEntry] = []
+    html_by_filename: dict[str, str] = {}
+    for path in html_files(html_dir):
+        html_text = path.read_text(encoding="utf-8", errors="replace")
+        entries.append(parse_entry(html_text, path.name))
+        html_by_filename[path.name] = html_text
+    canonical_by_filename = canonical_map(html_by_filename, html_by_filename)
+    entries, _ = dedupe_entries(entries, canonical_by_filename)
     ensure_unique_ids(entries)
-    return entries
+    return entries[:limit] if limit is not None else entries

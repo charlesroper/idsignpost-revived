@@ -28,6 +28,14 @@ _Avoid_: Lottery website, FSC programme
 A single wildlife identification resource recovered from the archived signpost, carrying descriptive metadata, an optional primary web link, **Tags** and verification state.
 _Avoid_: Record, item, resource row, post
 
+**Duplicate Capture**:
+A second mirrored HTML file for the same canonical source page. It is not a separate **Catalog Entry**, and extraction removes it.
+_Avoid_: Duplicate record, duplicate file, duplicate entry
+
+**Duplicate Submission**:
+Two or more **Catalog Entries** submitted separately to the FSC project site with the same title and link but different Drupal nodes. They remain distinct because their source records and metadata can differ.
+_Avoid_: Duplicate entry, duplicate record
+
 **Taxonomy**:
 The curated, limited controlled vocabulary of **Taxon Group** and **Habitat** labels used to classify **Catalog Entries**.
 _Avoid_: Tag list, schema, categories

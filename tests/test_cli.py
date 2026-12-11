@@ -12,6 +12,7 @@ import pytest
 
 from idsignpost.cache import CatalogCache
 from idsignpost.cli import _load_env_file, build_parser, main
+from idsignpost.export import MARKDOWN_BANNER
 from idsignpost.gemini_finder import Candidate, GenerationResult, RedirectVerdict
 from idsignpost.http_checker import CheckResult
 from idsignpost.models import CatalogEntry
@@ -19,7 +20,17 @@ from idsignpost.pipeline import VerifyDeps
 from idsignpost.tagger import TagDecision
 from idsignpost.taxonomy import TaxonomyTag
 
-FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(__file__).parent / "fixtures" / "core"
+AMPHIBIAN = (Path(__file__).parent / "fixtures" / "amphibian-guide.html").read_text(
+    encoding="utf-8"
+)
+
+
+def amphibian_page(canonical: str) -> str:
+    return AMPHIBIAN.replace(
+        'href="guide-british-amphibians.html" />',
+        f'href="{canonical}" />',
+    )
 
 
 def test_help_lists_commands(capsys: pytest.CaptureFixture[str]) -> None:
@@ -30,6 +41,7 @@ def test_help_lists_commands(capsys: pytest.CaptureFixture[str]) -> None:
     output = capsys.readouterr().out
     for command in (
         "extract",
+        "dedupe",
         "taxonomy",
         "verify",
         "export",
@@ -477,13 +489,127 @@ def test_export_renders_four_formats_from_catalog(tmp_path: Path) -> None:
 
     header = csv_path.read_text(encoding="utf-8").splitlines()[0]
     assert header.startswith("id,filename,title,")
-    assert md_path.read_text(encoding="utf-8").startswith("## flickr-split.html\n")
+    assert md_path.read_text(encoding="utf-8").startswith(
+        f"{MARKDOWN_BANNER}\n\n## flickr-split.html\n"
+    )
     assert parquet_path.stat().st_size > 0
     conn = sqlite3.connect(sqlite_path)
     try:
         assert conn.execute("SELECT COUNT(*) FROM entries").fetchone()[0] == 2
     finally:
         conn.close()
+
+
+def test_dedupe_rewrites_catalog_and_all_exports(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import sqlite3
+
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    guide = amphibian_page("guide-british-amphibians.html")
+    (html_dir / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
+    (html_dir / "guide-british-amphibians-2.html").write_text(guide, encoding="utf-8")
+    other = amphibian_page("other.html")
+    (html_dir / "other.html").write_text(other, encoding="utf-8")
+
+    catalog = tmp_path / "idsignpost.json"
+    write_catalog(
+        catalog,
+        [
+            make_entry("guide-british-amphibians-2"),
+            make_entry("guide-british-amphibians"),
+            make_entry("other"),
+        ],
+    )
+    csv_path = tmp_path / "idsignpost.csv"
+    parquet_path = tmp_path / "idsignpost.parquet"
+    md_path = tmp_path / "idsignpost.md"
+    sqlite_path = tmp_path / "idsignpost.db"
+
+    assert (
+        main(
+            [
+                "dedupe",
+                "--input",
+                str(catalog),
+                "--html-dir",
+                str(html_dir),
+                "--csv",
+                str(csv_path),
+                "--parquet",
+                str(parquet_path),
+                "--md",
+                str(md_path),
+                "--sqlite",
+                str(sqlite_path),
+            ]
+        )
+        == 0
+    )
+
+    assert [entry.id for entry in read_catalog(catalog)] == [
+        "guide-british-amphibians",
+        "other",
+    ]
+    assert "removed 1 duplicate capture" in capsys.readouterr().err
+    assert len(csv_path.read_text(encoding="utf-8").splitlines()) == 3
+    assert md_path.read_text(encoding="utf-8").startswith(
+        f"{MARKDOWN_BANNER}\n\n## guide-british-amphibians.html\n"
+    )
+    assert parquet_path.stat().st_size > 0
+    conn = sqlite3.connect(sqlite_path)
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM entries").fetchone()[0] == 2
+    finally:
+        conn.close()
+
+
+def test_dedupe_keeps_json_unchanged_when_an_export_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    page = amphibian_page("guide-british-amphibians.html")
+    (html_dir / "guide-british-amphibians.html").write_text(page, encoding="utf-8")
+    (html_dir / "guide-british-amphibians-2.html").write_text(page, encoding="utf-8")
+
+    catalog = tmp_path / "idsignpost.json"
+    write_catalog(
+        catalog,
+        [
+            make_entry("guide-british-amphibians"),
+            make_entry("guide-british-amphibians-2"),
+        ],
+    )
+    before = catalog.read_text(encoding="utf-8")
+
+    def fail_sqlite(entries: object, path: Path) -> Path:
+        raise OSError("simulated export failure")
+
+    monkeypatch.setattr("idsignpost.cli.write_sqlite", fail_sqlite)
+
+    assert (
+        main(
+            [
+                "dedupe",
+                "--input",
+                str(catalog),
+                "--html-dir",
+                str(html_dir),
+                "--csv",
+                str(tmp_path / "idsignpost.csv"),
+                "--parquet",
+                str(tmp_path / "idsignpost.parquet"),
+                "--md",
+                str(tmp_path / "idsignpost.md"),
+                "--sqlite",
+                str(tmp_path / "idsignpost.db"),
+            ]
+        )
+        == 1
+    )
+    assert catalog.read_text(encoding="utf-8") == before
 
 
 def make_entry(
@@ -1547,6 +1673,7 @@ def test_load_env_file_supports_export_and_inline_comments(
                 "--cost-file",
             ],
         ),
+        ("dedupe", ["--input", "--html-dir", "--csv", "--parquet", "--md", "--sqlite"]),
         (
             "verify",
             [
