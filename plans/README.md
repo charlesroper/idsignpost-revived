@@ -29,5 +29,6 @@ To keep the workspace clean and avoid confusing agents with stale task lists:
 | [README Restructure and Writing-Policy Revision](archive/2026-12-09-readme-restructure.md) | 2026-12-09 | Completed | `02c927d..f21082d` | Reorder README visitor-first, apply Writing Well/STE-80/Guardian policy, render deterministic light/dark SVGs from Mermaid and relocate deep audit tables to NARRATIVE.md |
 | [Generic Landing Page Detection and OPAL Resolution](archive/2026-12-09-generic-landing-page-resolution.md) | 2026-12-09 | Completed | `3ec04c7..8f51855` | Detect generic landing pages (`generic_page`), suppress homepage Wayback links, index Imperial OPAL survey PDFs and refresh catalog exports |
 | [README Generic-Page Sync and DuckDB Example](archive/2026-12-09-readme-sync-generic-pages.md) | 2026-12-09 | Completed | `d0f2a93` | Sync README Wayback count, Availability Status and pipeline prose with 9 December facts and add DuckDB lost-guides query |
+| [Duplicate-Capture Removal](archive/2026-12-11-dedupe-duplicate-captures.md) | 2026-12-11 | Completed | `21bace8` | Remove 11 duplicate captures, add the offline `dedupe` command and refresh all five exports |
 
 Post-completion correction: issue #29 replaced the original UKHab habitat standard with EUNIS after a licence review.

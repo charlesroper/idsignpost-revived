@@ -191,7 +191,7 @@ def test_current_docs_and_runtime_data_have_no_ukhab_references() -> None:
 def test_catalog_tags_use_only_taxonomy_labels() -> None:
     facets = {tag["label"]: tag["facet"] for tag in load_taxonomy()["tags"]}
     entries = json.loads(CATALOG.read_text(encoding="utf-8"))
-    assert len(entries) == 736
+    assert len(entries) == 725
     for entry in entries:
         assert set(entry["tags"]) <= set(facets), entry["id"]
         counts = Counter(facets[label] for label in entry["tags"])

@@ -27,7 +27,7 @@ To eliminate this brittleness, we discard the `scripts/` directory and `ddgs` de
 
 ```mermaid
 flowchart LR
-    HTML["idsignpost/*.html\n(Raw legacy HTML)"] --> EXTRACT["1. idsignpost extract\n(HTML parser + Tag classifier)"]
+    HTML["idsignpost/*.html\n(Raw legacy HTML)"] --> EXTRACT["1. idsignpost extract\n(HTML parser + dedupe + Tag classifier)"]
     TAXONOMY["taxonomy.json\n(Curated two-facet vocabulary)"] --> EXTRACT
     EXTRACT --> JSON[("idsignpost.json\n(Canonical typed catalog)")]
     JSON --> VERIFY["2. idsignpost verify\n(HTTP + Gemini 3.1 Flash Lite + Wayback)"]
@@ -66,6 +66,7 @@ idsignpost/
 │       ├── models.py            # Pydantic schemas, validation and immutable verification merge helpers
 │       ├── urls.py              # RFC 3986 sanitization, tracking-param stripping, host normalization
 │       ├── extract.py           # Direct HTML -> CatalogEntry parser (replaces extract_idsignpost & md_to_json)
+│       ├── dedupe.py            # Canonical-URL grouping that drops repeated captures of one legacy page
 │       ├── http_checker.py      # Async HTTP liveness, login-wall & redirect checks, and HTML metadata extraction
 │       ├── gemini_finder.py     # Three-method Gemini adapter with thinking budgets and marketplace blocklist
 │       ├── taxonomy.py          # Curated two-facet taxonomy models, seed terms and drafting
@@ -84,6 +85,7 @@ idsignpost/
     ├── test_models.py           # Schema validation, status values, duplicate id rejection and immutable merges
     ├── test_urls.py
     ├── test_extract.py
+    ├── test_dedupe.py           # Canonical-URL grouping and duplicate-capture removal
     ├── test_tagger.py           # Decisions adapter, selection thresholds, tag cache and preservation
     ├── test_taxonomy.py
     ├── test_http_checker.py
@@ -230,7 +232,7 @@ class Taxonomy(BaseModel):
    - `field-available-as`: Collect all `.field-item` elements into a deduplicated `list[str]`.
    - `field-taxa`: Map to `keywords`; `comment-body` maps to `comment_body`.
    - `field-web-link` and `field-additional-web-link`: Extract plain hrefs, resolve relative URLs against `https://www.fscbiodiversity.uk/idsignpost/`, strip tracking parameters (`utm_*`, `fbclid`, `gclid`, `msclkid`, `mc_cid`, `mc_eid`, `ref`, `srsltid`), and RFC 3986-encode via `urls.sanitize_url`. Drop fragments from cache keys only, not from stored URLs.
-4. **Identity:** Derive `id` from the filename with a fixed slug rule: drop `.html`, NFKD-normalize to ASCII, lowercase, replace runs of non-alphanumeric characters with `-`, and strip leading and trailing `-`. Assert that all `id` values are unique after extraction.
+4. **Identity and duplicate captures:** Derive `id` from the filename with a fixed slug rule: drop `.html`, NFKD-normalize to ASCII, lowercase, replace runs of non-alphanumeric characters with `-`, and strip leading and trailing `-`. Group parsed entries by the page's `<link rel="canonical">` URL. Within each group, keep the file whose percent-decoded filename matches the canonical URL basename, falling back to the first file in input order; entries without a canonical link are kept. This removes repeated captures of one Drupal node while retaining **Duplicate Submissions** with different canonical URLs. Assert that all `id` values are unique after deduplication.
 5. **Verification preservation:** When updating an existing `idsignpost.json`, preserve previously recorded verification fields (`web_link_status` through `verified_at`) for any entry whose `web_link` is unchanged via `models.merge_verification` (re-exported by `extract.py`). Return immutable `CatalogEntry` copies without mutating inputs, and clear those fields when `web_link` changes or becomes `None`.
 6. **Tag classification:** Unless `--skip-tags` is set, `extract` loads the active Taxonomy (`--taxonomy`, default `taxonomy.json`) and classifies entries through the `Decider` seam. Stored Tags are preserved when the tag-input fields (`title`, `description`, `authors`, `keywords`, `available_as`, `comment_body`) are unchanged and every stored label is still valid, unless `--refresh-tags` forces reclassification. With `--skip-tags`, unchanged Tags are carried forward without requiring a key; when the Taxonomy file is available, labels that are no longer valid are removed. Entries whose tag inputs changed start with empty Tags. If any entry still fails after retries, the command writes the partial catalog and exits `1`.
 7. **Decisions selection:** The `GenAIDecider` adapter sends only the tag-input fields as shared input to `v1beta` `decisions.create` with `gemini-decision-1`, one `noul` question per Taxonomy Tag. Calibrated per-tag probabilities drive deterministic selection: 1 to 3 Taxon Group Tags at `>= 0.50` (falling back to the highest-scoring Taxon Group or `General`), 0 to 2 Habitat Tags at `>= 0.65`, validated against the Taxonomy, deduplicated and emitted in Taxonomy order.
@@ -469,10 +471,13 @@ uv run idsignpost extract [--html-dir idsignpost] [--output idsignpost.json] [--
   --taxonomy PATH             Active taxonomy JSON path (default: taxonomy.json)
   --cost-file PATH            Cost tracking file path (default: .idsignpost_costs.json)
 
-# 2. Draft the two-facet Taxonomy from seed terms and extracted entries
+# 2. Remove duplicate captures from an existing catalog and regenerate every export
+uv run idsignpost dedupe [--input idsignpost.json] [--html-dir idsignpost] [--csv idsignpost.csv] [--parquet idsignpost.parquet] [--md idsignpost.md] [--sqlite idsignpost.db]
+
+# 3. Draft the two-facet Taxonomy from seed terms and extracted entries
 uv run idsignpost taxonomy [--input idsignpost.json] [--output taxonomy.json] [--model gemini-4-hydrogen] [--cost-file .idsignpost_costs.json]
 
-# 3. Verify URLs, check/create Wayback snapshots and find alternatives with Gemini
+# 4. Verify URLs, check/create Wayback snapshots and find alternatives with Gemini
 uv run idsignpost verify [OPTIONS]
   --input PATH                Input JSON catalog (default: idsignpost.json)
   --output PATH               Output JSON catalog (default: idsignpost.json)
@@ -497,28 +502,28 @@ uv run idsignpost verify [OPTIONS]
   --cost-file PATH            Cost tracking file path (default: .idsignpost_costs.json)
   -v, --verbose               Enable debug logging
 
-# 4. Export canonical idsignpost.json to CSV, Parquet, Markdown and SQLite
+# 5. Export canonical idsignpost.json to CSV, Parquet, Markdown and SQLite
 uv run idsignpost export [--input idsignpost.json] [--csv idsignpost.csv] [--parquet idsignpost.parquet] [--md idsignpost.md] [--sqlite idsignpost.db]
 
-# 5. Run full pipeline (extract -> verify -> export)
+# 6. Run full pipeline (extract -> verify -> export)
 uv run idsignpost run [VERIFY_OPTIONS]
 
-# 6. Launch local Datasette web UI against idsignpost.db and datasette.metadata.json
+# 7. Launch local Datasette web UI against idsignpost.db and datasette.metadata.json
 uv run idsignpost explore [--input idsignpost.json] [--sqlite idsignpost.db] [--metadata datasette.metadata.json] [--host 127.0.0.1] [--port 8001] [--open]
 
-# 7. Inspect local session costs and run history
+# 8. Inspect local session costs and run history
 uv run idsignpost cost [--cost-file .idsignpost_costs.json] [--reset] [--json]
 ```
 
 On startup (unless `PYTEST_CURRENT_TEST` is set), `main()` reads `.env` from the working directory without overwriting existing environment variables. The `.env` parser ignores blank lines and `#` comments, strips optional `export ` prefixes, parses quoted values and strips inline `#` comments from unquoted values.
 
-`GEMINI_API_KEY` is required for `taxonomy`, `verify` and `run`. For `extract` it is required only when uncached Catalog Entries need Tag classification, and `--skip-tags` is not set; unchanged stored Tags and tag-cache hits stay offline. When `--save-archive` is active without `--no-ia-keys`, `IA_ACCESS_KEY` and `IA_SECRET_KEY` are also required. Fail fast at startup with a clear message if required keys are missing. Never log any key.
+`dedupe` and `export` are offline. `GEMINI_API_KEY` is required for `taxonomy`, `verify` and `run`. For `extract` it is required only when uncached Catalog Entries need Tag classification, and `--skip-tags` is not set; unchanged stored Tags and tag-cache hits stay offline. When `--save-archive` is active without `--no-ia-keys`, `IA_ACCESS_KEY` and `IA_SECRET_KEY` are also required. Fail fast at startup with a clear message if required keys are missing. Never log any key.
 
 Every subcommand and flag defines `--help` descriptions. `verify` and `run` build a `VerifyConfig` and delegate execution to `pipeline.run_verification`, accepting an optional `VerifyDeps` bundle (`checker`, `finder`, `wayback`, `generator`, `decider`, `resolver` and `pre_resolver`) for testing without monkeypatching internal hooks.
 
 `verify` requires the canonical schema. Run `extract` first; legacy JSON keys are rejected with a clear error.
 
-`extract --limit N` prints to stdout unless `--output` is given explicitly. It must never truncate the canonical catalog by default. `verify` always loads the full catalog and writes the full catalog, updating only the selected entries. `--sample` and `--limit` are mutually exclusive. `--only-broken` is applied before `--sample` or `--limit`. `--min-prob` must be in `[0, 1]`.
+`extract --limit N` prints to stdout unless `--output` is given explicitly. It must never truncate the canonical catalog by default. `dedupe` loads the existing catalog, reads canonical links from the source HTML, keeps one capture per canonical URL and rewrites the JSON plus all four exports without re-extracting or re-verifying. `verify` always loads the full catalog and writes the full catalog, updating only the selected entries. `--sample` and `--limit` are mutually exclusive. `--only-broken` is applied before `--sample` or `--limit`. `--min-prob` must be in `[0, 1]`.
 
 `run` performs a full `extract`, then `verify`, then `export`. `--limit` applies only to verification. Export runs only if verification exits successfully. The exit code is `0` even when broken links remain, `1` on fatal or file errors (including missing, unreadable or corrupt files in `export` and `cost`, or `OfflineRunError`), `2` on invalid usage and `130` on `KeyboardInterrupt` (after flushing `.url_cache.json` and printing `idsignpost <command>: interrupted, URL cache saved` to stderr without a traceback). Print a summary to stderr: counts per state, alternatives found, Wayback captures, cache hits and run cost breakdown.
 
@@ -532,7 +537,7 @@ All unit and integration tests reside in `tests/` and run offline via `uv run py
 
 1. **`tests/test_models.py`:** Tests `CatalogEntry` defaults, strict field validation (`extra="forbid"`), Tag list validation, `alternative_probability` bounds, canonical HTTP and error status values (including `"generic_page"`), timestamp rules (`submitted_at` naive, `verified_at` UTC), `load_catalog`, duplicate `id` rejection, immutable `merge_verification` and `merge_verified` updates and the repository-wide no-em-dash guardrail.
 2. **`tests/test_urls.py`:** Tests RFC 3986 sanitisation, relative URL resolution, tracking parameter removal, fragment removal for cache keys, `host_matches` exact/dot-suffix matching, scheme and userinfo rejection and private-address rejection. Split Flickr URL repair is covered in `test_extract.py`.
-3. **`tests/test_extract.py`:** Tests direct HTML-to-`CatalogEntry` extraction against fixtures, covering double entity decoding (`&amp;#13;`), NBSP normalisation, `is_free` conversion, list normalisation (`available_as`), ISO date parsing with the fixed submitted format, Unicode filename slugs, split Flickr URLs, relative links and duplicate `id` rejection.
+3. **`tests/test_extract.py` and `tests/test_dedupe.py`:** Tests direct HTML-to-`CatalogEntry` extraction against fixtures, covering double entity decoding (`&amp;#13;`), NBSP normalisation, `is_free` conversion, list normalisation (`available_as`), ISO date parsing with the fixed submitted format, Unicode filename slugs, split Flickr URLs, relative links and duplicate `id` rejection. Also tests canonical-URL grouping, preference for the canonical filename, preservation of pages without a canonical link and duplicate-capture removal inside `extract_catalog`.
 4. **`tests/test_http_checker.py`:** Uses `respx` to test status classification (`200`, `400`, `403`, `404`, `429`, `503`), bounded 16 KB streaming `400`/`403` retries, YouTube oEmbed availability checks (unavailable `404`, live `200`, embed-disabled `401`, transient `429`/`503`/timeout, channel skip), `<title>` and `<h1>` extraction, redirect loops, protocol errors, deterministic login-wall `redirect_mismatch` classification, suspicious redirect detection (cross-domain, root path collapse, soft-404 titles, login pages), explicit vs primary soft-404 detection and the offline guard.
 5. **`tests/test_gemini_finder.py`:** Injects a single `FakeGenerator` at the `Generator` transport seam to verify `verify_redirect` (`thinking_budget=0`, including non-redirect generic-page phrasing when `resolved_url=None`), `discover` (`thinking_budget=0`, `json_mode=False`, prose-to-JSON extraction via `EXTRACTION_PROMPT`, `min_probability` filtering, `hint`, `DISCOVERY_PROMPT` rules and host-permissive `GENERIC_PAGE_DISCOVERY_PROMPT` for `generic_page` entries, single-attempt failure on malformed non-URL output), `confirm_alternative` (`thinking_budget=0`), expanded retail marketplace blocklist (`notebay.co.uk` and specialist natural-history booksellers must pass), `ThinkingConfig` wiring and `usage_metadata` token extraction (`thoughts_token_count`, `tool_use_prompt_token_count`), `429`/`5xx`/`TimeoutError` backoff retries, `--max-searches` caps and `SessionCostTracker` recording.
 6. **`tests/test_pre_resolver.py`:** Uses `respx` fixtures to verify `PublisherPreResolver` slug rewriting for `summerfieldbooks.com`, WordPress media and product lookups for `royensoc.co.uk`, New Google Sites index parsing for `sites.google.com/site/mikesinsectkeys` (including `404` `/home` fallback and `mikesinsectkeys2`), Imperial OPAL survey-page PDF indexing and Welsh/booklet filtering (`imperial.ac.uk/opal`), concurrency-safe per-run caching and graceful HTTP/parse error handling.
@@ -542,6 +547,6 @@ All unit and integration tests reside in `tests/` and run offline via `uv run py
 10. **`tests/test_sampler.py`:** Verifies exclusion of entries without `web_link`, stratified sampling across all four buckets (`ok`, `broken`, `blocked`, `unverified`), shortfall redistribution, clamping and seed reproducibility.
 11. **`tests/test_export.py`:** Verifies JSON, CSV, Parquet (schema and column types via `pyarrow`, including `tags` as `pa.list_(pa.string())`), Markdown Tags rendering and SQLite (`entries.tags`, normalised `entry_tags`, `FTS5` tag search, views, triggers and clean file replacement) generation from `CatalogEntry` models, deterministic byte output, `blocked` to `unverified` display mapping, CSV quoting of embedded newlines and quotes and `atomic_write` parent directory creation.
 12. **`tests/test_pipeline.py`:** Tests `Verifier.verify`, `VerifyConfig`, `VerifyDeps` and `run_verification` with fake adapters and temporary-file `CatalogCache` instances: live links, deterministic login-wall rejection without Gemini calls, redirect checks, generic landing page detection on shared URLs (computed across the full catalogue before `--sample`/`--limit`) and unmatched root/`GENERIC_HUBS` URLs, homepage Wayback suppression for `generic_page` entries, broken-link discovery, `PublisherPreResolver` hit and fallback paths, duplicate same-title entry coordination vs distinct-title URL Tier sharing, cross-domain `200 OK` and standalone homepage Candidate confirmation, generic-hub / same-host-root / soft-404 Candidate pre-rejection, cached Candidate liveness and stats, Gemini semaphore scoping, `refresh=True` Wayback preservation and duplicate coordination, stale redirect cleanup on `--refresh` and recovery, shared-hub pruning, `KeyboardInterrupt` cache saving, offline aborts and cost tracking.
-13. **`tests/test_cli.py`:** Tests real CLI wiring via `VerifyDeps` without monkeypatching internal hooks: `taxonomy` generation and cost recording, `extract --limit` stdout output, `--skip-tags` offline extraction and preservation, injected `Decider` Tag classification and cost recording, Tag preservation and `--refresh-tags`, missing `GEMINI_API_KEY` exit codes, `verify` full-catalog merge, model and search flag wiring, `--sample` and `--limit` mutual exclusion, `--only-broken` ordering, `--sqlite` export wiring, `explore` auto-build and `datasette`/`uvx` fallback launch, `.env` parsing (`export ` prefixes and unquoted inline `#` comments), `--help` flag coverage, error exit codes (`1` and `2`) including corrupt or directory cost files and `KeyboardInterrupt` exit code `130`.
+13. **`tests/test_cli.py`:** Tests real CLI wiring via `VerifyDeps` without monkeypatching internal hooks: `taxonomy` generation and cost recording, `extract --limit` stdout output, `--skip-tags` offline extraction and preservation, injected `Decider` Tag classification and cost recording, Tag preservation and `--refresh-tags`, missing `GEMINI_API_KEY` exit codes, `dedupe` JSON rewriting and all four export files, `verify` full-catalog merge, model and search flag wiring, `--sample` and `--limit` mutual exclusion, `--only-broken` ordering, `--sqlite` export wiring, `explore` auto-build and `datasette`/`uvx` fallback launch, `.env` parsing (`export ` prefixes and unquoted inline `#` comments), `--help` flag coverage, error exit codes (`1` and `2`) including corrupt or directory cost files and `KeyboardInterrupt` exit code `130`.
 14. **`tests/test_web.py`, `tests/test_web_theme.py` and `tests/test_web_catalogue.py`:** Verify the three seams for **ID Resource Signpost *Revived*** (`src/idsignpost/web/`): (a) markup contract (`@layer govuk, base, components, theme` ordering, no `!important`, `1rem` minimum font-size floor, pre-stylesheet inline theme initialisation, removed mockup chrome, `GLOSSARY.md` terms, `CatalogEntry` field matching, same-tab links, DuckDB Web Shell URL decoding and `.github/workflows/pages.yml` bundling), (b) WCAG 2.2 AAA (`>= 7.0:1` text, `>= 3.0:1` graphical/focus) contrast across both `light` and `dark` `light-dark()` tokens and (c) Node syntax (`node --check` on `src/idsignpost/web/*.js`), unit tests (`tests/js/catalogue.test.mjs`, including `Open resource` and `Open alternative` links with the domain returned separately from the label so it renders in brackets outside the hyperlink, default statuses `Live`, `Alternative` and `Internet Archive` with saved status filters overriding them, taxonomy facet counts, OR/AND filtering and `?taxon=`/`?habitat=` state) and optional headless Chromium layout verification (`tests/js/check_layout.mjs`, checking card layout, clickable `Original URL` ordered above `Alternative URL`, `Internet Archive` snapshot actions and `Original URL` details, `>= 10px` touch-target separation, `Alegreya Sans` font family, `>= 19px`/`16px`/`24px` computed sizes and reload scroll stability when `playwright-core` and a local browser executable are available).
 15. **`tests/test_live_smoke.py` (`@pytest.mark.live`):** Deselected by default; run via `uv run pytest -m live` to test a small stratified sample against live endpoints.
