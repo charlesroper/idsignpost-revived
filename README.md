@@ -114,13 +114,15 @@ After clean-slate extraction, two November 2026 validation passes, a 9 December 
 | Metric | Pre-optimisation baseline | Deduplicated catalogue (11 December 2026) |
 |---|---|---|
 | Total Catalog Entries | 736 | 725 |
-| Live `web_link` (`ok`) | 386 | 325 (7 sign-in walls and 44 generic pages moved to `broken`) |
-| Failed `web_link` (`broken`) | 290 | 342 |
-| Unverified `web_link` (`blocked`) | 38 | 36 |
-| Entries without a `web_link` | 22 | 22 |
-| Confirmed Alternatives | 93 | 240 (+147 recovered) |
-| Failed entries with Alternative Notes | 289 | 342 (100% coverage) |
-| Historical Wayback links | 667 (91%) | 637 (88% of total; 91% of linked) |
+| Live `web_link` (`ok`) | 386 (52.4%) | 325 (44.8%; 7 sign-in walls and 44 generic pages moved to `broken`) |
+| Failed `web_link` (`broken`) | 290 (39.4%) | 342 (47.2%) |
+| Unverified `web_link` (`blocked`) | 38 (5.2%) | 36 (5.0%) |
+| Entries without a `web_link` | 22 (3.0%) | 22 (3.0%) |
+| Confirmed Alternatives | 93 (32.1% of failed) | 240 (70.2% of failed; +147 recovered) |
+| Failed entries with Alternative Notes | 289 (99.7% of failed) | 342 (100% of failed) |
+| Historical Wayback links | 667 (90.6% of total; 93.4% of entries with a web_link) | 637 (87.9% of total; 90.6% of entries with a web_link) |
+
+Percentages for Live to No link are shares of the column total. Percentages for Confirmed Alternatives and Alternative Notes are shares of Failed entries. Wayback percentages are given for all entries and for entries with a web_link (714 of 736 baseline; 703 of 725 deduplicated). The final three rows overlap the first four rows and do not sum with them.
 
 For the seven legacy dataset defects, the **Publisher Pre-Resolver** breakdown and five exemplar Catalog Entries showing before-and-after repairs, see [Rescue exemplars and clean-up stages](NARRATIVE.md#rescue-exemplars-and-clean-up-stages) and [Generic landing page detection and OPAL resolution](NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution) in [`NARRATIVE.md`](NARRATIVE.md).
 
