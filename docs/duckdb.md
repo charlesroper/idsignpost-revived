@@ -17,6 +17,8 @@ Use the local DuckDB UI to query the catalogue Parquet file (`idsignpost.parquet
    winget install DuckDB.cli
    ```
 
+   If you do not use a package manager, download DuckDB from the [official installation page](https://duckdb.org/install/) and follow its instructions for your platform.
+
 2. Start the UI (opens `http://localhost:4213` in your browser):
 
    ```bash
