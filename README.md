@@ -25,6 +25,8 @@ Use the catalogue online in a browser or download a portable dataset directly fr
   ORDER BY title;
   ```
 
+  Or install DuckDB locally and run `duckdb -ui` to query `idsignpost.parquet` in a UI notebook; see the [local DuckDB UI guide](docs/duckdb.md).
+
 - **[Datasette Lite (desktop browsers)](https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fidsignpost.db&metadata=https%3A%2F%2Fraw.githubusercontent.com%2Fcharlesroper%2Fidsignpost-revived%2Fmain%2Fdatasette.metadata.json):** Runs SQLite and `datasette.metadata.json` in WebAssembly for SQL queries and faceting. Mobile browsers may discard WebAssembly tabs when you follow external links.
 
 - **Local Datasette:** After [installing the repository](#install-and-configure), run `uv run idsignpost explore --open` to search `entries`, facet by **Tag** on `entry_tags` and run built-in views and canned queries.
