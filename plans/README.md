@@ -1,21 +1,6 @@
 # Project Plans
 
-This directory preserves plans, stage breakdowns, and execution blueprints for milestones in this repository.
-
-Archived plans are historical records. Do not rewrite them during a documentation or style pass; update current guidance in `SPEC.md`, `NARRATIVE.md` or `README.md` instead.
-
-## Plan Lifecycle
-
-To keep the workspace clean and avoid confusing agents with stale task lists:
-
-1. **Active plans:** While a multi-stage milestone is in progress, its blueprint lives at the repository root as `PLAN.md`.
-2. **Execution:** Stages and checklists in `PLAN.md` are updated as work proceeds.
-3. **Archival:** When all stages pass quality gates and are committed:
-   - High-level design rationale and milestones are summarized into `NARRATIVE.md`.
-   - Architectural and schema changes are codified in `SPEC.md`.
-   - `PLAN.md` is moved to `plans/archive/YYYY-MM-DD-<slug>.md` with frontmatter recording its date, status, commit range, and related narrative sections.
-   - The root `PLAN.md` is removed.
-   - The index below is updated.
+Archived milestone plans, frozen at completion. New specs and tickets live on GitHub Issues (see `docs/agents/issue-tracker.md`); record milestones in `NARRATIVE.md` and behaviour in `SPEC.md`.
 
 ## Plan Archive
 
