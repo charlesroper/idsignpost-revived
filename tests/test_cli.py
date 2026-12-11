@@ -12,6 +12,7 @@ import pytest
 
 from idsignpost.cache import CatalogCache
 from idsignpost.cli import _load_env_file, build_parser, main
+from idsignpost.export import MARKDOWN_BANNER
 from idsignpost.gemini_finder import Candidate, GenerationResult, RedirectVerdict
 from idsignpost.http_checker import CheckResult
 from idsignpost.models import CatalogEntry
@@ -478,7 +479,9 @@ def test_export_renders_four_formats_from_catalog(tmp_path: Path) -> None:
 
     header = csv_path.read_text(encoding="utf-8").splitlines()[0]
     assert header.startswith("id,filename,title,")
-    assert md_path.read_text(encoding="utf-8").startswith("## flickr-split.html\n")
+    assert md_path.read_text(encoding="utf-8").startswith(
+        f"{MARKDOWN_BANNER}\n\n## flickr-split.html\n"
+    )
     assert parquet_path.stat().st_size > 0
     conn = sqlite3.connect(sqlite_path)
     try:
@@ -542,7 +545,9 @@ def test_dedupe_rewrites_catalog_and_all_exports(
     assert [entry.id for entry in read_catalog(catalog)] == ["guide", "other"]
     assert "removed 1 duplicate capture" in capsys.readouterr().err
     assert len(csv_path.read_text(encoding="utf-8").splitlines()) == 3
-    assert md_path.read_text(encoding="utf-8").startswith("## guide.html\n")
+    assert md_path.read_text(encoding="utf-8").startswith(
+        f"{MARKDOWN_BANNER}\n\n## guide.html\n"
+    )
     assert parquet_path.stat().st_size > 0
     conn = sqlite3.connect(sqlite_path)
     try:

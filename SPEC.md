@@ -375,7 +375,7 @@ All output formats are rendered directly from the validated `list[CatalogEntry]`
    - `available_as`, `additional_web_links`, `tags`: `pa.list_(pa.string())`
    - `alternative_probability`: `pa.float64()`
    - All other fields: `pa.string()`
-4. **`idsignpost.md`:** Human-readable Markdown catalog where each entry is rendered under `## <filename>` with clean bullet points, including `Tags` (when present), `Web link`, `Web link state`, `Wayback link` and `Alternative link` (when present).
+4. **`idsignpost.md`:** Human-readable Markdown catalog where each entry is rendered under `## <filename>` with clean bullet points, including `Tags` (when present), `Web link`, `Web link state`, `Wayback link` and `Alternative link` (when present). The file begins with an HTML comment that marks it as generated output and tells readers not to edit it.
 5. **`idsignpost.db`:** Self-contained SQLite database (stdlib `sqlite3`, no new runtime dependencies) structured for interactive exploration in Datasette:
    - `entries`: Primary table mirroring CSV/Parquet columns (`is_free` as integer `0`/`1`, `available_as`, `additional_web_links` and `tags` as JSON arrays, `alternative_probability` as `REAL`, `web_link_state` mapped to `"unverified"` for `"blocked"`), indexed on `web_link_state`, `is_free`, `submitted_at` and `web_link_status`.
    - `entry_formats`, `entry_additional_links` and `entry_tags`: Normalised child tables with `FOREIGN KEY (entry_id) REFERENCES entries(id)` so multi-value formats, links and Tags facet cleanly in Datasette.
