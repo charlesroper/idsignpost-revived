@@ -17,7 +17,7 @@ Remove the 11 repeated HTTrack captures of the same Drupal node from the catalog
 - [x] `src/idsignpost/dedupe.py` groups Catalog Entries by canonical URL and keeps the file matching the canonical basename, falling back to first input order.
   Evidence: `canonical_url`, `dedupe_entries` and `dedupe_catalog` in `src/idsignpost/dedupe.py`; tested in `tests/test_dedupe.py`.
 - [x] `extract_catalog` applies duplicate-capture removal automatically.
-  Evidence: `src/idsignpost/extract.py` calls `dedupe_catalog`; tested in `tests/test_extract.py::test_extract_catalog_deduplicates_repeated_captures`.
+  Evidence: `src/idsignpost/extract.py` calls `canonical_url` plus `dedupe_entries`; tested in `tests/test_extract.py::test_extract_catalog_deduplicates_repeated_captures`.
 - [x] `idsignpost dedupe` filters an existing `idsignpost.json` and regenerates JSON, CSV, Parquet, Markdown and SQLite offline.
   Evidence: `_cmd_dedupe` in `src/idsignpost/cli.py`; tested in `tests/test_cli.py::test_dedupe_rewrites_catalog_and_all_exports`.
 - [x] The six **Duplicate Submissions** remain in `idsignpost.json`.

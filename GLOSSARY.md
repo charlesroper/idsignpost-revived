@@ -29,7 +29,7 @@ A single wildlife identification resource recovered from the archived signpost, 
 _Avoid_: Record, item, resource row, post
 
 **Duplicate Capture**:
-A second mirrored HTML file for the same Drupal node, created when the crawler fetched the same page under a different URL encoding. It is not a separate **Catalog Entry**, and extraction removes it.
+A second mirrored HTML file for the same canonical source page. It is not a separate **Catalog Entry**, and extraction removes it.
 _Avoid_: Duplicate record, duplicate file, duplicate entry
 
 **Duplicate Submission**:
