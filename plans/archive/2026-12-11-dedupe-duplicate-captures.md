@@ -2,7 +2,7 @@
 title: Duplicate-capture removal
 date: 2026-12-11
 status: completed
-commit_range: 21bace8..2b9ef21
+commit_range: 21bace8..405ff6b
 related_narrative: "NARRATIVE.md#30-11-december-2026-duplicate-capture-removal"
 ---
 
