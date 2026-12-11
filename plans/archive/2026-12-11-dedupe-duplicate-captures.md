@@ -2,7 +2,7 @@
 title: Duplicate-capture removal
 date: 2026-12-11
 status: completed
-commit_range: 21bace8..405ff6b
+commit_range: 21bace8..35e9e0a
 related_narrative: "NARRATIVE.md#30-11-december-2026-duplicate-capture-removal"
 ---
 
@@ -21,7 +21,7 @@ Remove the 11 repeated HTTrack captures of the same Drupal node from the catalog
 - [x] `idsignpost dedupe` filters an existing `idsignpost.json` and regenerates JSON, CSV, Parquet, Markdown and SQLite offline.
   Evidence: `_cmd_dedupe` in `src/idsignpost/cli.py`; tested in `tests/test_cli.py::test_dedupe_rewrites_catalog_and_all_exports`.
 - [x] The six **Duplicate Submissions** remain in `idsignpost.json`.
-  Evidence: `fleas-siphonaptera-2nd-ed`, `key-identification-british-elmidae` and their `-0` counterparts remain after the run; covered by `tests/test_dedupe.py::test_dedupe_keeps_distinct_pages_and_pages_without_a_canonical_link`.
+  Evidence: `fleas-siphonaptera-2nd-ed`, `key-identification-british-elmidae` and their `-0` counterparts remain in `idsignpost.json` after the run; distinct pages are covered by `tests/test_dedupe.py::test_dedupe_keeps_distinct_pages_and_pages_without_a_canonical_link`.
 - [x] Unit, extraction and CLI tests cover canonical grouping, tie-breaking, missing canonical links and the standalone command.
   Evidence: `tests/test_dedupe.py`, `tests/test_extract.py` and `tests/test_cli.py`.
 - [x] `idsignpost.json` and every export contain 725 Catalog Entries.
@@ -29,7 +29,7 @@ Remove the 11 repeated HTTrack captures of the same Drupal node from the catalog
 - [x] `GLOSSARY.md`, `SPEC.md`, `README.md`, `NARRATIVE.md` and `datasette.metadata.json` describe the new identity rule and post-dedupe counts.
   Evidence: **Duplicate Capture** and **Duplicate Submission** added to `GLOSSARY.md`; extraction rule and CLI command added to `SPEC.md`; README counts and health table updated; Section 30 added to `NARRATIVE.md`; Datasette descriptions updated.
 - [x] Offline quality gate passes.
-  Evidence: `uv run ruff check .`, `uv run ruff format --check .`, `uv run rumdl check .`, `uv run ty check` and `uv run pytest -q` (806 passed, 3 deselected).
+  Evidence: `uv run ruff check .`, `uv run ruff format --check .`, `uv run rumdl check .`, `uv run ty check` and `uv run pytest -q` (810 passed, 3 deselected).
 
 ## Documentation
 
