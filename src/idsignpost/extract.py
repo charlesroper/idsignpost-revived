@@ -11,7 +11,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 from markdownify import markdownify
 
-from idsignpost.dedupe import dedupe_catalog
+from idsignpost.dedupe import canonical_url, dedupe_entries
 from idsignpost.models import (
     CatalogEntry,
     ensure_unique_ids,
@@ -257,10 +257,12 @@ def extract_catalog(
     html_dir: str | Path, *, limit: int | None = None
 ) -> list[CatalogEntry]:
     """Parse every legacy HTML page, dropping repeated captures of one page."""
-    entries = [
-        parse_entry(path.read_text(encoding="utf-8", errors="replace"), path.name)
-        for path in html_files(html_dir, limit)
-    ]
-    entries, _ = dedupe_catalog(entries, html_dir)
+    entries: list[CatalogEntry] = []
+    canonical_by_filename: dict[str, str | None] = {}
+    for path in html_files(html_dir, limit):
+        html_text = path.read_text(encoding="utf-8", errors="replace")
+        entries.append(parse_entry(html_text, path.name))
+        canonical_by_filename[path.name] = canonical_url(html_text)
+    entries, _ = dedupe_entries(entries, canonical_by_filename)
     ensure_unique_ids(entries)
     return entries
