@@ -55,16 +55,28 @@ def dedupe_entries(
     return kept, dropped
 
 
+def canonical_map(
+    filenames: Iterable[str], html_by_filename: Mapping[str, str]
+) -> dict[str, str | None]:
+    """Build the filename to canonical-URL map from already-read page text."""
+    return {
+        filename: canonical_url(html_by_filename[filename]) for filename in filenames
+    }
+
+
 def dedupe_catalog(
     entries: Iterable[CatalogEntry], html_dir: str | Path
 ) -> tuple[list[CatalogEntry], list[str]]:
     """Read canonical links from the source pages and drop repeated captures."""
     ordered = list(entries)
     root = Path(html_dir)
-    canonical_by_filename = {
-        entry.filename: canonical_url(
-            (root / entry.filename).read_text(encoding="utf-8", errors="replace")
+    html_by_filename = {
+        entry.filename: (root / entry.filename).read_text(
+            encoding="utf-8", errors="replace"
         )
         for entry in ordered
     }
+    canonical_by_filename = canonical_map(
+        (entry.filename for entry in ordered), html_by_filename
+    )
     return dedupe_entries(ordered, canonical_by_filename)

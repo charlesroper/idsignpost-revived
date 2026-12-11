@@ -20,7 +20,17 @@ from idsignpost.pipeline import VerifyDeps
 from idsignpost.tagger import TagDecision
 from idsignpost.taxonomy import TaxonomyTag
 
-FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(__file__).parent / "fixtures" / "core"
+AMPHIBIAN = (Path(__file__).parent / "fixtures" / "amphibian-guide.html").read_text(
+    encoding="utf-8"
+)
+
+
+def amphibian_page(canonical: str) -> str:
+    return AMPHIBIAN.replace(
+        'href="guide-british-amphibians.html" />',
+        f'href="{canonical}" />',
+    )
 
 
 def test_help_lists_commands(capsys: pytest.CaptureFixture[str]) -> None:
@@ -497,22 +507,18 @@ def test_dedupe_rewrites_catalog_and_all_exports(
 
     html_dir = tmp_path / "html"
     html_dir.mkdir()
-    guide = (
-        '<link rel="canonical" href="guide.html" /><div id="main"><h1>Guide</h1></div>'
-    )
-    (html_dir / "guide.html").write_text(guide, encoding="utf-8")
-    (html_dir / "guide-2.html").write_text(guide, encoding="utf-8")
-    other = (
-        '<link rel="canonical" href="other.html" /><div id="main"><h1>Other</h1></div>'
-    )
+    guide = amphibian_page("guide-british-amphibians.html")
+    (html_dir / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
+    (html_dir / "guide-british-amphibians-2.html").write_text(guide, encoding="utf-8")
+    other = amphibian_page("other.html")
     (html_dir / "other.html").write_text(other, encoding="utf-8")
 
     catalog = tmp_path / "idsignpost.json"
     write_catalog(
         catalog,
         [
-            make_entry("guide-2"),
-            make_entry("guide"),
+            make_entry("guide-british-amphibians-2"),
+            make_entry("guide-british-amphibians"),
             make_entry("other"),
         ],
     )
@@ -542,11 +548,14 @@ def test_dedupe_rewrites_catalog_and_all_exports(
         == 0
     )
 
-    assert [entry.id for entry in read_catalog(catalog)] == ["guide", "other"]
+    assert [entry.id for entry in read_catalog(catalog)] == [
+        "guide-british-amphibians",
+        "other",
+    ]
     assert "removed 1 duplicate capture" in capsys.readouterr().err
     assert len(csv_path.read_text(encoding="utf-8").splitlines()) == 3
     assert md_path.read_text(encoding="utf-8").startswith(
-        f"{MARKDOWN_BANNER}\n\n## guide.html\n"
+        f"{MARKDOWN_BANNER}\n\n## guide-british-amphibians.html\n"
     )
     assert parquet_path.stat().st_size > 0
     conn = sqlite3.connect(sqlite_path)
@@ -561,14 +570,18 @@ def test_dedupe_keeps_json_unchanged_when_an_export_fails(
 ) -> None:
     html_dir = tmp_path / "html"
     html_dir.mkdir()
-    page = (
-        '<link rel="canonical" href="guide.html" /><div id="main"><h1>Guide</h1></div>'
-    )
-    (html_dir / "guide.html").write_text(page, encoding="utf-8")
-    (html_dir / "guide-2.html").write_text(page, encoding="utf-8")
+    page = amphibian_page("guide-british-amphibians.html")
+    (html_dir / "guide-british-amphibians.html").write_text(page, encoding="utf-8")
+    (html_dir / "guide-british-amphibians-2.html").write_text(page, encoding="utf-8")
 
     catalog = tmp_path / "idsignpost.json"
-    write_catalog(catalog, [make_entry("guide"), make_entry("guide-2")])
+    write_catalog(
+        catalog,
+        [
+            make_entry("guide-british-amphibians"),
+            make_entry("guide-british-amphibians-2"),
+        ],
+    )
     before = catalog.read_text(encoding="utf-8")
 
     def fail_sqlite(entries: object, path: Path) -> Path:

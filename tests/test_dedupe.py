@@ -8,12 +8,17 @@ from idsignpost.dedupe import canonical_url, dedupe_catalog, dedupe_entries
 from idsignpost.models import CatalogEntry
 
 SOURCE = "https://www.fscbiodiversity.uk/idsignpost/"
+FIXTURES = Path(__file__).parent / "fixtures"
+AMPHIBIAN = (FIXTURES / "amphibian-guide.html").read_text(encoding="utf-8")
 
 
 def page(canonical: str) -> str:
-    return (
-        f'<html><head><link rel="canonical" href="{canonical}" /></head>'
-        '<body><div id="main"><h1>Guide</h1></div></body></html>'
+    return AMPHIBIAN.replace(
+        'href="guide-british-amphibians.html" rel="canonical"',
+        f'href="{canonical}" rel="canonical"',
+    ).replace(
+        'href="guide-british-amphibians.html" />',
+        f'href="{canonical}" />',
     )
 
 
@@ -27,7 +32,9 @@ def entry(entry_id: str) -> CatalogEntry:
 
 
 def test_canonical_url_resolves_relative_links_and_ignores_missing_links() -> None:
-    assert canonical_url(page("guide.html")) == f"{SOURCE}guide.html"
+    assert canonical_url(page("guide-british-amphibians.html")) == (
+        f"{SOURCE}guide-british-amphibians.html"
+    )
     assert canonical_url(page("https://example.org/guide")) == (
         "https://example.org/guide"
     )
@@ -35,29 +42,29 @@ def test_canonical_url_resolves_relative_links_and_ignores_missing_links() -> No
 
 
 def test_dedupe_prefers_the_canonical_filename_not_the_first_capture() -> None:
-    entries = [entry("guide-2"), entry("guide")]
+    entries = [entry("guide-british-amphibians-2"), entry("guide-british-amphibians")]
     canonical = {
-        "guide-2.html": f"{SOURCE}guide.html",
-        "guide.html": f"{SOURCE}guide.html",
+        "guide-british-amphibians-2.html": f"{SOURCE}guide-british-amphibians.html",
+        "guide-british-amphibians.html": f"{SOURCE}guide-british-amphibians.html",
     }
 
     kept, dropped = dedupe_entries(entries, canonical)
 
-    assert [item.id for item in kept] == ["guide"]
-    assert dropped == ["guide-2"]
+    assert [item.id for item in kept] == ["guide-british-amphibians"]
+    assert dropped == ["guide-british-amphibians-2"]
 
 
 def test_dedupe_falls_back_to_the_first_capture_when_no_filename_matches() -> None:
-    entries = [entry("guide-2"), entry("guide-3")]
+    entries = [entry("guide-british-amphibians-2"), entry("guide-british-amphibians-3")]
     canonical = {
-        "guide-2.html": f"{SOURCE}guide.html",
-        "guide-3.html": f"{SOURCE}guide.html",
+        "guide-british-amphibians-2.html": f"{SOURCE}guide-british-amphibians.html",
+        "guide-british-amphibians-3.html": f"{SOURCE}guide-british-amphibians.html",
     }
 
     kept, dropped = dedupe_entries(entries, canonical)
 
-    assert [item.id for item in kept] == ["guide-2"]
-    assert dropped == ["guide-3"]
+    assert [item.id for item in kept] == ["guide-british-amphibians-2"]
+    assert dropped == ["guide-british-amphibians-3"]
 
 
 def test_dedupe_matches_a_percent_decoded_non_ascii_filename() -> None:
@@ -88,13 +95,20 @@ def test_dedupe_keeps_distinct_pages_and_pages_without_a_canonical_link() -> Non
 
 
 def test_dedupe_catalog_reads_canonical_links_from_the_source(tmp_path: Path) -> None:
-    (tmp_path / "guide.html").write_text(page("guide.html"), encoding="utf-8")
-    (tmp_path / "guide-2.html").write_text(page("guide.html"), encoding="utf-8")
-    (tmp_path / "other.html").write_text(page("other.html"), encoding="utf-8")
+    guide = page("guide-british-amphibians.html")
+    (tmp_path / "guide-british-amphibians.html").write_text(guide, encoding="utf-8")
+    (tmp_path / "guide-british-amphibians-2.html").write_text(guide, encoding="utf-8")
+    other = page("other.html")
+    (tmp_path / "other.html").write_text(other, encoding="utf-8")
 
     kept, dropped = dedupe_catalog(
-        [entry("guide-2"), entry("guide"), entry("other")], tmp_path
+        [
+            entry("guide-british-amphibians-2"),
+            entry("guide-british-amphibians"),
+            entry("other"),
+        ],
+        tmp_path,
     )
 
-    assert [item.id for item in kept] == ["guide", "other"]
-    assert dropped == ["guide-2"]
+    assert [item.id for item in kept] == ["guide-british-amphibians", "other"]
+    assert dropped == ["guide-british-amphibians-2"]
