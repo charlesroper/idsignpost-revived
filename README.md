@@ -147,17 +147,17 @@ Keeping API costs low is a core design goal. Deterministic checks handle HTTP re
 
 ### Practical spend summary
 
-Recorded spend at official list rates (tracked automatically in `.idsignpost_costs.json` from `src/idsignpost/cost.py`):
+GBP figures in brackets convert the dollar amounts at the Bank of England spot rate on 10 December 2026 ($1 USD = £0.7733), the most recent rate available at the time of writing. Recorded spend at official list rates (tracked automatically in `.idsignpost_costs.json` from `src/idsignpost/cost.py`):
 
-- **Taxonomy and tagging (8 December 2026 current EUNIS run):** **$0.50 USD** total ($0.18 USD to draft `taxonomy.json`, $0.32 USD to tag all 736 extracted records; 11 were later removed as duplicate captures).
-- **Full link verification (24 November 2026, two validation passes):** **$2.23 USD** (£1.71 GBP at the 24 November 2026 rate of `$1 USD = £0.7672`), covering 753 API calls and 141 **Grounded Search** queries.
-- **Generic landing page verification (9 December 2026):** **$1.11 USD** across 146 API calls and 76 **Grounded Search** queries over 50 flagged `ok` entries (44 marked `generic_page`, 14 recovered).
+- **Taxonomy and tagging (8 December 2026 current EUNIS run):** **$0.50 USD** (£0.39 GBP) total: $0.18 USD (£0.14 GBP) to draft `taxonomy.json`, $0.32 USD (£0.25 GBP) to tag all 736 extracted records; 11 were later removed as duplicate captures.
+- **Full link verification (24 November 2026, two validation passes):** **$2.23 USD** (£1.72 GBP), covering 753 API calls and 141 **Grounded Search** queries.
+- **Generic landing page verification (9 December 2026):** **$1.11 USD** (£0.86 GBP) across 146 API calls and 76 **Grounded Search** queries over 50 flagged `ok` entries (44 marked `generic_page`, 14 recovered).
 
 Three engineering choices keep verification spend low:
 
 1. **Deterministic pre-resolution:** Local sign-in wall detection and **Publisher Pre-Resolver** rules (`summerfieldbooks.com`, `royensoc.co.uk`, `sites.google.com/site/mikesinsectkeys`, `imperial.ac.uk/opal`) resolved 182 failed entries with zero **Grounded Search** charges.
 2. **Disabled reasoning on checks:** Setting `thinking_budget=0` on redirect checks, discoveries and confirmations cut thinking tokens from 45,519 to two on Pass 2.
-3. **Scoped Grounded Search:** Only discovery calls invoke `google_search` (with JSON mode and thinking disabled so search triggers). Ungrounded confirmations cost under $0.04 USD across 263 calls.
+3. **Scoped Grounded Search:** Only discovery calls invoke `google_search` (with JSON mode and thinking disabled so search triggers). Ungrounded confirmations cost under $0.04 USD (£0.03 GBP) across 263 calls.
 
 For the full dated token-by-token ledgers, including the superseded 7 December taxonomy run and the 9 December generic landing page pass, see [24 November 2026 link verification costs](NARRATIVE.md#24-november-2026-link-verification-costs), [7-8 December 2026 taxonomy and tagging costs](NARRATIVE.md#7-8-december-2026-taxonomy-and-tagging-costs) and [Generic landing page detection and OPAL resolution](NARRATIVE.md#28-9-december-2026-generic-landing-page-detection-and-opal-resolution) in [`NARRATIVE.md`](NARRATIVE.md).
 
