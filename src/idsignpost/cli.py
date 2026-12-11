@@ -201,15 +201,26 @@ def _cmd_extract(
     return code
 
 
+def _write_exports(
+    entries: list[CatalogEntry],
+    args: argparse.Namespace,
+    *,
+    json_path: str | Path | None = None,
+) -> None:
+    """Write the catalog to the configured export paths."""
+    if json_path is not None:
+        write_json(entries, json_path)
+    write_csv(entries, args.csv)
+    write_parquet(entries, args.parquet)
+    write_markdown(entries, args.md)
+    write_sqlite(entries, args.sqlite)
+
+
 def _cmd_dedupe(args: argparse.Namespace) -> int:
     try:
         entries = load_catalog(args.input)
         entries, dropped = dedupe_catalog(entries, args.html_dir)
-        write_json(entries, args.input)
-        write_csv(entries, args.csv)
-        write_parquet(entries, args.parquet)
-        write_markdown(entries, args.md)
-        write_sqlite(entries, args.sqlite)
+        _write_exports(entries, args, json_path=args.input)
     except (OSError, ValueError) as exc:
         print(f"idsignpost dedupe: {exc}", file=sys.stderr)
         return 1
@@ -286,10 +297,7 @@ def _cmd_taxonomy(
 def _cmd_export(args: argparse.Namespace) -> int:
     try:
         entries = load_catalog(args.input)
-        write_csv(entries, args.csv)
-        write_parquet(entries, args.parquet)
-        write_markdown(entries, args.md)
-        write_sqlite(entries, args.sqlite)
+        _write_exports(entries, args)
     except (OSError, ValueError) as exc:
         print(f"idsignpost export: {exc}", file=sys.stderr)
         return 1
@@ -536,10 +544,7 @@ def _cmd_run(
     merged, code = _run_verify_stage(args, entries, config, deps=active_deps)
     if merged is None:
         return code
-    write_csv(merged, args.csv)
-    write_parquet(merged, args.parquet)
-    write_markdown(merged, args.md)
-    write_sqlite(merged, args.sqlite)
+    _write_exports(merged, args)
     print(
         f"idsignpost run: wrote {len(merged)} entries to "
         f"{args.output}, {args.csv}, {args.parquet}, {args.md}, {args.sqlite}",
