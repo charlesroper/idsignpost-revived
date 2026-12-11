@@ -12,7 +12,7 @@ Repository instructions for coding agents. Check `pyproject.toml` and `.github/w
 
 - **Third-party standards:** Before adopting an external taxonomy, dataset or classification, read `docs/agents/provenance.md`.
 - **No em-dashes:** Use colons, commas or spaced en-dashes (` \u2013 `) instead of em-dashes (`\u2014`) in Markdown, code, comments, UI assets or commit messages.
-- **Editorial pipeline:** Follow `docs/agents/writing-policy.md` for Section-level Stage 1 routing (`writing-well`, `ste-80`, `project-narrative`) and Stage 2 `style-guardian` checks. Follow `CODING_STANDARDS.md` for review-time judgement standards.
+- **Editorial pipeline:** Before editing prose or Markdown, read `docs/agents/writing-policy.md` for Section-level Stage 1 routing (`writing-well`, `ste-80`, `project-narrative`) and the Stage 2 `style-guardian` gate. In this repository, prose scope covers `README.md`, `SPEC.md`, `NARRATIVE.md`, `GLOSSARY.md`, `docs/adr/**`, `docs/research/**` and `plans/README.md`. Exclude `idsignpost.md` (generated), `plans/archive/**` (historical) and agent instruction docs (`AGENTS.md`, `CODING_STANDARDS.md`, `docs/agents/**`), which route to `writing-for-agents`. Follow `CODING_STANDARDS.md` for review-time judgement standards.
 - **Living docs:** Consult and update `SPEC.md` when changing pipeline schemas, public adapter protocols or CLI behaviour; record architectural milestones and design rationale in `NARRATIVE.md`.
 - **Plans lifecycle:** A ticket with acceptance criteria gets a root `PLAN.md` in its first commit, listing each criterion and its evidence. Update it after every commit. When complete, archive to `plans/archive/YYYY-MM-DD-<slug>.md`, record an entry in `plans/README.md` and remove root `PLAN.md`.
 

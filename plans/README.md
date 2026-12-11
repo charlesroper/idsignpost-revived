@@ -2,6 +2,8 @@
 
 This directory preserves plans, stage breakdowns, and execution blueprints for milestones in this repository.
 
+Archived plans are historical records. Do not rewrite them during a documentation or style pass; update current guidance in `SPEC.md`, `NARRATIVE.md` or `README.md` instead.
+
 ## Plan Lifecycle
 
 To keep the workspace clean and avoid confusing agents with stale task lists:
