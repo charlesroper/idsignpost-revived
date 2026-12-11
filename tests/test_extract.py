@@ -164,6 +164,20 @@ def test_extract_catalog_skips_about_and_honours_limit(tmp_path: Path) -> None:
     assert [entry.id for entry in extract_catalog(tmp_path, limit=1)] == ["a"]
 
 
+def test_extract_catalog_dedupes_before_applying_limit(tmp_path: Path) -> None:
+    canonical = '<link rel="canonical" href="guide.html" />'
+    page = f'<html><head>{canonical}</head><body><div id="main"><h1>Guide</h1></div></body></html>'
+    other_canonical = '<link rel="canonical" href="other.html" />'
+    other_page = f'<html><head>{other_canonical}</head><body><div id="main"><h1>Other</h1></div></body></html>'
+    (tmp_path / "guide-2.html").write_text(page, encoding="utf-8")
+    (tmp_path / "guide.html").write_text(page, encoding="utf-8")
+    (tmp_path / "other.html").write_text(other_page, encoding="utf-8")
+
+    entries = extract_catalog(tmp_path, limit=2)
+
+    assert [entry.id for entry in entries] == ["guide", "other"]
+
+
 def make_verified(web_link: str | None = "https://example.org/a") -> CatalogEntry:
     return CatalogEntry.model_validate(
         {

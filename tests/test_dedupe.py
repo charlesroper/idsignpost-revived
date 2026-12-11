@@ -47,6 +47,32 @@ def test_dedupe_prefers_the_canonical_filename_not_the_first_capture() -> None:
     assert dropped == ["guide-2"]
 
 
+def test_dedupe_falls_back_to_the_first_capture_when_no_filename_matches() -> None:
+    entries = [entry("guide-2"), entry("guide-3")]
+    canonical = {
+        "guide-2.html": f"{SOURCE}guide.html",
+        "guide-3.html": f"{SOURCE}guide.html",
+    }
+
+    kept, dropped = dedupe_entries(entries, canonical)
+
+    assert [item.id for item in kept] == ["guide-2"]
+    assert dropped == ["guide-3"]
+
+
+def test_dedupe_matches_a_percent_decoded_non_ascii_filename() -> None:
+    entries = [entry("guide"), entry("café")]
+    canonical = {
+        "guide.html": f"{SOURCE}caf%C3%A9.html",
+        "café.html": f"{SOURCE}caf%C3%A9.html",
+    }
+
+    kept, dropped = dedupe_entries(entries, canonical)
+
+    assert [item.id for item in kept] == ["café"]
+    assert dropped == ["guide"]
+
+
 def test_dedupe_keeps_distinct_pages_and_pages_without_a_canonical_link() -> None:
     entries = [entry("a"), entry("b"), entry("plain")]
     canonical = {

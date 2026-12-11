@@ -243,14 +243,13 @@ def parse_entry(html_text: str, filename: str) -> CatalogEntry:
     return CatalogEntry.model_validate(data)
 
 
-def html_files(html_dir: str | Path, limit: int | None = None) -> list[Path]:
+def html_files(html_dir: str | Path) -> list[Path]:
     """Return sorted input HTML files, excluding about.html."""
-    files = [
+    return [
         path
         for path in sorted(Path(html_dir).glob("*.html"))
         if path.name.lower() != "about.html"
     ]
-    return files[:limit] if limit is not None else files
 
 
 def extract_catalog(
@@ -259,10 +258,10 @@ def extract_catalog(
     """Parse every legacy HTML page, dropping repeated captures of one page."""
     entries: list[CatalogEntry] = []
     canonical_by_filename: dict[str, str | None] = {}
-    for path in html_files(html_dir, limit):
+    for path in html_files(html_dir):
         html_text = path.read_text(encoding="utf-8", errors="replace")
         entries.append(parse_entry(html_text, path.name))
         canonical_by_filename[path.name] = canonical_url(html_text)
     entries, _ = dedupe_entries(entries, canonical_by_filename)
     ensure_unique_ids(entries)
-    return entries
+    return entries[:limit] if limit is not None else entries

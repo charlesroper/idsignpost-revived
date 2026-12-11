@@ -208,12 +208,12 @@ def _write_exports(
     json_path: str | Path | None = None,
 ) -> None:
     """Write the catalog to the configured export paths."""
-    if json_path is not None:
-        write_json(entries, json_path)
     write_csv(entries, args.csv)
     write_parquet(entries, args.parquet)
     write_markdown(entries, args.md)
     write_sqlite(entries, args.sqlite)
+    if json_path is not None:
+        write_json(entries, json_path)
 
 
 def _cmd_dedupe(args: argparse.Namespace) -> int:

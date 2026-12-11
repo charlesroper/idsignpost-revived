@@ -551,6 +551,49 @@ def test_dedupe_rewrites_catalog_and_all_exports(
         conn.close()
 
 
+def test_dedupe_keeps_json_unchanged_when_an_export_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    page = (
+        '<link rel="canonical" href="guide.html" /><div id="main"><h1>Guide</h1></div>'
+    )
+    (html_dir / "guide.html").write_text(page, encoding="utf-8")
+    (html_dir / "guide-2.html").write_text(page, encoding="utf-8")
+
+    catalog = tmp_path / "idsignpost.json"
+    write_catalog(catalog, [make_entry("guide"), make_entry("guide-2")])
+    before = catalog.read_text(encoding="utf-8")
+
+    def fail_sqlite(entries: object, path: Path) -> Path:
+        raise OSError("simulated export failure")
+
+    monkeypatch.setattr("idsignpost.cli.write_sqlite", fail_sqlite)
+
+    assert (
+        main(
+            [
+                "dedupe",
+                "--input",
+                str(catalog),
+                "--html-dir",
+                str(html_dir),
+                "--csv",
+                str(tmp_path / "idsignpost.csv"),
+                "--parquet",
+                str(tmp_path / "idsignpost.parquet"),
+                "--md",
+                str(tmp_path / "idsignpost.md"),
+                "--sqlite",
+                str(tmp_path / "idsignpost.db"),
+            ]
+        )
+        == 1
+    )
+    assert catalog.read_text(encoding="utf-8") == before
+
+
 def make_entry(
     entry_id: str, state: str | None = None, **overrides: object
 ) -> CatalogEntry:
