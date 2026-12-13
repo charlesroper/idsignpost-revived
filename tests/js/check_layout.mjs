@@ -842,6 +842,82 @@ async function checkPagination(browser, baseUrl) {
   await context.close();
 }
 
+async function checkLoadingState(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.route("**/idsignpost.json", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: layoutCatalogueJson(),
+    });
+  });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  assert.ok(await page.locator("#loading-panel").isVisible(), "Loading panel should show while catalogue loads");
+  assert.equal(await page.locator("#sort-control").isHidden(), true, "Sort control should stay hidden while loading");
+  assert.equal(
+    await page.evaluate(() => document.getElementById("results-count").classList.contains("govuk-visually-hidden")),
+    true,
+    "Results count should be visually hidden (but announced) while loading",
+  );
+  assert.equal(await page.locator("#empty-state").isHidden(), true, "Empty state must not flash before data loads");
+  // Taxonomy (10 KB) renders without waiting for the catalogue (1.2 MB).
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("taxon-facet").hidden &&
+      document.getElementById("results-count").textContent === "Loading guides",
+    { timeout: 10000 },
+  );
+  await waitForCatalogue(page);
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide once guides render");
+  assert.ok(await page.locator("#sort-control").isVisible(), "Sort control should appear once guides render");
+  assert.equal(
+    await page.evaluate(() => document.getElementById("results-count").classList.contains("govuk-visually-hidden")),
+    false,
+    "Results count should become visible once guides render",
+  );
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
+async function checkCatalogueRetry(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  let failCatalogue = true;
+  await page.route("**/idsignpost.json", (route) =>
+    failCatalogue
+      ? route.fulfill({ status: 500, contentType: "text/plain", body: "boom" })
+      : route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: layoutCatalogueJson(),
+        }),
+  );
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#error-summary:not([hidden])", { timeout: 10000 });
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide on failure");
+  assert.equal(await page.locator("#sort-control").isHidden(), true, "Sort control should stay hidden on failure");
+  failCatalogue = false;
+  await page.click("#retry-load");
+  await waitForCatalogue(page);
+  assert.equal(await page.locator("#error-summary").isHidden(), true, "Error summary should hide after successful retry");
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide after retry succeeds");
+  assert.ok(await page.locator("#sort-control").isVisible(), "Sort control should appear after retry succeeds");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
 async function main() {
   const executablePath = findChromiumExecutable();
   if (!executablePath) {
@@ -866,6 +942,8 @@ async function main() {
     await checkArchiveOnlyDetails(browser, baseUrl);
     await checkTaxonomyFacets(browser, baseUrl);
     await checkTaxonomyFallbacks(browser, baseUrl);
+    await checkLoadingState(browser, baseUrl);
+    await checkCatalogueRetry(browser, baseUrl);
     await checkPagination(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {
