@@ -172,6 +172,8 @@ The `src/idsignpost` package maintains the catalogue across four stages, driven 
   <img src="docs/assets/pipeline-light.svg" alt="Biodiversity ID Signpost four-stage pipeline: idsignpost taxonomy drafts taxonomy.json; idsignpost/*.html and taxonomy.json feed idsignpost extract to build canonical idsignpost.json; idsignpost verify updates idsignpost.json via HTTP, Publisher Pre-Resolver, Gemini and Wayback checks; idsignpost export renders CSV, Parquet, Markdown and SQLite files.">
 </picture>
 
+View the [pipeline diagram](docs/assets/pipeline-light.svg) full size ([dark](docs/assets/pipeline-dark.svg)).
+
 1. **Curate the Taxonomy (`idsignpost taxonomy`):** Drafts `taxonomy.json` for human review.
 2. **Extract and classify (`idsignpost extract`):** Parses `idsignpost/*.html` into strict Pydantic v2 `CatalogEntry` objects in `idsignpost.json`, removes duplicate captures of the same Drupal node, and assigns **Tags** (reusing cached probabilities in `.tag_cache.json`).
 3. **Verify links (`idsignpost verify`):** Checks HTTP reachability, detects sign-in walls, generic landing pages (`generic_page`) and soft 404s, runs the **Publisher Pre-Resolver** before **Grounded Search**, confirms **Candidates** and attaches Internet Archive snapshots (suppressing homepage snapshots on failed generic pages). **Transient Failures** never overwrite verified state.
