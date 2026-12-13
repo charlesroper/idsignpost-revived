@@ -565,7 +565,9 @@ async function loadCatalogue(signal) {
     try {
       const response = await fetch(url, { signal });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-      return await response.json();
+      const data = await response.json();
+      if (signal.aborted) throw new Error("timed out after 15 seconds");
+      return data;
     } catch (error) {
       lastError = error;
       if (signal.aborted) break;
@@ -613,7 +615,7 @@ function showError(error) {
   document.getElementById("results-list").hidden = true;
 }
 
-async function loadCatalogueData() {
+async function loadAndRenderCatalogue() {
   document.getElementById("error-summary").hidden = true;
   document.getElementById("loading-panel").hidden = false;
   const resultsCount = document.getElementById("results-count");
@@ -639,7 +641,8 @@ async function start() {
   wireFilters();
   syncControls();
   document.getElementById("retry-load").addEventListener("click", () => {
-    void loadCatalogueData();
+    void loadAndRenderCatalogue();
+    document.getElementById("results-count").focus();
   });
   loadTaxonomy().then((taxonomyData) => {
     taxonomy = taxonomyGroups(taxonomyData);
@@ -651,7 +654,7 @@ async function start() {
       render();
     }
   });
-  await loadCatalogueData();
+  await loadAndRenderCatalogue();
 }
 
 start();
