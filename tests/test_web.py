@@ -394,3 +394,67 @@ def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None
     assert "paths" not in trigger
     assert "cp taxonomy.json _site/" in workflow
     assert re.search(r"actions/deploy-pages@[0-9a-f]{40} # v", workflow)
+
+
+def test_loading_panel_shows_in_results_column_with_one_status_region() -> None:
+    html = _read("index.html")
+    panel_section = html[
+        html.index('id="loading-panel"') : html.index('id="results-list"')
+    ]
+    assert 'aria-hidden="true"' in panel_section
+    assert "Loading identification guides" in panel_section
+    assert html.index('id="loading-panel"') < html.index('id="results-list"')
+    # #results-count stays the single live region.
+    assert html.count('role="status"') == 1
+    assert 'id="results-count"' in html and 'role="status"' in html
+
+
+def test_loading_panel_is_gated_on_javascript_and_respects_reduced_motion() -> None:
+    html = _read("index.html")
+    head = html[: html.index('rel="stylesheet"')]
+    assert "js-enabled" in head
+    css = _read("styles.css")
+    assert ".js-enabled .loading-panel" in css
+    assert ".loading-panel[hidden]" in css
+    assert "loading-spin" in css
+    reduced = css[css.index("@media (prefers-reduced-motion: reduce)") :]
+    assert ".loading-spinner" in reduced
+
+
+def test_results_bar_starts_hidden_behind_the_loading_panel() -> None:
+    html = _read("index.html")
+    count = re.search(r'<p id="results-count"[^>]*>', html)
+    assert count is not None
+    assert "govuk-visually-hidden" in count.group(0)
+    sort = re.search(r'<div class="sort"[^>]*>', html)
+    assert sort is not None
+    assert "hidden" in sort.group(0)
+    assert 'id="sort-control"' in sort.group(0)
+
+
+def test_catalogue_data_is_preloaded_without_bypassing_the_http_cache() -> None:
+    html = _read("index.html")
+    assert (
+        '<link rel="preload" href="./idsignpost.json" as="fetch" crossorigin>' in html
+    )
+    assert '<link rel="preload" href="./taxonomy.json" as="fetch" crossorigin>' in html
+    # A no-cache fetch ignores the preload and downloads the catalogue twice.
+    assert "no-cache" not in _read("app.js")
+
+
+def test_catalogue_load_is_bounded_and_taxonomy_loads_independently() -> None:
+    script = _read("app.js")
+    assert "AbortController" in script
+    assert "15000" in script
+    assert "clearTimeout" in script
+    assert "Promise.all" not in script
+
+
+def test_error_summary_offers_a_retry_that_replaces_the_spinner() -> None:
+    html = _read("index.html")
+    summary = html[html.index('id="error-summary"') : html.index('id="active-filters"')]
+    assert 'id="retry-load"' in summary
+    assert "Try again" in summary
+    script = _read("app.js")
+    assert 'getElementById("retry-load")' in script
+    assert 'getElementById("loading-panel")' in script

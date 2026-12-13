@@ -842,6 +842,162 @@ async function checkPagination(browser, baseUrl) {
   await context.close();
 }
 
+async function checkLoadingState(browser, baseUrl, viewport) {
+  const context = await browser.newContext({
+    viewport,
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  let releaseCatalogue;
+  const gate = new Promise((resolve) => {
+    releaseCatalogue = resolve;
+  });
+  await page.route("**/idsignpost.json", async (route) => {
+    await gate;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: layoutCatalogueJson(),
+    });
+  });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  assert.ok(await page.locator("#loading-panel").isVisible(), "Loading panel should show while catalogue loads");
+  assert.equal(await page.locator("#sort-control").isHidden(), true, "Sort control should stay hidden while loading");
+  assert.equal(
+    await page.evaluate(() => document.getElementById("results-count").classList.contains("govuk-visually-hidden")),
+    true,
+    "Results count should be visually hidden (but announced) while loading",
+  );
+  assert.equal(await page.locator("#empty-state").isHidden(), true, "Empty state must not flash before data loads");
+  // Taxonomy (10 KB) renders without waiting for the catalogue (1.2 MB).
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("taxon-facet").hidden &&
+      document.getElementById("results-count").textContent === "Loading guides",
+    { timeout: 10000 },
+  );
+  releaseCatalogue();
+  await waitForCatalogue(page);
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide once guides render");
+  assert.ok(await page.locator("#sort-control").isVisible(), "Sort control should appear once guides render");
+  assert.equal(
+    await page.evaluate(() => document.getElementById("results-count").classList.contains("govuk-visually-hidden")),
+    false,
+    "Results count should become visible once guides render",
+  );
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
+async function checkCatalogueRetry(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  let failCatalogue = true;
+  await page.route("**/idsignpost.json", async (route) => {
+    if (failCatalogue) {
+      await route.fulfill({ status: 500, contentType: "text/plain", body: "boom" });
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: layoutCatalogueJson(),
+    });
+  });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#error-summary:not([hidden])", { timeout: 10000 });
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide on failure");
+  assert.equal(await page.locator("#sort-control").isHidden(), true, "Sort control should stay hidden on failure");
+  failCatalogue = false;
+  await page.click("#retry-load");
+  assert.ok(await page.locator("#loading-panel").isVisible(), "Loading panel should return while retrying");
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.id),
+    "results-count",
+    "Focus should move to the status region when retrying",
+  );
+  await waitForCatalogue(page);
+  assert.equal(await page.locator("#error-summary").isHidden(), true, "Error summary should hide after successful retry");
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide after retry succeeds");
+  assert.ok(await page.locator("#sort-control").isVisible(), "Sort control should appear after retry succeeds");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
+async function checkTaxonomyAfterCatalogue(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  let releaseTaxonomy;
+  const gate = new Promise((resolve) => {
+    releaseTaxonomy = resolve;
+  });
+  await page.route("**/taxonomy.json", async (route) => {
+    await gate;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(LAYOUT_TAXONOMY),
+    });
+  });
+  await page.goto(`${baseUrl}?taxon=Nope`, { waitUntil: "domcontentloaded" });
+  // Catalogue renders first: the unpruned taxon filter matches nothing yet.
+  await page.waitForFunction(
+    () => (document.getElementById("results-count")?.textContent || "").includes("No guides found"),
+    { timeout: 10000 },
+  );
+  assert.equal(
+    await page.locator("#taxon-facet").isHidden(),
+    true,
+    "Taxon facet should stay hidden until taxonomy arrives",
+  );
+  assert.ok(
+    new URLSearchParams(await page.evaluate(() => window.location.search)).has("taxon"),
+    "Facet filter should not be pruned before taxonomy arrives",
+  );
+  releaseTaxonomy();
+  await page.waitForFunction(() => window.location.search === "", { timeout: 10000 });
+  await waitForCatalogue(page);
+  assert.ok(await page.locator("#taxon-facet").isVisible(), "Taxon facet should render once taxonomy arrives");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
+async function checkCatalogueTimeout(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.route("**/idsignpost.json", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 60000));
+    await route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+  });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#error-summary:not([hidden])", { timeout: 25000 });
+  assert.ok(
+    (await page.locator("#error-message").textContent()).includes("timed out after 15 seconds"),
+    "Stalled catalogue load should surface the timeout message",
+  );
+  assert.equal(await page.locator("#loading-panel").isHidden(), true, "Loading panel should hide on timeout");
+  assert.equal(pageErrors.length, 0, `JS errors: ${pageErrors.join("; ")}`);
+  await context.close();
+}
+
 async function main() {
   const executablePath = findChromiumExecutable();
   if (!executablePath) {
@@ -866,6 +1022,11 @@ async function main() {
     await checkArchiveOnlyDetails(browser, baseUrl);
     await checkTaxonomyFacets(browser, baseUrl);
     await checkTaxonomyFallbacks(browser, baseUrl);
+    await checkLoadingState(browser, baseUrl, { width: 390, height: 844 });
+    await checkLoadingState(browser, baseUrl, { width: 1280, height: 800 });
+    await checkCatalogueRetry(browser, baseUrl);
+    await checkTaxonomyAfterCatalogue(browser, baseUrl);
+    await checkCatalogueTimeout(browser, baseUrl);
     await checkPagination(browser, baseUrl);
     console.log("LAYOUT_CHECK_OK");
   } finally {

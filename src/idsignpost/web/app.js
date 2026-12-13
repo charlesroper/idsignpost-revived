@@ -26,6 +26,7 @@ const DATA_URLS = [
   "https://raw.githubusercontent.com/charlesroper/idsignpost-revived/main/idsignpost.json",
 ];
 const TAXONOMY_URLS = ["./taxonomy.json", "../../../taxonomy.json"];
+const CATALOGUE_TIMEOUT_MS = 15000;
 const FILTERS_KEY = "idsignpost-filters";
 const MOBILE_QUERY = "(max-width: 960px)";
 
@@ -34,6 +35,8 @@ let taxonomy = { taxon: [], habitat: [] };
 let taxonomyByTag = new Map();
 let filters = initialFilters();
 let currentMatches = [];
+let catalogueLoaded = false;
+let taxonomyLoaded = false;
 
 function make(tag, className, content) {
   const node = document.createElement(tag);
@@ -376,6 +379,7 @@ function countText(paging) {
 }
 
 function render() {
+  if (!catalogueLoaded) return;
   currentMatches = sortEntries(filterEntries(entries, filters), filters);
   const paging = paginate(currentMatches, filters.page);
   filters.page = paging.page;
@@ -390,6 +394,9 @@ function render() {
   document.getElementById("empty-state").hidden = !empty;
   document.getElementById("export-button").hidden = empty;
   document.getElementById("results-count").textContent = countText(paging);
+  document.getElementById("results-count").classList.remove("govuk-visually-hidden");
+  document.getElementById("loading-panel").hidden = true;
+  document.getElementById("sort-control").hidden = false;
   document.getElementById("results-list").replaceChildren(...paging.items.map(buildEntryCard));
   renderPagination(paging);
 }
@@ -552,23 +559,33 @@ function wireTheme() {
 
 // ---------- start ----------
 
-async function loadCatalogue() {
+async function loadCatalogue(signal) {
   let lastError = null;
   for (const url of DATA_URLS) {
     try {
-      const response = await fetch(url, url.startsWith(".") ? { cache: "no-cache" } : undefined);
+      const response = await fetch(url, { signal });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-      return await response.json();
+      const data = await response.json();
+      if (signal.aborted) throw new Error("timed out after 15 seconds");
+      return data;
     } catch (error) {
       lastError = error;
+      if (signal.aborted) break;
     }
   }
+  if (signal.aborted) throw new Error("timed out after 15 seconds");
   throw lastError ?? new Error("No catalogue data found");
+}
+
+function loadCatalogueWithTimeout() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CATALOGUE_TIMEOUT_MS);
+  return loadCatalogue(controller.signal).finally(() => clearTimeout(timer));
 }
 async function loadTaxonomy() {
   for (const url of TAXONOMY_URLS) {
     try {
-      const response = await fetch(url, { cache: "no-cache" });
+      const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
       const data = await response.json();
       if (!data || !Array.isArray(data.tags)) throw new Error(`Invalid taxonomy at ${url}`);
@@ -589,10 +606,33 @@ function tagFacetMap(groups) {
 
 function showError(error) {
   document.getElementById("error-message").textContent =
-    `Could not load the catalogue (${error.message}). Check your connection, then reload the page.`;
+    `Could not load the catalogue (${error.message}). Check your connection, then try again.`;
   document.getElementById("error-summary").hidden = false;
-  document.getElementById("results-count").textContent = "No guides loaded";
+  document.getElementById("loading-panel").hidden = true;
+  const resultsCount = document.getElementById("results-count");
+  resultsCount.classList.remove("govuk-visually-hidden");
+  resultsCount.textContent = "No guides loaded";
   document.getElementById("results-list").hidden = true;
+}
+
+async function loadAndRenderCatalogue() {
+  document.getElementById("error-summary").hidden = true;
+  document.getElementById("loading-panel").hidden = false;
+  const resultsCount = document.getElementById("results-count");
+  resultsCount.classList.add("govuk-visually-hidden");
+  resultsCount.textContent = "Loading guides";
+  let loadedEntries;
+  try {
+    loadedEntries = await loadCatalogueWithTimeout();
+  } catch (error) {
+    showError(error);
+    return;
+  }
+  entries = loadedEntries;
+  catalogueLoaded = true;
+  if (taxonomyLoaded) filters = pruneFacetFilters(filters, taxonomy);
+  renderCounts();
+  render();
 }
 
 async function start() {
@@ -600,21 +640,21 @@ async function start() {
   wireFilterToggle();
   wireFilters();
   syncControls();
-  let loadedEntries;
-  let taxonomyData;
-  try {
-    [loadedEntries, taxonomyData] = await Promise.all([loadCatalogue(), loadTaxonomy()]);
-  } catch (error) {
-    showError(error);
-    return;
-  }
-  entries = loadedEntries;
-  taxonomy = taxonomyGroups(taxonomyData);
-  taxonomyByTag = tagFacetMap(taxonomy);
-  filters = pruneFacetFilters(filters, taxonomy);
-  renderTaxonomy();
-  renderCounts();
-  render();
+  document.getElementById("retry-load").addEventListener("click", () => {
+    void loadAndRenderCatalogue();
+    document.getElementById("results-count").focus();
+  });
+  loadTaxonomy().then((taxonomyData) => {
+    taxonomy = taxonomyGroups(taxonomyData);
+    taxonomyByTag = tagFacetMap(taxonomy);
+    taxonomyLoaded = true;
+    renderTaxonomy();
+    if (catalogueLoaded) {
+      filters = pruneFacetFilters(filters, taxonomy);
+      render();
+    }
+  });
+  await loadAndRenderCatalogue();
 }
 
 start();
