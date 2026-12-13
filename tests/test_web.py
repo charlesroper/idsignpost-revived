@@ -334,8 +334,9 @@ def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
         "Live, alternative and archived links for every guide."
     )
     alt = (
-        "Dark green banner with white line drawings of a moth, oak leaf, bird and squirrel, "
-        "headed ID Resource Signpost Revived"
+        "Cream banner headed ID Resource Signpost Revived, with a magnifying glass over a "
+        "notebook sketch of a stag beetle and illustrations of white campion, barn owl feather "
+        "and turkey tail fungus"
     )
     expected = (
         f'<link rel="canonical" href="{site_url}">',
@@ -348,8 +349,8 @@ def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
         f'<meta property="og:url" content="{site_url}">',
         f'<meta property="og:image" content="{image_url}">',
         '<meta property="og:image:type" content="image/jpeg">',
-        '<meta property="og:image:width" content="2720">',
-        '<meta property="og:image:height" content="1530">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="675">',
         f'<meta property="og:image:alt" content="{alt}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{title}">',
