@@ -28,6 +28,7 @@ SHIPPED = (
     "idsignpost-revived.webp",
     "idsignpost-revived.avif",
     "idsignpost-revived.jxl",
+    "idsignpost-revived-og.jpg",
 )
 REMOVED_CHROME = (
     "breadcrumb",
@@ -327,11 +328,11 @@ def test_page_links_favicon_and_touch_icons() -> None:
 def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
     html = _read("index.html")
     site_url = "https://charlesroper.github.io/idsignpost-revived/"
-    image_url = f"{site_url}idsignpost-revived.jpg"
-    title = "ID Resource Signpost Revived: British and Irish wildlife identification resources"
+    image_url = f"{site_url}idsignpost-revived-og.jpg"
+    title = "ID Resource Signpost Revived: British and Irish wildlife"
     description = (
-        "Search keys, atlases, apps and books for identifying British and Irish wildlife. "
-        "Live, alternative and archived links for every guide."
+        "Search keys, atlases, apps and books for identifying British and Irish wildlife, "
+        "with live, alternative and archived links."
     )
     alt = (
         "Cream banner headed ID Resource Signpost Revived, with a magnifying glass over a "
@@ -350,7 +351,7 @@ def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
         f'<meta property="og:image" content="{image_url}">',
         '<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="675">',
+        '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{alt}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{title}">',
@@ -361,7 +362,7 @@ def test_page_declares_social_metadata_with_absolute_banner_image() -> None:
     )
     for tag in expected:
         assert tag in html
-    assert (WEB_DIR / "idsignpost-revived.jpg").is_file()
+    assert (WEB_DIR / "idsignpost-revived-og.jpg").is_file()
 
 
 def test_pages_workflow_ships_every_web_file_and_the_catalogue_exports() -> None:
