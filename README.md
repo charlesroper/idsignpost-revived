@@ -1,3 +1,5 @@
+![Banner reading ID Resource Signpost Revived, with a magnifying glass over a notebook sketch of a stag beetle and illustrations of white campion, a barn owl feather and turkey tail fungus](https://charlesroper.github.io/idsignpost-revived/idsignpost-revived.jpg)
+
 # Biodiversity ID Signpost
 
 Find field identification keys, charts and guides for British and Irish wildlife in this fixed archive of the Field Studies Council (FSC) **Biodiversity ID Signpost**.
