@@ -3,7 +3,6 @@ flowchart LR
     HTML["idsignpost/*.html\n736 rescued HTML files"] --> EXTRACT["2. idsignpost extract\nHTML parser + dedupe + Tag classifier"]
     TAX --> EXTRACT
     EXTRACT --> JSON[("idsignpost.json\nCanonical catalogue")]
-    JSON --> VERIFY["3. idsignpost verify\nHTTP, Pre-Resolver, Gemini, Wayback"]
-    VERIFY --> JSON
+    JSON --> VERIFY["3. idsignpost verify\nHTTP, Pre-Resolver, Gemini, Wayback\nupdates idsignpost.json"]
     JSON --> EXPORT["4. idsignpost export\nMulti-format renderers"]
     EXPORT --> OUT["idsignpost.csv, .parquet,\n.md and .db"]
