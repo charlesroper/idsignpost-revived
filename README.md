@@ -196,7 +196,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 brew install uv
 
 # Windows via winget
-winget install --id=astral-sh.uv
+winget install astral-sh.uv
 
 # Windows via Scoop
 scoop install uv
