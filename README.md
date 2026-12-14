@@ -365,10 +365,11 @@ uv run idsignpost cost --cost-file path/to/costs.json
 Run the offline repository quality gate:
 
 ```bash
-uv run ruff check --fix .
-uv run ruff format .
-uv run ty check
-uv run pytest
+uv run ruff check --fix .   # Python lint
+uv run ruff format .        # Python formatting
+uv run rumdl check .        # Markdown lint
+uv run ty check             # Python type check
+uv run pytest               # Offline test suite
 ```
 
 Tests run offline by default and mock network calls with `respx`. Web tests require Node.js 22:
